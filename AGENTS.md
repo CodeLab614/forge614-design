@@ -42,10 +42,13 @@ Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos
 5. Un fallo o un arreglo pequeño va directo a un issue con la plantilla «Fallo».
 6. Las decisiones que cuestan caro deshacer nacen como ADR con `bun run adr:new`, nunca a mano; el ADR enlaza su issue y nace en `propuesta`.
 
-Mensajes de commit de una sola línea, en inglés y al estilo Conventional Commits, con el issue al final: `chore(monorepo): ... (#2)`.
+Mensajes de commit de una sola línea, en inglés y al estilo Conventional Commits, con el issue al final y sin atribución de IA: `chore(monorepo): ... (#2)`.
 
 ## Reglas del repositorio
 
+Las reglas que necesitan explicación propia viven en `.agents/rules/<nombre>/RULE.md`.
+
+- **[Sin atribución de IA](.agents/rules/no-ai-attribution/RULE.md).** Ningún commit, PR, mensaje de merge, etiqueta ni release menciona a una IA como autora o coautora: nada de `Co-Authored-By` de un agente ni «Generated with …».
 - **Versiones exactas.** Ninguna dependencia lleva `^` ni `~`. Las versiones compartidas viven en el catálogo de `package.json` (`workspaces.catalog`).
 - **Biome es el único formateador y linter.** Si hace falta silenciar una regla, se usa `biome-ignore` con su motivo, en la línea exacta.
 - **El código va en inglés** (identificadores, ficheros, rutas, ramas y commits); la documentación para personas puede ir en español.
