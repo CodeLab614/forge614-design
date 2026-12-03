@@ -1,0 +1,5 @@
+env = false
+
+[install]
+# Fija versiones exactas al añadir dependencias (sin ^ ni ~).
+exact = true
