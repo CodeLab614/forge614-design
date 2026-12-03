@@ -1,0 +1,9 @@
+{
+	"extends": "@forge614-design/config/tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
+		"types": ["bun"]
+	},
+	"include": ["scripts/**/*.ts", "vitest.config.ts"]
+}

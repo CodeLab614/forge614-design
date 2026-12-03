@@ -1,0 +1,90 @@
+name: Plan
+description: El plan de una tarea. Se escribe antes de tocar código y se mantiene vivo durante el trabajo.
+title: "[Plan] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Un plan es un issue. Si solo tienes una idea sin aprobar, ábrela antes como Discussion (categoría Ideas).
+        Un fallo o un arreglo pequeño va con la plantilla «Fallo», no con esta.
+        No ancles el trabajo a un número de versión que aún no existe: escribe «la próxima versión»; una release ya publicada sí se puede nombrar.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      description: Exactamente uno. Después, pon la etiqueta del mismo nombre al issue.
+      options:
+        - feature — añade capacidad nueva
+        - bug — corrige un comportamiento incorrecto que necesita plan (un fallo pequeño va con la plantilla Fallo)
+        - refactor — reestructura sin cambiar el comportamiento observable
+        - integration — conecta el proyecto con un sistema externo
+        - migration — mueve datos, esquema o estructura de un estado a otro
+        - chore — mantenimiento rutinario que no encaja en los anteriores
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: Qué se quiere conseguir, en pocas frases, y qué cambia para quien use el proyecto.
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: Por qué ahora, qué hay hoy, qué documentación y qué reglas aplican. Si es una reapertura, qué se encontró mal.
+    validations:
+      required: true
+  - type: textarea
+    id: decisiones
+    attributes:
+      label: Decisiones
+      description: Cada decisión con su porqué. Las que cuestan caro deshacer, además, nacen como ADR (`bun run adr:new`).
+    validations:
+      required: true
+  - type: textarea
+    id: adr
+    attributes:
+      label: ADRs
+      description: |
+        «Crea»: los ADRs cuyo campo `Issue` es este. «Respeta»: los vigentes que este trabajo sigue.
+        Si una lista no aplica, escribe «Ninguno.».
+      value: |
+        Crea: Ninguno.
+        Respeta: Ninguno.
+    validations:
+      required: true
+  - type: textarea
+    id: fuera-de-alcance
+    attributes:
+      label: Fuera de alcance
+      description: Lo que no se hace en este plan, con su motivo. Si no hay nada, escribe «Nada.».
+    validations:
+      required: true
+  - type: textarea
+    id: bloques
+    attributes:
+      label: Bloques
+      description: Un bloque es un commit. El orquestador marca cada casilla al aprobarlo.
+      value: |
+        - [ ] Bloque A —
+        - [ ] Bloque B —
+    validations:
+      required: true
+  - type: textarea
+    id: estado-actual
+    attributes:
+      label: Estado actual
+      description: Dónde está el trabajo y cuál es el siguiente paso, para quien retome sin haber leído la conversación.
+      value: Sin arrancar.
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Resultado
+      description: Se rellena al terminar, con los comandos ejecutados y su resultado real. Mientras tanto, déjalo como está.
+      value: Pendiente de cierre.
+    validations:
+      required: true

@@ -1,0 +1,70 @@
+# Comprobación de cada pull request hacia main, antes de integrar (Issue #2, Bloque C).
+# No corre en main: lo que llega a main ya pasó por aquí en su PR.
+#
+# No usa secretos ni variables del repositorio, y cada acción va fijada por SHA.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Una sola comprobación viva por PR: un push nuevo a la rama cancela la anterior.
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  TURBO_TELEMETRY_DISABLED: "1"
+
+jobs:
+  ci:
+    name: lint, format, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Sacar el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # La versión de Bun sale del `packageManager` del package.json: una sola fuente.
+      - name: Instalar Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+
+      - name: Caché de dependencias de Bun
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            bun-${{ runner.os }}-
+
+      - name: Instalar dependencias
+        run: bun install --frozen-lockfile
+
+      - name: Versiones exactas
+        run: bun run deps:check
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Formato
+        run: bun run format:check
+
+      - name: ADRs e índices
+        run: bun run adr:index --check
+
+      - name: Tipos
+        run: bun run check-types
+
+      - name: Pruebas
+        run: bun run test
+
+      - name: Build
+        run: bun run build
