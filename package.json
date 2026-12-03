@@ -32,10 +32,12 @@
 		"test:watch": "vitest",
 		"adr:new": "bun run scripts/adr/new.ts",
 		"adr:index": "bun run scripts/adr/build-index.ts",
+		"deps:check": "bun run scripts/deps/check-exact.ts",
 		"dev:docs": "turbo run dev -F docs --",
 		"env:generate": "varlock codegen --path ./apps/docs/",
 		"postinstall": "varlock codegen --path ./apps/docs/",
 		"lint": "biome check .",
+		"format:check": "biome format .",
 		"check": "biome check --write .",
 		"prepare": "husky"
 	},

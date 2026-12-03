@@ -22,14 +22,16 @@ docs/adr/         decisiones de arquitectura, en es/ y en/
 | `bun install`                                                | Instala dependencias; siempre a versión exacta (`bunfig.toml`) |
 | `bun run dev:docs`                                           | Levanta la web en `http://localhost:3001`                      |
 | `bun run lint`                                               | Biome sin escribir: formato y lint                             |
+| `bun run format:check`                                       | Biome: solo formato, sin escribir                              |
 | `bun run check`                                              | Biome corrigiendo lo que se pueda corregir solo                |
 | `bun run check-types`                                        | TypeScript en todos los workspaces y en `scripts/`             |
 | `bun run test`                                               | Vitest                                                         |
 | `bun run build`                                              | Build de todos los workspaces                                  |
 | `bun run adr:new --es "<título>" --en "<title>" --issue <N>` | Crea un ADR en los dos idiomas                                 |
 | `bun run adr:index`                                          | Regenera los índices de ADRs (`--check` solo comprueba)        |
+| `bun run deps:check`                                         | Comprueba que todas las dependencias van a versión exacta      |
 
-Antes de dar un trabajo por terminado, `lint`, `check-types`, `test` y `build` tienen que pasar en verde.
+Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos que la CI (`.github/workflows/ci.yml`): `deps:check`, `lint`, `format:check`, `adr:index --check`, `check-types`, `test` y `build`.
 
 ## Flujo de trabajo
 
