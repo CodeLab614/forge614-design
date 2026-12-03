@@ -1,0 +1,31 @@
+# Decisiones de arquitectura (ADRs)
+
+Un ADR explica qué se decidió, por qué, qué alternativas se descartaron y qué consecuencias tiene. Cada decisión tiene un número permanente y existe en español (aquí) y en inglés ([`../en/`](../en/README.md)), con el mismo nombre de fichero.
+
+## Cómo se lee
+
+- **Estado.** `propuesta` mientras su issue está abierto; `aceptada` cuando el trabajo que la aplica se integra; `rechazada` si se descarta, y `reemplazada` cuando otro ADR la sustituye.
+- **Un ADR aceptado no se edita.** Si la decisión cambia, nace otro que dice «Reemplaza a NNNN», y el viejo pasa a `reemplazada` con «Reemplazada por» apuntando al nuevo.
+- **Issue.** El issue de GitHub en el que se tomó la decisión.
+
+## Cómo se crea
+
+Nunca a mano:
+
+```bash
+bun run adr:new --es "Título de la decisión" --en "Decision title" --issue <N>
+```
+
+Toma el número siguiente, crea las dos versiones (el nombre del fichero sale del título en inglés), las deja en propuesta y regenera los índices. `bun run adr:index --check` comprueba que los ADRs cumplen el formato, que las dos versiones coinciden y que los índices están al día.
+
+## Índice
+
+El índice lo genera `bun run adr:index`: no lo edites a mano.
+
+<!-- adr-index:start -->
+
+| ADR  | Título                                                                                                                                                                  | Estado    | Fecha      | Issue |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ---------- | ----- |
+| 0001 | [Monorepo limpio y distribución por registry de shadcn en lugar de paquete npm](0001-clean-monorepo-distributed-through-a-shadcn-registry-instead-of-an-npm-package.md) | propuesta | 2026-12-02 | #2    |
+
+<!-- adr-index:end -->

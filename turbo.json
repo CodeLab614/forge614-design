@@ -13,6 +13,9 @@
 		"check-types": {
 			"dependsOn": ["^check-types"]
 		},
+		"//#check-types:root": {
+			"inputs": ["scripts/**/*.ts", "vitest.config.ts", "tsconfig.json"]
+		},
 		"dev": {
 			"cache": false,
 			"persistent": true
