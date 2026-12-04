@@ -79,7 +79,7 @@ describe("las dependencias del repositorio", () => {
 	it("están todas fijadas a versión exacta", () => {
 		const manifests = readManifests(process.cwd());
 		expect(manifests.map((manifest) => manifest.path)).toContain(
-			"apps/docs/package.json",
+			"apps/web/package.json",
 		);
 		expect(findLooseVersions(manifests)).toEqual([]);
 	});

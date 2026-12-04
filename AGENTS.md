@@ -7,31 +7,34 @@ Punto de entrada para agentes de IA (Claude Code, Codex y cualquier otro) en `fo
 ## Estructura
 
 ```
-apps/docs/        web interactiva (Next.js 16) — tiene su propio AGENTS.md sobre Next.js
+apps/web/         web interactiva (Next.js 16) — tiene su propio AGENTS.md sobre Next.js
 packages/ui/      componentes reutilizables (primitivas shadcn; los animados con GSAP llegan en la Fase 3)
 packages/icons/   sistema de iconos Web y React Native (llega en la Fase 2)
+packages/i18n/    idiomas es/en con catálogos, traductor ICU y capa React; el idioma sale de la cookie `locale`
 packages/config/  tsconfig base compartido
-scripts/          utilidades del repositorio (scripts/adr/: ADRs bilingües)
+scripts/          utilidades del repositorio (scripts/adr/: ADRs bilingües; scripts/i18n/: `i18n:add` e `i18n:validate`)
 docs/adr/         decisiones de arquitectura, en es/ y en/
 ```
 
 ## Comandos
 
-| Comando                                                      | Qué hace                                                       |
-| ------------------------------------------------------------ | -------------------------------------------------------------- |
-| `bun install`                                                | Instala dependencias; siempre a versión exacta (`bunfig.toml`) |
-| `bun run dev:docs`                                           | Levanta la web en `http://localhost:3001`                      |
-| `bun run lint`                                               | Biome sin escribir: formato y lint                             |
-| `bun run format:check`                                       | Biome: solo formato, sin escribir                              |
-| `bun run check`                                              | Biome corrigiendo lo que se pueda corregir solo                |
-| `bun run check-types`                                        | TypeScript en todos los workspaces y en `scripts/`             |
-| `bun run test`                                               | Vitest                                                         |
-| `bun run build`                                              | Build de todos los workspaces                                  |
-| `bun run adr:new --es "<título>" --en "<title>" --issue <N>` | Crea un ADR en los dos idiomas                                 |
-| `bun run adr:index`                                          | Regenera los índices de ADRs (`--check` solo comprueba)        |
-| `bun run deps:check`                                         | Comprueba que todas las dependencias van a versión exacta      |
+| Comando                                                       | Qué hace                                                       |
+| ------------------------------------------------------------- | -------------------------------------------------------------- |
+| `bun install`                                                 | Instala dependencias; siempre a versión exacta (`bunfig.toml`) |
+| `bun run dev:web`                                             | Levanta la web en `http://localhost:3001`                      |
+| `bun run lint`                                                | Biome sin escribir: formato y lint                             |
+| `bun run format:check`                                        | Biome: solo formato, sin escribir                              |
+| `bun run check`                                               | Biome corrigiendo lo que se pueda corregir solo                |
+| `bun run check-types`                                         | TypeScript en todos los workspaces y en `scripts/`             |
+| `bun run test`                                                | Vitest                                                         |
+| `bun run build`                                               | Build de todos los workspaces                                  |
+| `bun run adr:new --es "<título>" --en "<title>" --issue <N>`  | Crea un ADR en los dos idiomas                                 |
+| `bun run adr:index`                                           | Regenera los índices de ADRs (`--check` solo comprueba)        |
+| `bun run i18n:add --key <clave> --es "<texto>" --en "<text>"` | Añade una traducción a todos los idiomas                       |
+| `bun run i18n:validate`                                       | Comprueba catálogos y texto visible sin traducir               |
+| `bun run deps:check`                                          | Comprueba que todas las dependencias van a versión exacta      |
 
-Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos que la CI (`.github/workflows/ci.yml`): `deps:check`, `lint`, `format:check`, `adr:index --check`, `check-types`, `test` y `build`.
+Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos que la CI (`.github/workflows/ci.yml`): `deps:check`, `lint`, `format:check`, `adr:index --check`, `i18n:validate`, `check-types`, `test` y `build`.
 
 ## Flujo de trabajo
 
@@ -52,5 +55,6 @@ Las reglas que necesitan explicación propia viven en `.agents/rules/<nombre>/RU
 - **Versiones exactas.** Ninguna dependencia lleva `^` ni `~`. Las versiones compartidas viven en el catálogo de `package.json` (`workspaces.catalog`).
 - **Biome es el único formateador y linter.** Si hace falta silenciar una regla, se usa `biome-ignore` con su motivo, en la línea exacta.
 - **El código va en inglés** (identificadores, ficheros, rutas, ramas y commits); la documentación para personas puede ir en español.
+- **Ningún texto visible fijo:** se añade con `bun run i18n:add`.
 - **Interfaz:** tema oscuro limpio, sin bordes, líneas separadoras ni sombras; la separación se consigue con contraste de fondo y espacio. Las animaciones con GSAP respetan `prefers-reduced-motion` y se limpian con `gsap.context()`.
 - **Respeta los cambios que no son tuyos:** ejecuta `git status` antes de empezar y no reviertas trabajo ajeno.

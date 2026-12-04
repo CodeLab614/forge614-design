@@ -1,0 +1,9 @@
+{
+	"extends": "@forge614-design/config/tsconfig.base.json",
+	"compilerOptions": {
+		"jsx": "react-jsx",
+		"resolveJsonModule": true
+	},
+	"include": ["src/**/*.ts", "src/**/*.tsx"],
+	"exclude": ["node_modules"]
+}

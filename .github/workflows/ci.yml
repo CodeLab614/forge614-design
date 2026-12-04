@@ -60,6 +60,9 @@ jobs:
       - name: ADRs e índices
         run: bun run adr:index --check
 
+      - name: Idiomas
+        run: bun run i18n:validate
+
       - name: Tipos
         run: bun run check-types
 

@@ -33,6 +33,6 @@ body:
     attributes:
       label: Dónde está
       description: La app, el package o el fichero afectado, y la versión o el commit si lo conoces.
-      placeholder: apps/docs, packages/ui/src/...
+      placeholder: apps/web, packages/ui/src/...
     validations:
       required: true

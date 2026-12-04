@@ -1,5 +1,5 @@
 {
-	"name": "docs",
+	"name": "web",
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
@@ -10,6 +10,7 @@
 		"env:generate": "varlock codegen"
 	},
 	"dependencies": {
+		"@forge614-design/i18n": "workspace:*",
 		"@forge614-design/ui": "workspace:*",
 		"@swc/helpers": "0.5.24",
 		"@varlock/nextjs-integration": "2.0.1",

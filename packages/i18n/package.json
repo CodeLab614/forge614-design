@@ -1,0 +1,29 @@
+{
+	"name": "@forge614-design/i18n",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./react": "./src/react/index.ts",
+		"./locales/es.json": "./locales/es.json",
+		"./locales/en.json": "./locales/en.json"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit"
+	},
+	"peerDependencies": {
+		"react": ">=19"
+	},
+	"devDependencies": {
+		"@forge614-design/config": "workspace:*",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:",
+		"typescript": "catalog:"
+	},
+	"dependencies": {
+		"intl-messageformat": "12.2.1"
+	}
+}

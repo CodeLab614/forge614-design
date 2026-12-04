@@ -1,0 +1,20 @@
+{
+	"app": {
+		"name": "forge614-design",
+		"description": "Themes, GSAP-animated components and icons for web and React Native."
+	},
+	"home": {
+		"title": "forge614-design",
+		"comingSoon": "The site is under construction."
+	},
+	"language": {
+		"toggle": "Change language",
+		"names": {
+			"es": "Español",
+			"en": "English"
+		}
+	},
+	"errors": {
+		"generic": "Something went wrong. Please try again."
+	}
+}
