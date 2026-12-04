@@ -12,10 +12,6 @@ const englishCatalog = {
 		description:
 			"Themes, GSAP-animated components and icons for web and React Native.",
 	},
-	home: {
-		title: "forge614-design",
-		comingSoon: "The site is under construction.",
-	},
 	language: {
 		toggle: "Change language",
 		names: { es: "Español", en: "English" },
@@ -39,12 +35,8 @@ describe("getTranslator", () => {
 	it("translates catalog messages for Spanish and English", async () => {
 		const { getTranslator } = await import("./translator");
 
-		expect(getTranslator("es")("home.comingSoon")).toBe(
-			"La web está en construcción.",
-		);
-		expect(getTranslator("en")("home.comingSoon")).toBe(
-			"The site is under construction.",
-		);
+		expect(getTranslator("es")("app.name")).toBe("forge614-design");
+		expect(getTranslator("en")("app.name")).toBe("forge614-design");
 	});
 
 	it("caches one translator instance per locale", async () => {
@@ -54,44 +46,48 @@ describe("getTranslator", () => {
 	});
 
 	it("falls back to the Spanish message when English is missing a key", async () => {
-		const { home, ...englishWithoutComingSoon } = englishCatalog;
-		setEnglishCatalog(englishWithoutComingSoon);
+		const { description: _description, ...englishWithoutDescription } =
+			englishCatalog.app;
+		setEnglishCatalog({
+			...englishCatalog,
+			app: englishWithoutDescription,
+		});
 		const { getTranslator } = await import("./translator");
 
-		expect(getTranslator("en")("home.comingSoon")).toBe(
-			"La web está en construcción.",
+		expect(getTranslator("en")("app.description")).toBe(
+			"Temas, componentes animados con GSAP e iconos para web y React Native.",
 		);
 	});
 
 	it("falls back to Spanish when the English ICU pattern is invalid", async () => {
 		setEnglishCatalog({
 			...englishCatalog,
-			home: { ...englishCatalog.home, comingSoon: "{count" },
+			app: { ...englishCatalog.app, description: "{count" },
 		});
 		const { getTranslator } = await import("./translator");
 
-		expect(getTranslator("en")("home.comingSoon")).toBe(
-			"La web está en construcción.",
+		expect(getTranslator("en")("app.description")).toBe(
+			"Temas, componentes animados con GSAP e iconos para web y React Native.",
 		);
 	});
 
 	it("falls back to Spanish when English formatting fails", async () => {
 		setEnglishCatalog({
 			...englishCatalog,
-			home: { ...englishCatalog.home, comingSoon: "Welcome {name}" },
+			app: { ...englishCatalog.app, description: "Welcome {name}" },
 		});
 		const { getTranslator } = await import("./translator");
 
-		expect(getTranslator("en")("home.comingSoon")).toBe(
-			"La web está en construcción.",
+		expect(getTranslator("en")("app.description")).toBe(
+			"Temas, componentes animados con GSAP e iconos para web y React Native.",
 		);
 	});
 
 	it("formats ICU plural messages", async () => {
 		setEnglishCatalog({
 			...englishCatalog,
-			home: {
-				...englishCatalog.home,
+			app: {
+				...englishCatalog.app,
 				iconCount: "{count, plural, one {# icon} other {# icons}}",
 			},
 		});
@@ -101,8 +97,8 @@ describe("getTranslator", () => {
 			values?: { count: number },
 		) => string;
 
-		expect(translate("home.iconCount", { count: 1 })).toBe("1 icon");
-		expect(translate("home.iconCount", { count: 3 })).toBe("3 icons");
+		expect(translate("app.iconCount", { count: 1 })).toBe("1 icon");
+		expect(translate("app.iconCount", { count: 3 })).toBe("3 icons");
 	});
 });
 

@@ -4,17 +4,37 @@
 		"description": "Temas, componentes animados con GSAP e iconos para web y React Native."
 	},
 	"home": {
-		"title": "forge614-design",
-		"comingSoon": "La web está en construcción."
+		"titleLine1": "Interfaces vivas.",
+		"titleLine2": "En un comando.",
+		"lead": "Temas completos con componentes animados con GSAP e iconos para web y React Native. Elige un tema, copia lo que necesites y el código queda en tu proyecto.",
+		"copy": "Copiar",
+		"copied": "Copiado",
+		"copyCommand": "Copiar el comando de instalación"
 	},
 	"language": {
 		"toggle": "Cambiar idioma",
 		"names": {
 			"es": "Español",
 			"en": "English"
-		}
+		},
+		"changing": "Cambiando a {language}…"
 	},
 	"errors": {
 		"generic": "Algo salió mal. Inténtalo de nuevo."
+	},
+	"nav": {
+		"comingSoon": "Próximamente",
+		"docs": "Docs",
+		"github": "GitHub",
+		"home": "Inicio de forge614-design",
+		"icons": "Icons",
+		"label": "Navegación principal",
+		"themes": "Temas"
+	},
+	"theme": {
+		"dark": "Oscuro",
+		"label": "Tema de la web",
+		"light": "Claro",
+		"system": "Sistema"
 	}
 }

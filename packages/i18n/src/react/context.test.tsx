@@ -9,7 +9,7 @@ function TranslatedContent() {
 
 	return (
 		<p>
-			{locale}: {t("home.comingSoon")}
+			{locale}: {t("app.name")}
 		</p>
 	);
 }
@@ -31,7 +31,7 @@ describe("React i18n context", () => {
 			</I18nProvider>,
 		);
 
-		expect(markup).toBe("<p>en: The site is under construction.</p>");
+		expect(markup).toBe("<p>en: forge614-design</p>");
 	});
 
 	it("throws a provider-specific error when used outside the provider", () => {

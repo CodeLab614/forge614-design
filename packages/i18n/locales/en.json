@@ -4,17 +4,37 @@
 		"description": "Themes, GSAP-animated components and icons for web and React Native."
 	},
 	"home": {
-		"title": "forge614-design",
-		"comingSoon": "The site is under construction."
+		"titleLine1": "Living interfaces.",
+		"titleLine2": "In one command.",
+		"lead": "Complete themes with GSAP-animated components and icons for web and React Native. Pick a theme, copy what you need and the code stays in your project.",
+		"copy": "Copy",
+		"copied": "Copied",
+		"copyCommand": "Copy the install command"
 	},
 	"language": {
 		"toggle": "Change language",
 		"names": {
 			"es": "Español",
 			"en": "English"
-		}
+		},
+		"changing": "Switching to {language}…"
 	},
 	"errors": {
 		"generic": "Something went wrong. Please try again."
+	},
+	"nav": {
+		"comingSoon": "Coming soon",
+		"docs": "Docs",
+		"github": "GitHub",
+		"home": "forge614-design home",
+		"icons": "Icons",
+		"label": "Main navigation",
+		"themes": "Themes"
+	},
+	"theme": {
+		"dark": "Dark",
+		"label": "Site theme",
+		"light": "Light",
+		"system": "System"
 	}
 }
