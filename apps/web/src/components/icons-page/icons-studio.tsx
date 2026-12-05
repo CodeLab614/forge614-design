@@ -66,15 +66,26 @@ export function IconsStudio({
 	const [dock, setDock] = useState<HTMLElement | null>(null);
 	const openerRef = useRef<HTMLElement | null>(null);
 	const sheetOpenRef = useRef(false);
-	const beginFilterRef = useRef<(query: string) => void>(() => {});
-	const setQuery = useCallback((query: string) => {
-		beginFilterRef.current(query);
-		setState((current) => ({ ...current, query }));
-	}, []);
-	const onRegisterFilter = useCallback((begin: (nextQuery: string) => void) => {
-		beginFilterRef.current = begin;
-	}, []);
+	const beginFilterRef = useRef<(query: string, variant: IconVariant) => void>(
+		() => {},
+	);
+	const setQuery = useCallback(
+		(query: string) => {
+			beginFilterRef.current(query, state.variant);
+			setState((current) => ({ ...current, query }));
+		},
+		[state.variant],
+	);
+	const onRegisterFilter = useCallback(
+		(begin: (nextQuery: string, nextVariant: IconVariant) => void) => {
+			beginFilterRef.current = begin;
+		},
+		[],
+	);
 	const reset = () => {
+		if (state.variant !== INITIAL_STATE.variant) {
+			beginFilterRef.current(state.query, INITIAL_STATE.variant);
+		}
 		setState((current) => resetDockState(current));
 	};
 	const openSheet = useCallback(
@@ -89,7 +100,9 @@ export function IconsStudio({
 		[catalog],
 	);
 	const navigateSheet = (direction: -1 | 1) => {
-		const visible = filterCatalog(catalog, state.query).map(({ slug }) => slug);
+		const visible = filterCatalog(catalog, state.query, state.variant).map(
+			({ slug }) => slug,
+		);
 		const next = state.openSlug
 			? nextVisibleSlug(visible, state.openSlug, direction)
 			: undefined;
@@ -142,19 +155,27 @@ export function IconsStudio({
 					size={state.size}
 					primary={state.primary}
 					secondary={state.secondary}
-					shown={filterCatalog(catalog, state.query).length}
+					shown={filterCatalog(catalog, state.query, state.variant).length}
 					resolveIcon={resolveIcon}
 					onQueryChange={setQuery}
-					onVariantChange={(variant) =>
-						setState((current) => ({ ...current, variant }))
-					}
+					onVariantChange={(variant) => {
+						beginFilterRef.current(state.query, variant);
+						setState((current) => ({ ...current, variant }));
+					}}
 					onSizeChange={(size) => setState((current) => ({ ...current, size }))}
 					onPrimaryChange={(primary) =>
 						setState((current) => ({ ...current, primary }))
 					}
-					onSecondaryChange={(secondary) =>
-						setState((current) => applySecondary(current, secondary))
-					}
+					onSecondaryChange={(secondary) => {
+						const nextVariant =
+							secondary && !state.variant.startsWith("DuoTone")
+								? "DuoTone"
+								: state.variant;
+						if (nextVariant !== state.variant) {
+							beginFilterRef.current(state.query, nextVariant);
+						}
+						setState((current) => applySecondary(current, secondary));
+					}}
 					onReset={reset}
 				/>
 			) : null}

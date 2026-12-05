@@ -9,11 +9,11 @@ let flipRegistered = false;
 
 export function useGridMotion(
 	gridRef: { current: HTMLDivElement | null },
-	query: string,
+	filterKey: string,
 ): (tiles: Element[]) => void {
 	const reduced = useReducedMotion();
 	const pendingState = useRef<ReturnType<typeof Flip.getState> | null>(null);
-	const previousQuery = useRef(query);
+	const previousFilterKey = useRef(filterKey);
 	const beginFilter = useCallback(
 		(tiles: Element[]) => {
 			if (reduced || !tiles.length) return;
@@ -38,7 +38,7 @@ export function useGridMotion(
 		const context = gsap.context(() => {
 			if (
 				!reduced &&
-				previousQuery.current === query &&
+				previousFilterKey.current === filterKey &&
 				!pendingState.current
 			) {
 				gsap.from(
@@ -65,12 +65,12 @@ export function useGridMotion(
 				pendingState.current = null;
 			}
 		}, grid);
-		previousQuery.current = query;
+		previousFilterKey.current = filterKey;
 		return () => {
 			context.revert();
 			Flip.killFlipsOf(tiles);
 		};
-	}, [gridRef, query, reduced]);
+	}, [gridRef, filterKey, reduced]);
 
 	return beginFilter;
 }

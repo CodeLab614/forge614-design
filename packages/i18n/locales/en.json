@@ -79,9 +79,8 @@
 		"install": "Install",
 		"lead": "{count, plural, one {# icon} other {# icons}} in four variants for web and React Native. The primary color follows the text and the secondary follows the theme.",
 		"managerLabel": "Package manager",
-		"missingVariant": "This icon does not have this variant.",
-		"missingVariantShort": "Variant unavailable",
 		"noResults": "No icons match “{query}”.",
+		"noVariant": "No icon has the {variant} variant.",
 		"platform": {
 			"label": "Your platform",
 			"native": "React Native",

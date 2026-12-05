@@ -44,19 +44,21 @@ export function IconGrid({
 	readonly openSlug?: string;
 	readonly resolveIcon: IconResolver;
 	readonly onOpen: (slug: string) => void;
-	readonly onBeforeFilter: (begin: (nextQuery: string) => void) => void;
+	readonly onBeforeFilter: (
+		begin: (nextQuery: string, nextVariant: IconVariant) => void,
+	) => void;
 	readonly onContentWidthChange?: (width: number) => void;
 }) {
 	const { t } = useI18n();
 	const [width, setWidth] = useState(0);
 	const [focusSlug, setFocusSlug] = useState(catalog[0]?.slug);
 	const gridRef = useRef<HTMLDivElement>(null);
-	const beginFlip = useGridMotion(gridRef, query);
+	const beginFlip = useGridMotion(gridRef, `${query}\u0000${variant}`);
 	useMagnifier(gridRef);
 	useGridRepaint(gridRef, variant);
 	const visible = useMemo(
-		() => filterCatalog(catalog, query),
-		[catalog, query],
+		() => filterCatalog(catalog, query, variant),
+		[catalog, query, variant],
 	);
 	const columns = gridColumns(width, width < 640 ? 16 : 8);
 	const rovingSlug = visible.some((entry) => entry.slug === focusSlug)
@@ -84,18 +86,18 @@ export function IconGrid({
 	}, [columns.width, onContentWidthChange, width]);
 
 	useEffect(() => {
-		onBeforeFilter((nextQuery) => {
-			if (nextQuery === query) return;
+		onBeforeFilter((nextQuery, nextVariant) => {
+			if (nextQuery === query && nextVariant === variant) return;
 			beginFlip(
 				Array.from(gridRef.current?.querySelectorAll("[data-icon-tile]") ?? []),
 			);
 		});
-	}, [beginFlip, onBeforeFilter, query]);
+	}, [beginFlip, onBeforeFilter, query, variant]);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: Recompute after the visible icon set changes.
 	useLayoutEffect(() => {
 		gridRef.current?.dispatchEvent(new Event("icons-visible-change"));
-	}, [catalog, query]);
+	}, [catalog, query, variant]);
 
 	const keyDown = useCallback(
 		(event: KeyboardEvent<HTMLButtonElement>, slug: string) => {
@@ -142,7 +144,9 @@ export function IconGrid({
 					total: catalog.length,
 				})}
 			</div>
-			{visible.length === 0 ? <IconsNoResults query={query} /> : null}
+			{visible.length === 0 ? (
+				<IconsNoResults query={query} variant={variant} />
+			) : null}
 			<div
 				ref={gridRef}
 				className="mx-auto mt-14 w-full"
@@ -177,7 +181,6 @@ export function IconGrid({
 									: -1
 							}
 							resolveIcon={resolveIcon}
-							labelMissing={t("icons.missingVariant")}
 							onOpen={() => onOpen(entry.slug)}
 							onKeyDown={(event) => keyDown(event, entry.slug)}
 						/>

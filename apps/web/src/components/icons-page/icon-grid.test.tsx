@@ -63,7 +63,7 @@ function render() {
 }
 
 describe("IconsStudio", () => {
-	it("renders tiles in catalog order, missing variants and one roving tab stop", () => {
+	it("renders only tiles with the selected variant and one roving tab stop", () => {
 		const html = render();
 		expect(html.indexOf('data-slug="first"')).toBeLessThan(
 			html.indexOf('data-slug="second"'),
@@ -71,8 +71,7 @@ describe("IconsStudio", () => {
 		expect(html).toContain('role="list"');
 		expect(html).not.toContain('role="grid"');
 		expect(html).not.toContain('aria-disabled="true"');
-		expect(html).toContain("Este icono no tiene esta variante.");
-		expect(html).not.toContain("Esta variante no está disponible.");
+		expect(html).not.toContain("Este icono no tiene esta variante.");
 		expect(html).not.toContain('role="row"');
 		expect(html).not.toContain('role="gridcell"');
 		expect(
@@ -84,7 +83,29 @@ describe("IconsStudio", () => {
 		).toBe(1);
 		expect((html.match(/data-tile-button=""/g) ?? []).length).toBe(2);
 		expect((html.match(/<li/g) ?? []).length).toBe(2);
+		expect(html).toContain(
+			'<li hidden="" data-icon-tile="" class="list-none"><button type="button" aria-label="Second"',
+		);
+		expect((html.match(/1 \/ 2/g) ?? []).length).toBe(2);
 		expect(html).toContain("visibility:hidden");
+	});
+
+	it("shows the empty results state when no icon has the selected variant", () => {
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="es">
+				<IconGrid
+					catalog={catalog}
+					query=""
+					variant="DuoToneOutline"
+					size={28}
+					resolveIcon={resolve}
+					onOpen={() => {}}
+					onBeforeFilter={() => {}}
+				/>
+			</I18nProvider>,
+		);
+		expect(html).toContain("Ningún icono tiene la variante DuoToneOutline.");
+		expect(html).toContain('<ul role="list" hidden=""');
 	});
 
 	it("shows the translated no-results status for an unmatched query", () => {

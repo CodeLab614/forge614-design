@@ -50,6 +50,42 @@ const entry: IconCatalogEntry = {
 const resolveIcon: IconResolver = () => TestIcon as never;
 
 describe("IconSheet", () => {
+	it("uses at most two columns on mobile for four existing variants", () => {
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<SheetVariants
+					entry={{ ...entry, variants: [...entry.variants, "DuoToneOutline"] }}
+					variant="Fill"
+					resolveIcon={resolveIcon}
+					onChange={() => {}}
+				/>
+			</I18nProvider>,
+		);
+		const buttons = html.match(/<button\b[^>]*>/g) ?? [];
+		expect(buttons).toHaveLength(4);
+		expect(buttons.every((button) => !button.includes("disabled"))).toBe(true);
+		expect(html).toContain("grid-cols-[repeat(var(--columns),minmax(0,1fr))]");
+		expect(html).toContain(
+			"max-[480px]:grid-cols-[repeat(var(--mobile-columns)",
+		);
+		expect(html).toContain("--columns:4;--mobile-columns:2");
+		expect(html).not.toContain("grid-template-columns:");
+	});
+
+	it("does not create a zero-column grid for an icon without variants", () => {
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<SheetVariants
+					entry={{ ...entry, variants: [] }}
+					variant="Fill"
+					resolveIcon={resolveIcon}
+					onChange={() => {}}
+				/>
+			</I18nProvider>,
+		);
+		expect(html).not.toContain("repeat(0,");
+	});
+
 	it("highlights complete string props without changing the JSX text", () => {
 		const html = renderToStaticMarkup(
 			<I18nProvider locale="en">

@@ -1,3 +1,4 @@
+import type { IconVariant } from "@forge614-design/icons";
 import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
 
 function normalize(value: string): string {
@@ -10,10 +11,13 @@ function normalize(value: string): string {
 export function filterCatalog(
 	catalog: readonly IconCatalogEntry[],
 	query: string,
+	variant: IconVariant,
 ): readonly IconCatalogEntry[] {
 	const normalizedQuery = normalize(query.trim());
-	if (!normalizedQuery) return catalog;
-	return catalog.filter((entry) =>
-		normalize(`${entry.name} ${entry.slug}`).includes(normalizedQuery),
+	return catalog.filter(
+		(entry) =>
+			entry.variants.includes(variant) &&
+			(!normalizedQuery ||
+				normalize(`${entry.name} ${entry.slug}`).includes(normalizedQuery)),
 	);
 }

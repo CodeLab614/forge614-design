@@ -173,7 +173,9 @@ export function IconSheet({
 				event,
 			);
 			if (!action) return;
-			const visible = filterCatalog(catalog, query).map(({ slug }) => slug);
+			const visible = filterCatalog(catalog, query, variant).map(
+				({ slug }) => slug,
+			);
 			const next = nextVisibleSlug(
 				visible,
 				entry.slug,
@@ -184,7 +186,16 @@ export function IconSheet({
 			(action === "next" ? onNext : onPrev)();
 		};
 		return listenForSheetKeys(document, onDocumentKeyDown);
-	}, [catalog, entry.slug, isDialogOpen, onNext, onPrev, phase, query]);
+	}, [
+		catalog,
+		entry.slug,
+		isDialogOpen,
+		onNext,
+		onPrev,
+		phase,
+		query,
+		variant,
+	]);
 
 	return (
 		<Dialog.Root
