@@ -1,7 +1,20 @@
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+	cpSync,
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import {
+	type IconCatalogEntry,
+	iconComponentName,
+} from "../../../packages/icons/src/catalog.ts";
+import { VARIANT_SLUGS } from "../contract.ts";
 import {
 	VALID_DUOTONE,
 	VALID_FILL,
@@ -53,8 +66,49 @@ describe("tipos de los artefactos generados", () => {
 				temporaryPackage,
 				"packages/icons/src/generated",
 			);
+			const generatedCatalog = readFileSync(
+				join(generatedRoot, "catalog.ts"),
+				"utf8",
+			);
+			const catalogJson = generatedCatalog.match(
+				/ICON_CATALOG: readonly IconCatalogEntry\[\] = ([\s\S]*);\n?$/,
+			)?.[1];
+			expect(catalogJson).toBeDefined();
+			const catalog = JSON.parse(catalogJson ?? "[]") as IconCatalogEntry[];
+			const generatedWebIndex = readFileSync(
+				join(generatedRoot, "web/index.ts"),
+				"utf8",
+			);
+			const generatedNativeIndex = readFileSync(
+				join(generatedRoot, "native/index.ts"),
+				"utf8",
+			);
+			for (const entry of catalog) {
+				for (const variant of entry.variants) {
+					const variantSlug = VARIANT_SLUGS[variant];
+					const modulePath = `./${entry.slug}-${variantSlug}`;
+					const componentName = iconComponentName(entry, variant);
+					for (const [platform, barrel] of [
+						["web", generatedWebIndex],
+						["native", generatedNativeIndex],
+					] as const) {
+						const filename = `${entry.slug}-${variantSlug}.ts`;
+						expect(existsSync(join(generatedRoot, platform, filename))).toBe(
+							true,
+						);
+						expect(barrel).toContain(`export * from "${modulePath}";`);
+						expect(
+							readFileSync(join(generatedRoot, platform, filename), "utf8"),
+						).toContain(`export const ${componentName} =`);
+					}
+				}
+			}
 			const sourceRoot = join(temporaryPackage, "src");
 			cpSync(join(iconsPackage, "src"), sourceRoot, { recursive: true });
+			cpSync(
+				join(generatedRoot, "catalog.ts"),
+				join(sourceRoot, "generated/catalog.ts"),
+			);
 			for (const platform of ["web", "native"] as const) {
 				const destination = join(sourceRoot, "generated", platform);
 				mkdirSync(destination, { recursive: true });

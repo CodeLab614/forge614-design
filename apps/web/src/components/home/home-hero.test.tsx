@@ -20,6 +20,7 @@ describe("HomeHero", () => {
 			line2: "En un comando.",
 			lead: "Temas completos con componentes animados con GSAP e iconos para web y React Native. Elige un tema, copia lo que necesites y el código queda en tu proyecto.",
 			label: "Copiar el comando de instalación",
+			explore: "Ver iconos",
 		},
 		{
 			locale: "en" as const,
@@ -27,10 +28,11 @@ describe("HomeHero", () => {
 			line2: "In one command.",
 			lead: "Complete themes with GSAP-animated components and icons for web and React Native. Pick a theme, copy what you need and the code stays in your project.",
 			label: "Copy the install command",
+			explore: "Browse icons",
 		},
 	])(
 		"renders the $locale home copy and install command",
-		({ locale, line1, line2, lead, label }) => {
+		({ locale, line1, line2, lead, label, explore }) => {
 			const html = render(locale);
 			const visibleText = html.replace(/<[^>]*>/g, "");
 
@@ -41,7 +43,8 @@ describe("HomeHero", () => {
 			expect(html.match(/data-home-copy/g) ?? []).toHaveLength(2);
 			expect(visibleText).toContain(INSTALL_COMMAND);
 			expect(html).toContain(`aria-label="${label}"`);
-			expect(html).not.toContain('href="/icons"');
+			expect(html).toContain(`href="/icons"`);
+			expect(visibleText).toContain(explore);
 		},
 	);
 });

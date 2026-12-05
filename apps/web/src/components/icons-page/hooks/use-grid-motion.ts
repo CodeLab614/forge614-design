@@ -1,0 +1,76 @@
+"use client";
+
+import { gsap } from "gsap";
+import { Flip } from "gsap/Flip";
+import { useCallback, useLayoutEffect, useRef } from "react";
+import { useReducedMotion } from "../../../hooks/use-reduced-motion";
+
+let flipRegistered = false;
+
+export function useGridMotion(
+	gridRef: { current: HTMLDivElement | null },
+	query: string,
+): (tiles: Element[]) => void {
+	const reduced = useReducedMotion();
+	const pendingState = useRef<ReturnType<typeof Flip.getState> | null>(null);
+	const previousQuery = useRef(query);
+	const beginFilter = useCallback(
+		(tiles: Element[]) => {
+			if (reduced || !tiles.length) return;
+			if (!flipRegistered) {
+				gsap.registerPlugin(Flip);
+				flipRegistered = true;
+			}
+			Flip.killFlipsOf(tiles);
+			pendingState.current = Flip.getState(tiles);
+		},
+		[reduced],
+	);
+
+	useLayoutEffect(() => {
+		const grid = gridRef.current;
+		if (!grid) return;
+		const tiles = Array.from(grid.querySelectorAll("[data-icon-tile]"));
+		if (!flipRegistered) {
+			gsap.registerPlugin(Flip);
+			flipRegistered = true;
+		}
+		const context = gsap.context(() => {
+			if (
+				!reduced &&
+				previousQuery.current === query &&
+				!pendingState.current
+			) {
+				gsap.from(
+					tiles.filter((tile) => !tile.hasAttribute("hidden")),
+					{
+						y: 12,
+						opacity: 0,
+						duration: 0.35,
+						stagger: { amount: Math.min(0.5, tiles.length * 0.012) },
+						ease: "power3.out",
+						clearProps: "transform,opacity",
+					},
+				);
+			}
+			if (!reduced && pendingState.current) {
+				Flip.from(pendingState.current, {
+					duration: 0.45,
+					ease: "power3.inOut",
+					absolute: true,
+					scale: false,
+					onComplete: () =>
+						grid.dispatchEvent(new Event("icons-flip-complete")),
+				});
+				pendingState.current = null;
+			}
+		}, grid);
+		previousQuery.current = query;
+		return () => {
+			context.revert();
+			Flip.killFlipsOf(tiles);
+		};
+	}, [gridRef, query, reduced]);
+
+	return beginFilter;
+}

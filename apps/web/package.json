@@ -5,12 +5,13 @@
 	"scripts": {
 		"dev": "next dev --port 3001",
 		"build": "next build",
-		"check-types": "tsc --noEmit",
+		"check-types": "next typegen && tsc --noEmit",
 		"start": "next start",
 		"env:generate": "varlock codegen"
 	},
 	"dependencies": {
 		"@base-ui/react": "1.9.0",
+		"@forge614-design/icons": "workspace:*",
 		"@forge614-design/i18n": "workspace:*",
 		"@forge614-design/ui": "workspace:*",
 		"@swc/helpers": "0.5.24",

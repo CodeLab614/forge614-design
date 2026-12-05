@@ -1,8 +1,9 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { generateArtifacts } from "../generate.ts";
 import { VALID_FILL } from "../probes/fixtures.ts";
 import { applyRegistration, planRegistration } from "../register.ts";
 
@@ -19,13 +20,10 @@ const validateScript = join(repositoryRoot, "scripts/icons/validate.ts");
 function createRoot(): string {
 	const root = mkdtempSync(join(tmpdir(), "forge614-icons-validate-"));
 	mkdirSync(join(root, "packages/icons/icons"), { recursive: true });
-	for (const platform of ["web", "native"] as const) {
-		const generated = join(root, `packages/icons/src/generated/${platform}`);
-		mkdirSync(generated, { recursive: true });
-		writeFileSync(
-			join(generated, "index.ts"),
-			"// GENERADO POR `bun run icon:register`. No lo edites a mano.\nexport {};\n",
-		);
+	for (const artifact of generateArtifacts([])) {
+		const path = join(root, artifact.path);
+		mkdirSync(dirname(path), { recursive: true });
+		writeFileSync(path, artifact.content);
 	}
 	return root;
 }

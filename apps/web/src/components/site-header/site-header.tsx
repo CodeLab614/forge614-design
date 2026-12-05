@@ -1,19 +1,33 @@
 "use client";
 
 import { useI18n } from "@forge614-design/i18n/react";
+import Link from "next/link";
 import type { JSX } from "react";
 import { GITHUB_URL } from "./constants";
 import { LanguageSwitcher } from "./language-switcher";
 import { NavItem } from "./nav-item";
 import { ThemeSwitcher } from "./theme-switcher";
 
-export function SiteHeader(): JSX.Element {
+type SiteHeaderProps = {
+	readonly variant?: "pill" | "bare";
+	readonly active?: "icons";
+};
+
+export function SiteHeader({
+	variant = "pill",
+	active,
+}: SiteHeaderProps): JSX.Element {
 	const { t } = useI18n();
+	const isBare = variant === "bare";
 
 	return (
 		<header
 			data-site-header
-			className="sticky top-3 z-30 flex items-center gap-[30px] rounded-[18px] bg-[color-mix(in_srgb,var(--panel)_88%,transparent)] p-[10px_10px_10px_18px] backdrop-blur-[16px] max-[639px]:gap-3"
+			className={
+				isBare
+					? "sticky top-0 z-30 flex items-center gap-9 bg-[color-mix(in_srgb,var(--ink)_84%,transparent)] p-[18px_32px] backdrop-blur-[14px] max-[639px]:gap-3"
+					: "sticky top-3 z-30 flex items-center gap-[30px] rounded-[18px] bg-[color-mix(in_srgb,var(--panel)_88%,transparent)] p-[10px_10px_10px_18px] backdrop-blur-[16px] max-[639px]:gap-3"
+			}
 		>
 			<a
 				href="/"
@@ -32,7 +46,19 @@ export function SiteHeader(): JSX.Element {
 			>
 				<NavItem label={t("nav.docs")} comingSoon={t("nav.comingSoon")} />
 				<NavItem label={t("nav.themes")} comingSoon={t("nav.comingSoon")} />
-				<NavItem label={t("nav.icons")} comingSoon={t("nav.comingSoon")} />
+				<Link
+					href="/icons"
+					aria-current={active === "icons" ? "page" : undefined}
+					className={`focus-visible:outline-indigo relative inline-flex items-center gap-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${active === "icons" ? "text-fg" : "text-dim hover:text-fg"}`}
+				>
+					{active === "icons" && (
+						<span
+							aria-hidden="true"
+							className="bg-indigo absolute top-[calc(100%+8px)] left-1/2 size-[6px] -translate-x-1/2 rounded-full"
+						/>
+					)}
+					{t("nav.icons")}
+				</Link>
 			</nav>
 			<div className="ml-auto flex items-center gap-[10px]">
 				<ThemeSwitcher />

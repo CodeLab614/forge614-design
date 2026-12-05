@@ -28,6 +28,7 @@
       "dependencies": {
         "@base-ui/react": "1.9.0",
         "@forge614-design/i18n": "workspace:*",
+        "@forge614-design/icons": "workspace:*",
         "@forge614-design/ui": "workspace:*",
         "@swc/helpers": "0.5.24",
         "@varlock/nextjs-integration": "2.0.1",

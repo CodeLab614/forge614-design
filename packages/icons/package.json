@@ -5,6 +5,8 @@
 	"type": "module",
 	"sideEffects": false,
 	"exports": {
+		"./catalog": "./src/generated/catalog.ts",
+		"./catalog-types": "./src/catalog.ts",
 		".": {
 			"react-native": "./src/native/index.ts",
 			"default": "./src/web/index.ts"

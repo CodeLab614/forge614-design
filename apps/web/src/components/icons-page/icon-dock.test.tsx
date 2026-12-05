@@ -1,0 +1,90 @@
+import { I18nProvider } from "@forge614-design/i18n/react";
+import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { IconDock } from "./icon-dock";
+
+const entry: IconCatalogEntry = {
+	slug: "users",
+	name: "Users",
+	variants: ["Fill", "Outline", "DuoTone", "DuoToneOutline"],
+	attribution: {
+		source: "Example",
+		author: "Author",
+		license: "MIT",
+		url: "https://example.com",
+	},
+};
+
+function SampleIcon() {
+	return <svg aria-hidden="true" />;
+}
+
+describe("IconDock", () => {
+	it("renders four labelled icon-only radio options with one selected", () => {
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<IconDock
+					catalog={[entry]}
+					query=""
+					variant="Outline"
+					size={28}
+					shown={1}
+					resolveIcon={() => SampleIcon}
+					onQueryChange={() => {}}
+					onVariantChange={() => {}}
+					onSizeChange={() => {}}
+					onPrimaryChange={() => {}}
+					onSecondaryChange={() => {}}
+					onReset={() => {}}
+				/>
+			</I18nProvider>,
+		);
+		expect((html.match(/role="radio"/g) ?? []).length).toBe(4);
+		for (const variant of entry.variants)
+			expect(html).toContain(`aria-label="${variant}"`);
+		expect((html.match(/aria-checked="true"/g) ?? []).length).toBe(1);
+		expect(html).not.toContain('title="Outline"');
+		const radioButtons = [
+			...html.matchAll(/<button[^>]*role="radio"[^>]*class="([^"]*)"/g),
+		];
+		expect(radioButtons).toHaveLength(4);
+		for (const [, className] of radioButtons)
+			expect(className).not.toContain("rounded-full");
+		const resetButton = html.match(
+			/<button[^>]*aria-label="Reset"[^>]*class="([^"]*)"/,
+		)?.[1];
+		expect(resetButton).toBeDefined();
+		expect(resetButton).not.toContain("rounded-full");
+		const colorButtons = [
+			...html.matchAll(
+				/<button[^>]*aria-label="(?:Primary color|Secondary color)"[^>]*class="([^"]*)"/g,
+			),
+		];
+		expect(colorButtons).toHaveLength(2);
+		for (const [, className] of colorButtons)
+			expect(className).not.toContain("rounded-full");
+		expect(html).toContain("size-[22px]");
+		expect(html).toContain("rounded-[8px]");
+		expect(html).toContain("size-8");
+		expect(html).toContain("h-10 min-w-16");
+		expect(html).toContain('class="text-dim text-[11px]">px</small>');
+		const controlsClassName = html.match(/<\/label><div class="([^"]*)">/)?.[1];
+		expect(controlsClassName).toContain("flex-wrap");
+		expect(controlsClassName).toContain("justify-center");
+		expect(controlsClassName).not.toContain("justify-between");
+		expect(controlsClassName).not.toContain("max-[639px]:flex-nowrap");
+		expect(controlsClassName).not.toContain("overflow-x-auto");
+		const sizeSliderClassName = html.match(
+			/<div[^>]*role="slider"[^>]*class="([^"]*)"/,
+		)?.[1];
+		expect(sizeSliderClassName).toContain("items-center");
+		expect(sizeSliderClassName).not.toContain("items-baseline");
+		expect(sizeSliderClassName).not.toContain("pt-");
+
+		// The fixed mobile variant and size controls fit in the 316 px content area at 360 px.
+		const availableWidth = 360 - 32 - 12;
+		const variantAndSizeWidth = 4 * 36 + 6 + 32 + 64 + 32 + 6;
+		expect(variantAndSizeWidth).toBeLessThanOrEqual(availableWidth);
+	});
+});

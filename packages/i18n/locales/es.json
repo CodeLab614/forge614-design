@@ -7,9 +7,8 @@
 		"titleLine1": "Interfaces vivas.",
 		"titleLine2": "En un comando.",
 		"lead": "Temas completos con componentes animados con GSAP e iconos para web y React Native. Elige un tema, copia lo que necesites y el código queda en tu proyecto.",
-		"copy": "Copiar",
-		"copied": "Copiado",
-		"copyCommand": "Copiar el comando de instalación"
+		"copyCommand": "Copiar el comando de instalación",
+		"exploreIcons": "Ver iconos"
 	},
 	"language": {
 		"toggle": "Cambiar idioma",
@@ -36,5 +35,96 @@
 		"label": "Tema de la web",
 		"light": "Claro",
 		"system": "Sistema"
+	},
+	"common": {
+		"copied": "Copiado",
+		"copy": "Copiar"
+	},
+	"icons": {
+		"anatomy": "Anatomía",
+		"anatomyPrimary": "Principal",
+		"anatomySecondary": "Secundario",
+		"color": {
+			"eyedropper": "Tomar un color de la pantalla",
+			"hex": "Color hexadecimal",
+			"hue": "Tono",
+			"picker": "Selector de color",
+			"primary": "Principal",
+			"primaryLabel": "Color principal",
+			"saturationBrightness": "Saturación y brillo",
+			"saturationBrightnessValue": "Saturación {saturation}%, brillo {brightness}%",
+			"secondary": "Secundario",
+			"secondaryLabel": "Color secundario",
+			"useTheme": "Usar el del tema"
+		},
+		"copy": {
+			"installLabel": "Copiar el comando de instalación",
+			"monorepoLabel": "Copiar el comando para web y React Native",
+			"usageLabel": "Copiar el código de uso"
+		},
+		"copyJsx": "Copiar JSX",
+		"copySvg": "Copiar SVG",
+		"dock": {
+			"label": "Controles de iconos"
+		},
+		"empty": {
+			"home": "Volver al inicio",
+			"text": "Se añaden de uno en uno y cada uno se revisa antes de publicarse. Vuelve pronto.",
+			"title": "Aún no hay iconos"
+		},
+		"hint": {
+			"close": "cerrar",
+			"other": "otro icono"
+		},
+		"install": "Instalar",
+		"lead": "{count, plural, one {# icono} other {# iconos}} en cuatro variantes para web y React Native. El color principal sigue al texto y el secundario, al tema.",
+		"managerLabel": "Gestor de paquetes",
+		"missingVariant": "Este icono no tiene esta variante.",
+		"missingVariantShort": "Variante no disponible",
+		"noResults": "No hay ningún icono que coincida con «{query}».",
+		"platform": {
+			"label": "Tu plataforma",
+			"native": "React Native",
+			"noteNative": "Mismo icono, versión para tu plataforma. ¿Web y móvil en el mismo repo? Instala las dos piezas:",
+			"noteWeb": "Mismo icono, versión para tu plataforma. La elección se recuerda para todos los iconos.",
+			"web": "Web"
+		},
+		"reset": "Restablecer",
+		"search": {
+			"count": "{shown} / {total}",
+			"label": "Buscar iconos",
+			"placeholder": "Busca por nombre…"
+		},
+		"sheet": {
+			"close": "Cerrar",
+			"label": "Ficha del icono",
+			"next": "Icono siguiente",
+			"prev": "Icono anterior"
+		},
+		"size": {
+			"label": "Tamaño",
+			"larger": "Aumentar tamaño",
+			"smaller": "Reducir tamaño",
+			"unit": "px",
+			"value": "{size} px"
+		},
+		"source": "Fuente",
+		"sourceAdaptedFrom": "Adaptado de",
+		"sourceCredits": "Créditos completos",
+		"sourceOriginal": "original",
+		"specimen": {
+			"counter": "{current} / {total}",
+			"open": "Abrir la ficha de {name}"
+		},
+		"title": "Icons",
+		"usage": "Uso",
+		"usagePropsMiddle": "y",
+		"usagePropsPrefix": "Props:",
+		"usagePropsSuffix": "en las dos plataformas;",
+		"usagePropsWebOnly": "solo en web.",
+		"usageSame": "Igual en web y React Native",
+		"variant": {
+			"label": "Variante"
+		}
 	}
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useI18n } from "@forge614-design/i18n/react";
+import Link from "next/link";
 import { CopyCommand } from "./copy-command";
 
 export function HomeHero() {
@@ -30,7 +31,16 @@ export function HomeHero() {
 			>
 				{t("home.lead")}
 			</p>
-			<div className="mt-7 flex flex-wrap items-center justify-center gap-2">
+			<div
+				data-home-copy
+				className="mt-7 flex flex-wrap items-center justify-center gap-2"
+			>
+				<Link
+					href="/icons"
+					className="bg-fg text-on-fg focus-visible:outline-indigo inline-flex h-12 items-center gap-2 rounded-[14px] px-[22px] text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+				>
+					{t("home.exploreIcons")}
+				</Link>
 				<CopyCommand />
 			</div>
 		</main>

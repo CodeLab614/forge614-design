@@ -13,6 +13,12 @@
 	--on-fg: #ffffff;
 	--dot: rgba(0, 0, 0, 0.07);
 	--copy: color-mix(in srgb, var(--quiet), var(--fg) 30%);
+	--code-kw: hsl(243 60% 50%);
+	--code-str: #2f7d55;
+	--code-tag: #a25b0c;
+	--code-attr: #2a63b8;
+	--code-num: #b4502e;
+	--code-text: #3a3a3e;
 
 	--background: var(--ink);
 	--foreground: var(--fg);
@@ -40,6 +46,12 @@
 	--on-fg: #0d0d0e;
 	--dot: rgba(255, 255, 255, 0.05);
 	--copy: color-mix(in srgb, var(--quiet), var(--fg) 30%);
+	--code-kw: hsl(246 70% 78%);
+	--code-str: #9ed0b4;
+	--code-tag: #e6c07b;
+	--code-attr: #8fb7ee;
+	--code-num: #e59a7a;
+	--code-text: #c9c9ce;
 
 	--background: var(--ink);
 	--foreground: var(--fg);
@@ -62,6 +74,12 @@
 	--color-dim: var(--dim);
 	--color-copy: var(--copy);
 	--color-indigo: var(--indigo);
+	--color-code-kw: var(--code-kw);
+	--color-code-str: var(--code-str);
+	--color-code-tag: var(--code-tag);
+	--color-code-attr: var(--code-attr);
+	--color-code-num: var(--code-num);
+	--color-code-text: var(--code-text);
 	--color-on-fg: var(--on-fg);
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);

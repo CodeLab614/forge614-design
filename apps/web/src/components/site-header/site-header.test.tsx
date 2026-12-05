@@ -10,11 +10,15 @@ vi.mock("gsap", () => ({
 	default: {},
 }));
 
-function render(locale: "es" | "en") {
+function render(
+	locale: "es" | "en",
+	variant?: "pill" | "bare",
+	active?: "icons",
+) {
 	return renderToStaticMarkup(
 		<I18nProvider locale={locale}>
 			<HomeShell>
-				<SiteHeader />
+				<SiteHeader variant={variant} active={active} />
 			</HomeShell>
 		</I18nProvider>,
 	);
@@ -64,13 +68,28 @@ describe("SiteHeader", () => {
 		expect(html).toContain('rel="noreferrer"');
 	});
 
-	it("keeps the navigation items disabled and without destinations", () => {
+	it("keeps Docs and Themes disabled and links Icons to its page", () => {
 		const html = render("es");
 		const nav = html.match(/<nav[^>]*>(.*?)<\/nav>/)?.[1] ?? "";
 		const items = nav.match(/<span[^>]*aria-disabled="true"[^>]*>/g) ?? [];
 
-		expect(items).toHaveLength(3);
-		expect(nav).not.toContain("href=");
+		expect(items).toHaveLength(2);
+		expect(nav).toContain('href="/icons"');
+		expect(nav).toContain("Icons");
+	});
+
+	it("renders the bare header with Icons active and a status dot", () => {
+		const html = render("es", "bare", "icons");
+		const header = html.match(/<header[^>]*>/)?.[0] ?? "";
+		const nav = html.match(/<nav[^>]*>(.*?)<\/nav>/)?.[1] ?? "";
+
+		expect(header).toContain("top-0");
+		expect(header).toContain("p-[18px_32px]");
+		expect(header).toContain("backdrop-blur-[14px]");
+		expect(header).not.toContain("rounded-[18px]");
+		expect(nav).toMatch(/<a[^>]*aria-current="page"[^>]*href="\/icons"/);
+		expect(nav).toContain('aria-hidden="true"');
+		expect(nav).toContain("size-[6px]");
 	});
 
 	it("gives navigation items a visible solid focus outline", () => {

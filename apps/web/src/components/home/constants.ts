@@ -1,6 +1,5 @@
 export const INSTALL_COMMAND =
 	"bunx --bun shadcn@latest add @forge614-design/icon/users";
-export const COPIED_RESET_MS = 1600;
 
 export const HOME_MOTION = {
 	defaults: { ease: "power3.out", clearProps: "opacity,transform" },

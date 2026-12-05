@@ -1,0 +1,138 @@
+import { I18nProvider } from "@forge614-design/i18n/react";
+import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import {
+	createDuoToneIcon,
+	createFillIcon,
+	createOutlineIcon,
+} from "../../../../../packages/icons/src/web/factory";
+import { IconGrid } from "./icon-grid";
+import { IconsStudio } from "./icons-studio";
+
+const geometry = {
+	viewBox: "0 0 24 24",
+	shapes: [
+		{
+			tag: "circle",
+			cx: "12",
+			cy: "12",
+			r: "9",
+			paint: { fill: "primary", stroke: "none" },
+		},
+	],
+} as const;
+const FillIcon = createFillIcon("FillIcon", { geometry, color: "#000000" });
+const OutlineIcon = createOutlineIcon("OutlineIcon", {
+	geometry,
+	color: "#000000",
+	strokeWidth: 1.5,
+});
+const DuoToneIcon = createDuoToneIcon("DuoToneIcon", {
+	geometry,
+	primaryColor: "#000000",
+	secondaryColor: "#aaaaaa",
+});
+const catalog = [
+	{
+		slug: "first",
+		name: "First",
+		variants: ["Fill", "Outline", "DuoTone"],
+		attribution: {},
+	},
+	{ slug: "second", name: "Second", variants: ["Fill"], attribution: {} },
+] as unknown as readonly IconCatalogEntry[];
+const resolve = (
+	name: string,
+	variant: "Fill" | "Outline" | "DuoTone" | "DuoToneOutline",
+) => {
+	if (name === "First")
+		return { Fill: FillIcon, Outline: OutlineIcon, DuoTone: DuoToneIcon }[
+			variant as "Fill" | "Outline" | "DuoTone"
+		];
+	if (name === "Second" && variant === "Fill") return FillIcon;
+	return undefined;
+};
+
+function render() {
+	return renderToStaticMarkup(
+		<I18nProvider locale="es">
+			<IconsStudio catalog={catalog} resolveIcon={resolve} />
+		</I18nProvider>,
+	);
+}
+
+describe("IconsStudio", () => {
+	it("renders tiles in catalog order, missing variants and one roving tab stop", () => {
+		const html = render();
+		expect(html.indexOf('data-slug="first"')).toBeLessThan(
+			html.indexOf('data-slug="second"'),
+		);
+		expect(html).toContain('role="list"');
+		expect(html).not.toContain('role="grid"');
+		expect(html).not.toContain('aria-disabled="true"');
+		expect(html).toContain("Este icono no tiene esta variante.");
+		expect(html).not.toContain("Esta variante no está disponible.");
+		expect(html).not.toContain('role="row"');
+		expect(html).not.toContain('role="gridcell"');
+		expect(
+			(
+				html.match(
+					/<button(?=[^>]*data-tile-button)(?=[^>]*tabindex="0")[^>]*>/g,
+				) ?? []
+			).length,
+		).toBe(1);
+		expect((html.match(/data-tile-button=""/g) ?? []).length).toBe(2);
+		expect((html.match(/<li/g) ?? []).length).toBe(2);
+		expect(html).toContain("visibility:hidden");
+	});
+
+	it("shows the translated no-results status for an unmatched query", () => {
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="es">
+				<IconGrid
+					catalog={catalog}
+					query="x"
+					variant="Outline"
+					size={28}
+					resolveIcon={resolve}
+					onOpen={() => {}}
+					onBeforeFilter={() => {}}
+				/>
+			</I18nProvider>,
+		);
+		expect(html).toContain("No hay ningún icono que coincida con «x».");
+		expect((html.match(/data-icon-tile=""/g) ?? []).length).toBe(2);
+		expect(html).toContain('hidden=""');
+	});
+});
+
+describe("IconGrid color variables", () => {
+	function renderGrid(primary?: string, secondary?: string) {
+		return renderToStaticMarkup(
+			<I18nProvider locale="es">
+				<IconGrid
+					catalog={catalog.slice(0, 1)}
+					query=""
+					variant="DuoTone"
+					size={28}
+					primary={primary}
+					secondary={secondary}
+					resolveIcon={resolve}
+					onOpen={() => {}}
+					onBeforeFilter={() => {}}
+				/>
+			</I18nProvider>,
+		);
+	}
+
+	it("sets custom properties on the grid only for chosen colors", () => {
+		const html = renderGrid("#aabbcc", "#112233");
+		expect(html).toContain(
+			"visibility:hidden;--icon-primary:#aabbcc;--icon-secondary:#112233",
+		);
+		expect(html).toContain('style="color:var(--icon-primary, currentColor)"');
+		expect(renderGrid()).not.toContain("--icon-primary:#");
+		expect(renderGrid()).not.toContain("--icon-secondary:#");
+	});
+});

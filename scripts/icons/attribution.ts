@@ -1,5 +1,6 @@
-export const ICON_LICENSES = ["CC-BY-4.0", "MIT", "CC0-1.0"] as const;
-export type IconLicense = (typeof ICON_LICENSES)[number];
+import { ICON_LICENSES, type IconLicense } from "./foundation.ts";
+
+export { ICON_LICENSES, type IconLicense };
 
 export interface IconAttribution {
 	readonly source: string;

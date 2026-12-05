@@ -1,7 +1,9 @@
+import type { IconCatalogEntry } from "../../packages/icons/src/catalog.ts";
 import { attributionComment, type IconAttribution } from "./attribution.ts";
 import {
 	componentName,
 	GENERATED_BANNER,
+	ICON_VARIANTS,
 	ICONS_PACKAGE_DIR,
 	type IconVariant,
 	VARIANT_SLUGS,
@@ -78,6 +80,39 @@ function binarySort(a: string, b: string): number {
 	return a < b ? -1 : a > b ? 1 : 0;
 }
 
+function renderCatalog(icons: readonly GeneratedIcon[]): string {
+	const bySlug = new Map<string, GeneratedIcon[]>();
+	for (const icon of icons) {
+		const entries = bySlug.get(icon.slug) ?? [];
+		entries.push(icon);
+		bySlug.set(icon.slug, entries);
+	}
+	const catalog: IconCatalogEntry[] = [...bySlug.entries()]
+		.sort(([a], [b]) => binarySort(a, b))
+		.map(([slug, entries]) => {
+			const first = entries[0];
+			if (!first) throw new Error(`No generated icon for ${slug}`);
+			const variants = ICON_VARIANTS.filter((variant) =>
+				entries.some((entry) => entry.variant === variant),
+			);
+			return {
+				slug,
+				name: first.name,
+				variants,
+				attribution: {
+					source: first.attribution.source,
+					author: first.attribution.author,
+					license: first.attribution.license,
+					url: first.attribution.url,
+					...(first.attribution.original === undefined
+						? {}
+						: { original: first.attribution.original }),
+				},
+			};
+		});
+	return `${GENERATED_BANNER}import type { IconCatalogEntry } from "../catalog";\nexport const ICON_CATALOG: readonly IconCatalogEntry[] = ${JSON.stringify(catalog, null, 2)};\n`;
+}
+
 export function generateArtifacts(
 	icons: readonly GeneratedIcon[],
 ): GeneratedArtifact[] {
@@ -101,5 +136,9 @@ export function generateArtifacts(
 			content: index,
 		});
 	}
+	artifacts.push({
+		path: `${ICONS_PACKAGE_DIR}/src/generated/catalog.ts`,
+		content: renderCatalog(sorted),
+	});
 	return artifacts;
 }
