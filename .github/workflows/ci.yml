@@ -63,6 +63,9 @@ jobs:
       - name: Idiomas
         run: bun run i18n:validate
 
+      - name: Iconos
+        run: bun run icons:validate
+
       - name: Tipos
         run: bun run check-types
 

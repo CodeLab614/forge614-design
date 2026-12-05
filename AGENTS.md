@@ -9,7 +9,8 @@ Punto de entrada para agentes de IA (Claude Code, Codex y cualquier otro) en `fo
 ```
 apps/web/         web interactiva (Next.js 16) — tiene su propio AGENTS.md sobre Next.js
 packages/ui/      componentes reutilizables (primitivas shadcn; los animados con GSAP llegan en la Fase 3)
-packages/icons/   sistema de iconos Web y React Native (llega en la Fase 2)
+packages/icons/   iconos Web y React Native con la misma API; un archivo generado por variante
+scripts/icons/    registro, generación y validación del sistema de iconos
 packages/i18n/    idiomas es/en con catálogos, traductor ICU y capa React; el idioma sale de la cookie `locale`
 packages/config/  tsconfig base compartido
 scripts/          utilidades del repositorio (scripts/adr/: ADRs bilingües; scripts/i18n/: `i18n:add` e `i18n:validate`)
@@ -32,9 +33,11 @@ docs/adr/         decisiones de arquitectura, en es/ y en/
 | `bun run adr:index`                                           | Regenera los índices de ADRs (`--check` solo comprueba)        |
 | `bun run i18n:add --key <clave> --es "<texto>" --en "<text>"` | Añade una traducción a todos los idiomas                       |
 | `bun run i18n:validate`                                       | Comprueba catálogos y texto visible sin traducir               |
+| `bun run icon:register`                                       | Registra un icono y genera sus componentes Web y React Native  |
+| `bun run icons:validate`                                      | Comprueba registro, atribución, sondas y artefactos de iconos  |
 | `bun run deps:check`                                          | Comprueba que todas las dependencias van a versión exacta      |
 
-Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos que la CI (`.github/workflows/ci.yml`): `deps:check`, `lint`, `format:check`, `adr:index --check`, `i18n:validate`, `check-types`, `test` y `build`.
+Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos que la CI (`.github/workflows/ci.yml`): `deps:check`, `lint`, `format:check`, `adr:index --check`, `i18n:validate`, `icons:validate`, `check-types`, `test` y `build`.
 
 ## Flujo de trabajo
 
@@ -56,5 +59,6 @@ Las reglas que necesitan explicación propia viven en `.agents/rules/<nombre>/RU
 - **Biome es el único formateador y linter.** Si hace falta silenciar una regla, se usa `biome-ignore` con su motivo, en la línea exacta.
 - **El código va en inglés** (identificadores, ficheros, rutas, ramas y commits); la documentación para personas puede ir en español.
 - **Ningún texto visible fijo:** se añade con `bun run i18n:add`.
+- **Iconos:** se añaden con `bun run icon:register`, nunca a mano; cada icono lleva su atribución.
 - **Interfaz:** tema oscuro limpio, sin bordes, líneas separadoras ni sombras; la separación se consigue con contraste de fondo y espacio. Las animaciones con GSAP respetan `prefers-reduced-motion` y se limpian con `gsap.context()`.
 - **Respeta los cambios que no son tuyos:** ejecuta `git status` antes de empezar y no reviertas trabajo ajeno.

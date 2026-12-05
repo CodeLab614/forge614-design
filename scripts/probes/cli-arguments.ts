@@ -8,3 +8,21 @@ function flag(name: string): string | undefined {
 }
 
 export { flag };
+
+/** Lee un flag y comprueba que aparece una sola vez y tiene valor. */
+export function strictFlag(
+	name: string,
+	args = process.argv,
+): string | undefined {
+	const matches = args.flatMap((value, index) =>
+		value === `--${name}` ? [index] : [],
+	);
+	if (matches.length > 1)
+		throw new Error(`El flag --${name} no puede repetirse.`);
+	const index = matches[0];
+	if (index === undefined) return undefined;
+	const value = args[index + 1];
+	if (value === undefined || value.startsWith("--"))
+		throw new Error(`Falta el valor de --${name}.`);
+	return value;
+}

@@ -1,0 +1,33 @@
+{
+	"name": "@forge614-design/icons",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"react-native": "./src/native/index.ts",
+			"default": "./src/web/index.ts"
+		}
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit"
+	},
+	"peerDependencies": {
+		"react": ">=19",
+		"react-native-svg": ">=15"
+	},
+	"peerDependenciesMeta": {
+		"react-native-svg": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@forge614-design/config": "workspace:*",
+		"@types/react": "catalog:",
+		"react": "catalog:",
+		"react-native": "catalog:",
+		"react-native-svg": "catalog:",
+		"typescript": "catalog:"
+	}
+}

@@ -19,6 +19,8 @@
 			"sonner": "2.0.8",
 			"@tailwindcss/postcss": "4.3.5",
 			"@types/react": "19.3.3",
+			"react-native": "0.88.1",
+			"react-native-svg": "15.16.2",
 			"@types/react-dom": "19.3.0",
 			"tailwindcss": "4.3.5"
 		}
@@ -34,6 +36,8 @@
 		"adr:new": "bun run scripts/adr/new.ts",
 		"adr:index": "bun run scripts/adr/build-index.ts",
 		"i18n:add": "bun run scripts/i18n/cli.ts",
+		"icon:register": "bun run scripts/icons/cli.ts",
+		"icons:validate": "bun run scripts/icons/validate.ts",
 		"i18n:validate": "bun run scripts/i18n/validate.ts",
 		"deps:check": "bun run scripts/deps/check-exact.ts",
 		"dev:web": "turbo run dev -F web --",

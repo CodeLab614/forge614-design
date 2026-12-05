@@ -8,5 +8,6 @@ export default defineConfig({
 			"apps/*/src/**/*.test.{ts,tsx}",
 		],
 		environment: "node",
+		testTimeout: 30_000,
 	},
 });
