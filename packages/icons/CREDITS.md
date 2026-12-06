@@ -30,6 +30,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Los iconos de [Iconsax](https://iconsax.io/) son de Vuesax. Se adaptan desde el paquete [`iconsax-react`](https://github.com/rendinjast/iconsax-react) y se distribuyen bajo la [licencia MIT](https://github.com/rendinjast/iconsax-react/blob/main/LICENSE).
 
+## Feather Icons
+
+Los iconos de [Feather Icons](https://github.com/feathericons/feather) son de Cole Bemis y se distribuyen bajo la licencia MIT.
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 ## Simple Icons
 
 Los logotipos de marca de [Simple Icons](https://simpleicons.org/) se distribuyen bajo [CC0 1.0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md). La marca sigue perteneciendo a su titular.

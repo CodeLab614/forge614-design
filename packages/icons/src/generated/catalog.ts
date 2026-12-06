@@ -11,6 +11,118 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoToneOutline"
     ],
     "attribution": {
+      "source": "Feather Icons",
+      "author": "Cole Bemis",
+      "license": "MIT",
+      "url": "https://github.com/feathericons/feather"
+    }
+  },
+  {
+    "slug": "arrow-left",
+    "name": "ArrowLeft",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "Feather Icons",
+      "author": "Cole Bemis",
+      "license": "MIT",
+      "url": "https://github.com/feathericons/feather"
+    }
+  },
+  {
+    "slug": "arrow-right",
+    "name": "ArrowRight",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "Feather Icons",
+      "author": "Cole Bemis",
+      "license": "MIT",
+      "url": "https://github.com/feathericons/feather"
+    }
+  },
+  {
+    "slug": "arrow-up",
+    "name": "ArrowUp",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "Feather Icons",
+      "author": "Cole Bemis",
+      "license": "MIT",
+      "url": "https://github.com/feathericons/feather"
+    }
+  },
+  {
+    "slug": "chevron-down",
+    "name": "ChevronDown",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
+  },
+  {
+    "slug": "chevron-left",
+    "name": "ChevronLeft",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
+  },
+  {
+    "slug": "chevron-right",
+    "name": "ChevronRight",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
+  },
+  {
+    "slug": "chevron-up",
+    "name": "ChevronUp",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
       "license": "CC-BY-4.0",

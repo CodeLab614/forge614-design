@@ -1,5 +1,5 @@
 // GENERADO POR `bun run icon:register`. No lo edites a mano.
-// ArrowDown — adaptado de Solar Icons (480 Design) · CC-BY-4.0 · https://icon-sets.iconify.design/solar/
+// ArrowDown — adaptado de Feather Icons (Cole Bemis) · MIT · https://github.com/feathericons/feather
 import { createOutlineIcon } from "../../native/factory";
 import type { StrokedOutlineIconSource } from "../../geometry";
 const ArrowDownOutlineSource: StrokedOutlineIconSource = {
@@ -8,7 +8,17 @@ const ArrowDownOutlineSource: StrokedOutlineIconSource = {
     "shapes": [
       {
         "tag": "path",
-        "d": "M19 9L12 15L5 9",
+        "d": "M12 5L12 19",
+        "paint": {
+          "fill": "none",
+          "stroke": "primary",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        }
+      },
+      {
+        "tag": "path",
+        "d": "M19 12L12 19L5 12",
         "paint": {
           "fill": "none",
           "stroke": "primary",

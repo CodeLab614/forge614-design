@@ -1,5 +1,5 @@
 // GENERADO POR `bun run icon:register`. No lo edites a mano.
-// ArrowDown — adaptado de Solar Icons (480 Design) · CC-BY-4.0 · https://icon-sets.iconify.design/solar/
+// ArrowDown — adaptado de Feather Icons (Cole Bemis) · MIT · https://github.com/feathericons/feather
 import { createDuoToneIcon } from "../../web/factory";
 import type { DuoToneIconSource } from "../../geometry";
 const ArrowDownDuoToneSource: DuoToneIconSource = {
@@ -8,7 +8,7 @@ const ArrowDownDuoToneSource: DuoToneIconSource = {
     "shapes": [
       {
         "tag": "path",
-        "d": "M4.187 9.949L11.187 15.949A1.25 1.25 0 0 0 12.813 15.949L19.813 9.949A1.25 1.25 0 0 0 18.187 8.051L12 13.354L5.813 8.051A1.25 1.25 0 0 0 4.187 9.949Z",
+        "d": "M10.75 5L10.75 19A1.25 1.25 0 0 0 13.25 19L13.25 5A1.25 1.25 0 0 0 10.75 5Z",
         "paint": {
           "fill": "primary",
           "stroke": "none"
@@ -16,7 +16,7 @@ const ArrowDownDuoToneSource: DuoToneIconSource = {
       },
       {
         "tag": "path",
-        "d": "M7.687 12.949L11.187 15.949A1.25 1.25 0 0 0 12.813 15.949L19.813 9.949A1.25 1.25 0 0 0 18.187 8.051L12 13.354L9.313 11.051A1.25 1.25 0 0 0 7.687 12.949Z",
+        "d": "M4.116 12.884L11.116 19.884A1.25 1.25 0 0 0 12.884 19.884L19.884 12.884A1.25 1.25 0 0 0 18.116 11.116L12 17.232L5.884 11.116A1.25 1.25 0 0 0 4.116 12.884Z",
         "paint": {
           "fill": "secondary",
           "stroke": "none"
