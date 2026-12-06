@@ -11,12 +11,15 @@ const mocks = vi.hoisted(() => ({
 		value: "",
 		display: "reveal",
 		hidden: false,
+		sliding: false,
+		slideTween: null,
 	},
 	gsap: {
 		set: vi.fn(),
 		to: vi.fn(),
 		fromTo: vi.fn(),
 		killTweensOf: vi.fn(),
+		isTweening: vi.fn(),
 		context: vi.fn(),
 	},
 	ctx: { kill: vi.fn(), revert: vi.fn() },
@@ -106,10 +109,13 @@ function useHarness(
 describe("useSegmentedMotion", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		mocks.gsap.isTweening.mockReturnValue(false);
 		mocks.reduced = false;
 		mocks.cleanups.length = 0;
 		mocks.state.previousValue = null;
 		mocks.state.hidden = false;
+		mocks.state.sliding = false;
+		mocks.state.slideTween = null;
 		mocks.gsap.context.mockImplementation((fn: () => void) => {
 			fn();
 			return mocks.ctx;
@@ -234,6 +240,120 @@ describe("useSegmentedMotion", () => {
 		expect(mocks.gsap.set).not.toHaveBeenCalledWith(
 			items[0],
 			expect.anything(),
+		);
+	});
+
+	it("tweens the full active item box when a value changes without unmounting", () => {
+		const items = [
+			makeItem(2, 44, true, 2, 28),
+			makeItem(46, 88, false, 2, 28),
+		];
+		const root = makeRoot(items);
+		const indicator = { name: "indicator" };
+		const rootRef = {
+			current: root,
+		} as unknown as React.RefObject<HTMLElement>;
+		const indicatorRef = {
+			current: indicator,
+		} as unknown as React.RefObject<HTMLSpanElement>;
+		useSegmentedMotion({
+			rootRef,
+			indicatorRef,
+			value: "web",
+			display: "full",
+			axis: "both",
+		});
+
+		mocks.gsap.set.mockClear();
+		mocks.gsap.to.mockClear();
+		items[0].on = false;
+		items[1].on = true;
+		useSegmentedMotion({
+			rootRef,
+			indicatorRef,
+			value: "react-native",
+			display: "full",
+			axis: "both",
+		});
+
+		expect(mocks.gsap.to).toHaveBeenCalledWith(
+			indicator,
+			expect.objectContaining({
+				x: 46,
+				y: 2,
+				width: 88,
+				height: 28,
+				duration: 0.45,
+				ease: "power3.out",
+			}),
+		);
+		expect(mocks.gsap.set).not.toHaveBeenCalledWith(
+			indicator,
+			expect.objectContaining({ x: 46, y: 2, width: 88, height: 28 }),
+		);
+	});
+
+	it("repaints reveal widths and indicator when resizing during the initial fade", () => {
+		mocks.state.previousValue = "empty";
+		mocks.state.hidden = true;
+		const items = [makeItem(4, 40, false), makeItem(44, 112, true)];
+		const root = makeRoot(items);
+		const indicator = { name: "indicator" };
+		useHarness(items, "b", "reveal", indicator, root);
+		observerCallback?.();
+
+		mocks.gsap.set.mockClear();
+		mocks.gsap.isTweening.mockReturnValue(true);
+		items[1].offsetLeft = 52;
+		items[1].offsetWidth = 120;
+		observerCallback?.();
+
+		expect(mocks.gsap.set).toHaveBeenCalledWith(items[1], { width: 152 });
+		expect(mocks.gsap.set).toHaveBeenCalledWith(indicator, {
+			x: 52,
+			width: 120,
+			opacity: 1,
+		});
+	});
+
+	it("redirects the active full slide to the resized box with its remaining duration", () => {
+		const items = [
+			makeItem(2, 44, true, 2, 28),
+			makeItem(46, 88, false, 2, 28),
+		];
+		const root = makeRoot(items);
+		const indicator = { name: "indicator" };
+		useHarness(items, "web", "full", indicator, root, "both");
+		const resize = observerCallback;
+		resize?.();
+
+		mocks.gsap.to.mockReturnValue({ duration: () => 0.45, time: () => 0.2 });
+		items[0].on = false;
+		items[1].on = true;
+		useHarness(items, "react-native", "full", indicator, root, "both");
+		const slideCount = mocks.gsap.to.mock.calls.length;
+		mocks.gsap.set.mockClear();
+		items[1].offsetLeft = 48;
+		items[1].offsetWidth = 91;
+		mocks.gsap.isTweening.mockReturnValue(true);
+		resize?.();
+
+		expect(mocks.gsap.to).toHaveBeenCalledTimes(slideCount + 1);
+		expect(mocks.gsap.to).toHaveBeenLastCalledWith(
+			indicator,
+			expect.objectContaining({
+				x: 48,
+				y: 2,
+				width: 91,
+				height: 28,
+				duration: 0.25,
+				ease: "power3.out",
+				overwrite: "auto",
+			}),
+		);
+		expect(mocks.gsap.set).not.toHaveBeenCalledWith(
+			indicator,
+			expect.objectContaining({ x: 48, y: 2, width: 91, height: 28 }),
 		);
 	});
 

@@ -18,6 +18,8 @@ interface MotionState {
 	display: "reveal" | "full";
 	axis: "x" | "both";
 	hidden: boolean;
+	sliding: boolean;
+	slideTween: gsap.core.Tween | null;
 }
 
 interface Measure {
@@ -81,6 +83,7 @@ function animate(
 	{ items, active, widths }: Measure,
 	display: string,
 	axis: "x" | "both",
+	state: MotionState,
 ) {
 	const { indicator: slide, label, icon } = SEGMENTED_MOTION;
 	const place = () => gsap.set(indicator, getIndicatorRect(active, axis));
@@ -88,9 +91,15 @@ function animate(
 	gsap.set(indicator, { opacity: 1 });
 	if (display !== "reveal") {
 		gsap.set(items, { clearProps: "width" });
-		gsap.to(indicator, {
+		state.sliding = true;
+		state.slideTween = gsap.to(indicator, {
 			...getIndicatorRect(active, axis),
 			opacity: 1,
+			onComplete: () => {
+				state.sliding = false;
+				state.slideTween = null;
+				place();
+			},
 			...slide,
 		});
 		return;
@@ -100,7 +109,16 @@ function animate(
 			width: widths[index],
 			duration: slide.duration,
 			ease: slide.ease,
-			...(item === active ? { onUpdate: place, onComplete: place } : {}),
+			...(item === active
+				? {
+						onUpdate: place,
+						onComplete: () => {
+							state.sliding = false;
+							state.slideTween = null;
+							place();
+						},
+					}
+				: {}),
 		});
 	});
 	gsap.fromTo(
@@ -135,6 +153,8 @@ export function useSegmentedMotion({
 		display,
 		axis,
 		hidden: false,
+		sliding: false,
+		slideTween: null,
 	});
 
 	React.useLayoutEffect(() => {
@@ -164,12 +184,17 @@ export function useSegmentedMotion({
 				gsap.set(indicator, getIndicatorRect(measured.active, axis));
 				fadeTo(indicator, 1, reducedMotion);
 			} else if (changed && !reducedMotion) {
-				animate(indicator, measured, display, axis);
+				animate(indicator, measured, display, axis, current);
 			} else {
 				paint(indicator, measured, display, axis);
 			}
 		}, root);
-		return () => context.kill();
+		return () => {
+			current.slideTween?.kill();
+			context.kill();
+			current.sliding = false;
+			current.slideTween = null;
+		};
 	}, [rootRef, indicatorRef, value, display, axis, reducedMotion]);
 
 	React.useEffect(() => {
@@ -189,7 +214,30 @@ export function useSegmentedMotion({
 			if (!measured) {
 				return;
 			}
+			if (current.sliding && current.slideTween) {
+				const remaining = Math.max(
+					0,
+					current.slideTween.duration() - current.slideTween.time(),
+				);
+				current.slideTween = gsap.to(indicator, {
+					...getIndicatorRect(measured.active, current.axis),
+					duration: remaining,
+					ease: SEGMENTED_MOTION.indicator.ease,
+					overwrite: "auto",
+					onComplete: () => {
+						current.sliding = false;
+						current.slideTween = null;
+						gsap.set(
+							indicator,
+							getIndicatorRect(measured.active, current.axis),
+						);
+					},
+				});
+				return;
+			}
 			gsap.killTweensOf([indicator, ...measured.items]);
+			current.sliding = false;
+			current.slideTween = null;
 			paint(indicator, measured, current.display, current.axis);
 		});
 		observer.observe(root);

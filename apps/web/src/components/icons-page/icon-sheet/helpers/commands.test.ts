@@ -24,10 +24,4 @@ describe("installCommand", () => {
 			});
 		}
 	}
-
-	it("installs both packages for a React Native monorepo", () => {
-		expect(installCommand("bun", "react-native", "users", "Fill", true)).toBe(
-			"bunx --bun shadcn@latest add @forge614-design/icon/users-fill @forge614-design/icon-native/users-fill",
-		);
-	});
 });

@@ -26,16 +26,11 @@ export function installCommand(
 	platform: IconPlatform,
 	slug: string,
 	variant: IconVariant,
-	includeWebPackage = false,
 ): string {
 	const suffix = `${slug}-${variantSlug(variant)}`;
 	const packageName =
 		platform === "web"
 			? `@forge614-design/icon/${suffix}`
 			: `@forge614-design/icon-native/${suffix}`;
-	const packages =
-		platform === "react-native" && includeWebPackage
-			? `@forge614-design/icon/${suffix} ${packageName}`
-			: packageName;
-	return `${RUNNERS[pm]} ${packages}`;
+	return `${RUNNERS[pm]} ${packageName}`;
 }

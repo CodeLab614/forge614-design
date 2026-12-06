@@ -10,6 +10,8 @@ export type SegmentedProps = Omit<
 	defaultValue?: string;
 	onValueChange?: (value: string) => void;
 	display?: SegmentedDisplay;
+	indicatorAxis?: "x" | "both";
+	indicatorClassName?: string;
 	"aria-label": string;
 	disabled?: boolean;
 };

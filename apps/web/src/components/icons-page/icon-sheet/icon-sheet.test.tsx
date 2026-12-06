@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { IconResolver } from "../icon-tile";
 import { IconSheet } from "./icon-sheet";
+import { SheetInstall } from "./sheet-install";
 import { SheetUsage } from "./sheet-usage";
 import { SheetVariants } from "./sheet-variants";
 
@@ -50,6 +51,33 @@ const entry: IconCatalogEntry = {
 const resolveIcon: IconResolver = () => TestIcon as never;
 
 describe("IconSheet", () => {
+	it("renders segmented install choices with eight-pixel radii and accessible labels", () => {
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<SheetInstall slug="users" variant="Fill" />
+			</I18nProvider>,
+		);
+		const indicators =
+			html.match(
+				/<span aria-hidden="true" class="[^"]*bg-raised[^"]*rounded-\[8px\][^"]*"/g,
+			) ?? [];
+		const invisibleLabels =
+			html.match(/<span aria-hidden="true" class="invisible[^"]*"/g) ?? [];
+		const items = html.match(/<button\b[^>]*data-segmented-item[^>]*>/g) ?? [];
+
+		expect(html.match(/data-slot="segmented"/g)).toHaveLength(2);
+		expect(html).toContain('aria-label="Your platform"');
+		expect(html).toContain('aria-label="Package manager"');
+		expect(indicators).toHaveLength(2);
+		expect(invisibleLabels).toHaveLength(2);
+		expect(items).toHaveLength(6);
+		expect(html).toContain("[&amp;_[data-segmented-item]]:rounded-[8px]");
+		expect(items.slice(2).every((item) => item.includes("rounded-[8px]"))).toBe(
+			true,
+		);
+		expect(html).not.toMatch(/rounded-(?:full|lg)/);
+	});
+
 	it("uses at most two columns on mobile for four existing variants", () => {
 		const html = renderToStaticMarkup(
 			<I18nProvider locale="en">

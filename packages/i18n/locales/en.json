@@ -59,7 +59,6 @@
 		},
 		"copy": {
 			"installLabel": "Copy the installation command",
-			"monorepoLabel": "Copy the command for web and React Native",
 			"usageLabel": "Copy the usage code"
 		},
 		"copyJsx": "Copy JSX",
@@ -84,7 +83,6 @@
 		"platform": {
 			"label": "Your platform",
 			"native": "React Native",
-			"noteNative": "Same icon, built for your platform. Web and mobile in one repo? Install both packages:",
 			"noteWeb": "Same icon, built for your platform. Your choice is remembered for all icons.",
 			"web": "Web"
 		},

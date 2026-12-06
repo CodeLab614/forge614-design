@@ -16,6 +16,8 @@ export function Segmented({
 	display = "reveal",
 	disabled,
 	className,
+	indicatorAxis = "x",
+	indicatorClassName,
 	children,
 	ref,
 	...props
@@ -25,7 +27,13 @@ export function Segmented({
 	const rootRef = React.useRef<HTMLDivElement | null>(null);
 	const indicatorRef = React.useRef<HTMLSpanElement | null>(null);
 
-	useSegmentedMotion({ rootRef, indicatorRef, value: current, display });
+	useSegmentedMotion({
+		rootRef,
+		indicatorRef,
+		value: current,
+		display,
+		axis: indicatorAxis,
+	});
 
 	const setRef = React.useCallback(
 		(node: HTMLDivElement | null) => {
@@ -71,7 +79,13 @@ export function Segmented({
 			<span
 				ref={indicatorRef}
 				aria-hidden="true"
-				className="bg-soft pointer-events-none absolute top-1 left-0 h-[calc(100%-8px)] rounded-[11px] opacity-0"
+				className={cn(
+					"bg-soft pointer-events-none absolute left-0 rounded-[11px] opacity-0",
+					indicatorAxis === "both"
+						? "top-0 h-auto"
+						: "top-1 h-[calc(100%-8px)]",
+					indicatorClassName,
+				)}
 			/>
 			<SegmentedContext.Provider value={context}>
 				{children}
