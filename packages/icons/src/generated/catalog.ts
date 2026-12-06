@@ -66,6 +66,22 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
     }
   },
   {
+    "slug": "chart",
+    "name": "Chart",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "Iconsax",
+      "author": "Vuesax",
+      "license": "MIT",
+      "url": "https://github.com/rendinjast/iconsax-react"
+    }
+  },
+  {
     "slug": "chevron-down",
     "name": "ChevronDown",
     "variants": [
