@@ -128,5 +128,69 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "CC-BY-4.0",
       "url": "https://icon-sets.iconify.design/solar/"
     }
+  },
+  {
+    "slug": "chevrons-down",
+    "name": "ChevronsDown",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
+  },
+  {
+    "slug": "chevrons-left",
+    "name": "ChevronsLeft",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
+  },
+  {
+    "slug": "chevrons-right",
+    "name": "ChevronsRight",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
+  },
+  {
+    "slug": "chevrons-up",
+    "name": "ChevronsUp",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
   }
 ];
