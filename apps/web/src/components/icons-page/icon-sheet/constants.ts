@@ -3,8 +3,14 @@ export const SHEET_MOTION = {
 	closePanel: { x: "110%", duration: 0.4, ease: "power3.in" },
 	openScrim: { opacity: 1, duration: 0.3 },
 	closeScrim: { opacity: 0, duration: 0.3 },
-	dockOut: { y: 140, duration: 0.35, ease: "power3.in" },
-	dockIn: { y: 0, duration: 0.45, ease: "power3.out", delay: 0.1 },
+	dockOut: { y: 140, duration: 0.35, ease: "power3.in", overwrite: "auto" },
+	dockIn: {
+		y: 0,
+		duration: 0.45,
+		ease: "power3.out",
+		delay: 0.1,
+		overwrite: "auto",
+	},
 	content: {
 		y: 14,
 		opacity: 0,

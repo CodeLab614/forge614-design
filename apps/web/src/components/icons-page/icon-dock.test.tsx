@@ -41,16 +41,30 @@ describe("IconDock", () => {
 			</I18nProvider>,
 		);
 		expect((html.match(/role="radio"/g) ?? []).length).toBe(4);
+		expect(html).toContain('data-dock-enter=""');
+		expect(html).toContain("[data-dock-enter] { transform: none !important; }");
+		expect(html).not.toContain("data-indicator-ready");
 		for (const variant of entry.variants)
 			expect(html).toContain(`aria-label="${variant}"`);
 		expect((html.match(/aria-checked="true"/g) ?? []).length).toBe(1);
+		const indicator = html.match(
+			/<span(?=[^>]*aria-hidden="true")(?=[^>]*class="([^"]*pointer-events-none[^"]*)")[^>]*>/,
+		);
+		expect(indicator).toBeDefined();
+		expect(indicator?.[1]).toContain("bg-soft");
 		expect(html).not.toContain('title="Outline"');
 		const radioButtons = [
-			...html.matchAll(/<button[^>]*role="radio"[^>]*class="([^"]*)"/g),
+			...html.matchAll(
+				/<button(?=[^>]*role="radio")(?=[^>]*aria-checked="(true|false)")[^>]*class="([^"]*)"[^>]*>/g,
+			),
 		];
 		expect(radioButtons).toHaveLength(4);
-		for (const [, className] of radioButtons)
+		for (const [, , className] of radioButtons)
 			expect(className).not.toContain("rounded-full");
+		expect(radioButtons[1]?.[2]).toContain("bg-soft");
+		expect(radioButtons[1]?.[2]).toContain(
+			"group-data-[indicator-ready]/variant:bg-transparent",
+		);
 		const resetButton = html.match(
 			/<button[^>]*aria-label="Reset"[^>]*class="([^"]*)"/,
 		)?.[1];

@@ -31,6 +31,16 @@
 	--radius: 14px;
 }
 
+[data-icons-dock][data-dock-enter] {
+	transform: translateY(120px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-icons-dock][data-dock-enter] {
+		transform: none;
+	}
+}
+
 .dark {
 	color-scheme: dark;
 	--ink: #0d0d0e;

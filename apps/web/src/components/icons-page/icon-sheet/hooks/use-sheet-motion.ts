@@ -49,10 +49,12 @@ export function useSheetMotion({
 				gsap.set(scrim, {
 					opacity: phase === "closing" || phase === "closed" ? 0 : 1,
 				});
-				if (dock)
+				if (dock) {
+					gsap.killTweensOf(dock, "y");
 					gsap.set(dock, {
 						y: phase === "closing" || phase === "closed" ? 0 : 140,
 					});
+				}
 				if (content) gsap.set(content, { y: 0, opacity: 1 });
 				if (stage) gsap.set(stage, { scale: 1, opacity: 1, rotate: 0 });
 				if (phase === "closing") onCloseComplete();
@@ -68,7 +70,10 @@ export function useSheetMotion({
 					onComplete: onOpenComplete,
 				});
 				gsap.to(scrim, SHEET_MOTION.openScrim);
-				if (dock) gsap.to(dock, SHEET_MOTION.dockOut);
+				if (dock) {
+					gsap.killTweensOf(dock, "y");
+					gsap.to(dock, SHEET_MOTION.dockOut);
+				}
 				if (content)
 					gsap.from(content.children, {
 						...SHEET_MOTION.content,

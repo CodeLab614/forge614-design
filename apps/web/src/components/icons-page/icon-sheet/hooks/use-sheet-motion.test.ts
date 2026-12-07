@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
 	gsapSet: vi.fn(),
 	gsapTo: vi.fn(),
 	gsapFrom: vi.fn(),
+	gsapKillTweensOf: vi.fn(),
 }));
 
 vi.mock("react", async (importOriginal) => ({
@@ -19,6 +20,7 @@ vi.mock("gsap", () => ({
 		set: mocks.gsapSet,
 		to: mocks.gsapTo,
 		from: mocks.gsapFrom,
+		killTweensOf: mocks.gsapKillTweensOf,
 		context: (callback: () => void) => {
 			callback();
 			return { add: (fn: () => void) => fn(), revert: vi.fn() };
@@ -84,6 +86,7 @@ describe("useSheetMotion", () => {
 		expect(panelTween).toHaveProperty("onComplete");
 		expect(mocks.gsapTo).toHaveBeenCalledWith(scrim, SHEET_MOTION.openScrim);
 		expect(mocks.gsapTo).toHaveBeenCalledWith(dock, SHEET_MOTION.dockOut);
+		expect(mocks.gsapKillTweensOf).toHaveBeenCalledWith(dock, "y");
 		const svg = {} as SVGSVGElement;
 		const content = { children: [] } as unknown as HTMLElement;
 		const stage = { querySelector: vi.fn(() => svg) } as unknown as HTMLElement;
