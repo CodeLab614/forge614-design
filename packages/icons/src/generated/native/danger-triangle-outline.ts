@@ -1,0 +1,42 @@
+// GENERADO POR `bun run icon:register`. No lo edites a mano.
+// DangerTriangle — adaptado de Solar Icons (480 Design) · CC-BY-4.0 · https://icon-sets.iconify.design/solar/
+import { createOutlineIcon } from "../../native/factory";
+import type { StrokedOutlineIconSource } from "../../geometry";
+const DangerTriangleOutlineSource: StrokedOutlineIconSource = {
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "shapes": [
+      {
+        "tag": "path",
+        "d": "M11.6363 21H12.3637C17.7864 21 20.4978 21 21.5937 19.428C22.6897 17.856 21.4771 15.7061 19.0519 11.4063L18.6883 10.7615C15.7699 5.58716 14.3107 3 12 3C9.68925 3 8.23007 5.58716 5.31171 10.7615L4.94805 11.4063C2.52291 15.7061 1.31034 17.856 2.40626 19.428C3.50217 21 6.21356 21 11.6363 21Z",
+        "paint": {
+          "fill": "none",
+          "stroke": "primary",
+          "strokeLinecap": "round"
+        }
+      },
+      {
+        "tag": "path",
+        "d": "M12 8V13",
+        "paint": {
+          "fill": "none",
+          "stroke": "primary",
+          "strokeLinecap": "round"
+        }
+      },
+      {
+        "tag": "path",
+        "d": "M12 16H12.0001",
+        "paint": {
+          "fill": "none",
+          "stroke": "primary",
+          "strokeLinecap": "round",
+          "strokeLinejoin": "round"
+        }
+      }
+    ]
+  },
+  "color": "#000000",
+  "strokeWidth": 1.5
+};
+export const DangerTriangleOutline = createOutlineIcon("DangerTriangleOutline", DangerTriangleOutlineSource);

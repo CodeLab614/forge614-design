@@ -63,3 +63,7 @@ export * from "./copy-duo-tone";
 export * from "./copy-duo-tone-outline";
 export * from "./copy-fill";
 export * from "./copy-outline";
+export * from "./danger-triangle-duo-tone";
+export * from "./danger-triangle-duo-tone-outline";
+export * from "./danger-triangle-fill";
+export * from "./danger-triangle-outline";
