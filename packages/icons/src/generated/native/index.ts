@@ -59,3 +59,7 @@ export * from "./close-circle-duo-tone";
 export * from "./close-circle-duo-tone-outline";
 export * from "./close-circle-fill";
 export * from "./close-circle-outline";
+export * from "./copy-duo-tone";
+export * from "./copy-duo-tone-outline";
+export * from "./copy-fill";
+export * from "./copy-outline";
