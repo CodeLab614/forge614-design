@@ -55,3 +55,7 @@ export * from "./chevrons-up-duo-tone";
 export * from "./chevrons-up-duo-tone-outline";
 export * from "./chevrons-up-fill";
 export * from "./chevrons-up-outline";
+export * from "./close-circle-duo-tone";
+export * from "./close-circle-duo-tone-outline";
+export * from "./close-circle-fill";
+export * from "./close-circle-outline";
