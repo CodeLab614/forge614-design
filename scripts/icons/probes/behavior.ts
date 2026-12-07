@@ -81,7 +81,7 @@ export function probeDefaultsAndOverrides(): ProbeResult {
 	}
 	run.deepEqual(
 		fillsOf(resolveDuoToneIcon(duo.icon, {}).shapes),
-		[DUOTONE_PRIMARY, DUOTONE_SECONDARY],
+		[DUOTONE_SECONDARY, DUOTONE_PRIMARY],
 		"DuoTone conserva los dos colores fuente",
 	);
 	run.deepEqual(
@@ -91,17 +91,17 @@ export function probeDefaultsAndOverrides(): ProbeResult {
 				secondaryColor: "#111827",
 			}).shapes,
 		),
-		["#2563eb", "#111827"],
+		["#111827", "#2563eb"],
 		"DuoTone sustituye ambos colores",
 	);
 	run.deepEqual(
 		fillsOf(resolveDuoToneIcon(duo.icon, { color: "#2563eb" }).shapes),
-		["#2563eb", DUOTONE_SECONDARY],
+		[DUOTONE_SECONDARY, "#2563eb"],
 		"sustituir color deja intacto el secundario",
 	);
 	run.deepEqual(
 		fillsOf(resolveDuoToneIcon(duo.icon, { secondaryColor: "#111827" }).shapes),
-		[DUOTONE_PRIMARY, "#111827"],
+		["#111827", DUOTONE_PRIMARY],
 		"sustituir secundario deja intacto el color",
 	);
 	run.check(

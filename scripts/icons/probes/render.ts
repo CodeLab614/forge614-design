@@ -132,13 +132,13 @@ export async function probeWebRender(): Promise<ProbeResult> {
 	);
 	run.equal(
 		duo?.children[0]?.props.fill,
-		"currentColor",
-		"DuoTone usa currentColor como primario",
+		"var(--icon-secondary, color-mix(in srgb, currentColor 38%, transparent))",
+		"DuoTone usa el tono suave en la forma clara",
 	);
 	run.equal(
 		duo?.children[1]?.props.fill,
-		"var(--icon-secondary, color-mix(in srgb, currentColor 38%, transparent))",
-		"DuoTone usa la variable secundaria por defecto",
+		"currentColor",
+		"DuoTone usa currentColor en la forma oscura",
 	);
 	const passed = render(icons.fill, {
 		className: "probe-icon",

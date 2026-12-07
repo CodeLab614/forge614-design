@@ -209,7 +209,7 @@ export function normalizeIcon(
 	const normalizedColors =
 		twoTone && !inferredSecondary && colors.length === 2
 			? [...colors].sort(
-					(left, right) => colorLuminance(right) - colorLuminance(left),
+					(left, right) => colorLuminance(left) - colorLuminance(right),
 				)
 			: colors;
 	const [primary, secondary] = normalizedColors;

@@ -107,18 +107,18 @@ export async function probeColorOpacityConversions(): Promise<ProbeResult> {
 	if (secondary.kind === "ok" && secondary.icon.variant === "DuoTone") {
 		run.equal(
 			secondary.icon.primaryColor,
-			"#bbbbbb",
-			"el color claro es principal aunque aparezca segundo",
+			"#000000",
+			"el color oscuro es principal aunque aparezca primero",
 		);
 		run.equal(
 			secondary.icon.secondaryColor,
-			"#000000",
-			"el color oscuro permanece secundario",
+			"#bbbbbb",
+			"el color claro permanece secundario",
 		);
 		run.equal(
 			secondary.icon.geometry.shapes[1]?.paint.fill,
-			"primary",
-			"el orden fuente no decide el rol de la segunda forma",
+			"secondary",
+			"el tono claro sigue siendo secundario aunque tenga opacidad",
 		);
 	}
 

@@ -10,7 +10,7 @@ const ChartDuoToneSource: DuoToneIconSource = {
         "tag": "path",
         "d": "m22 22h-20c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h20c.41 0 .75.34.75.75s-.34.75-.75.75z",
         "paint": {
-          "fill": "secondary",
+          "fill": "primary",
           "stroke": "none"
         }
       },
@@ -18,7 +18,7 @@ const ChartDuoToneSource: DuoToneIconSource = {
         "tag": "path",
         "d": "m9.75 4v18h4.5v-18c0-1.1-.45-2-1.8-2h-.9c-1.35 0-1.8.9-1.8 2z",
         "paint": {
-          "fill": "secondary",
+          "fill": "primary",
           "stroke": "none"
         }
       },
@@ -26,7 +26,7 @@ const ChartDuoToneSource: DuoToneIconSource = {
         "tag": "path",
         "d": "m3 10v12h4v-12c0-1.1-.4-2-1.6-2h-.8c-1.2 0-1.6.9-1.6 2z",
         "paint": {
-          "fill": "primary",
+          "fill": "secondary",
           "stroke": "none"
         }
       },
@@ -34,13 +34,13 @@ const ChartDuoToneSource: DuoToneIconSource = {
         "tag": "path",
         "d": "m17 15v7h4v-7c0-1.1-.4-2-1.6-2h-.8c-1.2 0-1.6.9-1.6 2z",
         "paint": {
-          "fill": "primary",
+          "fill": "secondary",
           "stroke": "none"
         }
       }
     ]
   },
-  "primaryColor": "#aaaaaa",
-  "secondaryColor": "#000000"
+  "primaryColor": "#000000",
+  "secondaryColor": "#aaaaaa"
 };
 export const ChartDuoTone = createDuoToneIcon("ChartDuoTone", ChartDuoToneSource);

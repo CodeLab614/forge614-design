@@ -28,9 +28,9 @@ export const VALID_DUOTONE = `<svg viewBox="0 0 24 24">
   <circle cx="12" cy="12" r="3" fill="#231f20"/>
 </svg>`;
 
-/** Los dos colores del `DuoTone` anterior, en el orden que fija la regla de primario/secundario. */
-export const DUOTONE_PRIMARY = "#5a4ef6";
-export const DUOTONE_SECONDARY = "#231f20";
+/** Los dos colores del `DuoTone` anterior, en el orden principal oscuro/secundario claro. */
+export const DUOTONE_PRIMARY = "#231f20";
+export const DUOTONE_SECONDARY = "#5a4ef6";
 
 /** Un solo color: no es un `DuoTone`, es un `Fill`. */
 export const DUOTONE_ONE_COLOR = `<svg viewBox="0 0 24 24">

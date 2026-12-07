@@ -111,13 +111,13 @@ export function probeVariants(): ProbeResult {
 		);
 		run.equal(
 			duotone.icon.geometry.shapes[0]?.paint.fill,
-			"primary",
-			"ranura de la primera forma",
+			"secondary",
+			"ranura secundaria de la primera forma clara",
 		);
 		run.equal(
 			duotone.icon.geometry.shapes[1]?.paint.fill,
-			"secondary",
-			"ranura de la segunda forma",
+			"primary",
+			"ranura primaria de la segunda forma oscura",
 		);
 		run.equal(
 			duotone.icon.geometry.shapes[1]?.tag,
@@ -160,13 +160,13 @@ export function probeDuoToneOutline(): ProbeResult {
 		);
 		run.equal(
 			icon.icon.geometry.shapes[0]?.paint.fill,
-			"primary",
-			"ranura de la primera forma",
+			"secondary",
+			"ranura secundaria de la primera forma clara",
 		);
 		run.equal(
 			icon.icon.geometry.shapes[1]?.paint.fill,
-			"secondary",
-			"ranura de la segunda forma",
+			"primary",
+			"ranura primaria de la segunda forma oscura",
 		);
 	}
 
@@ -280,13 +280,13 @@ export function probeNormalization(): ProbeResult {
 		);
 		run.equal(
 			nested.icon.primaryColor,
-			"#445566",
-			"el color claro heredado se vuelve principal",
+			"#112233",
+			"el color oscuro heredado se vuelve principal",
 		);
 		run.equal(
 			nested.icon.secondaryColor,
-			"#112233",
-			"el color oscuro del svg queda secundario",
+			"#445566",
+			"el color claro del svg queda secundario",
 		);
 		run.check(
 			nested.icon.geometry.shapes.every((shape) => shape.tag === "path"),

@@ -17,17 +17,17 @@ export async function probeDuoToneOrder(): Promise<ProbeResult> {
 	if (result.kind === "ok" && result.icon.variant === "DuoTone") {
 		run.equal(
 			result.icon.primaryColor,
-			"#aaaaaa",
-			"el color claro es primaryColor",
+			"#000000",
+			"el color oscuro es primaryColor",
 		);
 		run.equal(
 			result.icon.secondaryColor,
-			"#000000",
-			"el color oscuro es secondaryColor",
+			"#aaaaaa",
+			"el color claro es secondaryColor",
 		);
 		run.deepEqual(
 			result.icon.geometry.shapes.map((shape) => shape.paint.fill),
-			["secondary", "primary"],
+			["primary", "secondary"],
 			"los roles cambian sin reordenar las formas fuente",
 		);
 	}
@@ -40,13 +40,13 @@ export async function probeDuoToneOrder(): Promise<ProbeResult> {
 	if (outline.kind === "ok" && outline.icon.variant === "DuoToneOutline") {
 		run.equal(
 			outline.icon.primaryColor,
-			"#aaaaaa",
-			"DuoToneOutline también prioriza el claro",
+			"#000000",
+			"DuoToneOutline también prioriza el oscuro",
 		);
 		run.equal(
 			outline.icon.secondaryColor,
-			"#000000",
-			"DuoToneOutline deja el oscuro secundario",
+			"#aaaaaa",
+			"DuoToneOutline deja el claro secundario",
 		);
 	}
 
@@ -54,8 +54,8 @@ export async function probeDuoToneOrder(): Promise<ProbeResult> {
 		"normalize-variant.ts",
 		[
 			[
-				"const [primary, secondary] = normalizedColors;",
-				"const [primary, secondary] = colors;",
+				"colorLuminance(left) - colorLuminance(right)",
+				"colorLuminance(right) - colorLuminance(left)",
 			],
 		],
 		DARK_FIRST,
@@ -68,8 +68,8 @@ export async function probeDuoToneOrder(): Promise<ProbeResult> {
 	run.check(
 		mutant?.kind === "ok" &&
 			mutant.icon.variant === "DuoTone" &&
-			mutant.icon.primaryColor === "#000000",
-		"la sonda detecta el mutante que conserva el primer color como principal",
+			mutant.icon.primaryColor === "#aaaaaa",
+		"la sonda detecta el mutante que invierte el orden por luminancia",
 	);
 	return run.result();
 }

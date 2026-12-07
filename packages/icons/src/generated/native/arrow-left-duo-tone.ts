@@ -10,7 +10,7 @@ const ArrowLeftDuoToneSource: DuoToneIconSource = {
         "tag": "path",
         "d": "M19 10.75L5 10.75A1.25 1.25 0 0 0 5 13.25L19 13.25A1.25 1.25 0 0 0 19 10.75Z",
         "paint": {
-          "fill": "primary",
+          "fill": "secondary",
           "stroke": "none"
         }
       },
@@ -18,13 +18,13 @@ const ArrowLeftDuoToneSource: DuoToneIconSource = {
         "tag": "path",
         "d": "M11.116 4.116L4.116 11.116A1.25 1.25 0 0 0 4.116 12.884L11.116 19.884A1.25 1.25 0 0 0 12.884 18.116L6.768 12L12.884 5.884A1.25 1.25 0 0 0 11.116 4.116Z",
         "paint": {
-          "fill": "secondary",
+          "fill": "primary",
           "stroke": "none"
         }
       }
     ]
   },
-  "primaryColor": "#aaaaaa",
-  "secondaryColor": "#000000"
+  "primaryColor": "#000000",
+  "secondaryColor": "#aaaaaa"
 };
 export const ArrowLeftDuoTone = createDuoToneIcon("ArrowLeftDuoTone", ArrowLeftDuoToneSource);

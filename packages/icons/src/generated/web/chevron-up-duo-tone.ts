@@ -10,7 +10,7 @@ const ChevronUpDuoToneSource: DuoToneIconSource = {
         "tag": "path",
         "d": "M19.813 14.051L12.813 8.051A1.25 1.25 0 0 0 11.187 8.051L4.187 14.051A1.25 1.25 0 0 0 5.813 15.949L12 10.646L18.187 15.949A1.25 1.25 0 0 0 19.813 14.051Z",
         "paint": {
-          "fill": "primary",
+          "fill": "secondary",
           "stroke": "none"
         }
       },
@@ -18,13 +18,13 @@ const ChevronUpDuoToneSource: DuoToneIconSource = {
         "tag": "path",
         "d": "M16.313 11.051L12.813 8.051A1.25 1.25 0 0 0 11.187 8.051L4.187 14.051A1.25 1.25 0 0 0 5.813 15.949L12 10.646L14.687 12.949A1.25 1.25 0 0 0 16.313 11.051Z",
         "paint": {
-          "fill": "secondary",
+          "fill": "primary",
           "stroke": "none"
         }
       }
     ]
   },
-  "primaryColor": "#aaaaaa",
-  "secondaryColor": "#000000"
+  "primaryColor": "#000000",
+  "secondaryColor": "#aaaaaa"
 };
 export const ChevronUpDuoTone = createDuoToneIcon("ChevronUpDuoTone", ChevronUpDuoToneSource);
