@@ -83,3 +83,7 @@ export * from "./forbidden-circle-duo-tone";
 export * from "./forbidden-circle-duo-tone-outline";
 export * from "./forbidden-circle-fill";
 export * from "./forbidden-circle-outline";
+export * from "./globe-duo-tone";
+export * from "./globe-duo-tone-outline";
+export * from "./globe-fill";
+export * from "./globe-outline";
