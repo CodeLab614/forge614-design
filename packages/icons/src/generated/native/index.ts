@@ -79,3 +79,7 @@ export * from "./drag-handle-duo-tone";
 export * from "./drag-handle-duo-tone-outline";
 export * from "./drag-handle-fill";
 export * from "./drag-handle-outline";
+export * from "./forbidden-circle-duo-tone";
+export * from "./forbidden-circle-duo-tone-outline";
+export * from "./forbidden-circle-fill";
+export * from "./forbidden-circle-outline";
