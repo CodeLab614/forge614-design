@@ -71,3 +71,7 @@ export * from "./devices-duo-tone";
 export * from "./devices-duo-tone-outline";
 export * from "./devices-fill";
 export * from "./devices-outline";
+export * from "./dots-duo-tone";
+export * from "./dots-duo-tone-outline";
+export * from "./dots-fill";
+export * from "./dots-outline";
