@@ -304,5 +304,21 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "CC-BY-4.0",
       "url": "https://icon-sets.iconify.design/solar/"
     }
+  },
+  {
+    "slug": "drag-handle",
+    "name": "DragHandle",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "attribution": {
+      "source": "forge614-design",
+      "author": "CodeLab614",
+      "license": "MIT",
+      "url": "https://github.com/CodeLab614/forge614-design"
+    }
   }
 ];

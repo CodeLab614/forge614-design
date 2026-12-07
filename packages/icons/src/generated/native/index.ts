@@ -75,3 +75,7 @@ export * from "./dots-duo-tone";
 export * from "./dots-duo-tone-outline";
 export * from "./dots-fill";
 export * from "./dots-outline";
+export * from "./drag-handle-duo-tone";
+export * from "./drag-handle-duo-tone-outline";
+export * from "./drag-handle-fill";
+export * from "./drag-handle-outline";
