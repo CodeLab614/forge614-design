@@ -67,3 +67,7 @@ export * from "./danger-triangle-duo-tone";
 export * from "./danger-triangle-duo-tone-outline";
 export * from "./danger-triangle-fill";
 export * from "./danger-triangle-outline";
+export * from "./devices-duo-tone";
+export * from "./devices-duo-tone-outline";
+export * from "./devices-fill";
+export * from "./devices-outline";
