@@ -3,7 +3,10 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { useI18n } from "@forge614-design/i18n/react";
 import { ICON_VARIANTS, type IconVariant } from "@forge614-design/icons";
-import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
+import type {
+	IconCatalogEntry,
+	IconCategory,
+} from "@forge614-design/icons/catalog-types";
 import { gsap } from "gsap";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import type { CSSProperties } from "react";
@@ -45,6 +48,7 @@ export function IconSheet({
 	open = true,
 	catalog,
 	query = "",
+	category = "all",
 	resolveIcon,
 	dock,
 	returnFocusTarget,
@@ -60,6 +64,7 @@ export function IconSheet({
 	readonly open?: boolean;
 	readonly catalog: readonly IconCatalogEntry[];
 	readonly query?: string;
+	readonly category?: IconCategory | "all";
 	readonly resolveIcon: IconResolver;
 	readonly dock: HTMLElement | null;
 	readonly returnFocusTarget: HTMLElement | null;
@@ -173,7 +178,7 @@ export function IconSheet({
 				event,
 			);
 			if (!action) return;
-			const visible = filterCatalog(catalog, query, variant).map(
+			const visible = filterCatalog(catalog, query, variant, category).map(
 				({ slug }) => slug,
 			);
 			const next = nextVisibleSlug(
@@ -194,6 +199,7 @@ export function IconSheet({
 		onPrev,
 		phase,
 		query,
+		category,
 		variant,
 	]);
 

@@ -44,6 +44,21 @@
 		"anatomy": "Anatomy",
 		"anatomyPrimary": "Primary",
 		"anatomySecondary": "Secondary",
+		"category": {
+			"actions": "Actions",
+			"all": "All",
+			"arrows": "Arrows",
+			"brands": "Brands",
+			"charts": "Charts",
+			"commerce": "Commerce",
+			"communication": "Communication",
+			"devices": "Devices",
+			"label": "Category",
+			"navigation": "Navigation",
+			"people": "People",
+			"status": "Status",
+			"weather": "Weather"
+		},
 		"color": {
 			"eyedropper": "Pick a color from the screen",
 			"hex": "Hexadecimal color",
@@ -79,6 +94,7 @@
 		"lead": "{count, plural, one {# icon} other {# icons}} in four variants for web and React Native. The primary color follows the text and the secondary follows the theme.",
 		"managerLabel": "Package manager",
 		"noResults": "No icons match “{query}”.",
+		"noResultsCategory": "No {category} icons with the {variant} variant.",
 		"noVariant": "No icon has the {variant} variant.",
 		"platform": {
 			"label": "Your platform",

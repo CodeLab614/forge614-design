@@ -44,6 +44,21 @@
 		"anatomy": "Anatomía",
 		"anatomyPrimary": "Principal",
 		"anatomySecondary": "Secundario",
+		"category": {
+			"actions": "Acciones",
+			"all": "Todas",
+			"arrows": "Flechas",
+			"brands": "Marcas",
+			"charts": "Gráficos",
+			"commerce": "Comercio",
+			"communication": "Comunicación",
+			"devices": "Dispositivos",
+			"label": "Categoría",
+			"navigation": "Navegación",
+			"people": "Personas",
+			"status": "Estados",
+			"weather": "Tiempo"
+		},
 		"color": {
 			"eyedropper": "Tomar un color de la pantalla",
 			"hex": "Color hexadecimal",
@@ -79,6 +94,7 @@
 		"lead": "{count, plural, one {# icono} other {# iconos}} en cuatro variantes para web y React Native. El color principal sigue al texto y el secundario, al tema.",
 		"managerLabel": "Gestor de paquetes",
 		"noResults": "No hay ningún icono que coincida con «{query}».",
+		"noResultsCategory": "No hay iconos de {category} con la variante {variant}.",
 		"noVariant": "Ningún icono tiene la variante {variant}.",
 		"platform": {
 			"label": "Tu plataforma",

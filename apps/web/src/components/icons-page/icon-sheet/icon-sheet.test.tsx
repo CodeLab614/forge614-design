@@ -40,6 +40,7 @@ const entry: IconCatalogEntry = {
 	slug: "users",
 	name: "Users",
 	variants: ["Fill", "Outline", "DuoTone"],
+	category: "people",
 	attribution: {
 		source: "Example Icons",
 		author: "Forge614",

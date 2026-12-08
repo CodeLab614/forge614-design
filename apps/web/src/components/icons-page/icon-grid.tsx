@@ -2,7 +2,10 @@
 
 import { useI18n } from "@forge614-design/i18n/react";
 import type { IconVariant } from "@forge614-design/icons";
-import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
+import type {
+	IconCatalogEntry,
+	IconCategory,
+} from "@forge614-design/icons/catalog-types";
 import type { CSSProperties, KeyboardEvent } from "react";
 import {
 	useCallback,
@@ -26,6 +29,7 @@ export function IconGrid({
 	catalog,
 	query,
 	variant,
+	category,
 	size,
 	primary,
 	secondary,
@@ -38,6 +42,7 @@ export function IconGrid({
 	readonly catalog: readonly IconCatalogEntry[];
 	readonly query: string;
 	readonly variant: IconVariant;
+	readonly category: IconCategory | "all";
 	readonly size: number;
 	readonly primary?: string;
 	readonly secondary?: string;
@@ -45,7 +50,11 @@ export function IconGrid({
 	readonly resolveIcon: IconResolver;
 	readonly onOpen: (slug: string) => void;
 	readonly onBeforeFilter: (
-		begin: (nextQuery: string, nextVariant: IconVariant) => void,
+		begin: (
+			nextQuery: string,
+			nextVariant: IconVariant,
+			nextCategory: IconCategory | "all",
+		) => void,
 	) => void;
 	readonly onContentWidthChange?: (width: number) => void;
 }) {
@@ -53,12 +62,15 @@ export function IconGrid({
 	const [width, setWidth] = useState(0);
 	const [focusSlug, setFocusSlug] = useState(catalog[0]?.slug);
 	const gridRef = useRef<HTMLDivElement>(null);
-	const beginFlip = useGridMotion(gridRef, `${query}\u0000${variant}`);
+	const beginFlip = useGridMotion(
+		gridRef,
+		`${query}\u0000${variant}\u0000${category}`,
+	);
 	useMagnifier(gridRef);
 	useGridRepaint(gridRef, variant);
 	const visible = useMemo(
-		() => filterCatalog(catalog, query, variant),
-		[catalog, query, variant],
+		() => filterCatalog(catalog, query, variant, category),
+		[catalog, query, variant, category],
 	);
 	const columns = gridColumns(width, width < 640 ? 16 : 8);
 	const rovingSlug = visible.some((entry) => entry.slug === focusSlug)
@@ -86,18 +98,23 @@ export function IconGrid({
 	}, [columns.width, onContentWidthChange, width]);
 
 	useEffect(() => {
-		onBeforeFilter((nextQuery, nextVariant) => {
-			if (nextQuery === query && nextVariant === variant) return;
+		onBeforeFilter((nextQuery, nextVariant, nextCategory) => {
+			if (
+				nextQuery === query &&
+				nextVariant === variant &&
+				nextCategory === category
+			)
+				return;
 			beginFlip(
 				Array.from(gridRef.current?.querySelectorAll("[data-icon-tile]") ?? []),
 			);
 		});
-	}, [beginFlip, onBeforeFilter, query, variant]);
+	}, [beginFlip, category, onBeforeFilter, query, variant]);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: Recompute after the visible icon set changes.
 	useLayoutEffect(() => {
 		gridRef.current?.dispatchEvent(new Event("icons-visible-change"));
-	}, [catalog, query, variant]);
+	}, [catalog, query, variant, category]);
 
 	const keyDown = useCallback(
 		(event: KeyboardEvent<HTMLButtonElement>, slug: string) => {
@@ -145,7 +162,7 @@ export function IconGrid({
 				})}
 			</div>
 			{visible.length === 0 ? (
-				<IconsNoResults query={query} variant={variant} />
+				<IconsNoResults query={query} variant={variant} category={category} />
 			) : null}
 			<div
 				ref={gridRef}

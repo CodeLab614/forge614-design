@@ -97,6 +97,7 @@ describe("IconsStudio", () => {
 					catalog={catalog}
 					query=""
 					variant="DuoToneOutline"
+					category="all"
 					size={28}
 					resolveIcon={resolve}
 					onOpen={() => {}}
@@ -115,6 +116,7 @@ describe("IconsStudio", () => {
 					catalog={catalog}
 					query="x"
 					variant="Outline"
+					category="all"
 					size={28}
 					resolveIcon={resolve}
 					onOpen={() => {}}
@@ -136,6 +138,7 @@ describe("IconGrid color variables", () => {
 					catalog={catalog.slice(0, 1)}
 					query=""
 					variant="DuoTone"
+					category="all"
 					size={28}
 					primary={primary}
 					secondary={secondary}

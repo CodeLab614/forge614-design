@@ -3,7 +3,12 @@ import { applySecondary, resetDockState } from "./icons-studio";
 
 describe("IconsStudio state updates", () => {
 	it("switches to the matching DuoTone variant when a secondary color is selected", () => {
-		const state = { query: "users", variant: "Outline" as const, size: 32 };
+		const state = {
+			query: "users",
+			variant: "Outline" as const,
+			category: "all" as const,
+			size: 32,
+		};
 		expect(applySecondary(state, "#5b8def")).toEqual({
 			...state,
 			variant: "DuoTone",
@@ -27,6 +32,7 @@ describe("IconsStudio state updates", () => {
 				query: "users",
 				variant: "DuoTone" as const,
 				size: 42,
+				category: "brands" as const,
 				primary: "#ff0000",
 				secondary: "#00ff00",
 			}),
@@ -34,6 +40,7 @@ describe("IconsStudio state updates", () => {
 			query: "users",
 			variant: "Outline",
 			size: 28,
+			category: "all",
 			primary: undefined,
 			secondary: undefined,
 		});

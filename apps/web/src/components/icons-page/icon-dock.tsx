@@ -2,11 +2,16 @@
 
 import { useI18n } from "@forge614-design/i18n/react";
 import { ICON_VARIANTS, type IconVariant } from "@forge614-design/icons";
-import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
+import type {
+	IconCatalogEntry,
+	IconCategory,
+} from "@forge614-design/icons/catalog-types";
 import { RotateCcw, Search } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../../hooks/use-reduced-motion";
+import { CategorySelect } from "./category-select/category-select";
 import { ColorPicker } from "./color-picker/color-picker";
+import { categoryCounts } from "./helpers/catalog-filter";
 import {
 	useDockEntranceMotion,
 	useDockSearchMotion,
@@ -24,6 +29,7 @@ export function IconDock({
 	catalog,
 	query,
 	variant,
+	category,
 	size,
 	primary,
 	secondary,
@@ -31,6 +37,7 @@ export function IconDock({
 	resolveIcon,
 	onQueryChange,
 	onVariantChange,
+	onCategoryChange,
 	onSizeChange,
 	onPrimaryChange,
 	onSecondaryChange,
@@ -39,6 +46,7 @@ export function IconDock({
 	readonly catalog: readonly IconCatalogEntry[];
 	readonly query: string;
 	readonly variant: IconVariant;
+	readonly category: IconCategory | "all";
 	readonly size: number;
 	readonly primary?: string;
 	readonly secondary?: string;
@@ -46,6 +54,7 @@ export function IconDock({
 	readonly resolveIcon: IconResolver;
 	readonly onQueryChange: (value: string) => void;
 	readonly onVariantChange: (value: IconVariant) => void;
+	readonly onCategoryChange: (value: IconCategory | "all") => void;
 	readonly onSizeChange: (value: number) => void;
 	readonly onPrimaryChange: (value?: string) => void;
 	readonly onSecondaryChange: (value?: string) => void;
@@ -83,6 +92,7 @@ export function IconDock({
 		reducedMotion,
 	);
 	const animateSizeChange = useDockSizeMotion(sizeValueRef, reducedMotion);
+	const counts = categoryCounts(catalog, query, variant);
 
 	useLayoutEffect(() => {
 		const media = window.matchMedia("(min-width: 64rem)");
@@ -179,6 +189,13 @@ export function IconDock({
 					</kbd>
 				</label>
 				<div className="flex w-full min-w-0 flex-wrap items-center justify-center gap-1.5 lg:w-auto lg:flex-nowrap lg:justify-start">
+					<div className="flex h-[46px] shrink-0 items-center rounded-2xl bg-[color-mix(in_srgb,var(--surface)_70%,transparent)] p-[3px]">
+						<CategorySelect
+							category={category}
+							counts={counts}
+							onChange={onCategoryChange}
+						/>
+					</div>
 					<div
 						ref={variantRootRef}
 						role="radiogroup"
@@ -333,6 +350,7 @@ export function IconDock({
 				</div>
 			</fieldset>
 			<noscript>
+				{/* i18n-ignore: CSS rule for the no-script dock fallback, not visible copy. */}
 				<style>{"[data-dock-enter] { transform: none !important; }"}</style>
 			</noscript>
 		</>

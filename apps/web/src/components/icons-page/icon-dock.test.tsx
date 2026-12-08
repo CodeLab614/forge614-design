@@ -8,6 +8,7 @@ const entry: IconCatalogEntry = {
 	slug: "users",
 	name: "Users",
 	variants: ["Fill", "Outline", "DuoTone", "DuoToneOutline"],
+	category: "brands",
 	attribution: {
 		source: "Example",
 		author: "Author",
@@ -28,11 +29,13 @@ describe("IconDock", () => {
 					catalog={[entry]}
 					query=""
 					variant="Outline"
+					category="brands"
 					size={28}
 					shown={1}
 					resolveIcon={() => SampleIcon}
 					onQueryChange={() => {}}
 					onVariantChange={() => {}}
+					onCategoryChange={() => {}}
 					onSizeChange={() => {}}
 					onPrimaryChange={() => {}}
 					onSecondaryChange={() => {}}
@@ -41,6 +44,8 @@ describe("IconDock", () => {
 			</I18nProvider>,
 		);
 		expect((html.match(/role="radio"/g) ?? []).length).toBe(4);
+		expect(html).toContain('aria-label="Category"');
+		expect(html).toContain(">Brands</span>");
 		expect(html).toContain('data-dock-enter=""');
 		expect(html).toContain("[data-dock-enter] { transform: none !important; }");
 		expect(html).not.toContain("data-indicator-ready");
