@@ -10,6 +10,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Feather Icons",
       "author": "Cole Bemis",
@@ -26,6 +27,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Feather Icons",
       "author": "Cole Bemis",
@@ -42,6 +44,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Feather Icons",
       "author": "Cole Bemis",
@@ -58,6 +61,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Feather Icons",
       "author": "Cole Bemis",
@@ -74,6 +78,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "charts",
     "attribution": {
       "source": "Iconsax",
       "author": "Vuesax",
@@ -90,6 +95,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "status",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -106,6 +112,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -122,6 +129,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -138,6 +146,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -154,6 +163,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -170,6 +180,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -186,6 +197,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -202,6 +214,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -218,6 +231,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "arrows",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -234,6 +248,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "status",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -250,6 +265,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "actions",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -266,6 +282,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "status",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -282,6 +299,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "devices",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -298,6 +316,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "actions",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -314,6 +333,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "actions",
     "attribution": {
       "source": "forge614-design",
       "author": "CodeLab614",
@@ -330,6 +350,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "status",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -346,6 +367,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "DuoTone",
       "DuoToneOutline"
     ],
+    "category": "navigation",
     "attribution": {
       "source": "Solar Icons",
       "author": "480 Design",
@@ -359,6 +381,7 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
     "variants": [
       "Fill"
     ],
+    "category": "brands",
     "attribution": {
       "source": "Simple Icons",
       "author": "Simple Icons Collaborators",

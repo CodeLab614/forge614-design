@@ -60,7 +60,7 @@ export async function probeNegativeRegistry() {
 		rmSync(missingAttributionDirectory, { recursive: true, force: true });
 		rmSync(invalidAttributionDirectory, { recursive: true, force: true });
 		const noAttribution = planRegistration(
-			{ name: "Probe", variant: "Fill", svg: VALID_FILL },
+			{ name: "Probe", variant: "Fill", svg: VALID_FILL, category: "arrows" },
 			root,
 		);
 		run.check(
@@ -75,7 +75,13 @@ export async function probeNegativeRegistry() {
 				"explica que falta atribución",
 			);
 		const first = planRegistration(
-			{ name: "Probe", variant: "Fill", svg: VALID_FILL, attribution },
+			{
+				name: "Probe",
+				variant: "Fill",
+				svg: VALID_FILL,
+				attribution,
+				category: "arrows",
+			},
 			root,
 		);
 		if (first.kind !== "ok") {
@@ -96,6 +102,8 @@ export async function probeNegativeRegistry() {
 					"CliProbe",
 					"--variant",
 					"fill",
+					"--category",
+					"arrows",
 					"--source",
 					"Solar",
 					"--author",
@@ -117,7 +125,13 @@ export async function probeNegativeRegistry() {
 			rmSync(invalidFlagRoot, { recursive: true, force: true });
 		}
 		const duplicate = planRegistration(
-			{ name: "Probe", variant: "Fill", svg: VALID_FILL, attribution },
+			{
+				name: "Probe",
+				variant: "Fill",
+				svg: VALID_FILL,
+				attribution,
+				category: "arrows",
+			},
 			root,
 		);
 		run.check(
@@ -137,6 +151,7 @@ export async function probeNegativeRegistry() {
 				name: "Probe",
 				variant: "Outline",
 				svg: VALID_FILL,
+				category: "arrows",
 				attribution: { ...attribution, author: "Elsewhere" },
 			},
 			root,
@@ -271,7 +286,13 @@ export async function probeNegativeRegistry() {
 		);
 		mkdirSync(blockedPath);
 		const atomicPlan = planRegistration(
-			{ name: "Atomic", variant: "Fill", svg: VALID_FILL, attribution },
+			{
+				name: "Atomic",
+				variant: "Fill",
+				svg: VALID_FILL,
+				attribution,
+				category: "arrows",
+			},
 			root,
 		);
 		run.check(

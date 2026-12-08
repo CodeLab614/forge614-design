@@ -34,10 +34,10 @@ Cada variante se exporta por nombre desde un archivo por icono y variante, con e
 
 ## Registrar un icono
 
-`bun run icon:register` pregunta los datos que falten en una terminal y lee el SVG desde stdin si se le pasa una tubería. Con una tubería hay que pasar todas las flags de datos necesarias (`--name`, `--variant`, `--source`, `--author`, `--license` y `--url` para la primera variante); si falta alguna, la CLI falla con un error en lugar de preguntar. También se puede pasar `--original` y `--dry-run`. Las variantes usan los valores `fill`, `outline`, `duo-tone` y `duo-tone-outline`; las licencias aceptadas son `CC-BY-4.0`, `MIT` y `CC0-1.0`.
+`bun run icon:register` pregunta los datos que falten en una terminal y lee el SVG desde stdin si se le pasa una tubería. La primera variante necesita una categoría (`--category`) y atribución (`--source`, `--author`, `--license` y `--url`); con una tubería también hay que pasar `--name` y `--variant`, y la CLI falla con un error en lugar de preguntar si falta una flag. Las variantes posteriores reutilizan la categoría y atribución registradas. También se puede pasar `--original` y `--dry-run`. Las variantes usan los valores `fill`, `outline`, `duo-tone` y `duo-tone-outline`; las categorías aceptadas son `arrows`, `status`, `actions`, `navigation`, `communication`, `devices`, `people`, `charts`, `commerce`, `weather` y `brands`; las licencias aceptadas son `CC-BY-4.0`, `MIT` y `CC0-1.0`.
 
 ```bash
-cat users.svg | bun run icon:register --name Users --variant duo-tone --source Iconsax --author Vuesax --license MIT --url https://iconsax.io/
+cat users.svg | bun run icon:register --name Users --variant duo-tone --category people --source Iconsax --author Vuesax --license MIT --url https://iconsax.io/
 ```
 
 Sin `--force`, para cambiar un icono hay que borrar su SVG y volver a registrarlo. Si era la única variante, se conserva `attribution.json`; al registrarla otra vez, la atribución válida se reutiliza sin repetir sus flags.

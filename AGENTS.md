@@ -33,7 +33,7 @@ docs/adr/         decisiones de arquitectura, en es/ y en/
 | `bun run adr:index`                                           | Regenera los índices de ADRs (`--check` solo comprueba)        |
 | `bun run i18n:add --key <clave> --es "<texto>" --en "<text>"` | Añade una traducción a todos los idiomas                       |
 | `bun run i18n:validate`                                       | Comprueba catálogos y texto visible sin traducir               |
-| `bun run icon:register`                                       | Registra un icono y genera sus componentes Web y React Native  |
+| `bun run icon:register`                                       | Registra iconos; la primera variante requiere `--category`     |
 | `bun run icons:validate`                                      | Comprueba registro, atribución, sondas y artefactos de iconos  |
 | `bun run deps:check`                                          | Comprueba que todas las dependencias van a versión exacta      |
 

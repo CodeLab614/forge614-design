@@ -7,6 +7,7 @@ import {
 	planRegistration,
 	verifyRegistry,
 } from "../register.ts";
+import { discoverIcons } from "../registry.ts";
 import { VALID_DUOTONE, VALID_FILL } from "./fixtures.ts";
 
 const attribution = {
@@ -22,7 +23,13 @@ export async function probeRegistry() {
 	const root = mkdtempSync(join(tmpdir(), "forge614-icons-registry-"));
 	try {
 		const first = planRegistration(
-			{ name: "Users", variant: "Fill", svg: VALID_FILL, attribution },
+			{
+				name: "Users",
+				variant: "Fill",
+				svg: VALID_FILL,
+				attribution,
+				category: "arrows",
+			},
 			root,
 		);
 		run.check(
@@ -31,6 +38,15 @@ export async function probeRegistry() {
 		);
 		if (first.kind !== "ok") return run.result();
 		const paths = first.plan.writes.map((write) => write.path);
+		run.check(
+			paths.includes("packages/icons/icons/users/meta.json") &&
+				first.plan.writes.some(
+					(write) =>
+						write.path === "packages/icons/icons/users/meta.json" &&
+						write.content === '{\n  "category": "arrows"\n}\n',
+				),
+			"escribe meta.json canónico con la categoría elegida",
+		);
 		run.check(
 			paths.includes("packages/icons/src/generated/web/users-fill.ts"),
 			"planifica componente web por variante",
@@ -52,6 +68,16 @@ export async function probeRegistry() {
 			applyRegistration(first.plan, root).kind === "ok",
 			"aplica el registro atómicamente",
 		);
+		const metadataPath = join(root, "packages/icons/icons/users/meta.json");
+		const validMetadata = readFileSync(metadataPath, "utf8");
+		writeFileSync(metadataPath, "{}\n");
+		run.check(
+			discoverIcons(root).problems.some(
+				(problem) => problem.scope === "packages/icons/icons/users/meta.json",
+			),
+			"usa una ruta relativa al informar errores de meta.json",
+		);
+		writeFileSync(metadataPath, validMetadata);
 		const web = readFileSync(
 			join(root, "packages/icons/src/generated/web/users-fill.ts"),
 			"utf8",
@@ -72,6 +98,10 @@ export async function probeRegistry() {
 		);
 		if (duotone.kind === "ok") {
 			run.check(
+				!duotone.plan.writes.some((write) => write.path.endsWith("/meta.json")),
+				"la segunda variante conserva la categoría sin volver a escribir meta.json",
+			);
+			run.check(
 				applyRegistration(duotone.plan, root).kind === "ok",
 				"aplica la segunda variante",
 			);
@@ -87,14 +117,71 @@ export async function probeRegistry() {
 		const catalog = readFileSync(catalogPath, "utf8");
 		run.check(
 			catalog ===
-				'// GENERADO POR `bun run icon:register`. No lo edites a mano.\nimport type { IconCatalogEntry } from "../catalog";\nexport const ICON_CATALOG: readonly IconCatalogEntry[] = [\n  {\n    "slug": "users",\n    "name": "Users",\n    "variants": [\n      "Fill",\n      "DuoTone"\n    ],\n    "attribution": {\n      "source": "Solar",\n      "author": "Forge",\n      "license": "CC-BY-4.0",\n      "url": "https://example.com/icon",\n      "original": "Users by Solar"\n    }\n  }\n];\n',
+				'// GENERADO POR `bun run icon:register`. No lo edites a mano.\nimport type { IconCatalogEntry } from "../catalog";\nexport const ICON_CATALOG: readonly IconCatalogEntry[] = [\n  {\n    "slug": "users",\n    "name": "Users",\n    "variants": [\n      "Fill",\n      "DuoTone"\n    ],\n    "category": "arrows",\n    "attribution": {\n      "source": "Solar",\n      "author": "Forge",\n      "license": "CC-BY-4.0",\n      "url": "https://example.com/icon",\n      "original": "Users by Solar"\n    }\n  }\n];\n',
 			"genera JSON canónico con las variantes y la atribución",
+		);
+		run.check(
+			catalog.includes('"category": "arrows"'),
+			"incluye la categoría en el catálogo generado",
+		);
+		const invalidCategory = planRegistration(
+			{
+				name: "Planet",
+				variant: "Fill",
+				svg: VALID_FILL,
+				attribution,
+				category: "planets",
+			},
+			root,
+		);
+		run.check(
+			invalidCategory.kind === "error" &&
+				invalidCategory.problems.some(
+					(problem) =>
+						problem.message.includes("arrows") &&
+						problem.message.includes("brands"),
+				),
+			"rechaza categorías no admitidas y enumera las categorías válidas",
+		);
+		const missingCategory = planRegistration(
+			{ name: "Missing", variant: "Fill", svg: VALID_FILL, attribution },
+			root,
+		);
+		run.check(
+			missingCategory.kind === "error" &&
+				missingCategory.problems.some((problem) =>
+					problem.message.includes("--category"),
+				),
+			"requiere categoría para un icono nuevo",
+		);
+		const copy = planRegistration(
+			{
+				name: "Copy",
+				variant: "Fill",
+				svg: VALID_FILL,
+				attribution,
+				category: "actions",
+			},
+			root,
+		);
+		if (copy.kind === "ok") applyRegistration(copy.plan, root);
+		const mismatchedCategory = planRegistration(
+			{ name: "Copy", variant: "Outline", svg: VALID_FILL, category: "brands" },
+			root,
+		);
+		run.check(
+			mismatchedCategory.kind === "error" &&
+				mismatchedCategory.problems.some((problem) =>
+					problem.message.includes('copy es "actions" y se pidió "brands"'),
+				),
+			"rechaza una variante con categoría distinta y nombra ambas categorías",
 		);
 		const secondIcon = planRegistration(
 			{
 				name: "Arrow",
 				variant: "Fill",
 				svg: VALID_FILL,
+				category: "arrows",
 				attribution: {
 					source: "Solar",
 					author: "Forge",

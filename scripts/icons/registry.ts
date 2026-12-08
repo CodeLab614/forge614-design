@@ -3,6 +3,11 @@ import { join } from "node:path";
 import type { IconAttribution } from "./attribution.ts";
 import { parseAttribution, serializeAttribution } from "./attribution.ts";
 import {
+	type IconCategory,
+	parseIconMetadata,
+	serializeIconMetadata,
+} from "./category.ts";
+import {
 	ICON_VARIANTS,
 	ICONS_SOURCE_DIR,
 	type IconVariant,
@@ -20,6 +25,7 @@ export interface RegisteredAttribution {
 	readonly name: string;
 	readonly slug: string;
 	readonly attribution: IconAttribution;
+	readonly category: IconCategory;
 }
 export interface RegisteredIcon {
 	readonly name: string;
@@ -28,6 +34,7 @@ export interface RegisteredIcon {
 	readonly sourcePath: string;
 	readonly svg: string;
 	readonly attribution: IconAttribution;
+	readonly category: IconCategory;
 }
 export interface RegistryResult {
 	readonly icons: readonly RegisteredIcon[];
@@ -62,6 +69,29 @@ export function discoverIcons(root = "."): RegistryResult {
 		}
 		const files = sortedEntries(directory);
 		const attributionPath = join(directory, "attribution.json");
+		const metadataPath = join(directory, "meta.json");
+		let category: IconCategory | undefined;
+		if (!files.includes("meta.json")) {
+			problems.push({
+				scope: `${scope}/meta.json`,
+				message: "falta la categoría del icono",
+			});
+		} else {
+			const content = readFileSync(metadataPath, "utf8");
+			const parsed = parseIconMetadata(content);
+			if ("problem" in parsed)
+				problems.push({
+					scope: `${scope}/meta.json`,
+					message: parsed.problem,
+				});
+			else if (content !== serializeIconMetadata(parsed.category))
+				problems.push({
+					scope: `${scope}/meta.json`,
+					message:
+						"los metadatos no están en forma canónica: vuelve a registrar o normalízalos",
+				});
+			else category = parsed.category;
+		}
 		let attribution: IconAttribution | undefined;
 		if (!files.includes("attribution.json")) {
 			problems.push({
@@ -84,10 +114,13 @@ export function discoverIcons(root = "."): RegistryResult {
 				});
 			else {
 				attribution = parsed.attribution;
-				attributions.push({ name: named.name, slug, attribution });
+				if (category !== undefined)
+					attributions.push({ name: named.name, slug, attribution, category });
 			}
 		}
-		const variants = files.filter((file) => file !== "attribution.json");
+		const variants = files.filter(
+			(file) => file !== "attribution.json" && file !== "meta.json",
+		);
 		for (const file of variants) {
 			const variant = file.endsWith(".svg")
 				? VARIANT_BY_SLUG.get(file.slice(0, -4))
@@ -99,7 +132,7 @@ export function discoverIcons(root = "."): RegistryResult {
 				});
 				continue;
 			}
-			if (attribution !== undefined)
+			if (attribution !== undefined && category !== undefined)
 				icons.push({
 					name: named.name,
 					slug,
@@ -107,6 +140,7 @@ export function discoverIcons(root = "."): RegistryResult {
 					sourcePath: `${scope}/${file}`,
 					svg: readFileSync(join(directory, file), "utf8"),
 					attribution,
+					category,
 				});
 		}
 	}

@@ -5,6 +5,7 @@ import {
 	type IconAttribution,
 	parseAttribution,
 } from "./attribution.ts";
+import { ICON_CATEGORIES } from "./category.ts";
 import {
 	ICON_VARIANTS,
 	type IconVariant,
@@ -176,6 +177,7 @@ async function main(): Promise<void> {
 			![
 				"--name",
 				"--variant",
+				"--category",
 				"--source",
 				"--author",
 				"--license",
@@ -215,6 +217,27 @@ async function main(): Promise<void> {
 	const existing = current.attributions.find(
 		(icon) => icon.slug === normalized.slug,
 	)?.attribution;
+	const existingCategory = current.attributions.find(
+		(icon) => icon.slug === normalized.slug,
+	)?.category;
+	const categoryFlag = strictFlag("category");
+	let category = categoryFlag ?? existingCategory;
+	if (
+		categoryFlag !== undefined &&
+		!(ICON_CATEGORIES as readonly string[]).includes(categoryFlag)
+	)
+		throw new Error(
+			`Categoría inválida: ${categoryFlag}. Categorías válidas: ${ICON_CATEGORIES.join(", ")}`,
+		);
+	if (category === undefined) {
+		requireFlags(["category"]);
+		category = response(
+			await p.select({
+				message: "Categoría",
+				options: ICON_CATEGORIES.map((value) => ({ value, label: value })),
+			}),
+		);
+	}
 	const attribution = await attributionFromFlagsOrPrompt(existing);
 	const svg = await readSvg();
 	if (process.exitCode === 130) return;
@@ -222,6 +245,7 @@ async function main(): Promise<void> {
 		name: rawName,
 		variant: variant as IconVariant,
 		svg,
+		category,
 		...(attribution === undefined ? {} : { attribution }),
 	});
 	if (result.kind === "error") report(result.problems);

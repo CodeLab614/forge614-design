@@ -10,6 +10,11 @@ import {
 import { dirname, join } from "node:path";
 import { type IconAttribution, serializeAttribution } from "./attribution.ts";
 import {
+	ICON_CATEGORIES,
+	type IconCategory,
+	serializeIconMetadata,
+} from "./category.ts";
+import {
 	componentName,
 	ICONS_PACKAGE_DIR,
 	ICONS_SOURCE_DIR,
@@ -26,6 +31,7 @@ export interface RegisterRequest {
 	readonly variant: IconVariant;
 	readonly svg: string;
 	readonly attribution?: IconAttribution;
+	readonly category?: string;
 }
 export interface PlannedWrite {
 	readonly path: string;
@@ -62,6 +68,7 @@ export function normalizeRegistry(root = "."): {
 			variant: registered.variant,
 			icon: parsed.icon,
 			attribution: registered.attribution,
+			category: registered.category,
 		});
 	}
 	return { icons, attributions: discovered.attributions, problems };
@@ -169,6 +176,47 @@ export function planRegistration(
 		sameIcon?.attribution ??
 		existing.attributions.find((entry) => entry.slug === name.slug)
 			?.attribution;
+	const reusableCategory =
+		sameIcon?.category ??
+		existing.attributions.find((entry) => entry.slug === name.slug)?.category;
+	let category: IconCategory | undefined = reusableCategory;
+	if (request.category !== undefined) {
+		if (!(ICON_CATEGORIES as readonly string[]).includes(request.category))
+			return {
+				kind: "error",
+				problems: [
+					{
+						scope: "categoría",
+						message: `categoría inválida: ${request.category}. Categorías válidas: ${ICON_CATEGORIES.join(", ")}`,
+					},
+				],
+			};
+		const requestedCategory = request.category as IconCategory;
+		if (
+			reusableCategory !== undefined &&
+			reusableCategory !== requestedCategory
+		)
+			return {
+				kind: "error",
+				problems: [
+					{
+						scope: `${ICONS_SOURCE_DIR}/${name.slug}/meta.json`,
+						message: `la categoría no coincide con la registrada: ${name.slug} es "${reusableCategory}" y se pidió "${requestedCategory}"`,
+					},
+				],
+			};
+		category = requestedCategory;
+	}
+	if (category === undefined)
+		return {
+			kind: "error",
+			problems: [
+				{
+					scope: "categoría",
+					message: `la primera variante requiere --category. Categorías válidas: ${ICON_CATEGORIES.join(", ")}`,
+				},
+			],
+		};
 	let attribution = request.attribution;
 	if (reusableAttribution) {
 		attribution = reusableAttribution;
@@ -211,6 +259,7 @@ export function planRegistration(
 		variant: request.variant,
 		icon: normalized.icon,
 		attribution,
+		category,
 	};
 	const svg = serializeSvg(normalized.icon);
 	const parsedAgain = parseIconSource(svg, request.variant);
@@ -234,6 +283,11 @@ export function planRegistration(
 		writes.push({
 			path: `${ICONS_SOURCE_DIR}/${name.slug}/attribution.json`,
 			content: serializeAttribution(attribution),
+		});
+	if (reusableCategory === undefined)
+		writes.push({
+			path: `${ICONS_SOURCE_DIR}/${name.slug}/meta.json`,
+			content: serializeIconMetadata(category),
 		});
 	writes.push(
 		{ path: iconSourcePath(name.slug, request.variant), content: svg },

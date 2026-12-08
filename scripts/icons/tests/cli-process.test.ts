@@ -57,6 +57,8 @@ describe("icon:register como proceso con SVG por tubería", () => {
 				"Users",
 				"--variant",
 				"fill",
+				"--category",
+				"arrows",
 				"--source",
 				attribution.source,
 				"--author",
@@ -87,6 +89,31 @@ describe("icon:register como proceso con SVG por tubería", () => {
 		}
 	});
 
+	it("falla sin preguntar si la primera variante no incluye --category", () => {
+		const root = createRoot();
+		try {
+			const result = register(root, [
+				"--name",
+				"Users",
+				"--variant",
+				"fill",
+				"--source",
+				attribution.source,
+				"--author",
+				attribution.author,
+				"--license",
+				attribution.license,
+				"--url",
+				attribution.url,
+			]);
+			expect(result.status).toBe(1);
+			expect(output(result)).toContain("--category");
+			expect(readdirSync(join(root, "packages/icons/icons"))).toEqual([]);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
 	it("falla sin preguntar cuando falta --name", () => {
 		const root = createRoot();
 		try {
@@ -102,11 +129,111 @@ describe("icon:register como proceso con SVG por tubería", () => {
 	it("falla sin preguntar si la primera variante no incluye las flags de atribución", () => {
 		const root = createRoot();
 		try {
-			const result = register(root, ["--name", "Users", "--variant", "fill"]);
+			const result = register(root, [
+				"--name",
+				"Users",
+				"--variant",
+				"fill",
+				"--category",
+				"arrows",
+			]);
 			expect(result.status).not.toBe(0);
 			expect(output(result)).toContain("--source");
 			expect(output(result)).toContain("--author");
 			expect(readdirSync(join(root, "packages/icons/icons"))).toEqual([]);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("falla con --category inválida y enumera las categorías admitidas", () => {
+		const root = createRoot();
+		try {
+			const result = register(root, [
+				"--name",
+				"Users",
+				"--variant",
+				"fill",
+				"--category",
+				"planets",
+			]);
+			expect(result.status).toBe(1);
+			expect(output(result)).toContain("Categorías válidas:");
+			expect(output(result)).toContain("arrows");
+			expect(output(result)).toContain("brands");
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("conserva la categoría al registrar otra variante sin --category", () => {
+		const root = createRoot();
+		try {
+			const first = register(root, [
+				"--name",
+				"Users",
+				"--variant",
+				"fill",
+				"--category",
+				"actions",
+				"--source",
+				attribution.source,
+				"--author",
+				attribution.author,
+				"--license",
+				attribution.license,
+				"--url",
+				attribution.url,
+			]);
+			expect(first.status, output(first)).toBe(0);
+			const second = register(root, [
+				"--name",
+				"Users",
+				"--variant",
+				"outline",
+			]);
+			expect(second.status, output(second)).toBe(0);
+			expect(
+				readFileSync(
+					join(root, "packages/icons/icons/users/meta.json"),
+					"utf8",
+				),
+			).toContain('"category": "actions"');
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("rechaza por CLI una variante con categoría distinta de la registrada", () => {
+		const root = createRoot();
+		try {
+			const first = register(root, [
+				"--name",
+				"Copy",
+				"--variant",
+				"fill",
+				"--category",
+				"actions",
+				"--source",
+				attribution.source,
+				"--author",
+				attribution.author,
+				"--license",
+				attribution.license,
+				"--url",
+				attribution.url,
+			]);
+			expect(first.status, output(first)).toBe(0);
+			const second = register(root, [
+				"--name",
+				"Copy",
+				"--variant",
+				"outline",
+				"--category",
+				"brands",
+			]);
+			expect(second.status).toBe(1);
+			expect(output(second)).toContain('copy es "actions" y se pidió "brands"');
 		} finally {
 			rmSync(root, { recursive: true, force: true });
 		}

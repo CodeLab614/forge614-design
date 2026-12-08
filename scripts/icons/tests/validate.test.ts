@@ -38,7 +38,13 @@ function validate(root: string) {
 
 function registerFill(root: string): void {
 	const planned = planRegistration(
-		{ name: "ProbeIcon", variant: "Fill", svg: VALID_FILL, attribution },
+		{
+			name: "ProbeIcon",
+			variant: "Fill",
+			svg: VALID_FILL,
+			attribution,
+			category: "arrows",
+		},
 		root,
 	);
 	expect(planned.kind).toBe("ok");
@@ -82,6 +88,41 @@ describe("icons:validate como proceso", () => {
 			expect(result.output).toContain(
 				"packages/icons/icons/probe-icon/attribution.json",
 			);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("rechaza un icono sin meta.json", () => {
+		const root = createRoot();
+		try {
+			registerFill(root);
+			rmSync(join(root, "packages/icons/icons/probe-icon/meta.json"), {
+				force: true,
+			});
+			const result = validate(root);
+			expect(result.status).toBe(1);
+			expect(result.output).toContain(
+				"packages/icons/icons/probe-icon/meta.json",
+			);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("rechaza una categoría que no pertenece a ICON_CATEGORIES", () => {
+		const root = createRoot();
+		try {
+			registerFill(root);
+			writeFileSync(
+				join(root, "packages/icons/icons/probe-icon/meta.json"),
+				'{"category":"planets"}',
+			);
+			const result = validate(root);
+			expect(result.status).toBe(1);
+			expect(result.output).toContain("probe-icon/meta.json");
+			expect(result.output).toContain("arrows");
+			expect(result.output).toContain("brands");
 		} finally {
 			rmSync(root, { recursive: true, force: true });
 		}

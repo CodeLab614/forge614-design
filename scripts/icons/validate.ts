@@ -62,8 +62,9 @@ function probeRepository(root: string): ProbeResult {
 function probeAttribution(root: string): ProbeResult {
 	const run = probeRun("atribución");
 	const discovered = discoverIcons(root);
-	for (const problem of discovered.problems.filter(({ scope }) =>
-		scope.endsWith("/attribution.json"),
+	for (const problem of discovered.problems.filter(
+		({ scope }) =>
+			scope.endsWith("/attribution.json") || scope.endsWith("/meta.json"),
 	)) {
 		run.check(false, `${problem.scope}: ${problem.message}`);
 	}

@@ -36,15 +36,36 @@ describe("tipos de los artefactos generados", () => {
 		const temporaryPackage = mkdtempSync(join(iconsPackage, ".typecheck-"));
 		try {
 			const requests = [
-				{ name: "TypecheckProbe", variant: "Fill", svg: VALID_FILL },
-				{ name: "TypecheckProbe", variant: "Outline", svg: VALID_OUTLINE },
-				{ name: "TypecheckProbe", variant: "DuoTone", svg: VALID_DUOTONE },
+				{
+					name: "TypecheckProbe",
+					variant: "Fill",
+					svg: VALID_FILL,
+					category: "arrows",
+				},
+				{
+					name: "TypecheckProbe",
+					variant: "Outline",
+					svg: VALID_OUTLINE,
+					category: "arrows",
+				},
+				{
+					name: "TypecheckProbe",
+					variant: "DuoTone",
+					svg: VALID_DUOTONE,
+					category: "arrows",
+				},
 				{
 					name: "TypecheckProbe",
 					variant: "DuoToneOutline",
 					svg: VALID_DUOTONE,
+					category: "arrows",
 				},
-				{ name: "ExpandedOutlineProbe", variant: "Outline", svg: VALID_FILL },
+				{
+					name: "ExpandedOutlineProbe",
+					variant: "Outline",
+					svg: VALID_FILL,
+					category: "arrows",
+				},
 			] as const;
 			for (const [index, request] of requests.entries()) {
 				const planned = planRegistration(

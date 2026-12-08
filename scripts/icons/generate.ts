@@ -1,4 +1,7 @@
-import type { IconCatalogEntry } from "../../packages/icons/src/catalog.ts";
+import type {
+	IconCatalogEntry,
+	IconCategory,
+} from "../../packages/icons/src/catalog.ts";
 import { attributionComment, type IconAttribution } from "./attribution.ts";
 import {
 	componentName,
@@ -16,6 +19,7 @@ export interface GeneratedIcon {
 	readonly variant: IconVariant;
 	readonly icon: NormalizedIcon;
 	readonly attribution: IconAttribution;
+	readonly category: IconCategory;
 }
 export interface GeneratedArtifact {
 	readonly path: string;
@@ -99,6 +103,7 @@ function renderCatalog(icons: readonly GeneratedIcon[]): string {
 				slug,
 				name: first.name,
 				variants,
+				category: first.category,
 				attribution: {
 					source: first.attribution.source,
 					author: first.attribution.author,
