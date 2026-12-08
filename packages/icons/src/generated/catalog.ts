@@ -649,5 +649,22 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "MIT",
       "url": "https://github.com/rendinjast/iconsax-react"
     }
+  },
+  {
+    "slug": "restore",
+    "name": "Restore",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "actions",
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
   }
 ];

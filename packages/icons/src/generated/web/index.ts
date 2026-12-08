@@ -151,3 +151,7 @@ export * from "./ranking-duo-tone";
 export * from "./ranking-duo-tone-outline";
 export * from "./ranking-fill";
 export * from "./ranking-outline";
+export * from "./restore-duo-tone";
+export * from "./restore-duo-tone-outline";
+export * from "./restore-fill";
+export * from "./restore-outline";
