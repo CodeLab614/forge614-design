@@ -119,3 +119,7 @@ export * from "./logout-duo-tone";
 export * from "./logout-duo-tone-outline";
 export * from "./logout-fill";
 export * from "./logout-outline";
+export * from "./mail-duo-tone";
+export * from "./mail-duo-tone-outline";
+export * from "./mail-fill";
+export * from "./mail-outline";
