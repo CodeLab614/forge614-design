@@ -135,3 +135,7 @@ export * from "./panel-left-close-duo-tone";
 export * from "./panel-left-close-duo-tone-outline";
 export * from "./panel-left-close-fill";
 export * from "./panel-left-close-outline";
+export * from "./panel-left-open-duo-tone";
+export * from "./panel-left-open-duo-tone-outline";
+export * from "./panel-left-open-fill";
+export * from "./panel-left-open-outline";

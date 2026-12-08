@@ -580,5 +580,23 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "url": "https://github.com/saoudi-h/solar-icons",
       "original": "panel-left-close"
     }
+  },
+  {
+    "slug": "panel-left-open",
+    "name": "PanelLeftOpen",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "navigation",
+    "attribution": {
+      "source": "Solar Icons Extended",
+      "author": "Hakim Saoudi",
+      "license": "MIT",
+      "url": "https://github.com/saoudi-h/solar-icons",
+      "original": "panel-left-open"
+    }
   }
 ];
