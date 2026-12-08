@@ -143,3 +143,7 @@ export * from "./pen-duo-tone";
 export * from "./pen-duo-tone-outline";
 export * from "./pen-fill";
 export * from "./pen-outline";
+export * from "./pie-chart-duo-tone";
+export * from "./pie-chart-duo-tone-outline";
+export * from "./pie-chart-fill";
+export * from "./pie-chart-outline";
