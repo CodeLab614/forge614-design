@@ -425,5 +425,22 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "MIT",
       "url": "https://github.com/rendinjast/iconsax-react"
     }
+  },
+  {
+    "slug": "inbox",
+    "name": "Inbox",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "communication",
+    "attribution": {
+      "source": "Iconsax",
+      "author": "Vuesax",
+      "license": "MIT",
+      "url": "https://github.com/rendinjast/iconsax-react"
+    }
   }
 ];

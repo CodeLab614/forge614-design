@@ -99,3 +99,7 @@ export * from "./home-duo-tone";
 export * from "./home-duo-tone-outline";
 export * from "./home-fill";
 export * from "./home-outline";
+export * from "./inbox-duo-tone";
+export * from "./inbox-duo-tone-outline";
+export * from "./inbox-fill";
+export * from "./inbox-outline";
