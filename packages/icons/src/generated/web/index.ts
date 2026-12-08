@@ -163,3 +163,7 @@ export * from "./settings-duo-tone";
 export * from "./settings-duo-tone-outline";
 export * from "./settings-fill";
 export * from "./settings-outline";
+export * from "./shopping-bag-duo-tone";
+export * from "./shopping-bag-duo-tone-outline";
+export * from "./shopping-bag-fill";
+export * from "./shopping-bag-outline";

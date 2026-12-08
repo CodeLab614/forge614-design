@@ -701,5 +701,22 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "url": "https://github.com/rendinjast/iconsax-react",
       "original": "Setting2"
     }
+  },
+  {
+    "slug": "shopping-bag",
+    "name": "ShoppingBag",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "commerce",
+    "attribution": {
+      "source": "forge614-design",
+      "author": "CodeLab614",
+      "license": "MIT",
+      "url": "https://github.com/CodeLab614/forge614-design"
+    }
   }
 ];
