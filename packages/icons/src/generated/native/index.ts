@@ -115,3 +115,7 @@ export * from "./lock-duo-tone";
 export * from "./lock-duo-tone-outline";
 export * from "./lock-fill";
 export * from "./lock-outline";
+export * from "./logout-duo-tone";
+export * from "./logout-duo-tone-outline";
+export * from "./logout-fill";
+export * from "./logout-outline";
