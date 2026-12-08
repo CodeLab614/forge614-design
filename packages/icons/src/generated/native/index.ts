@@ -127,3 +127,7 @@ export * from "./monitor-duo-tone";
 export * from "./monitor-duo-tone-outline";
 export * from "./monitor-fill";
 export * from "./monitor-outline";
+export * from "./moon-duo-tone";
+export * from "./moon-duo-tone-outline";
+export * from "./moon-fill";
+export * from "./moon-outline";
