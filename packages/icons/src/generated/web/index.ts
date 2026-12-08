@@ -103,3 +103,7 @@ export * from "./inbox-duo-tone";
 export * from "./inbox-duo-tone-outline";
 export * from "./inbox-fill";
 export * from "./inbox-outline";
+export * from "./info-circle-duo-tone";
+export * from "./info-circle-duo-tone-outline";
+export * from "./info-circle-fill";
+export * from "./info-circle-outline";
