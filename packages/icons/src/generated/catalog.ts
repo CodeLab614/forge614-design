@@ -528,5 +528,22 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "url": "https://icon-sets.iconify.design/solar/",
       "original": "letter"
     }
+  },
+  {
+    "slug": "monitor",
+    "name": "Monitor",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "devices",
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
   }
 ];

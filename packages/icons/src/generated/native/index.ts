@@ -123,3 +123,7 @@ export * from "./mail-duo-tone";
 export * from "./mail-duo-tone-outline";
 export * from "./mail-fill";
 export * from "./mail-outline";
+export * from "./monitor-duo-tone";
+export * from "./monitor-duo-tone-outline";
+export * from "./monitor-fill";
+export * from "./monitor-outline";
