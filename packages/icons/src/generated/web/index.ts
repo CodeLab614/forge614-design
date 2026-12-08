@@ -139,3 +139,7 @@ export * from "./panel-left-open-duo-tone";
 export * from "./panel-left-open-duo-tone-outline";
 export * from "./panel-left-open-fill";
 export * from "./panel-left-open-outline";
+export * from "./pen-duo-tone";
+export * from "./pen-duo-tone-outline";
+export * from "./pen-fill";
+export * from "./pen-outline";

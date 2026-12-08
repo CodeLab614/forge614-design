@@ -598,5 +598,22 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "url": "https://github.com/saoudi-h/solar-icons",
       "original": "panel-left-open"
     }
+  },
+  {
+    "slug": "pen",
+    "name": "Pen",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "actions",
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
   }
 ];
