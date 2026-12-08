@@ -374,19 +374,5 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "CC-BY-4.0",
       "url": "https://icon-sets.iconify.design/solar/"
     }
-  },
-  {
-    "slug": "google",
-    "name": "Google",
-    "variants": [
-      "Fill"
-    ],
-    "category": "brands",
-    "attribution": {
-      "source": "Simple Icons",
-      "author": "Simple Icons Collaborators",
-      "license": "CC0-1.0",
-      "url": "https://github.com/simple-icons/simple-icons"
-    }
   }
 ];
