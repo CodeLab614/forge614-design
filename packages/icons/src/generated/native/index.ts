@@ -159,3 +159,7 @@ export * from "./search-duo-tone";
 export * from "./search-duo-tone-outline";
 export * from "./search-fill";
 export * from "./search-outline";
+export * from "./settings-duo-tone";
+export * from "./settings-duo-tone-outline";
+export * from "./settings-fill";
+export * from "./settings-outline";
