@@ -155,3 +155,7 @@ export * from "./restore-duo-tone";
 export * from "./restore-duo-tone-outline";
 export * from "./restore-fill";
 export * from "./restore-outline";
+export * from "./search-duo-tone";
+export * from "./search-duo-tone-outline";
+export * from "./search-fill";
+export * from "./search-outline";

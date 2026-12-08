@@ -666,5 +666,22 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "CC-BY-4.0",
       "url": "https://icon-sets.iconify.design/solar/"
     }
+  },
+  {
+    "slug": "search",
+    "name": "Search",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "actions",
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
   }
 ];
