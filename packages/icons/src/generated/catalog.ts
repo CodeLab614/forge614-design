@@ -374,5 +374,22 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "CC-BY-4.0",
       "url": "https://icon-sets.iconify.design/solar/"
     }
+  },
+  {
+    "slug": "help",
+    "name": "Help",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "communication",
+    "attribution": {
+      "source": "Iconsax",
+      "author": "Vuesax",
+      "license": "MIT",
+      "url": "https://github.com/rendinjast/iconsax-react"
+    }
   }
 ];
