@@ -131,3 +131,7 @@ export * from "./moon-duo-tone";
 export * from "./moon-duo-tone-outline";
 export * from "./moon-fill";
 export * from "./moon-outline";
+export * from "./panel-left-close-duo-tone";
+export * from "./panel-left-close-duo-tone-outline";
+export * from "./panel-left-close-fill";
+export * from "./panel-left-close-outline";

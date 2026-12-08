@@ -562,5 +562,23 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "MIT",
       "url": "https://github.com/rendinjast/iconsax-react"
     }
+  },
+  {
+    "slug": "panel-left-close",
+    "name": "PanelLeftClose",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "navigation",
+    "attribution": {
+      "source": "Solar Icons Extended",
+      "author": "Hakim Saoudi",
+      "license": "MIT",
+      "url": "https://github.com/saoudi-h/solar-icons",
+      "original": "panel-left-close"
+    }
   }
 ];
