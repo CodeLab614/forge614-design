@@ -95,3 +95,7 @@ export * from "./history-duo-tone";
 export * from "./history-duo-tone-outline";
 export * from "./history-fill";
 export * from "./history-outline";
+export * from "./home-duo-tone";
+export * from "./home-duo-tone-outline";
+export * from "./home-fill";
+export * from "./home-outline";
