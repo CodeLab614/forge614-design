@@ -111,3 +111,7 @@ export * from "./list-duo-tone";
 export * from "./list-duo-tone-outline";
 export * from "./list-fill";
 export * from "./list-outline";
+export * from "./lock-duo-tone";
+export * from "./lock-duo-tone-outline";
+export * from "./lock-fill";
+export * from "./lock-outline";

@@ -476,5 +476,22 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "MIT",
       "url": "https://github.com/rendinjast/iconsax-react"
     }
+  },
+  {
+    "slug": "lock",
+    "name": "Lock",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "actions",
+    "attribution": {
+      "source": "Iconsax",
+      "author": "Vuesax",
+      "license": "MIT",
+      "url": "https://github.com/rendinjast/iconsax-react"
+    }
   }
 ];
