@@ -147,3 +147,7 @@ export * from "./pie-chart-duo-tone";
 export * from "./pie-chart-duo-tone-outline";
 export * from "./pie-chart-fill";
 export * from "./pie-chart-outline";
+export * from "./ranking-duo-tone";
+export * from "./ranking-duo-tone-outline";
+export * from "./ranking-fill";
+export * from "./ranking-outline";
