@@ -107,3 +107,7 @@ export * from "./info-circle-duo-tone";
 export * from "./info-circle-duo-tone-outline";
 export * from "./info-circle-fill";
 export * from "./info-circle-outline";
+export * from "./list-duo-tone";
+export * from "./list-duo-tone-outline";
+export * from "./list-fill";
+export * from "./list-outline";
