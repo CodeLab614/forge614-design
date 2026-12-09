@@ -1,0 +1,902 @@
+[
+	{
+		"name": "DotNet",
+		"slug": "dotnet",
+		"simpleIcons": "dotnet",
+		"logos": "dotnet"
+	},
+	{
+		"name": "ActiveCampaign",
+		"slug": "active-campaign",
+		"simpleIcons": null,
+		"logos": "active-campaign"
+	},
+	{
+		"name": "Activeloop",
+		"slug": "activeloop",
+		"simpleIcons": "activeloop",
+		"logos": "activeloop"
+	},
+	{
+		"name": "Adobe",
+		"slug": "adobe",
+		"simpleIcons": null,
+		"logos": "adobe"
+	},
+	{
+		"name": "AdobeAfterEffects",
+		"slug": "adobe-after-effects",
+		"simpleIcons": null,
+		"logos": "adobe-after-effects"
+	},
+	{
+		"name": "AdobeAnimate",
+		"slug": "adobe-animate",
+		"simpleIcons": null,
+		"logos": "adobe-animate"
+	},
+	{
+		"name": "AdobeDreamweaver",
+		"slug": "adobe-dreamweaver",
+		"simpleIcons": null,
+		"logos": "adobe-dreamweaver"
+	},
+	{
+		"name": "AdobeIllustrator",
+		"slug": "adobe-illustrator",
+		"simpleIcons": null,
+		"logos": "adobe-illustrator"
+	},
+	{
+		"name": "AdobeInCopy",
+		"slug": "adobe-incopy",
+		"simpleIcons": null,
+		"logos": "adobe-incopy"
+	},
+	{
+		"name": "AdobeInDesign",
+		"slug": "adobe-indesign",
+		"simpleIcons": null,
+		"logos": "adobe-indesign"
+	},
+	{
+		"name": "AdobeLightroom",
+		"slug": "adobe-lightroom",
+		"simpleIcons": null,
+		"logos": "adobe-lightroom"
+	},
+	{
+		"name": "AdobePhotoshop",
+		"slug": "adobe-photoshop",
+		"simpleIcons": null,
+		"logos": "adobe-photoshop"
+	},
+	{
+		"name": "AdobePremiere",
+		"slug": "adobe-premiere",
+		"simpleIcons": null,
+		"logos": "adobe-premiere"
+	},
+	{
+		"name": "AdobeXd",
+		"slug": "adobe-xd",
+		"simpleIcons": null,
+		"logos": "adobe-xd"
+	},
+	{
+		"name": "Adonis",
+		"slug": "adonisjs",
+		"simpleIcons": null,
+		"logos": "adonisjs"
+	},
+	{
+		"name": "AdRoll",
+		"slug": "adroll",
+		"simpleIcons": "adroll",
+		"logos": "adroll"
+	},
+	{
+		"name": "Adyen",
+		"slug": "adyen",
+		"simpleIcons": "adyen",
+		"logos": "adyen"
+	},
+	{
+		"name": "Aerospike",
+		"slug": "aerospike",
+		"simpleIcons": null,
+		"logos": "aerospike"
+	},
+	{
+		"name": "Airbnb",
+		"slug": "airbnb",
+		"simpleIcons": "airbnb",
+		"logos": "airbnb"
+	},
+	{
+		"name": "Airbyte",
+		"slug": "airbyte",
+		"simpleIcons": "airbyte",
+		"logos": "airbyte"
+	},
+	{
+		"name": "Airflow",
+		"slug": "airflow",
+		"simpleIcons": null,
+		"logos": "airflow"
+	},
+	{
+		"name": "Airtable",
+		"slug": "airtable",
+		"simpleIcons": "airtable",
+		"logos": "airtable"
+	},
+	{
+		"name": "Akamai",
+		"slug": "akamai",
+		"simpleIcons": "akamai",
+		"logos": "akamai"
+	},
+	{
+		"name": "Akka",
+		"slug": "akka",
+		"simpleIcons": null,
+		"logos": "akka"
+	},
+	{
+		"name": "Alfresco",
+		"slug": "alfresco",
+		"simpleIcons": null,
+		"logos": "alfresco"
+	},
+	{
+		"name": "Algolia",
+		"slug": "algolia",
+		"simpleIcons": "algolia",
+		"logos": "algolia"
+	},
+	{
+		"name": "AlpineJs",
+		"slug": "alpinejs",
+		"simpleIcons": "alpinedotjs",
+		"logos": "alpinejs"
+	},
+	{
+		"name": "Altair",
+		"slug": "altair",
+		"simpleIcons": null,
+		"logos": "altair"
+	},
+	{
+		"name": "AmazonBedrock",
+		"slug": "aws-bedrock",
+		"simpleIcons": null,
+		"logos": "aws-bedrock"
+	},
+	{
+		"name": "AmazonChime",
+		"slug": "amazon-chime",
+		"simpleIcons": null,
+		"logos": "amazon-chime"
+	},
+	{
+		"name": "AmazonConnect",
+		"slug": "amazon-connect",
+		"simpleIcons": null,
+		"logos": "amazon-connect"
+	},
+	{
+		"name": "AMD",
+		"slug": "amd",
+		"simpleIcons": "amd",
+		"logos": "amd"
+	},
+	{
+		"name": "AmericanExpress",
+		"slug": "amex",
+		"simpleIcons": "americanexpress",
+		"logos": "amex"
+	},
+	{
+		"name": "AMP",
+		"slug": "amp",
+		"simpleIcons": "amp",
+		"logos": "amp"
+	},
+	{
+		"name": "AmpersandJs",
+		"slug": "ampersand",
+		"simpleIcons": null,
+		"logos": "ampersand"
+	},
+	{
+		"name": "Amplication",
+		"slug": "amplication",
+		"simpleIcons": null,
+		"logos": "amplication"
+	},
+	{
+		"name": "Amplitude",
+		"slug": "amplitude",
+		"simpleIcons": null,
+		"logos": "amplitude"
+	},
+	{
+		"name": "Analog",
+		"slug": "analog",
+		"simpleIcons": null,
+		"logos": "analog"
+	},
+	{
+		"name": "Android",
+		"slug": "android",
+		"simpleIcons": "android",
+		"logos": "android"
+	},
+	{
+		"name": "Ansible",
+		"slug": "ansible",
+		"simpleIcons": "ansible",
+		"logos": "ansible"
+	},
+	{
+		"name": "AntDesign",
+		"slug": "ant-design",
+		"simpleIcons": "antdesign",
+		"logos": "ant-design"
+	},
+	{
+		"name": "Anthropic",
+		"slug": "anthropic",
+		"simpleIcons": "anthropic",
+		"logos": "anthropic"
+	},
+	{
+		"name": "ApacheAurora",
+		"slug": "apache-aurora",
+		"simpleIcons": null,
+		"logos": "apache-aurora"
+	},
+	{
+		"name": "ApacheCloudStack",
+		"slug": "apache-cloudstack",
+		"simpleIcons": "apachecloudstack",
+		"logos": "apache-cloudstack"
+	},
+	{
+		"name": "ApacheHTTP",
+		"slug": "apache-http",
+		"simpleIcons": null,
+		"logos": "apache-http"
+	},
+	{
+		"name": "ApacheSoftwareFoundation",
+		"slug": "apache-software-foundation",
+		"simpleIcons": null,
+		"logos": "apache-software-foundation"
+	},
+	{
+		"name": "ApacheTomcat",
+		"slug": "tomcat",
+		"simpleIcons": "apachetomcat",
+		"logos": "tomcat"
+	},
+	{
+		"name": "Apidog",
+		"slug": "apidog",
+		"simpleIcons": null,
+		"logos": "apidog"
+	},
+	{
+		"name": "Apify",
+		"slug": "apify",
+		"simpleIcons": null,
+		"logos": "apify"
+	},
+	{
+		"name": "Apollo",
+		"slug": "apollostack",
+		"simpleIcons": null,
+		"logos": "apollostack"
+	},
+	{
+		"name": "Apostrophe",
+		"slug": "apostrophe",
+		"simpleIcons": "apostrophe",
+		"logos": "apostrophe"
+	},
+	{
+		"name": "AppCenter",
+		"slug": "appcenter",
+		"simpleIcons": null,
+		"logos": "appcenter"
+	},
+	{
+		"name": "Appbase",
+		"slug": "appbaseio",
+		"simpleIcons": null,
+		"logos": "appbaseio"
+	},
+	{
+		"name": "Appcircle",
+		"slug": "appcircle",
+		"simpleIcons": null,
+		"logos": "appcircle"
+	},
+	{
+		"name": "AppCode",
+		"slug": "appcode",
+		"simpleIcons": null,
+		"logos": "appcode"
+	},
+	{
+		"name": "Appium",
+		"slug": "appium",
+		"simpleIcons": "appium",
+		"logos": "appium"
+	},
+	{
+		"name": "Apple",
+		"slug": "apple",
+		"simpleIcons": "apple",
+		"logos": "apple"
+	},
+	{
+		"name": "AppStore",
+		"slug": "apple-app-store",
+		"simpleIcons": null,
+		"logos": "apple-app-store"
+	},
+	{
+		"name": "ApplePay",
+		"slug": "apple-pay",
+		"simpleIcons": "applepay",
+		"logos": "apple-pay"
+	},
+	{
+		"name": "Applitools",
+		"slug": "applitools",
+		"simpleIcons": null,
+		"logos": "applitools"
+	},
+	{
+		"name": "AppSignal",
+		"slug": "appsignal",
+		"simpleIcons": "appsignal",
+		"logos": "appsignal"
+	},
+	{
+		"name": "AppVeyor",
+		"slug": "appveyor",
+		"simpleIcons": "appveyor",
+		"logos": "appveyor"
+	},
+	{
+		"name": "Appwrite",
+		"slug": "appwrite",
+		"simpleIcons": "appwrite",
+		"logos": "appwrite"
+	},
+	{
+		"name": "ArangoDB",
+		"slug": "arangodb",
+		"simpleIcons": "arangodb",
+		"logos": "arangodb"
+	},
+	{
+		"name": "Arc",
+		"slug": "arc",
+		"simpleIcons": "arc",
+		"logos": "arc"
+	},
+	{
+		"name": "ArchLinux",
+		"slug": "archlinux",
+		"simpleIcons": "archlinux",
+		"logos": "archlinux"
+	},
+	{
+		"name": "Arduino",
+		"slug": "arduino",
+		"simpleIcons": "arduino",
+		"logos": "arduino"
+	},
+	{
+		"name": "Argo",
+		"slug": "argo",
+		"simpleIcons": "argo",
+		"logos": "argo"
+	},
+	{
+		"name": "Arm",
+		"slug": "arm",
+		"simpleIcons": "arm",
+		"logos": "arm"
+	},
+	{
+		"name": "Armory",
+		"slug": "armory",
+		"simpleIcons": null,
+		"logos": "armory"
+	},
+	{
+		"name": "Asana",
+		"slug": "asana",
+		"simpleIcons": "asana",
+		"logos": "asana"
+	},
+	{
+		"name": "Asciidoctor",
+		"slug": "asciidoctor",
+		"simpleIcons": "asciidoctor",
+		"logos": "asciidoctor"
+	},
+	{
+		"name": "Assembla",
+		"slug": "assembla",
+		"simpleIcons": null,
+		"logos": "assembla"
+	},
+	{
+		"name": "Astro",
+		"slug": "astro",
+		"simpleIcons": "astro",
+		"logos": "astro"
+	},
+	{
+		"name": "Atlassian",
+		"slug": "atlassian",
+		"simpleIcons": "atlassian",
+		"logos": "atlassian"
+	},
+	{
+		"name": "Atom",
+		"slug": "atom",
+		"simpleIcons": null,
+		"logos": "atom"
+	},
+	{
+		"name": "Atomic",
+		"slug": "atomic",
+		"simpleIcons": null,
+		"logos": "atomic"
+	},
+	{
+		"name": "Aurelia",
+		"slug": "aurelia",
+		"simpleIcons": "aurelia",
+		"logos": "aurelia"
+	},
+	{
+		"name": "Auth0",
+		"slug": "auth0",
+		"simpleIcons": "auth0",
+		"logos": "auth0"
+	},
+	{
+		"name": "Authy",
+		"slug": "authy",
+		"simpleIcons": null,
+		"logos": "authy"
+	},
+	{
+		"name": "AutoIt",
+		"slug": "autoit",
+		"simpleIcons": "autoit",
+		"logos": "autoit"
+	},
+	{
+		"name": "Autoprefixer",
+		"slug": "autoprefixer",
+		"simpleIcons": "autoprefixer",
+		"logos": "autoprefixer"
+	},
+	{
+		"name": "Ava",
+		"slug": "ava",
+		"simpleIcons": null,
+		"logos": "ava"
+	},
+	{
+		"name": "Awesome",
+		"slug": "awesome",
+		"simpleIcons": null,
+		"logos": "awesome"
+	},
+	{
+		"name": "AWS",
+		"slug": "aws",
+		"simpleIcons": null,
+		"logos": "aws"
+	},
+	{
+		"name": "AWSAmplify",
+		"slug": "aws-amplify",
+		"simpleIcons": null,
+		"logos": "aws-amplify"
+	},
+	{
+		"name": "AWSAPIGateway",
+		"slug": "aws-api-gateway",
+		"simpleIcons": null,
+		"logos": "aws-api-gateway"
+	},
+	{
+		"name": "AWSAppMesh",
+		"slug": "aws-app-mesh",
+		"simpleIcons": null,
+		"logos": "aws-app-mesh"
+	},
+	{
+		"name": "AWSAppFlow",
+		"slug": "aws-appflow",
+		"simpleIcons": null,
+		"logos": "aws-appflow"
+	},
+	{
+		"name": "AWSAppSync",
+		"slug": "aws-appsync",
+		"simpleIcons": null,
+		"logos": "aws-appsync"
+	},
+	{
+		"name": "AWSAthena",
+		"slug": "aws-athena",
+		"simpleIcons": null,
+		"logos": "aws-athena"
+	},
+	{
+		"name": "AWSAurora",
+		"slug": "aws-aurora",
+		"simpleIcons": null,
+		"logos": "aws-aurora"
+	},
+	{
+		"name": "AWSBackup",
+		"slug": "aws-backup",
+		"simpleIcons": null,
+		"logos": "aws-backup"
+	},
+	{
+		"name": "AWSBatch",
+		"slug": "aws-batch",
+		"simpleIcons": null,
+		"logos": "aws-batch"
+	},
+	{
+		"name": "AWSCertificateManager",
+		"slug": "aws-certificate-manager",
+		"simpleIcons": null,
+		"logos": "aws-certificate-manager"
+	},
+	{
+		"name": "AWSCloudFormation",
+		"slug": "aws-cloudformation",
+		"simpleIcons": null,
+		"logos": "aws-cloudformation"
+	},
+	{
+		"name": "AWSCloudFront",
+		"slug": "aws-cloudfront",
+		"simpleIcons": null,
+		"logos": "aws-cloudfront"
+	},
+	{
+		"name": "AWSCloudSearch",
+		"slug": "aws-cloudsearch",
+		"simpleIcons": null,
+		"logos": "aws-cloudsearch"
+	},
+	{
+		"name": "AWSCloudTrail",
+		"slug": "aws-cloudtrail",
+		"simpleIcons": null,
+		"logos": "aws-cloudtrail"
+	},
+	{
+		"name": "AWSCloudWatch",
+		"slug": "aws-cloudwatch",
+		"simpleIcons": null,
+		"logos": "aws-cloudwatch"
+	},
+	{
+		"name": "AWSCodeBuild",
+		"slug": "aws-codebuild",
+		"simpleIcons": null,
+		"logos": "aws-codebuild"
+	},
+	{
+		"name": "AWSCodeCommit",
+		"slug": "aws-codecommit",
+		"simpleIcons": null,
+		"logos": "aws-codecommit"
+	},
+	{
+		"name": "AWSCodeDeploy",
+		"slug": "aws-codedeploy",
+		"simpleIcons": null,
+		"logos": "aws-codedeploy"
+	},
+	{
+		"name": "AWSCodePipeline",
+		"slug": "aws-codepipeline",
+		"simpleIcons": null,
+		"logos": "aws-codepipeline"
+	},
+	{
+		"name": "AWSCodeStar",
+		"slug": "aws-codestar",
+		"simpleIcons": null,
+		"logos": "aws-codestar"
+	},
+	{
+		"name": "AWSCognito",
+		"slug": "aws-cognito",
+		"simpleIcons": null,
+		"logos": "aws-cognito"
+	},
+	{
+		"name": "AWSConfig",
+		"slug": "aws-config",
+		"simpleIcons": null,
+		"logos": "aws-config"
+	},
+	{
+		"name": "AWSDocumentDB",
+		"slug": "aws-documentdb",
+		"simpleIcons": null,
+		"logos": "aws-documentdb"
+	},
+	{
+		"name": "AWSDynamoDB",
+		"slug": "aws-dynamodb",
+		"simpleIcons": null,
+		"logos": "aws-dynamodb"
+	},
+	{
+		"name": "AWSEC2",
+		"slug": "aws-ec2",
+		"simpleIcons": null,
+		"logos": "aws-ec2"
+	},
+	{
+		"name": "AWSECS",
+		"slug": "aws-ecs",
+		"simpleIcons": null,
+		"logos": "aws-ecs"
+	},
+	{
+		"name": "AWSEKS",
+		"slug": "aws-eks",
+		"simpleIcons": null,
+		"logos": "aws-eks"
+	},
+	{
+		"name": "AWSElasticBeanstalk",
+		"slug": "aws-elastic-beanstalk",
+		"simpleIcons": null,
+		"logos": "aws-elastic-beanstalk"
+	},
+	{
+		"name": "AWSElastiCache",
+		"slug": "aws-elasticache",
+		"simpleIcons": null,
+		"logos": "aws-elasticache"
+	},
+	{
+		"name": "AWSELB",
+		"slug": "aws-elb",
+		"simpleIcons": null,
+		"logos": "aws-elb"
+	},
+	{
+		"name": "AWSEventBridge",
+		"slug": "aws-eventbridge",
+		"simpleIcons": null,
+		"logos": "aws-eventbridge"
+	},
+	{
+		"name": "AWSFargate",
+		"slug": "aws-fargate",
+		"simpleIcons": null,
+		"logos": "aws-fargate"
+	},
+	{
+		"name": "AWSGlacier",
+		"slug": "aws-glacier",
+		"simpleIcons": null,
+		"logos": "aws-glacier"
+	},
+	{
+		"name": "AWSGlue",
+		"slug": "aws-glue",
+		"simpleIcons": null,
+		"logos": "aws-glue"
+	},
+	{
+		"name": "AWSIAM",
+		"slug": "aws-iam",
+		"simpleIcons": null,
+		"logos": "aws-iam"
+	},
+	{
+		"name": "AWSKeyspaces",
+		"slug": "aws-keyspaces",
+		"simpleIcons": null,
+		"logos": "aws-keyspaces"
+	},
+	{
+		"name": "AWSKinesis",
+		"slug": "aws-kinesis",
+		"simpleIcons": null,
+		"logos": "aws-kinesis"
+	},
+	{
+		"name": "AWSKMS",
+		"slug": "aws-kms",
+		"simpleIcons": null,
+		"logos": "aws-kms"
+	},
+	{
+		"name": "AWSLakeFormation",
+		"slug": "aws-lake-formation",
+		"simpleIcons": null,
+		"logos": "aws-lake-formation"
+	},
+	{
+		"name": "AWSLambda",
+		"slug": "aws-lambda",
+		"simpleIcons": null,
+		"logos": "aws-lambda"
+	},
+	{
+		"name": "AWSLightsail",
+		"slug": "aws-lightsail",
+		"simpleIcons": null,
+		"logos": "aws-lightsail"
+	},
+	{
+		"name": "AWSMQ",
+		"slug": "aws-mq",
+		"simpleIcons": null,
+		"logos": "aws-mq"
+	},
+	{
+		"name": "AWSMSK",
+		"slug": "aws-msk",
+		"simpleIcons": null,
+		"logos": "aws-msk"
+	},
+	{
+		"name": "AWSNeptune",
+		"slug": "aws-neptune",
+		"simpleIcons": null,
+		"logos": "aws-neptune"
+	},
+	{
+		"name": "AWSOpenSearch",
+		"slug": "aws-open-search",
+		"simpleIcons": null,
+		"logos": "aws-open-search"
+	},
+	{
+		"name": "AWSOpworks",
+		"slug": "aws-opsworks",
+		"simpleIcons": null,
+		"logos": "aws-opsworks"
+	},
+	{
+		"name": "AWSQuickSight",
+		"slug": "aws-quicksight",
+		"simpleIcons": null,
+		"logos": "aws-quicksight"
+	},
+	{
+		"name": "AWSRDS",
+		"slug": "aws-rds",
+		"simpleIcons": null,
+		"logos": "aws-rds"
+	},
+	{
+		"name": "AWSRedshift",
+		"slug": "aws-redshift",
+		"simpleIcons": null,
+		"logos": "aws-redshift"
+	},
+	{
+		"name": "AWSRoute53",
+		"slug": "aws-route53",
+		"simpleIcons": null,
+		"logos": "aws-route53"
+	},
+	{
+		"name": "AWSS3",
+		"slug": "aws-s3",
+		"simpleIcons": null,
+		"logos": "aws-s3"
+	},
+	{
+		"name": "AWSSecretsManager",
+		"slug": "aws-secrets-manager",
+		"simpleIcons": null,
+		"logos": "aws-secrets-manager"
+	},
+	{
+		"name": "AWSSES",
+		"slug": "aws-ses",
+		"simpleIcons": null,
+		"logos": "aws-ses"
+	},
+	{
+		"name": "AWSShield",
+		"slug": "aws-shield",
+		"simpleIcons": null,
+		"logos": "aws-shield"
+	},
+	{
+		"name": "AWSSNS",
+		"slug": "aws-sns",
+		"simpleIcons": null,
+		"logos": "aws-sns"
+	},
+	{
+		"name": "AWSSQS",
+		"slug": "aws-sqs",
+		"simpleIcons": null,
+		"logos": "aws-sqs"
+	},
+	{
+		"name": "AWSStepFunctions",
+		"slug": "aws-step-functions",
+		"simpleIcons": null,
+		"logos": "aws-step-functions"
+	},
+	{
+		"name": "AWSSystemsManager",
+		"slug": "aws-systems-manager",
+		"simpleIcons": null,
+		"logos": "aws-systems-manager"
+	},
+	{
+		"name": "AWSTimestream",
+		"slug": "aws-timestream",
+		"simpleIcons": null,
+		"logos": "aws-timestream"
+	},
+	{
+		"name": "AWSVPC",
+		"slug": "aws-vpc",
+		"simpleIcons": null,
+		"logos": "aws-vpc"
+	},
+	{
+		"name": "AWSWAF",
+		"slug": "aws-waf",
+		"simpleIcons": null,
+		"logos": "aws-waf"
+	},
+	{
+		"name": "AWSXRay",
+		"slug": "aws-xray",
+		"simpleIcons": null,
+		"logos": "aws-xray"
+	},
+	{
+		"name": "Axios",
+		"slug": "axios",
+		"simpleIcons": "axios",
+		"logos": "axios"
+	},
+	{
+		"name": "Babel",
+		"slug": "babel",
+		"simpleIcons": "babel",
+		"logos": "babel"
+	},
+	{
+		"name": "Backbone",
+		"slug": "backbone",
+		"simpleIcons": "backbone",
+		"logos": "backbone"
+	}
+]
