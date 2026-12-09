@@ -207,3 +207,7 @@ export * from "./user-duo-tone";
 export * from "./user-duo-tone-outline";
 export * from "./user-fill";
 export * from "./user-outline";
+export * from "./users-duo-tone";
+export * from "./users-duo-tone-outline";
+export * from "./users-fill";
+export * from "./users-outline";
