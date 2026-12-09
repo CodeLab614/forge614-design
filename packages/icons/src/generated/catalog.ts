@@ -5,7 +5,8 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
     "slug": "angular",
     "name": "Angular",
     "variants": [
-      "Mono"
+      "Mono",
+      "Color"
     ],
     "category": "brands",
     "attribution": {
@@ -14,6 +15,15 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "CC-BY-4.0",
       "url": "https://github.com/simple-icons/simple-icons",
       "original": "Angular"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "angular-icon"
+      }
     }
   },
   {
@@ -88,7 +98,8 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
     "slug": "bun",
     "name": "Bun",
     "variants": [
-      "Mono"
+      "Mono",
+      "Color"
     ],
     "category": "brands",
     "attribution": {
@@ -97,6 +108,15 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "CC0-1.0",
       "url": "https://github.com/simple-icons/simple-icons",
       "original": "Bun"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "bun"
+      }
     }
   },
   {
@@ -1339,7 +1359,8 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
     "slug": "supabase",
     "name": "Supabase",
     "variants": [
-      "Mono"
+      "Mono",
+      "Color"
     ],
     "category": "brands",
     "attribution": {
@@ -1348,6 +1369,15 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "CC0-1.0",
       "url": "https://github.com/simple-icons/simple-icons",
       "original": "Supabase"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "supabase-icon"
+      }
     }
   },
   {
@@ -1414,7 +1444,8 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
     "slug": "tailwindcss",
     "name": "TailwindCSS",
     "variants": [
-      "Mono"
+      "Mono",
+      "Color"
     ],
     "category": "brands",
     "attribution": {
@@ -1423,6 +1454,15 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "CC0-1.0",
       "url": "https://github.com/simple-icons/simple-icons",
       "original": "Tailwind CSS"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "tailwindcss-icon"
+      }
     }
   },
   {
