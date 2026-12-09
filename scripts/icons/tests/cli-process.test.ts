@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { VALID_FILL } from "../probes/fixtures.ts";
+import { discoverIcons } from "../registry.ts";
 
 const repositoryRoot = resolve(import.meta.dirname, "../../../");
 const cliScript = join(repositoryRoot, "scripts/icons/cli.ts");
@@ -49,6 +50,95 @@ function output(result: ReturnType<typeof register>): string {
 }
 
 describe("icon:register como proceso con SVG por tubería", () => {
+	it("registra PostgreSQL con --slug y conserva su nombre en el catálogo", () => {
+		const root = createRoot();
+		try {
+			const result = register(root, [
+				"--name",
+				"PostgreSQL",
+				"--slug",
+				"postgresql",
+				"--variant",
+				"mono",
+				"--category",
+				"brands",
+				"--source",
+				attribution.source,
+				"--author",
+				attribution.author,
+				"--license",
+				attribution.license,
+				"--url",
+				attribution.url,
+			]);
+
+			expect(result.status, output(result)).toBe(0);
+			expect(
+				readFileSync(
+					join(root, "packages/icons/src/generated/web/postgresql-mono.ts"),
+					"utf8",
+				),
+			).toContain("PostgreSQLMono");
+			expect(
+				readFileSync(
+					join(root, "packages/icons/src/generated/catalog.ts"),
+					"utf8",
+				),
+			).toContain('"name": "PostgreSQL"');
+			expect(discoverIcons(root).problems).toEqual([]);
+			expect(discoverIcons(root).icons[0]?.name).toBe("PostgreSQL");
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("exige --slug para nombres con mayúsculas seguidas", () => {
+		const root = createRoot();
+		try {
+			const result = register(root, [
+				"--name",
+				"PostgreSQL",
+				"--variant",
+				"mono",
+			]);
+
+			expect(result.status).toBe(1);
+			expect(output(result)).toContain("--slug");
+			expect(readdirSync(join(root, "packages/icons/icons"))).toEqual([]);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("deriva arrow-down para ArrowDown sin --slug", () => {
+		const root = createRoot();
+		try {
+			const result = register(root, [
+				"--name",
+				"ArrowDown",
+				"--variant",
+				"fill",
+				"--category",
+				"arrows",
+				"--source",
+				attribution.source,
+				"--author",
+				attribution.author,
+				"--license",
+				attribution.license,
+				"--url",
+				attribution.url,
+			]);
+
+			expect(result.status, output(result)).toBe(0);
+			expect(
+				existsSync(join(root, "packages/icons/icons/arrow-down/fill.svg")),
+			).toBe(true);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
 	it("acepta --slug explícito sin cambiar el nombre del componente", () => {
 		const root = createRoot();
 		try {
@@ -280,7 +370,7 @@ describe("icon:register como proceso con SVG por tubería", () => {
 		const root = createRoot();
 		try {
 			for (const [name, variant, category, expected] of [
-				["WrongColor", "color", "actions", "mono, color"],
+				["WrongBrand", "color", "actions", "mono, color"],
 				[
 					"WrongIcon",
 					"fill",

@@ -2,6 +2,7 @@ import {
 	ICON_CATEGORIES,
 	type IconCategory,
 } from "../../packages/icons/src/catalog.ts";
+import { normalizeIconName } from "./naming.ts";
 
 export { ICON_CATEGORIES, type IconCategory };
 
@@ -24,11 +25,13 @@ export function parseIconMetadata(json: string): IconMetadataResult {
 			problem: `el campo category debe ser uno de: ${ICON_CATEGORIES.join(", ")}`,
 		};
 	const name = Reflect.get(value, "name");
-	if (
-		name !== undefined &&
-		(typeof name !== "string" || !/^[A-Z][A-Za-z0-9]*$/.test(name))
-	)
-		return { problem: "el campo name debe ser un nombre PascalCase" };
+	if (name !== undefined) {
+		if (typeof name !== "string")
+			return { problem: "el campo name debe ser un nombre PascalCase válido" };
+		const normalized = normalizeIconName(name);
+		if (normalized.kind !== "ok" || normalized.name !== name)
+			return { problem: "el campo name debe ser un nombre PascalCase válido" };
+	}
 	return {
 		category: category as IconCategory,
 		...(name === undefined ? {} : { name }),

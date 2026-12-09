@@ -197,6 +197,13 @@ async function main(): Promise<void> {
 	if (normalized.kind === "error")
 		report([{ scope: "nombre", message: normalized.problem }]);
 	const slug = strictFlag("slug") ?? normalized.slug;
+	if (slug === undefined)
+		report([
+			{
+				scope: "slug",
+				message: `"${normalized.name}" lleva mayúsculas seguidas; indica --slug explícitamente`,
+			},
+		]);
 	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
 		report([
 			{

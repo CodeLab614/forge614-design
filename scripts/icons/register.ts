@@ -171,6 +171,16 @@ export function planRegistration(
 			problems: [{ scope: "nombre", message: name.problem }],
 		};
 	const slug = request.slug ?? name.slug;
+	if (slug === undefined)
+		return {
+			kind: "error",
+			problems: [
+				{
+					scope: "slug",
+					message: `"${name.name}" lleva mayúsculas seguidas; indica --slug explícitamente`,
+				},
+			],
+		};
 	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
 		return {
 			kind: "error",

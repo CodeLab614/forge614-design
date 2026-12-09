@@ -37,6 +37,12 @@ export function applyBatch(
 				return { registered, skipped, problems };
 			}
 			const slug = brand.slug ?? normalizedName.slug;
+			if (slug === undefined) {
+				problems.push(
+					`"${normalizedName.name}" lleva mayúsculas seguidas; la entrada de importación requiere un slug explícito`,
+				);
+				continue;
+			}
 			const present = current.icons.some(
 				(icon) => icon.slug === slug && icon.variant === variant,
 			);

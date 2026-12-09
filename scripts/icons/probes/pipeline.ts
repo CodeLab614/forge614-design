@@ -22,6 +22,7 @@ import {
 	DUOTONE_SECONDARY,
 	DUOTONE_THREE_COLORS,
 	EQUIVALENT_NAMES,
+	EXPLICIT_SLUG_NAMES,
 	IMPLICIT_BLACK_FILL,
 	NESTED_GROUPS,
 	NO_VIEWBOX_NO_SIZE,
@@ -333,6 +334,17 @@ export function probeNaming(): ProbeResult {
 		if (result.kind === "ok") {
 			run.equal(result.name, expectedName, `nombre de "${input}"`);
 			run.equal(result.slug, expectedSlug, `slug de "${input}"`);
+		}
+	}
+	for (const [input, expectedName] of EXPLICIT_SLUG_NAMES) {
+		const result = normalizeIconName(input);
+		run.check(result.kind === "ok", `"${input}" debería aceptarse`);
+		if (result.kind === "ok") {
+			run.equal(result.name, expectedName, `nombre de "${input}"`);
+			run.check(
+				result.slug === undefined,
+				`"${input}" debería requerir un slug explícito`,
+			);
 		}
 	}
 

@@ -23,7 +23,7 @@ import { UsersDuoTone } from "@forge614-design/icons";
 
 Cada variante se exporta por nombre desde un archivo por icono y variante, con el nombre `<slug>-<variante>.ts`:
 
-El slug se deriva de `--name` de forma predeterminada. Para conservar nombres de marca como `GitHub`, se puede indicar `icon:register --name GitHub --slug github`; el slug determina las rutas y el catálogo, y el nombre determina el componente (`GitHubMono`). Las variantes de un mismo icono reutilizan el slug registrado.
+El slug se deriva de `--name` de forma predeterminada. Para conservar nombres de marca como `GitHub`, se puede indicar `icon:register --name GitHub --slug github`; el slug determina las rutas y el catálogo, y el nombre determina el componente (`GitHubMono`). Los nombres con mayúsculas seguidas, como `PostgreSQL`, requieren `--slug` porque el nombre no permite derivarlo sin ambigüedad. Las variantes de un mismo icono reutilizan el slug registrado.
 
 | Variante         | Nombre de archivo            |
 | ---------------- | ---------------------------- |

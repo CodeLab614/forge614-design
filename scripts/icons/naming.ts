@@ -11,9 +11,8 @@
  * ## Por qué hay dos formas y no una
  *
  * El **PascalCase** es el nombre del componente (`ShoppingBagOutline`), y el **slug** es el nombre
- * del directorio en disco. Tienen que ser derivables el uno del otro sin ambigüedad, porque el
- * registro conceptual **es** el árbol de ficheros: leer `shopping-bag/` tiene que devolver
- * exactamente el nombre con el que se registró.
+ * del directorio en disco. Por regla general se derivan entre sí. Si el nombre contiene mayúsculas
+ * seguidas, se indica el slug explícitamente y `meta.json` conserva el nombre exacto.
  *
  * ## Por qué el slug es lowercase y el nombre no se compara nunca con el sistema de ficheros
  *
@@ -24,15 +23,14 @@
  *
  * ## Qué se rechaza, y por qué
  *
- * Lo ambiguo. `ArrowUPLeft` podría ser `Arrow UP Left` o `Arrow U P Left`, y elegir por él produce
- * un nombre que no es el que quiso quien lo escribió. Un nombre que ya termina en `Fill`, `Outline`
- * o `DuoTone` produciría `UsersFillFill` o, peor, un `UsersFill` de variante `Outline`.
+ * Los nombres que ya terminan en una variante producirían `UsersFillFill` o, peor, un `UsersFill`
+ * de variante `Outline`.
  */
 
-import { ICON_VARIANTS } from "./contract.ts";
+import { BRAND_VARIANTS, ICON_VARIANTS } from "./contract.ts";
 
 export type NameResult =
-	| { readonly kind: "ok"; readonly name: string; readonly slug: string }
+	| { readonly kind: "ok"; readonly name: string; readonly slug?: string }
 	| { readonly kind: "error"; readonly problem: string };
 
 /** Solo letras, dígitos y los tres separadores que se admiten. */
@@ -41,7 +39,7 @@ const ACCEPTED_INPUT = /^[A-Za-z0-9 _-]+$/;
 /** Un token de una sola palabra, todo en minúsculas o todo en mayúsculas: no hay nada que partir. */
 const SINGLE_CASE = /^(?:[a-z0-9]+|[A-Z0-9]+)$/;
 
-/** Dos mayúsculas seguidas dentro de un token mixto: no se puede saber dónde acaba la palabra. */
+/** Dos mayúsculas seguidas dentro de un token mixto: el slug debe indicarse explícitamente. */
 const CONSECUTIVE_CAPITALS = /[A-Z]{2}/;
 
 const ALPHANUMERIC = /^[A-Za-z0-9]+$/;
@@ -93,6 +91,7 @@ export function normalizeIconName(raw: string): NameResult {
 	}
 
 	const words: string[] = [];
+	let requiresExplicitSlug = false;
 	for (const token of tokens) {
 		if (!ALPHANUMERIC.test(token)) {
 			return { kind: "error", problem: `"${token}" no es una palabra válida` };
@@ -102,12 +101,9 @@ export function normalizeIconName(raw: string): NameResult {
 			continue;
 		}
 		if (CONSECUTIVE_CAPITALS.test(token)) {
-			return {
-				kind: "error",
-				problem:
-					`"${token}" es ambiguo: lleva dos mayúsculas seguidas y no se puede saber dónde ` +
-					"termina cada palabra. Sepáralas con espacios o con guiones",
-			};
+			words.push(token.charAt(0).toUpperCase() + token.slice(1));
+			requiresExplicitSlug = true;
+			continue;
 		}
 		words.push(...splitCamelCase(token).map(capitalize));
 	}
@@ -123,9 +119,9 @@ export function normalizeIconName(raw: string): NameResult {
 	 * `DuoToneOutline` termina en `Outline`, así que buscar por orden diría que un nombre acabado en
 	 * «DuoToneOutline» termina en «Outline» y el mensaje mandaría a la variante equivocada.
 	 */
-	const suffix = ICON_VARIANTS.filter((variant) =>
-		name.toLowerCase().endsWith(variant.toLowerCase()),
-	).sort((a, b) => b.length - a.length)[0];
+	const suffix = [...ICON_VARIANTS, ...BRAND_VARIANTS]
+		.filter((variant) => name.toLowerCase().endsWith(variant.toLowerCase()))
+		.sort((a, b) => b.length - a.length)[0];
 	if (suffix !== undefined) {
 		return {
 			kind: "error",
@@ -138,16 +134,17 @@ export function normalizeIconName(raw: string): NameResult {
 	return {
 		kind: "ok",
 		name,
-		slug: words.map((word) => word.toLowerCase()).join("-"),
+		...(requiresExplicitSlug
+			? {}
+			: { slug: words.map((word) => word.toLowerCase()).join("-") }),
 	};
 }
 
 /**
- * El inverso: del slug en disco al nombre PascalCase.
+ * El nombre convencional derivado del slug en disco cuando no se conserva un nombre en meta.json.
  *
- * WHY existe: el árbol de ficheros es el registro, y leerlo tiene que devolver el mismo nombre con
- * el que se registró. Que las dos direcciones coincidan sobre todos los iconos del repositorio lo
- * comprueba `bun icons:validate`.
+ * WHY existe: el slug permite derivar el nombre de las grafías convencionales; meta.json conserva
+ * las grafías que no se pueden recuperar, como `PostgreSQL` desde `postgresql`.
  */
 export function nameFromSlug(slug: string): NameResult {
 	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {

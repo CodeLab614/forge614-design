@@ -32,13 +32,13 @@
 		"logos": "react"
 	},
 	{
-		"name": "NextJs",
+		"name": "NextJS",
 		"slug": "nextjs",
 		"simpleIcons": "nextdotjs",
 		"logos": "nextjs"
 	},
 	{
-		"name": "VueJs",
+		"name": "VueJS",
 		"slug": "vuejs",
 		"simpleIcons": "vuedotjs",
 		"logos": "vue"
@@ -56,7 +56,7 @@
 		"logos": "angular"
 	},
 	{
-		"name": "NodeJs",
+		"name": "NodeJS",
 		"slug": "nodejs",
 		"simpleIcons": "nodedotjs",
 		"logos": "nodejs"
@@ -76,7 +76,7 @@
 		"logos": "javascript"
 	},
 	{
-		"name": "TailwindCss",
+		"name": "TailwindCSS",
 		"slug": "tailwindcss",
 		"simpleIcons": "tailwindcss",
 		"logos": "tailwindcss"
@@ -113,13 +113,13 @@
 		"logos": "kubernetes"
 	},
 	{
-		"name": "PostgreSql",
+		"name": "PostgreSQL",
 		"slug": "postgresql",
 		"simpleIcons": "postgresql",
 		"logos": "postgresql"
 	},
 	{
-		"name": "MongoDb",
+		"name": "MongoDB",
 		"slug": "mongodb",
 		"simpleIcons": "mongodb",
 		"logos": "mongodb"
