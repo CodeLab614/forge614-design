@@ -908,5 +908,22 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "url": "https://github.com/rendinjast/iconsax-react",
       "original": "Profile2User"
     }
+  },
+  {
+    "slug": "verified",
+    "name": "Verified",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "status",
+    "attribution": {
+      "source": "Solar Icons",
+      "author": "480 Design",
+      "license": "CC-BY-4.0",
+      "url": "https://icon-sets.iconify.design/solar/"
+    }
   }
 ];

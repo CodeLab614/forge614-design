@@ -211,3 +211,7 @@ export * from "./users-duo-tone";
 export * from "./users-duo-tone-outline";
 export * from "./users-fill";
 export * from "./users-outline";
+export * from "./verified-duo-tone";
+export * from "./verified-duo-tone-outline";
+export * from "./verified-fill";
+export * from "./verified-outline";
