@@ -227,7 +227,7 @@ export function IconSheet({
 					finalFocus={false}
 					tabIndex={-1}
 					inert={phase === "closing"}
-					className="bg-raised fixed top-3 right-3 bottom-3 z-50 grid w-[460px] grid-rows-[auto_1fr] overflow-hidden rounded-[28px] max-[900px]:left-3 max-[900px]:w-auto"
+					className="bg-raised fixed top-3 right-3 bottom-3 z-50 grid w-[460px] grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] overflow-hidden rounded-[28px] max-[900px]:left-3 max-[900px]:w-auto"
 				>
 					<div className="px-[22px] pt-[22px]">
 						<div className="flex items-start justify-between gap-4">
@@ -276,7 +276,7 @@ export function IconSheet({
 								"--icon-secondary": secondary,
 							} as CSSProperties
 						}
-						className="grid content-start gap-3.5 overflow-auto px-[22px] pt-[18px] pb-6"
+						className="grid grid-cols-[minmax(0,1fr)] content-start gap-3.5 overflow-auto px-[22px] pt-[18px] pb-6"
 					>
 						<SheetAnatomy
 							name={entry.name}

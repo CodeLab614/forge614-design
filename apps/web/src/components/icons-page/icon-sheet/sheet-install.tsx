@@ -43,8 +43,8 @@ export function SheetInstall({
 		2,
 	);
 	return (
-		<section className="grid gap-2">
-			<div className="flex items-center justify-between gap-2">
+		<section className="grid grid-cols-[minmax(0,1fr)] gap-2">
+			<div className="flex flex-wrap items-center justify-between gap-2">
 				<h3 className="text-quiet text-[13px] font-medium">
 					{t("icons.install.heading")}
 				</h3>
@@ -87,7 +87,7 @@ export function SheetInstall({
 				</Segmented>
 			</div>
 			{isPublished ? (
-				<div className="bg-surface grid gap-2 rounded-[15px] p-2">
+				<div className="bg-surface grid grid-cols-[minmax(0,1fr)] gap-2 rounded-[15px] p-2">
 					<div className="flex items-center justify-between gap-1">
 						<Segmented
 							value={pm}
@@ -102,7 +102,7 @@ export function SheetInstall({
 								<SegmentedItem
 									key={manager}
 									value={manager}
-									className="h-auto flex-none rounded-[8px] px-[10px] py-[6px] font-mono text-[12px]"
+									className="h-auto flex-none rounded-[8px] px-[10px] py-[6px] font-mono text-[12px] max-[359px]:px-2"
 								>
 									{/* i18n-ignore: Package manager names are code identifiers. */}
 									{manager}
