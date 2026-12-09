@@ -38,6 +38,30 @@ describe("importador de marcas", () => {
 		]);
 	});
 
+	it("quita descripciones entre paréntesis al proponer nombres y antepone Dot", () => {
+		expect(
+			suggestBatch(
+				[
+					"AWS EC2 (Elastic Compute Cloud)",
+					"AWS S3 (Simple Storage Service)",
+					"Google Cloud Run (GCR)",
+					".NET",
+					"GitHub",
+					"(solo descripción)",
+				],
+				[],
+				[],
+			),
+		).toMatchObject([
+			{ name: "AWSEC2", slug: "awsec2elasticcomputecloud" },
+			{ name: "AWSS3", slug: "awss3simplestorageservice" },
+			{ name: "GoogleCloudRun", slug: "googlecloudrungcr" },
+			{ name: "DotNet", slug: "net" },
+			{ name: "GitHub", slug: "github" },
+			{ name: "", slug: "solodescripcion", needsName: true },
+		]);
+	});
+
 	it("usa el shortname y conserva dot cuando no forma el sufijo dotjs", () => {
 		expect(
 			suggestBatch(

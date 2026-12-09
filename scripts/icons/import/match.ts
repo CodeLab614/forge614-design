@@ -66,7 +66,16 @@ export function suggestBatch(
 				logoLookup.has(key(candidate)),
 			),
 		);
-		const proposedName = pascalName(title);
+		const withoutDescription = title.replace(/\s*\([^)]*\)/g, "").trim();
+		const startsWithDot = withoutDescription.startsWith(".");
+		const nameSource = startsWithDot
+			? withoutDescription.slice(1)
+			: withoutDescription;
+		const parsedName = pascalName(nameSource);
+		const dotName = /^[A-Z]+$/.test(nameSource.trim())
+			? parsedName[0]?.toUpperCase() + parsedName.slice(1).toLowerCase()
+			: parsedName;
+		const proposedName = startsWithDot ? `Dot${dotName}` : parsedName;
 		const needsName =
 			!/^[A-Za-z]/.test(proposedName) ||
 			isVariantSuffix(proposedName) ||
