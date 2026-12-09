@@ -1,6 +1,7 @@
 /** Comprueba colores, opacidades y rasgos por variante; genera las ranuras canónicas. */
 import type { Variant } from "./contract.ts";
 import type {
+	ColorGradient,
 	ColorIconShape,
 	ColorIconSource,
 	DuoToneIconSource,
@@ -309,6 +310,107 @@ function normalizeColor(root: SafeElement): NormalizeResult {
 	if ("problem" in viewBox) problems.push(viewBox.problem);
 	const flat: FlatShape[] = [];
 	flatten(root, new Map(), flat);
+	const gradientNodes = new Map<string, SafeElement>();
+	const visit = (element: SafeElement) => {
+		if (
+			element.name === "linearGradient" ||
+			element.name === "radialGradient"
+		) {
+			const id = element.attributes.get("id");
+			if (id !== undefined) {
+				if (gradientNodes.has(id))
+					problems.push(`id de degradado duplicado: ${id}`);
+				gradientNodes.set(id, element);
+			}
+		}
+		for (const child of element.children) visit(child);
+	};
+	visit(root);
+	const resolving = new Set<string>();
+	const resolved = new Map<string, ColorGradient>();
+	const resolveGradient = (id: string): ColorGradient | undefined => {
+		const existing = resolved.get(id);
+		if (existing) return existing;
+		const node = gradientNodes.get(id);
+		if (!node || resolving.has(id)) {
+			problems.push(
+				`fill referencia un degradado inexistente o circular: ${id}`,
+			);
+			return undefined;
+		}
+		resolving.add(id);
+		const own = node.attributes;
+		const baseId = own.get("href");
+		const base = baseId ? resolveGradient(baseId) : undefined;
+		const attr = (name: string, fallback?: string) => own.get(name) ?? fallback;
+		const units = attr("gradientUnits", base?.units ?? "objectBoundingBox");
+		const stops = node.children.filter((child) => child.name === "stop");
+		const normalizedStops = stops.length
+			? stops.flatMap((stop) => {
+					const color = stop.attributes.get("stop-color");
+					const offset = stop.attributes.get("offset");
+					if (!color || !offset) {
+						problems.push("<stop> necesita offset y stop-color");
+						return [];
+					}
+					const opacity = stop.attributes.get("stop-opacity");
+					return [
+						{
+							offset,
+							color: color as `#${string}`,
+							...(opacity === undefined || Number(opacity) === 1
+								? {}
+								: { opacity: Number(opacity) }),
+						},
+					];
+				})
+			: (base?.stops ?? []);
+		if (normalizedStops.length === 0)
+			problems.push(
+				`<${node.name}> debe tener al menos una parada, directamente o por herencia`,
+			);
+		const transform = attr("gradientTransform", base?.transform);
+		const common = {
+			id,
+			units: (units === "userSpaceOnUse" ? units : "objectBoundingBox") as
+				| "objectBoundingBox"
+				| "userSpaceOnUse",
+			...(transform === undefined ? {} : { transform }),
+			stops: normalizedStops,
+		};
+		const gradient: ColorGradient =
+			node.name === "linearGradient"
+				? {
+						...common,
+						type: "linear",
+						x1: attr("x1", base?.type === "linear" ? base.x1 : "0%"),
+						y1: attr("y1", base?.type === "linear" ? base.y1 : "0%"),
+						x2: attr("x2", base?.type === "linear" ? base.x2 : "100%"),
+						y2: attr("y2", base?.type === "linear" ? base.y2 : "0%"),
+					}
+				: {
+						...common,
+						type: "radial",
+						cx: attr("cx", base?.type === "radial" ? base.cx : "50%"),
+						cy: attr("cy", base?.type === "radial" ? base.cy : "50%"),
+						r: attr("r", base?.type === "radial" ? base.r : "50%"),
+						fx: attr(
+							"fx",
+							base?.type === "radial" ? base.fx : attr("cx", "50%"),
+						),
+						fy: attr(
+							"fy",
+							base?.type === "radial" ? base.fy : attr("cy", "50%"),
+						),
+					};
+		resolving.delete(id);
+		resolved.set(id, gradient);
+		return gradient;
+	};
+	const gradients: ColorGradient[] = [...gradientNodes.keys()].flatMap((id) => {
+		const gradient = resolveGradient(id);
+		return gradient === undefined ? [] : [gradient];
+	});
 	if (flat.length === 0)
 		problems.push("el <svg> no contiene ninguna forma dibujable");
 	const shapes: ColorIconShape[] = [];
@@ -330,9 +432,19 @@ function normalizeColor(root: SafeElement): NormalizeResult {
 		);
 		if (geometry === undefined) continue;
 		const { paint: _paint, ...coordinates } = geometry;
+		const gradientRef = /^url\(#([A-Za-z_][\w.-]*)\)$/.exec(
+			shape.paint.fill,
+		)?.[1];
+		if (shape.paint.fill.startsWith("url(") && gradientRef === undefined) {
+			problems.push(`<${shape.tag}> debe referenciar un gradiente local`);
+			continue;
+		}
 		shapes.push({
 			...coordinates,
-			fill: shape.paint.fill as `#${string}`,
+			fill:
+				gradientRef === undefined
+					? (shape.paint.fill as `#${string}`)
+					: { gradient: gradientRef },
 			...(shape.paint.opacity * shape.paint.fillOpacity < 1
 				? {
 						opacity: Number(
@@ -342,16 +454,29 @@ function normalizeColor(root: SafeElement): NormalizeResult {
 				: {}),
 		} as ColorIconShape);
 	}
-	if (shapes.some(({ fill }) => !/^#[0-9a-f]{6}$/i.test(fill)))
+	if (
+		shapes.some(
+			({ fill }) => typeof fill === "string" && !/^#[0-9a-f]{6}$/i.test(fill),
+		)
+	)
 		problems.push(
 			"Color solo admite rellenos hexadecimales #rgb o #rrggbb; no admite currentColor",
 		);
+	for (const shape of shapes)
+		if (typeof shape.fill !== "string" && !resolved.has(shape.fill.gradient))
+			problems.push(
+				`<forma> referencia un gradiente inexistente: ${shape.fill.gradient}`,
+			);
 	if (problems.length > 0) return { kind: "error", problems };
 	return {
 		kind: "ok",
 		icon: {
 			variant: "Color",
-			geometry: { viewBox: "value" in viewBox ? viewBox.value : "", shapes },
+			geometry: {
+				viewBox: "value" in viewBox ? viewBox.value : "",
+				shapes,
+				...(gradients.length ? { gradients } : {}),
+			},
 		},
 		conversions: [],
 	};

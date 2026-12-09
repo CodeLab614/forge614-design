@@ -22,7 +22,14 @@ export interface EffectivePaint {
 }
 
 export interface FlatShape {
-	readonly tag: Exclude<SafeElement["name"], "svg" | "g">;
+	readonly tag:
+		| "path"
+		| "circle"
+		| "ellipse"
+		| "rect"
+		| "line"
+		| "polyline"
+		| "polygon";
 	readonly attributes: ReadonlyMap<string, string>;
 	readonly location: string;
 	readonly paint: EffectivePaint;
@@ -94,10 +101,21 @@ export function flatten(
 	shapes: FlatShape[],
 ): void {
 	const merged = inherit(inherited, element.attributes);
+	if (element.name === "defs") return;
 	if (element.name === "svg" || element.name === "g") {
 		for (const child of element.children) flatten(child, merged, shapes);
 		return;
 	}
+	if (
+		element.name !== "path" &&
+		element.name !== "circle" &&
+		element.name !== "ellipse" &&
+		element.name !== "rect" &&
+		element.name !== "line" &&
+		element.name !== "polyline" &&
+		element.name !== "polygon"
+	)
+		return;
 	shapes.push({
 		tag: element.name,
 		attributes: element.attributes,

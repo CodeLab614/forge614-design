@@ -93,7 +93,7 @@ describe("importador de marcas", () => {
 		);
 		expect(beta.color).toMatchObject({
 			status: "separated",
-			reason: "degradados o máscaras (no admitidos en Color)",
+			reason: expect.stringContaining("spreadMethod distinto de pad"),
 		});
 		expect(beta.mono).toMatchObject({
 			status: "separated",
@@ -171,6 +171,142 @@ describe("importador de marcas", () => {
 		);
 		expect(alpha.status).toBe("ok");
 		if (alpha.status === "ok") expect(alpha.svg).toContain('opacity="0.25"');
+	});
+
+	it("clona gradientes userSpaceOnUse según la transformación de cada forma", () => {
+		const result = prepareBrand(
+			{ name: "Shape", simpleIcons: null, logos: "shape" },
+			[],
+			[
+				{
+					name: "Shape",
+					shortname: "shape",
+					files: ["shape-icon.svg"],
+					svgs: {
+						"shape-icon.svg":
+							'<svg viewBox="0 0 24 24"><defs><linearGradient id="base" x1="0" y1="0" x2="10" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient><linearGradient id="derived" xlink:href="#base"/></defs><g transform="translate(5 0)"><path fill="url(#derived)" d="M0 0h4v4z"/><path fill="url(#derived)" d="M5 5h4v4z"/></g><path transform="translate(0 5)" fill="url(#derived)" d="M0 0h4v4z"/></svg>',
+					},
+				},
+			],
+		).color;
+		expect(result.status, JSON.stringify(result)).toBe("ok");
+		if (result.status !== "ok") return;
+		expect(result.svg).toContain('gradientTransform="matrix(1,0,0,1,5,0)"');
+		expect(result.svg).toContain('gradientTransform="matrix(1,0,0,1,0,5)"');
+		expect(result.svg.match(/<linearGradient id=/g)).toHaveLength(4);
+		expect(result.svg).toContain('fill="url(#derived-transform-1)"');
+		expect(result.svg).toContain('fill="url(#derived-transform-2)"');
+		expect(
+			result.svg.match(/fill="url\(#derived-transform-1\)"/g),
+		).toHaveLength(2);
+		expect(result.svg).toContain('stop-color="#ff0000"');
+		expect(result.svg).toContain('stop-color="#0000ff"');
+		expect(result.svg).not.toContain("xlink:href");
+	});
+
+	it("compone gradientTransform userSpaceOnUse después de la matriz de la forma", () => {
+		const prepare = (svg: string) =>
+			prepareBrand(
+				{ name: "Shape", simpleIcons: null, logos: "shape" },
+				[],
+				[
+					{
+						name: "Shape",
+						shortname: "shape",
+						files: ["shape-icon.svg"],
+						svgs: { "shape-icon.svg": svg },
+					},
+				],
+			).color;
+		const radial = prepare(
+			'<svg viewBox="0 0 24 24"><defs><radialGradient id="r" gradientUnits="userSpaceOnUse" cx="2" cy="3" r="4"><stop offset="0" stop-color="#f00"/></radialGradient></defs><path transform="scale(2)" fill="url(#r)" d="M0 0h4v4z"/></svg>',
+		);
+		expect(radial.status).toBe("ok");
+		if (radial.status === "ok")
+			expect(radial.svg).toContain('gradientTransform="matrix(2,0,0,2,0,0)"');
+
+		const composed = prepare(
+			'<svg viewBox="0 0 24 24"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" gradientTransform="rotate(45)" x2="10"><stop offset="0" stop-color="#f00"/></linearGradient></defs><path transform="translate(5 0)" fill="url(#g)" d="M0 0h4v4z"/></svg>',
+		);
+		expect(composed.status).toBe("ok");
+		if (composed.status === "ok")
+			expect(composed.svg).toContain(
+				'gradientTransform="matrix(0.707107,0.707107,-0.707107,0.707107,5,0)"',
+			);
+
+		const identity = prepare(
+			'<svg viewBox="0 0 24 24"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" gradientTransform="rotate(45)" x2="10"><stop offset="0" stop-color="#f00"/></linearGradient></defs><path transform="translate(0 0)" fill="url(#g)" d="M0 0h4v4z"/></svg>',
+		);
+		expect(identity.status).toBe("ok");
+		if (identity.status === "ok") {
+			expect(identity.svg).toContain('fill="url(#g)"');
+			expect(identity.svg).not.toContain("g-transform-");
+		}
+	});
+
+	it("compone el alfa de stop-color con stop-opacity", () => {
+		const result = prepareBrand(
+			{ name: "Shape", simpleIcons: null, logos: "shape" },
+			[],
+			[
+				{
+					name: "Shape",
+					shortname: "shape",
+					files: ["shape-icon.svg"],
+					svgs: {
+						"shape-icon.svg":
+							'<svg viewBox="0 0 24 24"><defs><linearGradient id="a"><stop offset="0" stop-color="rgba(255,0,0,.5)" stop-opacity=".5"/><stop offset="1" stop-color="#ff000080"/></linearGradient></defs><path fill="url(#a)" d="M0 0h4v4z"/></svg>',
+					},
+				},
+			],
+		).color;
+		expect(result.status).toBe("ok");
+		if (result.status !== "ok") return;
+		expect(result.svg).toContain('stop-color="#ff0000" stop-opacity="0.25"');
+		expect(result.svg).toMatch(
+			/stop-color="#ff0000" stop-opacity="0\.5019\d*"/,
+		);
+	});
+
+	it("separa objectBoundingBox girado y aplana los demás gradientes transformables", () => {
+		const prepare = (svg: string) =>
+			prepareBrand(
+				{ name: "Shape", simpleIcons: null, logos: "shape" },
+				[],
+				[
+					{
+						name: "Shape",
+						shortname: "shape",
+						files: ["shape-icon.svg"],
+						svgs: { "shape-icon.svg": svg },
+					},
+				],
+			).color;
+		const gradient =
+			'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f00"/><stop offset="1" stop-color="#00f"/></linearGradient></defs>';
+		const rotated = prepare(
+			`<svg viewBox="0 0 24 24">${gradient}<path transform="rotate(90)" fill="url(#g)" d="M1 0h2v2z"/></svg>`,
+		);
+		expect(rotated).toMatchObject({
+			status: "separated",
+			reason:
+				"degradado relativo a la forma con giro o inclinación: no se puede aplanar con exactitud",
+		});
+
+		const translatedAndScaled = prepare(
+			`<svg viewBox="0 0 24 24">${gradient}<path transform="translate(2 3) scale(2 1)" fill="url(#g)" d="M1 0h2v2z"/></svg>`,
+		);
+		expect(translatedAndScaled.status).toBe("ok");
+
+		const userSpaceRotated = prepare(
+			'<svg viewBox="0 0 24 24"><g transform="rotate(90)"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="10" y2="0"><stop offset="0" stop-color="#f00"/><stop offset="1" stop-color="#00f"/></linearGradient></defs><path fill="url(#g)" d="M1 0h2v2z"/></g></svg>',
+		);
+		expect(userSpaceRotated.status).toBe("ok");
+		if (userSpaceRotated.status === "ok") {
+			expect(userSpaceRotated.svg).toContain(
+				'gradientTransform="matrix(0,1,-1,0,0,0)"',
+			);
+		}
 	});
 
 	it("emite XML estricto al aplanar opacity, fill-opacity y rect", () => {
@@ -385,9 +521,7 @@ describe("importador de marcas", () => {
 			"degradados o máscaras (no admitidos en Color)",
 		);
 		expect(separated.details).toContain("Los iconos solo llevan formas");
-		expect(separated.details).toContain(
-			"una `url(…)` referencia un recurso o un gradiente",
-		);
+		expect(separated.details).toContain("<mask>");
 	});
 
 	it("cuadra viewBoxes sin deformar el dibujo", () => {
@@ -442,7 +576,6 @@ describe("importador de marcas", () => {
 		const brands = entries.map((entry) => prepareBrand(entry, si, logos));
 		const html = renderContactSheet("001-fixture", brands);
 		expect(html).toContain("Alpha");
-		expect(html).toContain("linearGradient");
 		expect(html).toContain("Licencia propia no admitida: GPL-3.0");
 		expect(html).toContain(
 			"proporción fuera de 0,5–2: probablemente un logotipo con nombre",

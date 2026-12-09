@@ -103,7 +103,7 @@ describe("installed registry item types", () => {
 				"Mono",
 			);
 			const color = parseIconSource(
-				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#f00" opacity=".5" d="M1 1h22v22H1z"/><path fill="#00f" d="M5 5h14v14H5z"/></svg>',
+				'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><linearGradient id="brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f00"/><stop offset="1" stop-color="#00f"/></linearGradient></defs><path fill="url(#brand)" opacity=".5" d="M1 1h22v22H1z"/></svg>',
 				"Color",
 			);
 			expect(mono.kind).toBe("ok");

@@ -84,12 +84,50 @@ export function serializeSvg(icon: NormalizedIcon): string {
 			const attrs = Object.entries(geometry).map(
 				([key, value]) => `${key}="${value}"`,
 			);
-			attrs.push(`fill="${fill}"`);
+			const fillValue =
+				typeof fill === "string" ? fill : `url(#${fill.gradient})`;
+			attrs.push(`fill="${fillValue}"`);
 			if (opacity !== undefined) attrs.push(`opacity="${opacity}"`);
 			return `  <${tag} ${attrs.join(" ")}/>`;
 		};
+		const gradients = icon.geometry.gradients ?? [];
+		const serializedGradients = gradients.map((gradient) => {
+			const tag =
+				gradient.type === "linear" ? "linearGradient" : "radialGradient";
+			const attrs: [string, string | undefined][] = [
+				["id", gradient.id],
+				["gradientUnits", gradient.units],
+				["gradientTransform", gradient.transform],
+				...(gradient.type === "linear"
+					? ([
+							["x1", gradient.x1],
+							["y1", gradient.y1],
+							["x2", gradient.x2],
+							["y2", gradient.y2],
+						] as [string, string | undefined][])
+					: ([
+							["cx", gradient.cx],
+							["cy", gradient.cy],
+							["r", gradient.r],
+							["fx", gradient.fx],
+							["fy", gradient.fy],
+						] as [string, string | undefined][])),
+			];
+			const attributes = attrs
+				.filter(([, value]) => value !== undefined)
+				.map(([name, value]) => `${name}="${value}"`)
+				.join(" ");
+			const stops = gradient.stops.map(
+				(stop) =>
+					`    <stop offset="${stop.offset}" stop-color="${stop.color}"${stop.opacity === undefined ? "" : ` stop-opacity="${stop.opacity}"`}/>`,
+			);
+			return `  <${tag} ${attributes}>\n${stops.join("\n")}\n  </${tag}>`;
+		});
 		return [
 			`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${icon.geometry.viewBox}">`,
+			...(serializedGradients.length
+				? ["  <defs>", ...serializedGradients, "  </defs>"]
+				: []),
 			...icon.geometry.shapes.map(colorAttrs),
 			"</svg>",
 			"",

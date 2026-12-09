@@ -186,6 +186,7 @@ export async function probeWebRender(): Promise<ProbeResult> {
 
 const NATIVE_PRIMITIVES = [
 	"Svg",
+	"Defs",
 	"Path",
 	"Circle",
 	"Ellipse",
@@ -193,6 +194,9 @@ const NATIVE_PRIMITIVES = [
 	"Line",
 	"Polyline",
 	"Polygon",
+	"LinearGradient",
+	"RadialGradient",
+	"Stop",
 ] as const;
 
 export async function probeNativeRender(): Promise<ProbeResult> {

@@ -87,11 +87,26 @@ export function parseCssColor(raw: string): ParsedColor | undefined {
 			converted: true,
 		};
 	}
+	if (/^#[0-9a-f]{4}$/i.test(value)) {
+		const chars = value.slice(1).toLowerCase();
+		return {
+			hex: `#${[...chars.slice(0, 3)].map((digit) => digit + digit).join("")}`,
+			alpha: Number.parseInt(`${chars[3]}${chars[3]}`, 16) / 255,
+			converted: true,
+		};
+	}
 	if (/^#[0-9a-f]{6}$/i.test(value)) {
 		return {
 			hex: value.toLowerCase(),
 			alpha: 1,
 			converted: value !== value.toLowerCase(),
+		};
+	}
+	if (/^#[0-9a-f]{8}$/i.test(value)) {
+		return {
+			hex: value.slice(0, 7).toLowerCase(),
+			alpha: Number.parseInt(value.slice(7), 16) / 255,
+			converted: true,
 		};
 	}
 	const named = NAMED_COLORS.get(keyword);

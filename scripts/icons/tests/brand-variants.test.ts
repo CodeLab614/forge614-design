@@ -197,6 +197,62 @@ describe("variantes de marca", () => {
 		).toBe("error");
 	});
 
+	it("registra degradados lineales y radiales solo en Color", () => {
+		const svg = `<svg viewBox="0 0 24 24"><defs><linearGradient id="linear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,0,0,.5)"/><stop offset=".5" stop-color="#ff000080"/><stop offset="1" stop-color="#00f" stop-opacity=".5"/></linearGradient><radialGradient id="radial" cx=".5" cy=".5" r=".5" gradientUnits="userSpaceOnUse" gradientTransform="translate(1 2)"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/></radialGradient></defs><path fill="url(#linear)" d="M0 0h12v12z"/><circle fill="url(#radial)" cx="18" cy="18" r="5"/></svg>`;
+		const parsed = parseIconSource(svg, "Color");
+		expect(parsed.kind, JSON.stringify(parsed)).toBe("ok");
+		if (parsed.kind !== "ok" || parsed.icon.variant !== "Color") return;
+		const gradients = parsed.icon.geometry.gradients ?? [];
+		expect(gradients).toHaveLength(2);
+		expect(gradients[0]?.stops[0]?.color).toBe("#ff0000");
+		expect(gradients[0]?.stops[0]?.opacity).toBe(0.5);
+		expect(gradients[0]?.stops[1]?.opacity).toBeCloseTo(0.502, 3);
+		expect(parsed.icon.geometry.shapes[0]?.fill).toEqual({
+			gradient: "linear",
+		});
+		expect(parseIconSource(svg, "Mono").kind).toBe("error");
+		const root = emptyRoot();
+		try {
+			const plan = planRegistration(
+				{
+					name: "GradientBrand",
+					variant: "Color",
+					svg,
+					category: "brands",
+					attribution: colorAttribution,
+				},
+				root,
+			);
+			expect(plan.kind).toBe("ok");
+			if (plan.kind === "ok") {
+				const generated = plan.plan.writes.find((file) =>
+					file.path.endsWith("gradient-brand-color.ts"),
+				);
+				expect(generated?.content).toContain('"type": "linear"');
+				expect(generated?.content).toContain('"type": "radial"');
+			}
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("rechaza recursos y spreadMethod fuera de pad en Color", () => {
+		const invalid = [
+			'<defs><linearGradient id="g" spreadMethod="reflect"><stop offset="0" stop-color="#000"/></linearGradient></defs>',
+			'<mask id="m"/>',
+			'<filter id="f"/>',
+			'<use href="#x"/>',
+			'<pattern id="p"/>',
+		];
+		for (const content of invalid) {
+			const result = parseIconSource(
+				`<svg viewBox="0 0 24 24">${content}<path fill="#f00" d="M0 0h1v1z"/></svg>`,
+				"Color",
+			);
+			expect(result.kind, content).toBe("error");
+		}
+	});
+
 	it("registra Mono y Color con atribución específica y catálogo discriminado", () => {
 		const root = emptyRoot();
 		try {

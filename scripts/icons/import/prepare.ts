@@ -1,5 +1,6 @@
 import svgpath from "svgpath";
 import type { IconAttribution } from "../attribution.ts";
+import { parseCssColor } from "../colors.ts";
 import { ICON_LICENSES } from "../foundation.ts";
 import { parseIconSource } from "../normalize.ts";
 import { serializeSvg } from "../register.ts";
@@ -57,6 +58,32 @@ const GEOMETRY_ATTRIBUTES = new Set([
 	"y2",
 	"points",
 ]);
+
+const OBJECT_BOUNDING_BOX_TRANSFORM_REASON =
+	"degradado relativo a la forma con giro o inclinación: no se puede aplanar con exactitud";
+
+function transformedPoint(
+	transforms: readonly string[],
+	x: number,
+	y: number,
+): [number, number] {
+	const path = svgpath(`M${x} ${y}`);
+	for (const transform of [...transforms].reverse()) path.transform(transform);
+	const match = /^M\s*(-?[\d.eE+]+)[,\s]+(-?[\d.eE+]+)/.exec(
+		path.round(12).toString(),
+	);
+	if (!match)
+		throw new Error("no se pudo calcular la matriz de transformaciones");
+	return [Number(match[1]), Number(match[2])];
+}
+
+function hasRotationOrSkew(transforms: readonly string[]): boolean {
+	if (transforms.length === 0) return false;
+	const [originX, originY] = transformedPoint(transforms, 0, 0);
+	const [, xY] = transformedPoint(transforms, 1, 0);
+	const [yX] = transformedPoint(transforms, 0, 1);
+	return Math.abs(xY - originY) > 1e-10 || Math.abs(yX - originX) > 1e-10;
+}
 
 function numberAttribute(
 	element: XmlElement,
@@ -136,6 +163,186 @@ function escapeXml(value: string): string {
 function flattenTransforms(svg: string): string {
 	const parsed = parseXml(svg);
 	if (parsed.kind === "error") return svg;
+	const gradients = new Map<string, XmlElement>();
+	const collectGradients = (element: XmlElement): void => {
+		if (
+			element.name === "linearGradient" ||
+			element.name === "radialGradient"
+		) {
+			const id = element.attributes.find(
+				(attribute) => attribute.name === "id",
+			)?.value;
+			if (id) gradients.set(id, element);
+		}
+		for (const child of element.children) collectGradients(child);
+	};
+	collectGradients(parsed.root);
+	const ids = new Set(gradients.keys());
+	const resolvedGradients = new Map<string, XmlElement>();
+	const resolveGradient = (
+		id: string,
+		seen = new Set<string>(),
+	): XmlElement | undefined => {
+		const cached = resolvedGradients.get(id);
+		if (cached) return cached;
+		const source = gradients.get(id);
+		if (!source || seen.has(id)) return undefined;
+		seen.add(id);
+		const href = source.attributes.find(
+			(attribute) =>
+				attribute.name === "href" || attribute.name === "xlink:href",
+		)?.value;
+		const parentId = href?.match(/^#([A-Za-z_][\w.-]*)$/)?.[1];
+		const parent = parentId ? resolveGradient(parentId, seen) : undefined;
+		const inherited = new Map(
+			parent?.attributes.map(({ name, value }) => [name, value]),
+		);
+		for (const { name, value } of source.attributes)
+			if (name !== "href" && name !== "xlink:href") inherited.set(name, value);
+		const stops =
+			source.children.length > 0 ? source.children : (parent?.children ?? []);
+		const result: XmlElement = {
+			...source,
+			attributes: [...inherited].map(([name, value]) => ({ name, value })),
+			children: stops,
+		};
+		resolvedGradients.set(id, result);
+		return result;
+	};
+	const gradientCopies: XmlElement[] = [];
+	const copies = new Map<string, string>();
+	const transformMatrix = (transforms: readonly string[]): string => {
+		const [x0, y0] = transformedPoint(transforms, 0, 0);
+		const [x1, y1] = transformedPoint(transforms, 1, 0);
+		const [x2, y2] = transformedPoint(transforms, 0, 1);
+		const values = [x1 - x0, y1 - y0, x2 - x0, y2 - y0, x0, y0].map((value) => {
+			const rounded = Number(value.toFixed(6));
+			return Object.is(rounded, -0) ? 0 : rounded;
+		});
+		return `matrix(${values.join(",")})`;
+	};
+	const assignGradientCopies = (
+		element: XmlElement,
+		ancestors: readonly string[] = [],
+		inheritedFill?: string,
+	): XmlElement => {
+		const ownTransform = element.attributes.find(
+			(attribute) => attribute.name === "transform",
+		)?.value;
+		const transforms =
+			ownTransform === undefined ? ancestors : [...ancestors, ownTransform];
+		const ownFill = element.attributes.find(
+			(attribute) => attribute.name === "fill",
+		)?.value;
+		const fill = ownFill ?? inheritedFill;
+		const gradientId = fill?.match(/^url\(#([^)]*)\)$/)?.[1];
+		let rewrittenFill = ownFill;
+		if (
+			gradientId &&
+			transforms.length > 0 &&
+			element.name !== "svg" &&
+			element.name !== "g" &&
+			element.name !== "defs"
+		) {
+			const gradient = resolveGradient(gradientId);
+			const units = gradient?.attributes.find(
+				(attribute) => attribute.name === "gradientUnits",
+			)?.value;
+			if (gradient && units === "userSpaceOnUse") {
+				const shapeMatrix = transformMatrix(transforms);
+				if (shapeMatrix !== "matrix(1,0,0,1,0,0)") {
+					const ownGradientTransform = gradient.attributes.find(
+						(attribute) => attribute.name === "gradientTransform",
+					)?.value;
+					const composed = [
+						...transforms,
+						...(ownGradientTransform ? [ownGradientTransform] : []),
+					];
+					const matrix = transformMatrix(composed);
+					const key = `${gradientId}:${matrix}`;
+					let copyId = copies.get(key);
+					if (!copyId) {
+						let suffix = 1;
+						do copyId = `${gradientId}-transform-${suffix++}`;
+						while (ids.has(copyId));
+						ids.add(copyId);
+						copies.set(key, copyId);
+						gradientCopies.push({
+							...gradient,
+							attributes: [
+								...gradient.attributes.filter(
+									({ name }) =>
+										name !== "href" &&
+										name !== "xlink:href" &&
+										name !== "id" &&
+										name !== "gradientUnits" &&
+										name !== "gradientTransform",
+								),
+								{ name: "id", value: copyId },
+								{ name: "gradientUnits", value: "userSpaceOnUse" },
+								{ name: "gradientTransform", value: matrix },
+							],
+						});
+					}
+					rewrittenFill = `url(#${copyId})`;
+				}
+			}
+		}
+		const attributes = element.attributes.map((attribute) =>
+			attribute.name === "fill" && rewrittenFill !== undefined
+				? { ...attribute, value: rewrittenFill }
+				: attribute,
+		);
+		if (ownFill === undefined && rewrittenFill !== undefined)
+			attributes.push({ name: "fill", value: rewrittenFill });
+		return {
+			...element,
+			attributes,
+			children: element.children.map((child) =>
+				assignGradientCopies(child, transforms, fill),
+			),
+		};
+	};
+	let root = assignGradientCopies(parsed.root);
+	if (gradientCopies.length > 0) {
+		const addCopies = (element: XmlElement): XmlElement => {
+			if (element.name === "defs")
+				return {
+					...element,
+					children: [...element.children, ...gradientCopies],
+				};
+			return { ...element, children: element.children.map(addCopies) };
+		};
+		if (root.children.some((child) => child.name === "defs"))
+			root = addCopies(root);
+		else
+			root = {
+				...root,
+				children: [
+					{ name: "defs", attributes: [], children: gradientCopies, text: "" },
+					...root.children,
+				],
+			};
+	}
+	const usesObjectBoundingBox = (
+		fill: string | undefined,
+		seen = new Set<string>(),
+	): boolean => {
+		const id = fill?.match(/^url\(#([^)]*)\)$/)?.[1];
+		if (!id || seen.has(id)) return false;
+		seen.add(id);
+		const gradient = gradients.get(id);
+		if (!gradient) return false;
+		const units = gradient.attributes.find(
+			(attribute) => attribute.name === "gradientUnits",
+		)?.value;
+		if (units) return units === "objectBoundingBox";
+		const href = gradient.attributes.find(
+			(attribute) =>
+				attribute.name === "href" || attribute.name === "xlink:href",
+		)?.value;
+		return href ? usesObjectBoundingBox(`url(${href})`, seen) : true;
+	};
 	const hasTransform = (element: XmlElement): boolean =>
 		element.attributes.some((attribute) => attribute.name === "transform") ||
 		element.children.some(hasTransform);
@@ -143,14 +350,31 @@ function flattenTransforms(svg: string): string {
 	const serialize = (
 		element: XmlElement,
 		ancestors: readonly string[] = [],
+		inheritedFill?: string,
 	): string => {
 		const ownTransform = element.attributes.find(
 			(attribute) => attribute.name === "transform",
 		)?.value;
 		const transforms =
 			ownTransform === undefined ? ancestors : [...ancestors, ownTransform];
+		const gradient =
+			element.name === "linearGradient" || element.name === "radialGradient";
 		const transformed =
-			transforms.length > 0 && element.name !== "svg" && element.name !== "g";
+			transforms.length > 0 &&
+			element.name !== "svg" &&
+			element.name !== "g" &&
+			element.name !== "defs" &&
+			element.name !== "stop" &&
+			!gradient;
+		const fill =
+			element.attributes.find((attribute) => attribute.name === "fill")
+				?.value ?? inheritedFill;
+		if (
+			transformed &&
+			usesObjectBoundingBox(fill) &&
+			hasRotationOrSkew(transforms)
+		)
+			throw new Error(OBJECT_BOUNDING_BOX_TRANSFORM_REASON);
 		let name = element.name;
 		const attributes = element.attributes
 			.filter(
@@ -176,7 +400,50 @@ function flattenTransforms(svg: string): string {
 			.join("");
 		return element.children.length === 0
 			? `<${name}${attrs}/>`
-			: `<${name}${attrs}>${element.children.map((child) => serialize(child, transforms)).join("")}</${name}>`;
+			: `<${name}${attrs}>${element.children.map((child) => serialize(child, transforms, fill)).join("")}</${name}>`;
+	};
+	return serialize(root);
+}
+
+function normalizeImportedColors(svg: string): string {
+	const parsed = parseXml(svg);
+	if (parsed.kind === "error") return svg;
+	const serialize = (element: XmlElement): string => {
+		const attributes = element.attributes.map(({ name, value }) => {
+			if (name !== "fill" && name !== "stop-color") return { name, value };
+			const color = parseCssColor(value);
+			return {
+				name,
+				value:
+					color && color.hex !== "none" && color.hex !== "currentColor"
+						? color.hex
+						: value,
+			};
+		});
+		if (element.name === "stop") {
+			const raw = element.attributes.find(
+				(attribute) => attribute.name === "stop-color",
+			)?.value;
+			const color = raw === undefined ? undefined : parseCssColor(raw);
+			if (color && color.alpha < 1) {
+				const current = element.attributes.find(
+					(attribute) => attribute.name === "stop-opacity",
+				)?.value;
+				const opacity =
+					(current === undefined ? 1 : Number(current)) * color.alpha;
+				const existing = attributes.find(
+					(attribute) => attribute.name === "stop-opacity",
+				);
+				if (existing) existing.value = String(opacity);
+				else attributes.push({ name: "stop-opacity", value: String(opacity) });
+			}
+		}
+		const attrs = attributes
+			.map(({ name, value }) => ` ${name}="${escapeXml(value)}"`)
+			.join("");
+		return element.children.length === 0
+			? `<${element.name}${attrs}/>`
+			: `<${element.name}${attrs}>${element.children.map(serialize).join("")}</${element.name}>`;
 	};
 	return serialize(parsed.root);
 }
@@ -223,7 +490,9 @@ function problemSummary(problems: readonly string[]): {
 } {
 	const summaries = new Set<string>();
 	for (const problem of problems) {
-		if (
+		if (/spreadMethod/.test(problem))
+			summaries.add("spreadMethod distinto de pad (no admitido en Color)");
+		else if (
 			/<defs>|<mask>|linearGradient|radialGradient|\bmask\b|url\(/i.test(
 				problem,
 			)
@@ -263,7 +532,7 @@ function serialize(
 	square = false,
 ): string {
 	const parsed = parseIconSource(
-		cleanSourceSvg(flattenTransforms(svg)),
+		normalizeImportedColors(cleanSourceSvg(flattenTransforms(svg))),
 		variant,
 	);
 	if (parsed.kind === "error") throw new SvgProblemsError(parsed.problems);
@@ -406,7 +675,7 @@ export function prepareBrand(
 					const svg = item.svgs[file];
 					if (!svg) throw new Error(`No se encontró ${file}`);
 					const parsed = parseIconSource(
-						cleanSourceSvg(flattenTransforms(svg)),
+						normalizeImportedColors(cleanSourceSvg(flattenTransforms(svg))),
 						"Color",
 					);
 					if (parsed.kind === "error")
@@ -417,7 +686,11 @@ export function prepareBrand(
 						parsed.icon.geometry.shapes.map((shape) => shape.fill),
 					);
 					const [onlyFill] = fills;
-					if (fills.size === 1 && onlyFill && isNeutralColor(onlyFill))
+					if (
+						fills.size === 1 &&
+						typeof onlyFill === "string" &&
+						isNeutralColor(onlyFill)
+					)
 						throw new Error(SINGLE_COLOR_NEUTRAL_REASON);
 					color = {
 						status: "ok",

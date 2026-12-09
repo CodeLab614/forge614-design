@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { parseXml } from "../../../../../../../scripts/icons/xml";
 import { formatSvg, sheetSvgColors } from "./format-svg";
 
 const svg =
@@ -66,5 +67,16 @@ describe("formatSvg", () => {
 		).toBe(
 			'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><rect width="12" height="8"/></svg>',
 		);
+	});
+
+	it("preserves defs and coherent gradient references when copying Color", () => {
+		const copied = formatSvg(
+			'<svg viewBox="0 0 24 24"><defs><linearGradient id=":r0:-g"><stop offset="0" stop-color="#f00"/></linearGradient></defs><path fill="url(#:r0:-g)"/></svg>',
+			{ size: 24, ...sheetSvgColors("Color", "#000", "#fff") },
+		);
+		expect(parseXml(copied).kind).toBe("ok");
+		expect(copied).toContain('<defs><linearGradient id=":r0:-g">');
+		expect(copied).toContain('fill="url(#:r0:-g)"');
+		expect(copied).toContain('stop-color="#f00"');
 	});
 });

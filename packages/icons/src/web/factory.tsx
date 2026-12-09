@@ -18,7 +18,12 @@
  * `aria-label`. No hay estado intermedio, y ningún `<title>` del SVG fuente llega hasta aquí.
  */
 
-import type { AriaAttributes, ReactElement, SVGProps } from "react";
+import {
+	type AriaAttributes,
+	type ReactElement,
+	type SVGProps,
+	useId,
+} from "react";
 
 import {
 	type ColorIconProps,
@@ -33,6 +38,7 @@ import {
 	createIconFactories,
 } from "../factory-core";
 import type {
+	ColorGradient,
 	ColorIconShape,
 	ColorIconSource,
 	DuoToneIconSource,
@@ -225,8 +231,13 @@ export function createDuoToneIcon(
 	) as IconComponent<WebDuoToneIconProps>;
 }
 
-function renderColorShape(shape: ColorIconShape, index: number): ReactElement {
-	const { fill, tag, ...geometry } = shape;
+function renderColorShape(
+	shape: ColorIconShape,
+	index: number,
+	fill: string,
+): ReactElement {
+	const { fill: _sourceFill, tag, ...geometry } = shape;
+	void _sourceFill;
 	void tag;
 	const key = `${shape.tag}-${index}`;
 	const props = { ...geometry, fill, opacity: shape.opacity };
@@ -281,11 +292,55 @@ function renderColorShape(shape: ColorIconShape, index: number): ReactElement {
 	}
 }
 
+function renderColorGradient(
+	gradient: ColorGradient,
+	prefix: string,
+): ReactElement {
+	const id = `${prefix}-${gradient.id}`;
+	const stops = gradient.stops.map((stop) => (
+		<stop
+			key={`${gradient.id}-${stop.offset}-${stop.color}-${stop.opacity ?? 1}`}
+			offset={stop.offset}
+			stopColor={stop.color}
+			stopOpacity={stop.opacity}
+		/>
+	));
+	return gradient.type === "linear" ? (
+		<linearGradient
+			key={gradient.id}
+			id={id}
+			x1={gradient.x1}
+			y1={gradient.y1}
+			x2={gradient.x2}
+			y2={gradient.y2}
+			gradientUnits={gradient.units}
+			gradientTransform={gradient.transform}
+		>
+			{stops}
+		</linearGradient>
+	) : (
+		<radialGradient
+			key={gradient.id}
+			id={id}
+			cx={gradient.cx}
+			cy={gradient.cy}
+			r={gradient.r}
+			fx={gradient.fx}
+			fy={gradient.fy}
+			gradientUnits={gradient.units}
+			gradientTransform={gradient.transform}
+		>
+			{stops}
+		</radialGradient>
+	);
+}
+
 export function createColorIcon(
 	displayName: string,
 	source: ColorIconSource,
 ): IconComponent<WebColorIconProps> {
 	const component = (props: WebColorIconProps): ReactElement => {
+		const idPrefix = useId();
 		const { size, label, ...svgProps } = props;
 		const resolvedSize =
 			typeof size === "number" && Number.isFinite(size) && size > 0
@@ -303,7 +358,22 @@ export function createColorIcon(
 				height={resolvedSize}
 				{...accessibility}
 			>
-				{source.geometry.shapes.map(renderColorShape)}
+				{source.geometry.gradients?.length ? (
+					<defs>
+						{source.geometry.gradients.map((gradient) =>
+							renderColorGradient(gradient, idPrefix),
+						)}
+					</defs>
+				) : null}
+				{source.geometry.shapes.map((shape, index) =>
+					renderColorShape(
+						shape,
+						index,
+						typeof shape.fill === "string"
+							? shape.fill
+							: `url(#${idPrefix}-${shape.fill.gradient})`,
+					),
+				)}
 			</svg>
 		);
 	};

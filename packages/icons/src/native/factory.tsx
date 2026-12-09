@@ -17,12 +17,16 @@
 import type { ReactElement } from "react";
 import {
 	Circle,
+	Defs,
 	Ellipse,
 	Line,
+	LinearGradient,
 	Path,
 	Polygon,
 	Polyline,
+	RadialGradient,
 	Rect,
+	Stop,
 	Svg,
 	type SvgProps,
 } from "react-native-svg";
@@ -31,7 +35,11 @@ import {
 	type IconComponent as CoreIconComponent,
 	createIconFactories,
 } from "../factory-core";
-import type { ColorIconShape, ColorIconSource } from "../geometry";
+import type {
+	ColorGradient,
+	ColorIconShape,
+	ColorIconSource,
+} from "../geometry";
 import {
 	type IconAccessibility,
 	type ResolvedIcon,
@@ -142,8 +150,13 @@ function renderIcon(icon: ResolvedIcon): ReactElement {
 export const { createFillIcon, createOutlineIcon, createDuoToneIcon } =
 	createIconFactories(renderIcon);
 
-function renderColorShape(shape: ColorIconShape, index: number): ReactElement {
-	const { fill, tag, ...geometry } = shape;
+function renderColorShape(
+	shape: ColorIconShape,
+	index: number,
+	fill: string,
+): ReactElement {
+	const { fill: _sourceFill, tag, ...geometry } = shape;
+	void _sourceFill;
 	void tag;
 	const key = `${shape.tag}-${index}`;
 	const props = { ...geometry, fill, opacity: shape.opacity };
@@ -198,6 +211,45 @@ function renderColorShape(shape: ColorIconShape, index: number): ReactElement {
 	}
 }
 
+function renderColorGradient(gradient: ColorGradient): ReactElement {
+	const stops = gradient.stops.map((stop) => (
+		<Stop
+			key={`${gradient.id}-${stop.offset}-${stop.color}-${stop.opacity ?? 1}`}
+			offset={stop.offset}
+			stopColor={stop.color}
+			stopOpacity={stop.opacity}
+		/>
+	));
+	return gradient.type === "linear" ? (
+		<LinearGradient
+			key={gradient.id}
+			id={gradient.id}
+			x1={gradient.x1}
+			y1={gradient.y1}
+			x2={gradient.x2}
+			y2={gradient.y2}
+			gradientUnits={gradient.units}
+			gradientTransform={gradient.transform}
+		>
+			{stops}
+		</LinearGradient>
+	) : (
+		<RadialGradient
+			key={gradient.id}
+			id={gradient.id}
+			cx={gradient.cx}
+			cy={gradient.cy}
+			r={gradient.r}
+			fx={gradient.fx}
+			fy={gradient.fy}
+			gradientUnits={gradient.units}
+			gradientTransform={gradient.transform}
+		>
+			{stops}
+		</RadialGradient>
+	);
+}
+
 export function createColorIcon(
 	displayName: string,
 	source: ColorIconSource,
@@ -226,7 +278,18 @@ export function createColorIcon(
 				height={resolvedSize}
 				{...accessibility}
 			>
-				{source.geometry.shapes.map(renderColorShape)}
+				{source.geometry.gradients?.length ? (
+					<Defs>{source.geometry.gradients.map(renderColorGradient)}</Defs>
+				) : null}
+				{source.geometry.shapes.map((shape, index) =>
+					renderColorShape(
+						shape,
+						index,
+						typeof shape.fill === "string"
+							? shape.fill
+							: `url(#${shape.fill.gradient})`,
+					),
+				)}
 			</Svg>
 		);
 	};
