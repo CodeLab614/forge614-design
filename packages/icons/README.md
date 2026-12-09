@@ -43,6 +43,13 @@ Las marcas usan `Mono` (como `Fill`, con color configurable) y `Color` (rellenos
 cat users.svg | bun run icon:register --name Users --variant duo-tone --category people --source Iconsax --author Vuesax --license MIT --url https://iconsax.io/
 ```
 
+Para preparar una tanda de marcas, primero revisa las coincidencias sugeridas y guárdalas en `scripts/icons/import/batches/`. El dry-run escribe `report.json` y `contact-sheet.html` bajo `.cache/brand-import/`; la escritura real requiere `--apply` tras aprobar la tanda.
+
+```bash
+bun run icons:import --suggest "GitHub, React, Next.js"
+bun run icons:import --batch 001-web-dev
+```
+
 Sin `--force`, para cambiar un icono hay que borrar su SVG y volver a registrarlo. Si era la única variante, se conserva `attribution.json`; al registrarla otra vez, la atribución válida se reutiliza sin repetir sus flags.
 
 Cada archivo generado incluye la línea `// <Name> — adaptado de <source>[ «<original>»] (<author>) · <license> · <url>`; el nombre original solo aparece si se indicó.

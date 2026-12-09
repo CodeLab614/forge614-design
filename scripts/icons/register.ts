@@ -74,7 +74,7 @@ export function normalizeRegistry(root = "."): {
 	return { icons, attributions: discovered.attributions, problems };
 }
 
-function serializeSvg(icon: NormalizedIcon): string {
+export function serializeSvg(icon: NormalizedIcon): string {
 	if (icon.variant === "Color") {
 		const colorAttrs = (
 			shape: (typeof icon.geometry.shapes)[number],

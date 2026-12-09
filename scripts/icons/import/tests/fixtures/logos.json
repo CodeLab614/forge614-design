@@ -1,0 +1,9 @@
+[
+	{
+		"name": "Alpha",
+		"shortname": "alpha",
+		"files": ["alpha-icon.svg", "alpha.svg"]
+	},
+	{ "name": "Beta", "shortname": "beta", "files": ["beta.svg"] },
+	{ "name": "Wide", "shortname": "wide", "files": ["wide.svg"] }
+]

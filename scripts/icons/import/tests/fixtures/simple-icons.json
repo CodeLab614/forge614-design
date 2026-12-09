@@ -1,0 +1,27 @@
+[
+	{
+		"title": "Alpha",
+		"slug": "alpha",
+		"hex": "123456",
+		"source": "https://example.com/alpha.svg",
+		"license": { "type": "MIT" },
+		"aliases": {
+			"aka": ["A Brand"],
+			"dup": [{ "title": "Alpha Legacy" }],
+			"loc": { "en": "Alpha Local" }
+		}
+	},
+	{
+		"title": "Beta",
+		"slug": "beta",
+		"hex": "654321",
+		"source": "https://example.com/beta.svg",
+		"license": { "type": "GPL-3.0" }
+	},
+	{
+		"title": "Gamma",
+		"slug": "gamma",
+		"hex": "abcdef",
+		"source": "https://example.com/gamma.svg"
+	}
+]
