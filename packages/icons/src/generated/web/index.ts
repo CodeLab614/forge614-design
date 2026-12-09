@@ -203,3 +203,7 @@ export * from "./trash-duo-tone";
 export * from "./trash-duo-tone-outline";
 export * from "./trash-fill";
 export * from "./trash-outline";
+export * from "./user-duo-tone";
+export * from "./user-duo-tone-outline";
+export * from "./user-fill";
+export * from "./user-outline";
