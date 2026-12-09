@@ -804,5 +804,23 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "url": "https://github.com/rendinjast/iconsax-react",
       "original": "Sun1"
     }
+  },
+  {
+    "slug": "switch-off",
+    "name": "SwitchOff",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "actions",
+    "attribution": {
+      "source": "Iconsax",
+      "author": "Vuesax",
+      "license": "MIT",
+      "url": "https://github.com/rendinjast/iconsax-react",
+      "original": "ToggleOffCircle"
+    }
   }
 ];

@@ -187,3 +187,7 @@ export * from "./sun-duo-tone";
 export * from "./sun-duo-tone-outline";
 export * from "./sun-fill";
 export * from "./sun-outline";
+export * from "./switch-off-duo-tone";
+export * from "./switch-off-duo-tone-outline";
+export * from "./switch-off-fill";
+export * from "./switch-off-outline";
