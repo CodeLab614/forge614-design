@@ -183,3 +183,7 @@ export * from "./star-duo-tone";
 export * from "./star-duo-tone-outline";
 export * from "./star-fill";
 export * from "./star-outline";
+export * from "./sun-duo-tone";
+export * from "./sun-duo-tone-outline";
+export * from "./sun-fill";
+export * from "./sun-outline";

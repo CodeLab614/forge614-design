@@ -786,5 +786,23 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "license": "MIT",
       "url": "https://github.com/rendinjast/iconsax-react"
     }
+  },
+  {
+    "slug": "sun",
+    "name": "Sun",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "weather",
+    "attribution": {
+      "source": "Iconsax",
+      "author": "Vuesax",
+      "license": "MIT",
+      "url": "https://github.com/rendinjast/iconsax-react",
+      "original": "Sun1"
+    }
   }
 ];
