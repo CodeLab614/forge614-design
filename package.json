@@ -65,6 +65,7 @@
 		"lint-staged": "17.6.3",
 		"shadcn": "4.24.1",
 		"simple-icons": "16.40.0",
+		"svgpath": "2.6.0",
 		"turbo": "2.11.13",
 		"typescript": "catalog:",
 		"varlock": "catalog:",

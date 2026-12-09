@@ -169,7 +169,6 @@ describe("variantes de marca", () => {
 				"linearGradient",
 				colorSvg.replace("<path", '<defs><linearGradient id="g"/></defs><path'),
 			],
-			["opacity", colorSvg.replace("<path", '<path opacity="0.5"')],
 			["currentColor", colorSvg.replace("#f00", "currentColor")],
 			["stroke", colorSvg.replace("<path", '<path stroke="#000"')],
 			["hexadecimal", colorSvg.replace("#f00", "red")],
@@ -180,6 +179,22 @@ describe("variantes de marca", () => {
 				result.kind === "error" ? result.problems.join(" ") : "",
 			).toContain(feature);
 		}
+		const translucent = parseIconSource(
+			colorSvg.replace("<path", '<path fill-opacity=".5"'),
+			"Color",
+		);
+		expect(translucent.kind).toBe("ok");
+		if (translucent.kind === "ok" && translucent.icon.variant === "Color")
+			expect(translucent.icon.geometry.shapes[0]?.opacity).toBe(0.5);
+		const outOfRange = parseIconSource(
+			colorSvg.replace("<path", '<path opacity="2"'),
+			"Color",
+		);
+		expect(outOfRange.kind).toBe("error");
+		expect(
+			parseIconSource(colorSvg.replace("<path", '<path opacity=".5"'), "Mono")
+				.kind,
+		).toBe("error");
 	});
 
 	it("registra Mono y Color con atribución específica y catálogo discriminado", () => {

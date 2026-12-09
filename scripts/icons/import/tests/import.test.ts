@@ -1,8 +1,10 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import svgpath from "svgpath";
 import { describe, expect, it } from "vitest";
 import { applyRegistration, planRegistration } from "../../register.ts";
+import { parseXml } from "../../xml.ts";
 import { applyBatch } from "../apply.ts";
 import { applyAndValidate } from "../cli.ts";
 import { renderContactSheet } from "../contact-sheet.ts";
@@ -131,6 +133,142 @@ describe("importador de marcas", () => {
 		).toEqual({ status: "missing" });
 	});
 
+	it("aplana transformaciones y conserva opacidad por forma en Color", () => {
+		const prepare = (svg: string) =>
+			prepareBrand(
+				{ name: "Shape", simpleIcons: null, logos: "shape" },
+				[],
+				[
+					{
+						name: "Shape",
+						shortname: "shape",
+						files: ["shape-icon.svg"],
+						svgs: { "shape-icon.svg": svg },
+					},
+				],
+			).color;
+		const translated = prepare(
+			'<svg viewBox="0 0 24 24"><g transform="translate(10 5)"><path fill="#f00" d="M0 0h4v4H0z"/></g></svg>',
+		);
+		expect(translated.status).toBe("ok");
+		if (translated.status === "ok") {
+			expect(translated.svg).toContain('d="M10 5h4v4H10z"');
+			expect(translated.svg).not.toContain("transform=");
+		}
+		const rotated = prepare(
+			'<svg viewBox="0 0 24 24"><path transform="rotate(90) scale(2)" fill="#f00" d="M1 0h2v2z"/></svg>',
+		);
+		expect(rotated.status).toBe("ok");
+		if (rotated.status === "ok")
+			expect(rotated.svg).toContain('d="M0 2l0 4-4 0z"');
+		const rect = prepare(
+			'<svg viewBox="0 0 24 24"><g transform="scale(2)"><rect fill="#f00" x="1" y="2" width="3" height="4"/></g></svg>',
+		);
+		expect(rect.status).toBe("ok");
+		if (rect.status === "ok") expect(rect.svg).toContain("<path ");
+		const alpha = prepare(
+			'<svg viewBox="0 0 24 24"><g opacity=".5"><path fill="#f00" opacity=".5" d="M0 0h4v4z"/></g></svg>',
+		);
+		expect(alpha.status).toBe("ok");
+		if (alpha.status === "ok") expect(alpha.svg).toContain('opacity="0.25"');
+	});
+
+	it("emite XML estricto al aplanar opacity, fill-opacity y rect", () => {
+		const prepare = (svg: string) =>
+			prepareBrand(
+				{ name: "Shape", simpleIcons: null, logos: "shape" },
+				[],
+				[
+					{
+						name: "Shape",
+						shortname: "shape",
+						files: ["shape-icon.svg"],
+						svgs: { "shape-icon.svg": svg },
+					},
+				],
+			).color;
+		const cases = [
+			{
+				svg: '<svg viewBox="0 0 24 24"><g transform="translate(1 0)" opacity=".5"><path fill="#f00" opacity=".5" d="M0 0h4v4z"/></g><path fill="#00f" d="M5 5h4v4z"/></svg>',
+				opacity: 0.25,
+			},
+			{
+				svg: '<svg viewBox="0 0 24 24"><g transform="translate(1 0)" opacity=".5"><path fill="#f00" fill-opacity=".4" d="M0 0h4v4z"/></g><path fill="#00f" d="M5 5h4v4z"/></svg>',
+				opacity: 0.2,
+			},
+			{
+				svg: '<svg viewBox="0 0 24 24"><g transform="scale(2)" opacity=".5"><rect fill="#f00" fill-opacity=".4" x="1" y="2" width="3" height="4"/></g><path fill="#00f" d="M5 5h4v4z"/></svg>',
+				opacity: 0.2,
+			},
+		];
+
+		for (const { svg, opacity } of cases) {
+			const result = prepare(svg);
+			expect(result.status).toBe("ok");
+			if (result.status !== "ok") continue;
+			const parsed = parseXml(result.svg);
+			expect(parsed.kind).toBe("ok");
+			if (parsed.kind !== "ok") continue;
+			const [translucent, opaque] = parsed.root.children;
+			expect(
+				translucent?.attributes.find(({ name }) => name === "opacity")?.value,
+			).toBe(String(opacity));
+			expect(opaque?.attributes.some(({ name }) => name === "opacity")).toBe(
+				false,
+			);
+			if (svg.includes("<rect")) expect(translucent?.name).toBe("path");
+		}
+	});
+
+	it("compone transformaciones SVG de dentro hacia fuera con coordenadas exactas", () => {
+		const prepare = (svg: string) => {
+			const result = prepareBrand(
+				{ name: "Shape", simpleIcons: null, logos: "shape" },
+				[],
+				[
+					{
+						name: "Shape",
+						shortname: "shape",
+						files: ["shape-icon.svg"],
+						svgs: { "shape-icon.svg": svg },
+					},
+				],
+			).color;
+			if (result.status !== "ok") throw new Error(JSON.stringify(result));
+			const d = result.svg.match(/<path\b[^>]*\bd="([^"]*)"/)?.[1];
+			if (!d) throw new Error(`No se encontró d: ${result.svg}`);
+			return svgpath(d).abs().round(6).toString();
+		};
+
+		expect(
+			prepare(
+				'<svg viewBox="0 0 24 24"><g transform="translate(10 0)"><path transform="scale(2)" fill="#f00" d="M1 0h1v1z"/></g></svg>',
+			),
+		).toBe("M12 0H14V2Z");
+		expect(
+			prepare(
+				'<svg viewBox="0 0 24 24"><g transform="scale(2)"><g transform="translate(1 0)"><path fill="#f00" d="M0 0h1v1z"/></g></g></svg>',
+			),
+		).toBe("M2 0H4V2Z");
+		expect(
+			prepare(
+				'<svg viewBox="0 0 24 24"><path transform="translate(10 0) scale(2)" fill="#f00" d="M1 0h1v1z"/></svg>',
+			),
+		).toBe("M12 0H14V2Z");
+		expect(
+			prepare(
+				'<svg viewBox="0 0 24 24"><path transform="rotate(90)" fill="#f00" d="M1 0h1v1z"/></svg>',
+			),
+		).toBe("M0 1L0 2-1 2Z");
+		expect(
+			prepare(
+				'<svg viewBox="0 0 24 24"><rect transform="translate(5 5)" fill="#f00" x="0" y="0" width="10" height="4" rx="2"/></svg>',
+			),
+		).toBe(
+			"M7 5H13A2 2 0 0 1 15 7V7A2 2 0 0 1 13 9H7A2 2 0 0 1 5 7V7A2 2 0 0 1 7 5Z",
+		);
+	});
+
 	it("admite los límites 0,5 y 2, y separa Color de un único color neutro", async () => {
 		const si = await loadSimpleIcons(fixtures);
 		const makeLogos = (width: number, height: number) => [
@@ -246,7 +384,6 @@ describe("importador de marcas", () => {
 		expect(separated.reason).toContain(
 			"degradados o máscaras (no admitidos en Color)",
 		);
-		expect(separated.reason).toContain("<g transform> no admitido");
 		expect(separated.details).toContain("Los iconos solo llevan formas");
 		expect(separated.details).toContain(
 			"una `url(…)` referencia un recurso o un gradiente",

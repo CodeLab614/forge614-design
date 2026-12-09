@@ -145,15 +145,19 @@ export const { createFillIcon, createOutlineIcon, createDuoToneIcon } =
 function renderColorShape(shape: ColorIconShape, index: number): ReactElement {
 	const { fill, tag, ...geometry } = shape;
 	void tag;
-	const props = { key: `${shape.tag}-${index}`, ...geometry, fill };
+	const key = `${shape.tag}-${index}`;
+	const props = { ...geometry, fill, opacity: shape.opacity };
 	switch (shape.tag) {
 		case "path":
-			return <Path {...props} d={shape.d} />;
+			return <Path key={key} {...props} d={shape.d} />;
 		case "circle":
-			return <Circle {...props} cx={shape.cx} cy={shape.cy} r={shape.r} />;
+			return (
+				<Circle key={key} {...props} cx={shape.cx} cy={shape.cy} r={shape.r} />
+			);
 		case "ellipse":
 			return (
 				<Ellipse
+					key={key}
 					{...props}
 					cx={shape.cx}
 					cy={shape.cy}
@@ -164,6 +168,7 @@ function renderColorShape(shape: ColorIconShape, index: number): ReactElement {
 		case "rect":
 			return (
 				<Rect
+					key={key}
 					{...props}
 					x={shape.x}
 					y={shape.y}
@@ -176,6 +181,7 @@ function renderColorShape(shape: ColorIconShape, index: number): ReactElement {
 		case "line":
 			return (
 				<Line
+					key={key}
 					{...props}
 					x1={shape.x1}
 					y1={shape.y1}
@@ -184,9 +190,9 @@ function renderColorShape(shape: ColorIconShape, index: number): ReactElement {
 				/>
 			);
 		case "polyline":
-			return <Polyline {...props} points={shape.points} />;
+			return <Polyline key={key} {...props} points={shape.points} />;
 		case "polygon":
-			return <Polygon {...props} points={shape.points} />;
+			return <Polygon key={key} {...props} points={shape.points} />;
 		default:
 			return <Path d="" />;
 	}

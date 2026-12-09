@@ -161,7 +161,10 @@ export interface DuoToneIconSource {
 /** Forma de un logotipo de marca: su relleno hexadecimal es fijo. */
 export type ColorIconShape = IconShape extends infer Shape
 	? Shape extends { readonly paint: IconPaint }
-		? Omit<Shape, "paint"> & { readonly fill: `#${string}` }
+		? Omit<Shape, "paint"> & {
+				readonly fill: `#${string}`;
+				readonly opacity?: number;
+			}
 		: never
 	: never;
 

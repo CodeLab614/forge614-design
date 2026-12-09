@@ -80,11 +80,12 @@ export function serializeSvg(icon: NormalizedIcon): string {
 		const colorAttrs = (
 			shape: (typeof icon.geometry.shapes)[number],
 		): string => {
-			const { fill, tag, ...geometry } = shape;
+			const { fill, tag, opacity, ...geometry } = shape;
 			const attrs = Object.entries(geometry).map(
 				([key, value]) => `${key}="${value}"`,
 			);
 			attrs.push(`fill="${fill}"`);
+			if (opacity !== undefined) attrs.push(`opacity="${opacity}"`);
 			return `  <${tag} ${attrs.join(" ")}/>`;
 		};
 		return [

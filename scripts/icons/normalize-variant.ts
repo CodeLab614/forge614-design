@@ -315,12 +315,8 @@ function normalizeColor(root: SafeElement): NormalizeResult {
 	for (const shape of flat) {
 		if (shape.paint.stroke !== "none")
 			problems.push(`<${shape.tag}> usa stroke, no admitido en Color`);
-		if (
-			shape.paint.opacity !== 1 ||
-			shape.paint.fillOpacity !== 1 ||
-			shape.paint.strokeOpacity !== 1
-		)
-			problems.push(`<${shape.tag}> usa opacity, no admitida en Color`);
+		if (shape.paint.strokeOpacity !== 1)
+			problems.push(`<${shape.tag}> usa stroke-opacity, no admitida en Color`);
 		if (shape.paint.fill === "none") {
 			problems.push(
 				`<${shape.tag}> no tiene un relleno hexadecimal, necesario en Color`,
@@ -337,6 +333,13 @@ function normalizeColor(root: SafeElement): NormalizeResult {
 		shapes.push({
 			...coordinates,
 			fill: shape.paint.fill as `#${string}`,
+			...(shape.paint.opacity * shape.paint.fillOpacity < 1
+				? {
+						opacity: Number(
+							(shape.paint.opacity * shape.paint.fillOpacity).toFixed(6),
+						),
+					}
+				: {}),
 		} as ColorIconShape);
 	}
 	if (shapes.some(({ fill }) => !/^#[0-9a-f]{6}$/i.test(fill)))

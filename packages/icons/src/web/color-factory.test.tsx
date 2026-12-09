@@ -22,6 +22,7 @@ const source: ColorIconSource = {
 				width: "12",
 				height: "24",
 				fill: "#0000ff",
+				opacity: 0.5,
 			},
 		],
 	},
@@ -50,5 +51,6 @@ describe("createColorIcon en web", () => {
 			"#ff0000",
 			"#0000ff",
 		]);
+		expect(children[1]?.props.opacity).toBe(0.5);
 	});
 });
