@@ -21,7 +21,7 @@ export function filterCatalog(
 	const normalizedQuery = normalize(query.trim());
 	return catalog.filter(
 		(entry) =>
-			entry.variants.includes(variant) &&
+			(entry.variants as readonly IconVariant[]).includes(variant) &&
 			(category === "all" || entry.category === category) &&
 			(!normalizedQuery ||
 				normalize(`${entry.name} ${entry.slug}`).includes(normalizedQuery)),

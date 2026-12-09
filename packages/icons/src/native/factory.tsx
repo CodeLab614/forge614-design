@@ -26,11 +26,12 @@ import {
 	Svg,
 	type SvgProps,
 } from "react-native-svg";
-
+import { type ColorIconProps, DEFAULT_ICON_SIZE } from "../contract";
 import {
 	type IconComponent as CoreIconComponent,
 	createIconFactories,
 } from "../factory-core";
+import type { ColorIconShape, ColorIconSource } from "../geometry";
 import {
 	type IconAccessibility,
 	type ResolvedIcon,
@@ -140,3 +141,89 @@ function renderIcon(icon: ResolvedIcon): ReactElement {
 
 export const { createFillIcon, createOutlineIcon, createDuoToneIcon } =
 	createIconFactories(renderIcon);
+
+function renderColorShape(shape: ColorIconShape, index: number): ReactElement {
+	const { fill, tag, ...geometry } = shape;
+	void tag;
+	const props = { key: `${shape.tag}-${index}`, ...geometry, fill };
+	switch (shape.tag) {
+		case "path":
+			return <Path {...props} d={shape.d} />;
+		case "circle":
+			return <Circle {...props} cx={shape.cx} cy={shape.cy} r={shape.r} />;
+		case "ellipse":
+			return (
+				<Ellipse
+					{...props}
+					cx={shape.cx}
+					cy={shape.cy}
+					rx={shape.rx}
+					ry={shape.ry}
+				/>
+			);
+		case "rect":
+			return (
+				<Rect
+					{...props}
+					x={shape.x}
+					y={shape.y}
+					width={shape.width}
+					height={shape.height}
+					rx={shape.rx}
+					ry={shape.ry}
+				/>
+			);
+		case "line":
+			return (
+				<Line
+					{...props}
+					x1={shape.x1}
+					y1={shape.y1}
+					x2={shape.x2}
+					y2={shape.y2}
+				/>
+			);
+		case "polyline":
+			return <Polyline {...props} points={shape.points} />;
+		case "polygon":
+			return <Polygon {...props} points={shape.points} />;
+		default:
+			return <Path d="" />;
+	}
+}
+
+export function createColorIcon(
+	displayName: string,
+	source: ColorIconSource,
+): IconComponent<ColorIconProps> {
+	const component = (props: ColorIconProps): ReactElement => {
+		const { size, label } = props;
+		const resolvedSize =
+			typeof size === "number" && Number.isFinite(size) && size > 0
+				? size
+				: DEFAULT_ICON_SIZE;
+		const accessibility = label?.trim()
+			? {
+					accessible: true as const,
+					accessibilityRole: "image" as const,
+					accessibilityLabel: label,
+				}
+			: {
+					accessible: false as const,
+					accessibilityElementsHidden: true,
+					importantForAccessibility: "no-hide-descendants" as const,
+				};
+		return (
+			<Svg
+				viewBox={source.geometry.viewBox}
+				width={resolvedSize}
+				height={resolvedSize}
+				{...accessibility}
+			>
+				{source.geometry.shapes.map(renderColorShape)}
+			</Svg>
+		);
+	};
+	component.displayName = displayName;
+	return component;
+}

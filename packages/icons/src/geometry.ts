@@ -158,6 +158,21 @@ export interface DuoToneIconSource {
 	readonly secondaryColor: string;
 }
 
+/** Forma de un logotipo de marca: su relleno hexadecimal es fijo. */
+export type ColorIconShape = IconShape extends infer Shape
+	? Shape extends { readonly paint: IconPaint }
+		? Omit<Shape, "paint"> & { readonly fill: `#${string}` }
+		: never
+	: never;
+
+/** Fuente de una variante de marca a color. */
+export interface ColorIconSource {
+	readonly geometry: {
+		readonly viewBox: string;
+		readonly shapes: readonly ColorIconShape[];
+	};
+}
+
 /*
  * `DuoToneOutline` no tiene fuente propia: usa `DuoToneIconSource`. Las dos variantes guardan lo
  * mismo —geometría y dos colores— y solo se diferencian en qué dibujo es.

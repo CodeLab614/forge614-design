@@ -209,7 +209,7 @@ export function IconDock({
 						/>
 						{ICON_VARIANTS.map((option, index) => {
 							const sample = catalog.find((entry) =>
-								entry.variants.includes(option),
+								(entry.variants as readonly IconVariant[]).includes(option),
 							);
 							const SampleIcon = sample
 								? resolveIcon(sample.name, option)

@@ -20,17 +20,21 @@
 
 import type { AriaAttributes, ReactElement, SVGProps } from "react";
 
-import type {
-	DuoToneIconProps,
-	ExpandedOutlineIconProps,
-	FillIconProps,
-	OutlineIconProps,
+import {
+	type ColorIconProps,
+	DEFAULT_ICON_SIZE,
+	type DuoToneIconProps,
+	type ExpandedOutlineIconProps,
+	type FillIconProps,
+	type OutlineIconProps,
 } from "../contract";
 import {
 	type IconComponent as CoreIconComponent,
 	createIconFactories,
 } from "../factory-core";
 import type {
+	ColorIconShape,
+	ColorIconSource,
 	DuoToneIconSource,
 	ExpandedOutlineIconSource,
 	FillIconSource,
@@ -74,6 +78,7 @@ export type WebOutlineIconProps = OutlineIconProps & WebSvgProps;
 export type WebExpandedOutlineIconProps = ExpandedOutlineIconProps &
 	WebSvgProps;
 export type WebDuoToneIconProps = DuoToneIconProps & WebSvgProps;
+export type WebColorIconProps = ColorIconProps & WebSvgProps;
 
 /** Atributos accesibles del `<svg>` raíz, según participe o no en el árbol accesible. */
 interface AccessibilityAttributes {
@@ -218,4 +223,84 @@ export function createDuoToneIcon(
 		displayName,
 		source,
 	) as IconComponent<WebDuoToneIconProps>;
+}
+
+function renderColorShape(shape: ColorIconShape, index: number): ReactElement {
+	const { fill, tag, ...geometry } = shape;
+	void tag;
+	const props = { key: `${shape.tag}-${index}`, ...geometry, fill };
+	switch (shape.tag) {
+		case "path":
+			return <path {...props} d={shape.d} />;
+		case "circle":
+			return <circle {...props} cx={shape.cx} cy={shape.cy} r={shape.r} />;
+		case "ellipse":
+			return (
+				<ellipse
+					{...props}
+					cx={shape.cx}
+					cy={shape.cy}
+					rx={shape.rx}
+					ry={shape.ry}
+				/>
+			);
+		case "rect":
+			return (
+				<rect
+					{...props}
+					x={shape.x}
+					y={shape.y}
+					width={shape.width}
+					height={shape.height}
+					rx={shape.rx}
+					ry={shape.ry}
+				/>
+			);
+		case "line":
+			return (
+				<line
+					{...props}
+					x1={shape.x1}
+					y1={shape.y1}
+					x2={shape.x2}
+					y2={shape.y2}
+				/>
+			);
+		case "polyline":
+			return <polyline {...props} points={shape.points} />;
+		case "polygon":
+			return <polygon {...props} points={shape.points} />;
+		default:
+			return <path d="" />;
+	}
+}
+
+export function createColorIcon(
+	displayName: string,
+	source: ColorIconSource,
+): IconComponent<WebColorIconProps> {
+	const component = (props: WebColorIconProps): ReactElement => {
+		const { size, label, ...svgProps } = props;
+		const resolvedSize =
+			typeof size === "number" && Number.isFinite(size) && size > 0
+				? size
+				: DEFAULT_ICON_SIZE;
+		const accessibility = label?.trim()
+			? { role: "img" as const, "aria-label": label, focusable: false as const }
+			: { "aria-hidden": true as const, focusable: false as const };
+		return (
+			// biome-ignore lint/a11y/noSvgWithoutTitle: the SVG receives role and aria-label through accessibility attributes.
+			<svg
+				{...svgProps}
+				viewBox={source.geometry.viewBox}
+				width={resolvedSize}
+				height={resolvedSize}
+				{...accessibility}
+			>
+				{source.geometry.shapes.map(renderColorShape)}
+			</svg>
+		);
+	};
+	component.displayName = displayName;
+	return component;
 }

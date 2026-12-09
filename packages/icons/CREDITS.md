@@ -65,3 +65,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ## Simple Icons
 
 Los logotipos de marca de [Simple Icons](https://simpleicons.org/) se distribuyen bajo [CC0 1.0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md). La marca sigue perteneciendo a su titular.
+
+## gilbarbara/logos
+
+Los logotipos a color de [gilbarbara/logos](https://github.com/gilbarbara/logos) se distribuyen bajo [CC0 1.0](https://github.com/gilbarbara/logos/blob/master/LICENSE). La marca sigue perteneciendo a su titular.

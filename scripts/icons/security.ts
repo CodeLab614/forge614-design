@@ -230,7 +230,10 @@ function sanitize(
 	}
 	if (!isAllowedElement(element.name)) {
 		problems.push(
-			`<${element.name}> no está admitido. Los iconos solo llevan formas: ` +
+			(element.name === "defs"
+				? "<defs> contiene recursos como linearGradient, radialGradient o máscaras, no admitidos en Color. "
+				: `<${element.name}> no está admitido. `) +
+				"Los iconos solo llevan formas: " +
 				`${ALLOWED_ELEMENTS.join(", ")}`,
 		);
 		return undefined;

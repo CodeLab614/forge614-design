@@ -29,12 +29,15 @@ Cada variante se exporta por nombre desde un archivo por icono y variante, con e
 | `Outline`        | `<slug>-outline.ts`          |
 | `DuoTone`        | `<slug>-duo-tone.ts`         |
 | `DuoToneOutline` | `<slug>-duo-tone-outline.ts` |
+| `Mono`           | `<slug>-mono.ts`             |
+| `Color`          | `<slug>-color.ts`            |
 
 `Outline` admite `strokeWidth`. Las variantes de dos tonos admiten `color` y `secondaryColor`.
+Las marcas usan `Mono` (como `Fill`, con color configurable) y `Color` (rellenos hexadecimales fijos; solo `size` y `label`, más `className` en web). `Color` no admite efectos, transparencia, trazos ni colores CSS dinámicos.
 
 ## Registrar un icono
 
-`bun run icon:register` pregunta los datos que falten en una terminal y lee el SVG desde stdin si se le pasa una tubería. La primera variante necesita una categoría (`--category`) y atribución (`--source`, `--author`, `--license` y `--url`); con una tubería también hay que pasar `--name` y `--variant`, y la CLI falla con un error en lugar de preguntar si falta una flag. Las variantes posteriores reutilizan la categoría y atribución registradas. También se puede pasar `--original` y `--dry-run`. Las variantes usan los valores `fill`, `outline`, `duo-tone` y `duo-tone-outline`; las categorías aceptadas son `arrows`, `status`, `actions`, `navigation`, `communication`, `devices`, `people`, `charts`, `commerce`, `weather` y `brands`; las licencias aceptadas son `CC-BY-4.0`, `MIT` y `CC0-1.0`.
+`bun run icon:register` pregunta los datos que falten en una terminal y lee el SVG desde stdin si se le pasa una tubería. La primera variante necesita una categoría (`--category`) y atribución (`--source`, `--author`, `--license` y `--url`); con una tubería también hay que pasar `--name` y `--variant`, y la CLI falla con un error en lugar de preguntar si falta una flag. Las variantes posteriores reutilizan la categoría y atribución registradas. También se puede pasar `--original` y `--dry-run`. Las variantes ordinarias son `fill`, `outline`, `duo-tone` y `duo-tone-outline`; `brands` acepta `mono` y `color`. Las categorías aceptadas son `arrows`, `status`, `actions`, `navigation`, `communication`, `devices`, `people`, `charts`, `commerce`, `weather` y `brands`; las licencias aceptadas son `CC-BY-4.0`, `MIT` y `CC0-1.0`.
 
 ```bash
 cat users.svg | bun run icon:register --name Users --variant duo-tone --category people --source Iconsax --author Vuesax --license MIT --url https://iconsax.io/

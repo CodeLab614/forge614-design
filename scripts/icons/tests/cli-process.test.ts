@@ -239,4 +239,41 @@ describe("icon:register como proceso con SVG por tubería", () => {
 			rmSync(root, { recursive: true, force: true });
 		}
 	});
+
+	it("explica las variantes permitidas cuando la categoría y --variant no coinciden", () => {
+		const root = createRoot();
+		try {
+			for (const [name, variant, category, expected] of [
+				["WrongColor", "color", "actions", "mono, color"],
+				[
+					"WrongIcon",
+					"fill",
+					"brands",
+					"fill, outline, duo-tone, duo-tone-outline",
+				],
+			] as const) {
+				const result = register(root, [
+					"--name",
+					name,
+					"--variant",
+					variant,
+					"--category",
+					category,
+					"--source",
+					attribution.source,
+					"--author",
+					attribution.author,
+					"--license",
+					attribution.license,
+					"--url",
+					attribution.url,
+				]);
+				expect(result.status).toBe(1);
+				expect(output(result)).toContain(expected);
+			}
+			expect(readdirSync(join(root, "packages/icons/icons"))).toEqual([]);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
 });

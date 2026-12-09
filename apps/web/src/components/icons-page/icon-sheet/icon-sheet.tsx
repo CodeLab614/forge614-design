@@ -85,11 +85,13 @@ export function IconSheet({
 	const lastSheetOpenRef = useRef(false);
 	const lastEntrySlugRef = useRef(entry.slug);
 	const lastArtworkRef = useRef(
-		`${entry.slug}:${entry.variants.includes(variant) ? variant : (entry.variants[0] ?? ICON_VARIANTS[0])}`,
+		`${entry.slug}:${(entry.variants as readonly IconVariant[]).includes(variant) ? variant : ((entry.variants[0] as IconVariant | undefined) ?? ICON_VARIANTS[0])}`,
 	);
-	const initialSheetVariant = entry.variants.includes(variant)
+	const initialSheetVariant = (
+		entry.variants as readonly IconVariant[]
+	).includes(variant)
 		? variant
-		: (entry.variants[0] ?? variant);
+		: ((entry.variants[0] as IconVariant | undefined) ?? variant);
 	const [panel, setPanel] = useState<HTMLDivElement | null>(null);
 	const [scrim, setScrim] = useState<HTMLDivElement | null>(null);
 	const [body, setBody] = useState<HTMLDivElement | null>(null);
@@ -103,9 +105,11 @@ export function IconSheet({
 		panelRef.current = node;
 		setPanel(node);
 	}, []);
-	const availableVariant = entry.variants.includes(sheetVariant)
+	const availableVariant = (entry.variants as readonly IconVariant[]).includes(
+		sheetVariant,
+	)
 		? sheetVariant
-		: (entry.variants[0] ?? ICON_VARIANTS[0]);
+		: ((entry.variants[0] as IconVariant | undefined) ?? ICON_VARIANTS[0]);
 	const jsx = formatJsx({
 		name: entry.name,
 		variant: availableVariant,

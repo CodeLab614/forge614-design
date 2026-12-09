@@ -18,8 +18,8 @@ import {
 	componentName,
 	ICONS_PACKAGE_DIR,
 	ICONS_SOURCE_DIR,
-	type IconVariant,
 	iconSourcePath,
+	type Variant,
 } from "./contract.ts";
 import { type GeneratedIcon, generateArtifacts } from "./generate.ts";
 import { normalizeIconName } from "./naming.ts";
@@ -28,7 +28,7 @@ import { discoverIcons, type RegistryProblem } from "./registry.ts";
 
 export interface RegisterRequest {
 	readonly name: string;
-	readonly variant: IconVariant;
+	readonly variant: Variant;
 	readonly svg: string;
 	readonly attribution?: IconAttribution;
 	readonly category?: string;
@@ -40,7 +40,7 @@ export interface PlannedWrite {
 export interface RegistrationPlan {
 	readonly name: string;
 	readonly slug: string;
-	readonly variant: IconVariant;
+	readonly variant: Variant;
 	readonly writes: readonly PlannedWrite[];
 }
 export type PlanResult =
@@ -75,12 +75,34 @@ export function normalizeRegistry(root = "."): {
 }
 
 function serializeSvg(icon: NormalizedIcon): string {
+	if (icon.variant === "Color") {
+		const colorAttrs = (
+			shape: (typeof icon.geometry.shapes)[number],
+		): string => {
+			const { fill, tag, ...geometry } = shape;
+			const attrs = Object.entries(geometry).map(
+				([key, value]) => `${key}="${value}"`,
+			);
+			attrs.push(`fill="${fill}"`);
+			return `  <${tag} ${attrs.join(" ")}/>`;
+		};
+		return [
+			`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${icon.geometry.viewBox}">`,
+			...icon.geometry.shapes.map(colorAttrs),
+			"</svg>",
+			"",
+		].join("\n");
+	}
 	const primary =
-		icon.variant === "Fill" || icon.variant === "Outline"
+		icon.variant === "Fill" ||
+		icon.variant === "Mono" ||
+		icon.variant === "Outline"
 			? icon.color
 			: icon.primaryColor;
 	const secondary =
-		icon.variant === "Fill" || icon.variant === "Outline"
+		icon.variant === "Fill" ||
+		icon.variant === "Mono" ||
+		icon.variant === "Outline"
 			? icon.color
 			: icon.secondaryColor;
 	const attrs = (shape: (typeof icon.geometry.shapes)[number]): string => {
@@ -172,10 +194,11 @@ export function planRegistration(
 			],
 		};
 	const sameIcon = existing.icons.find((icon) => icon.slug === name.slug);
+	const attributionRecord = existing.attributions.find(
+		(entry) => entry.slug === name.slug,
+	);
 	const reusableAttribution =
-		sameIcon?.attribution ??
-		existing.attributions.find((entry) => entry.slug === name.slug)
-			?.attribution;
+		sameIcon?.attribution ?? attributionRecord?.attribution;
 	const reusableCategory =
 		sameIcon?.category ??
 		existing.attributions.find((entry) => entry.slug === name.slug)?.category;
@@ -218,11 +241,28 @@ export function planRegistration(
 			],
 		};
 	let attribution = request.attribution;
+	const variantAttributions = { ...attributionRecord?.variants };
+	const isBrand = category === "brands";
+	const isBrandVariant =
+		request.variant === "Mono" || request.variant === "Color";
+	if (isBrand !== isBrandVariant)
+		return {
+			kind: "error",
+			problems: [
+				{
+					scope: "variante",
+					message: isBrand
+						? "la categoría brands admite: mono, color; las demás categorías admiten: fill, outline, duo-tone, duo-tone-outline"
+						: "esta categoría admite: fill, outline, duo-tone, duo-tone-outline; brands admite: mono, color",
+				},
+			],
+		};
 	if (reusableAttribution) {
 		attribution = reusableAttribution;
 		if (
 			request.attribution &&
-			!sameAttribution(request.attribution, reusableAttribution)
+			!sameAttribution(request.attribution, reusableAttribution) &&
+			!isBrandVariant
 		)
 			return {
 				kind: "error",
@@ -233,6 +273,11 @@ export function planRegistration(
 					},
 				],
 			};
+		if (
+			request.attribution &&
+			!sameAttribution(request.attribution, reusableAttribution)
+		)
+			variantAttributions[request.variant] = request.attribution;
 	} else if (!attribution)
 		return {
 			kind: "error",
@@ -253,12 +298,14 @@ export function planRegistration(
 				message,
 			})),
 		};
+	const effectiveIconAttribution =
+		variantAttributions[request.variant] ?? attribution;
 	const icon: GeneratedIcon = {
 		name: name.name,
 		slug: name.slug,
 		variant: request.variant,
 		icon: normalized.icon,
-		attribution,
+		attribution: effectiveIconAttribution,
 		category,
 	};
 	const svg = serializeSvg(normalized.icon);
@@ -279,10 +326,14 @@ export function planRegistration(
 		};
 	const all = [...existing.icons, icon];
 	const writes: PlannedWrite[] = [];
-	if (!reusableAttribution)
+	if (
+		!reusableAttribution ||
+		Object.keys(variantAttributions).length !==
+			Object.keys(attributionRecord?.variants ?? {}).length
+	)
 		writes.push({
 			path: `${ICONS_SOURCE_DIR}/${name.slug}/attribution.json`,
-			content: serializeAttribution(attribution),
+			content: serializeAttribution(attribution, variantAttributions),
 		});
 	if (reusableCategory === undefined)
 		writes.push({

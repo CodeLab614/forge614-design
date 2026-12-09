@@ -7,10 +7,11 @@ import {
 } from "./attribution.ts";
 import { ICON_CATEGORIES } from "./category.ts";
 import {
+	BRAND_VARIANTS,
 	ICON_VARIANTS,
-	type IconVariant,
 	VARIANT_BY_SLUG,
 	VARIANT_SLUGS,
+	type Variant,
 } from "./contract.ts";
 import { normalizeIconName } from "./naming.ts";
 import { applyRegistration, planRegistration } from "./register.ts";
@@ -201,7 +202,7 @@ async function main(): Promise<void> {
 		response(
 			await p.select({
 				message: "Variante",
-				options: ICON_VARIANTS.map((value) => ({
+				options: [...ICON_VARIANTS, ...BRAND_VARIANTS].map((value) => ({
 					value: VARIANT_SLUGS[value],
 					label: VARIANT_SLUGS[value],
 				})),
@@ -214,9 +215,11 @@ async function main(): Promise<void> {
 		]);
 	const current = discoverIcons();
 	if (current.problems.length) report(current.problems);
-	const existing = current.attributions.find(
+	const attributionRecord = current.attributions.find(
 		(icon) => icon.slug === normalized.slug,
-	)?.attribution;
+	);
+	const existing =
+		attributionRecord?.variants?.[variant] ?? attributionRecord?.attribution;
 	const existingCategory = current.attributions.find(
 		(icon) => icon.slug === normalized.slug,
 	)?.category;
@@ -243,7 +246,7 @@ async function main(): Promise<void> {
 	if (process.exitCode === 130) return;
 	const result = planRegistration({
 		name: rawName,
-		variant: variant as IconVariant,
+		variant: variant as Variant,
 		svg,
 		category,
 		...(attribution === undefined ? {} : { attribution }),

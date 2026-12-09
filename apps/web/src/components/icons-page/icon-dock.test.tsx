@@ -8,7 +8,7 @@ const entry: IconCatalogEntry = {
 	slug: "users",
 	name: "Users",
 	variants: ["Fill", "Outline", "DuoTone", "DuoToneOutline"],
-	category: "brands",
+	category: "people",
 	attribution: {
 		source: "Example",
 		author: "Author",

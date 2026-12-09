@@ -41,6 +41,8 @@ docs/adr/         decisiones de arquitectura, en es/ y en/
 
 Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos que la CI (`.github/workflows/ci.yml`): `deps:check`, `lint`, `format:check`, `adr:index --check`, `i18n:validate`, `icons:validate`, `registry:validate`, `check-types`, `test` y `build`.
 
+`icon:register` admite `fill`, `outline`, `duo-tone` y `duo-tone-outline` en categorías ordinarias, y `mono` y `color` solo en `brands`.
+
 ## Flujo de trabajo
 
 1. Una idea nace en Discussions (categoría Ideas). Si se aprueba, se crea su issue con la plantilla «Plan».

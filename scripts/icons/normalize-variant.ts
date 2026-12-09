@@ -1,6 +1,8 @@
 /** Comprueba colores, opacidades y rasgos por variante; genera las ranuras canónicas. */
-import type { IconVariant } from "./contract.ts";
+import type { Variant } from "./contract.ts";
 import type {
+	ColorIconShape,
+	ColorIconSource,
 	DuoToneIconSource,
 	ExpandedOutlineIconSource,
 	FillIconSource,
@@ -20,6 +22,8 @@ import {
 import type { SafeElement } from "./security.ts";
 
 export type NormalizedIcon =
+	| ({ readonly variant: "Color" } & ColorIconSource)
+	| ({ readonly variant: "Mono" } & FillIconSource)
 	| ({ readonly variant: "Fill" } & FillIconSource)
 	| ({ readonly variant: "Outline" } & (
 			| ExpandedOutlineIconSource
@@ -50,8 +54,16 @@ function colorLuminance(color: string): number {
 
 export function normalizeIcon(
 	root: SafeElement,
-	variant: IconVariant,
+	variant: Variant,
 ): NormalizeResult {
+	if (variant === "Color") return normalizeColor(root);
+	if (variant === "Mono") {
+		const normalized = normalizeIcon(root, "Fill");
+		if (normalized.kind === "error") return normalized;
+		if (normalized.icon.variant !== "Fill")
+			return { kind: "error", problems: ["no se pudo normalizar Mono"] };
+		return { ...normalized, icon: { ...normalized.icon, variant: "Mono" } };
+	}
 	const problems: string[] = [];
 	const conversions: string[] = [];
 	const viewBox = resolveViewBox(root);
@@ -288,5 +300,56 @@ export function normalizeIcon(
 			secondaryColor: secondary ?? primary,
 		},
 		conversions,
+	};
+}
+
+function normalizeColor(root: SafeElement): NormalizeResult {
+	const problems: string[] = [];
+	const viewBox = resolveViewBox(root);
+	if ("problem" in viewBox) problems.push(viewBox.problem);
+	const flat: FlatShape[] = [];
+	flatten(root, new Map(), flat);
+	if (flat.length === 0)
+		problems.push("el <svg> no contiene ninguna forma dibujable");
+	const shapes: ColorIconShape[] = [];
+	for (const shape of flat) {
+		if (shape.paint.stroke !== "none")
+			problems.push(`<${shape.tag}> usa stroke, no admitido en Color`);
+		if (
+			shape.paint.opacity !== 1 ||
+			shape.paint.fillOpacity !== 1 ||
+			shape.paint.strokeOpacity !== 1
+		)
+			problems.push(`<${shape.tag}> usa opacity, no admitida en Color`);
+		if (shape.paint.fill === "none") {
+			problems.push(
+				`<${shape.tag}> no tiene un relleno hexadecimal, necesario en Color`,
+			);
+			continue;
+		}
+		const geometry = toIconShape(
+			shape,
+			{ fill: "primary", stroke: "none" },
+			problems,
+		);
+		if (geometry === undefined) continue;
+		const { paint: _paint, ...coordinates } = geometry;
+		shapes.push({
+			...coordinates,
+			fill: shape.paint.fill as `#${string}`,
+		} as ColorIconShape);
+	}
+	if (shapes.some(({ fill }) => !/^#[0-9a-f]{6}$/i.test(fill)))
+		problems.push(
+			"Color solo admite rellenos hexadecimales #rgb o #rrggbb; no admite currentColor",
+		);
+	if (problems.length > 0) return { kind: "error", problems };
+	return {
+		kind: "ok",
+		icon: {
+			variant: "Color",
+			geometry: { viewBox: "value" in viewBox ? viewBox.value : "", shapes },
+		},
+		conversions: [],
 	};
 }
