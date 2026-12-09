@@ -175,3 +175,7 @@ export * from "./smartphone-duo-tone";
 export * from "./smartphone-duo-tone-outline";
 export * from "./smartphone-fill";
 export * from "./smartphone-outline";
+export * from "./sort-duo-tone";
+export * from "./sort-duo-tone-outline";
+export * from "./sort-fill";
+export * from "./sort-outline";
