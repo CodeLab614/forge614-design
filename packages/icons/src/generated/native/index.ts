@@ -87,6 +87,8 @@ export * from "./globe-duo-tone";
 export * from "./globe-duo-tone-outline";
 export * from "./globe-fill";
 export * from "./globe-outline";
+export * from "./google-color";
+export * from "./google-mono";
 export * from "./help-duo-tone";
 export * from "./help-duo-tone-outline";
 export * from "./help-fill";
