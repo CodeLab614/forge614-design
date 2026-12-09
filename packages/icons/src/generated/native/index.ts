@@ -215,3 +215,7 @@ export * from "./verified-duo-tone";
 export * from "./verified-duo-tone-outline";
 export * from "./verified-fill";
 export * from "./verified-outline";
+export * from "./wind-duo-tone";
+export * from "./wind-duo-tone-outline";
+export * from "./wind-fill";
+export * from "./wind-outline";
