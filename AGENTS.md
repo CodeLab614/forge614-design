@@ -45,6 +45,8 @@ Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos
 
 `icon:register` admite `fill`, `outline`, `duo-tone` y `duo-tone-outline` en categorías ordinarias, y `mono` y `color` solo en `brands`.
 
+`icon:register --slug <slug>` permite fijar un slug kebab-case en minúsculas distinto del derivado de `--name`. Las variantes siguientes deben reutilizar el mismo slug; el nombre del componente sigue procediendo de `--name`.
+
 ## Flujo de trabajo
 
 1. Una idea nace en Discussions (categoría Ideas). Si se aprueba, se crea su issue con la plantilla «Plan».

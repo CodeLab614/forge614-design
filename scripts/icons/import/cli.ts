@@ -118,6 +118,7 @@ async function main(): Promise<void> {
 	mkdirSync(output, { recursive: true });
 	const report = brands.map((brand) => ({
 		name: brand.name,
+		slug: brand.slug ?? brand.name.toLowerCase(),
 		mono: describeVariant(brand.mono, "Simple Icons"),
 		color: describeVariant(brand.color, "gilbarbara/logos"),
 		admitted: brand.mono.status === "ok" || brand.color.status === "ok",

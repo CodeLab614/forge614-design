@@ -36,8 +36,9 @@ export function applyBatch(
 				problems.push(normalizedName.problem);
 				return { registered, skipped, problems };
 			}
+			const slug = brand.slug ?? normalizedName.slug;
 			const present = current.icons.some(
-				(icon) => icon.slug === normalizedName.slug && icon.variant === variant,
+				(icon) => icon.slug === slug && icon.variant === variant,
 			);
 			if (present) {
 				skipped.push(`${brand.name}${variant}`);
@@ -46,6 +47,7 @@ export function applyBatch(
 			const plan = planRegistration(
 				{
 					name: brand.name,
+					slug,
 					variant,
 					svg: status.svg,
 					attribution: status.attribution,

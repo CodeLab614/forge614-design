@@ -28,6 +28,7 @@ import { discoverIcons, type RegistryProblem } from "./registry.ts";
 
 export interface RegisterRequest {
 	readonly name: string;
+	readonly slug?: string;
 	readonly variant: Variant;
 	readonly svg: string;
 	readonly attribution?: IconAttribution;
@@ -169,9 +170,42 @@ export function planRegistration(
 			kind: "error",
 			problems: [{ scope: "nombre", message: name.problem }],
 		};
+	const slug = request.slug ?? name.slug;
+	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
+		return {
+			kind: "error",
+			problems: [
+				{
+					scope: "slug",
+					message: `"${slug}" no es válido: se espera kebab-case en minúsculas`,
+				},
+			],
+		};
 	const existing = normalizeRegistry(root);
 	if (existing.problems.length)
 		return { kind: "error", problems: existing.problems };
+	const slugOwner = existing.icons.find((icon) => icon.slug === slug);
+	if (slugOwner && slugOwner.name !== name.name)
+		return {
+			kind: "error",
+			problems: [
+				{
+					scope: slug,
+					message: `el slug ya pertenece a otro icono: ${slugOwner.name}`,
+				},
+			],
+		};
+	const namedIcon = existing.icons.find((icon) => icon.name === name.name);
+	if (namedIcon && namedIcon.slug !== slug)
+		return {
+			kind: "error",
+			problems: [
+				{
+					scope: slug,
+					message: `el slug debe coincidir con el ya registrado: ${namedIcon.slug}`,
+				},
+			],
+		};
 	/*
 	 * Registrar el mismo nombre y variante dos veces falla. Un `--force` convertiría «este icono ya
 	 * existe» en un aviso que se ignora, y luego sobrescribir el icono equivocado sería fácil. Para
@@ -179,29 +213,29 @@ export function planRegistration(
 	 */
 	if (
 		existing.icons.some(
-			(icon) => icon.slug === name.slug && icon.variant === request.variant,
+			(icon) => icon.slug === slug && icon.variant === request.variant,
 		)
 	)
 		return {
 			kind: "error",
 			problems: [
 				{
-					scope: iconSourcePath(name.slug, request.variant),
+					scope: iconSourcePath(slug, request.variant),
 					message:
 						`${componentName(name.name, request.variant)} ya está registrado. ` +
 						"Para cambiarlo, borra su SVG y vuelve a registrarlo: no hay `--force`",
 				},
 			],
 		};
-	const sameIcon = existing.icons.find((icon) => icon.slug === name.slug);
+	const sameIcon = existing.icons.find((icon) => icon.slug === slug);
 	const attributionRecord = existing.attributions.find(
-		(entry) => entry.slug === name.slug,
+		(entry) => entry.slug === slug,
 	);
 	const reusableAttribution =
 		sameIcon?.attribution ?? attributionRecord?.attribution;
 	const reusableCategory =
 		sameIcon?.category ??
-		existing.attributions.find((entry) => entry.slug === name.slug)?.category;
+		existing.attributions.find((entry) => entry.slug === slug)?.category;
 	let category: IconCategory | undefined = reusableCategory;
 	if (request.category !== undefined) {
 		if (!(ICON_CATEGORIES as readonly string[]).includes(request.category))
@@ -223,8 +257,8 @@ export function planRegistration(
 				kind: "error",
 				problems: [
 					{
-						scope: `${ICONS_SOURCE_DIR}/${name.slug}/meta.json`,
-						message: `la categoría no coincide con la registrada: ${name.slug} es "${reusableCategory}" y se pidió "${requestedCategory}"`,
+						scope: `${ICONS_SOURCE_DIR}/${slug}/meta.json`,
+						message: `la categoría no coincide con la registrada: ${slug} es "${reusableCategory}" y se pidió "${requestedCategory}"`,
 					},
 				],
 			};
@@ -268,7 +302,7 @@ export function planRegistration(
 				kind: "error",
 				problems: [
 					{
-						scope: `${ICONS_SOURCE_DIR}/${name.slug}/attribution.json`,
+						scope: `${ICONS_SOURCE_DIR}/${slug}/attribution.json`,
 						message: "la atribución no coincide con la registrada",
 					},
 				],
@@ -302,7 +336,7 @@ export function planRegistration(
 		variantAttributions[request.variant] ?? attribution;
 	const icon: GeneratedIcon = {
 		name: name.name,
-		slug: name.slug,
+		slug,
 		variant: request.variant,
 		icon: normalized.icon,
 		attribution: effectiveIconAttribution,
@@ -332,23 +366,23 @@ export function planRegistration(
 			Object.keys(attributionRecord?.variants ?? {}).length
 	)
 		writes.push({
-			path: `${ICONS_SOURCE_DIR}/${name.slug}/attribution.json`,
+			path: `${ICONS_SOURCE_DIR}/${slug}/attribution.json`,
 			content: serializeAttribution(attribution, variantAttributions),
 		});
 	if (reusableCategory === undefined)
 		writes.push({
-			path: `${ICONS_SOURCE_DIR}/${name.slug}/meta.json`,
-			content: serializeIconMetadata(category),
+			path: `${ICONS_SOURCE_DIR}/${slug}/meta.json`,
+			content: serializeIconMetadata(category, name.name),
 		});
 	writes.push(
-		{ path: iconSourcePath(name.slug, request.variant), content: svg },
+		{ path: iconSourcePath(slug, request.variant), content: svg },
 		...generateArtifacts(all),
 	);
 	return {
 		kind: "ok",
 		plan: {
 			name: name.name,
-			slug: name.slug,
+			slug,
 			variant: request.variant,
 			writes,
 		},

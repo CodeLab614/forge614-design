@@ -150,7 +150,7 @@ export function normalizeIconName(raw: string): NameResult {
  * comprueba `bun icons:validate`.
  */
 export function nameFromSlug(slug: string): NameResult {
-	if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(slug)) {
+	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
 		return {
 			kind: "error",
 			problem: `"${slug}" no es un slug válido: se espera kebab-case en minúsculas`,

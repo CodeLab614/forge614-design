@@ -2,6 +2,7 @@ import type { LogosIndex, SimpleIconsIndex } from "./sources.ts";
 
 export interface BatchEntry {
 	readonly name: string;
+	readonly slug?: string;
 	readonly simpleIcons: string | null;
 	readonly logos: string | null;
 }
@@ -64,6 +65,10 @@ export function suggestBatch(
 		);
 		return {
 			name: pascalName(name),
+			slug:
+				logo?.shortname.replace(/-icon$/, "") ??
+				simple?.slug.replace(/dot/g, "") ??
+				lookup,
 			simpleIcons: simple?.slug ?? null,
 			logos: logo?.shortname ?? null,
 		};

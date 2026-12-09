@@ -49,6 +49,42 @@ function output(result: ReturnType<typeof register>): string {
 }
 
 describe("icon:register como proceso con SVG por tubería", () => {
+	it("acepta --slug explícito sin cambiar el nombre del componente", () => {
+		const root = createRoot();
+		try {
+			const result = register(root, [
+				"--name",
+				"GitHub",
+				"--slug",
+				"github",
+				"--variant",
+				"mono",
+				"--category",
+				"brands",
+				"--source",
+				attribution.source,
+				"--author",
+				attribution.author,
+				"--license",
+				attribution.license,
+				"--url",
+				attribution.url,
+			]);
+			expect(result.status, output(result)).toBe(0);
+			expect(
+				readFileSync(
+					join(root, "packages/icons/src/generated/web/github-mono.ts"),
+					"utf8",
+				),
+			).toContain("GitHubMono");
+			expect(readdirSync(join(root, "packages/icons/icons"))).toEqual([
+				"github",
+			]);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
 	it("reutiliza la atribución al volver a registrar la única variante borrada", () => {
 		const root = createRoot();
 		try {

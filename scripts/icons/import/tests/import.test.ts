@@ -34,12 +34,27 @@ describe("importador de marcas", () => {
 				logos,
 			),
 		).toEqual([
-			{ name: "ABrand", simpleIcons: "alpha", logos: "alpha" },
-			{ name: "AlphaLegacy", simpleIcons: "alpha", logos: "alpha" },
-			{ name: "AlphaLocal", simpleIcons: "alpha", logos: "alpha" },
-			{ name: "NoExiste", simpleIcons: null, logos: null },
-			{ name: "MongoDb", simpleIcons: null, logos: null },
-			{ name: "PostgreSql", simpleIcons: null, logos: null },
+			{ name: "ABrand", slug: "alpha", simpleIcons: "alpha", logos: "alpha" },
+			{
+				name: "AlphaLegacy",
+				slug: "alpha",
+				simpleIcons: "alpha",
+				logos: "alpha",
+			},
+			{
+				name: "AlphaLocal",
+				slug: "alpha",
+				simpleIcons: "alpha",
+				logos: "alpha",
+			},
+			{ name: "NoExiste", slug: "noexiste", simpleIcons: null, logos: null },
+			{ name: "MongoDb", slug: "mongodb", simpleIcons: null, logos: null },
+			{
+				name: "PostgreSql",
+				slug: "postgresql",
+				simpleIcons: null,
+				logos: null,
+			},
 		]);
 	});
 
@@ -55,11 +70,14 @@ describe("importador de marcas", () => {
 			si,
 			logos,
 		);
-		expect(alpha.color).toMatchObject({
-			status: "ok",
-			svg: expect.stringContaining('viewBox="-3 0 262 262"'),
-		});
-		expect(alpha.color.status === "ok" && alpha.color.svg).toContain("#ff0000");
+		expect(alpha.color.status).toBe("ok");
+		if (alpha.color.status !== "ok")
+			throw new Error(JSON.stringify(alpha.color));
+		expect(typeof alpha.color.svg).toBe("string");
+		expect(String(alpha.color.svg).includes('viewBox="-3 0 262 262"')).toBe(
+			true,
+		);
+		expect(String(alpha.color.svg).includes("#ff0000")).toBe(true);
 		expect(alpha.mono.status === "ok" && alpha.mono.svg).not.toMatch(
 			/role=|<title/,
 		);
@@ -357,6 +375,45 @@ describe("importador de marcas", () => {
 			expect(applyBatch([second], root)).toMatchObject({
 				skipped: ["AlphaMono", "AlphaColor"],
 			});
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("--apply usa el slug explícito de la tanda", () => {
+		const root = mkdtempSync(join(tmpdir(), "forge614-import-slug-"));
+		try {
+			const result = applyBatch(
+				[
+					{
+						name: "GitHub",
+						slug: "github",
+						simpleIcons: null,
+						logos: null,
+						mono: {
+							status: "ok",
+							svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#111111" d="M1 1h22v22H1z"/></svg>',
+							attribution: {
+								source: "Mono Source",
+								author: "Mono Author",
+								license: "CC0-1.0",
+								url: "https://example.com/mono",
+							},
+							sourceFile: "icons/github.svg",
+						},
+						color: { status: "missing" },
+					},
+				],
+				root,
+			);
+			expect(result.problems).toEqual([]);
+			expect(result.registered).toEqual(["GitHubMono"]);
+			expect(
+				readFileSync(
+					join(root, "packages/icons/icons/github/mono.svg"),
+					"utf8",
+				),
+			).toContain("<svg");
 		} finally {
 			rmSync(root, { recursive: true, force: true });
 		}

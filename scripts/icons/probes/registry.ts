@@ -43,7 +43,8 @@ export async function probeRegistry() {
 				first.plan.writes.some(
 					(write) =>
 						write.path === "packages/icons/icons/users/meta.json" &&
-						write.content === '{\n  "category": "arrows"\n}\n',
+						write.content ===
+							'{\n  "category": "arrows",\n  "name": "Users"\n}\n',
 				),
 			"escribe meta.json canónico con la categoría elegida",
 		);

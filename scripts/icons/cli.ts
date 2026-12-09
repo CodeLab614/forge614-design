@@ -177,6 +177,7 @@ async function main(): Promise<void> {
 			arg.startsWith("--") &&
 			![
 				"--name",
+				"--slug",
 				"--variant",
 				"--category",
 				"--source",
@@ -195,6 +196,14 @@ async function main(): Promise<void> {
 	const normalized = normalizeIconName(rawName);
 	if (normalized.kind === "error")
 		report([{ scope: "nombre", message: normalized.problem }]);
+	const slug = strictFlag("slug") ?? normalized.slug;
+	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
+		report([
+			{
+				scope: "slug",
+				message: `"${slug}" no es válido: se espera kebab-case en minúsculas`,
+			},
+		]);
 	const variantFlag = strictFlag("variant");
 	requireFlags(variantFlag === undefined ? ["variant"] : []);
 	const rawVariant =
@@ -216,12 +225,12 @@ async function main(): Promise<void> {
 	const current = discoverIcons();
 	if (current.problems.length) report(current.problems);
 	const attributionRecord = current.attributions.find(
-		(icon) => icon.slug === normalized.slug,
+		(icon) => icon.slug === slug,
 	);
 	const existing =
 		attributionRecord?.variants?.[variant] ?? attributionRecord?.attribution;
 	const existingCategory = current.attributions.find(
-		(icon) => icon.slug === normalized.slug,
+		(icon) => icon.slug === slug,
 	)?.category;
 	const categoryFlag = strictFlag("category");
 	let category = categoryFlag ?? existingCategory;
@@ -246,6 +255,7 @@ async function main(): Promise<void> {
 	if (process.exitCode === 130) return;
 	const result = planRegistration({
 		name: rawName,
+		slug,
 		variant: variant as Variant,
 		svg,
 		category,

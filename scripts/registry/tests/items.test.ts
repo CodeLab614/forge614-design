@@ -1,4 +1,10 @@
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import {
+	cpSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import ts from "typescript";
@@ -62,6 +68,45 @@ describe("registry item generation", () => {
 		);
 
 		expect(registry.items).toHaveLength(3 + 2 * variantCount);
+	});
+
+	it("builds registry item names from an explicit catalog slug", async () => {
+		const root = mkdtempSync(join(tmpdir(), "forge614-registry-slug-"));
+		try {
+			const tempIconsSrcDir = join(root, "icons-src");
+			cpSync(iconsSrcDir, tempIconsSrcDir, { recursive: true });
+			for (const platform of ["web", "native"] as const)
+				writeFileSync(
+					join(tempIconsSrcDir, "generated", platform, "github-mono.ts"),
+					readFileSync(
+						join(iconsSrcDir, "generated", platform, "users-fill.ts"),
+						"utf8",
+					),
+				);
+			const catalog: readonly IconCatalogEntry[] = [
+				{
+					slug: "github",
+					name: "GitHub",
+					category: "brands",
+					variants: ["Mono"],
+					attribution: {
+						source: "Test",
+						author: "Test",
+						license: "MIT",
+						url: "https://example.com",
+					},
+				},
+			];
+			const { registry } = await buildRegistry({
+				catalog,
+				iconsSrcDir: tempIconsSrcDir,
+			});
+			expect(
+				registry.items.some(({ name }) => name === "icon/github-mono"),
+			).toBe(true);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
 	});
 
 	it("rewrites web imports and keeps the attribution in the icon source", async () => {

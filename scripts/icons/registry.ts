@@ -75,6 +75,7 @@ export function discoverIcons(root = "."): RegistryResult {
 		const attributionPath = join(directory, "attribution.json");
 		const metadataPath = join(directory, "meta.json");
 		let category: IconCategory | undefined;
+		let iconName = named.name;
 		if (!files.includes("meta.json")) {
 			problems.push({
 				scope: `${scope}/meta.json`,
@@ -88,13 +89,16 @@ export function discoverIcons(root = "."): RegistryResult {
 					scope: `${scope}/meta.json`,
 					message: parsed.problem,
 				});
-			else if (content !== serializeIconMetadata(parsed.category))
+			else if (content !== serializeIconMetadata(parsed.category, parsed.name))
 				problems.push({
 					scope: `${scope}/meta.json`,
 					message:
 						"los metadatos no están en forma canónica: vuelve a registrar o normalízalos",
 				});
-			else category = parsed.category;
+			else {
+				category = parsed.category;
+				iconName = parsed.name ?? named.name;
+			}
 		}
 		let attribution: IconAttribution | undefined;
 		if (!files.includes("attribution.json")) {
@@ -122,7 +126,7 @@ export function discoverIcons(root = "."): RegistryResult {
 				attribution = parsed.attribution;
 				if (category !== undefined)
 					attributions.push({
-						name: named.name,
+						name: iconName,
 						slug,
 						attribution,
 						category,
@@ -169,7 +173,7 @@ export function discoverIcons(root = "."): RegistryResult {
 					continue;
 				}
 				icons.push({
-					name: named.name,
+					name: iconName,
 					slug,
 					variant,
 					sourcePath: `${scope}/${file}`,

@@ -36,6 +36,126 @@ function emptyRoot(): string {
 }
 
 describe("variantes de marca", () => {
+	it("usa un slug explícito para rutas y conserva el nombre del componente", () => {
+		const root = emptyRoot();
+		try {
+			const planned = planRegistration(
+				{
+					name: "GitHub",
+					slug: "github",
+					variant: "Mono",
+					svg: monoSvg,
+					attribution: baseAttribution,
+					category: "brands",
+				},
+				root,
+			);
+			expect(planned.kind).toBe("ok");
+			if (planned.kind !== "ok") return;
+			expect(planned.plan.writes.map(({ path }) => path)).toContain(
+				"packages/icons/icons/github/mono.svg",
+			);
+			expect(
+				planned.plan.writes.find(({ path }) => path.endsWith("github-mono.ts"))
+					?.content,
+			).toContain("GitHubMono");
+			expect(applyRegistration(planned.plan, root).kind).toBe("ok");
+			expect(discoverIcons(root).icons[0]).toMatchObject({
+				name: "GitHub",
+				slug: "github",
+			});
+			const catalog = readFileSync(
+				join(root, "packages/icons/src/generated/catalog.ts"),
+				"utf8",
+			);
+			expect(catalog).toContain('"slug": "github"');
+			expect(catalog).toContain('"name": "GitHub"');
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("valida slugs explícitos y conserva la derivación predeterminada", () => {
+		const root = emptyRoot();
+		try {
+			for (const slug of ["GitHub", "git_hub", "-x"])
+				expect(
+					planRegistration(
+						{
+							name: "GitHub",
+							slug,
+							variant: "Mono",
+							svg: monoSvg,
+							attribution: baseAttribution,
+							category: "brands",
+						},
+						root,
+					).kind,
+				).toBe("error");
+			const arrow = planRegistration(
+				{
+					name: "ArrowDown",
+					variant: "Fill",
+					svg: monoSvg,
+					attribution: baseAttribution,
+					category: "arrows",
+				},
+				root,
+			);
+			expect(arrow.kind === "ok" ? arrow.plan.slug : "").toBe("arrow-down");
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("rechaza colisiones de slug y slugs distintos entre variantes", () => {
+		const root = emptyRoot();
+		try {
+			const first = planRegistration(
+				{
+					name: "GitHub",
+					slug: "github",
+					variant: "Mono",
+					svg: monoSvg,
+					attribution: baseAttribution,
+					category: "brands",
+				},
+				root,
+			);
+			expect(first.kind).toBe("ok");
+			if (first.kind !== "ok") return;
+			expect(applyRegistration(first.plan, root).kind).toBe("ok");
+			expect(
+				planRegistration(
+					{
+						name: "OtherBrand",
+						slug: "github",
+						variant: "Mono",
+						svg: monoSvg,
+						attribution: baseAttribution,
+						category: "brands",
+					},
+					root,
+				).kind,
+			).toBe("error");
+			expect(
+				planRegistration(
+					{
+						name: "GitHub",
+						slug: "git-hub",
+						variant: "Color",
+						svg: colorSvg,
+						attribution: colorAttribution,
+						category: "brands",
+					},
+					root,
+				).kind,
+			).toBe("error");
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
 	it("normaliza colores hex fijos y rechaza efectos no admitidos", () => {
 		const normalized = parseIconSource(colorSvg, "Color");
 		expect(normalized.kind).toBe("ok");

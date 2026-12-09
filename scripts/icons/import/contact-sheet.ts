@@ -85,7 +85,7 @@ export function renderContactSheet(
 		items
 			.map(
 				(brand) =>
-					`<article class="brand"><h2>${escapeHtml(brand.name)}</h2><div class="samples">${sample(brand.mono, "Mono · oscuro", "dark", "mono")}${sample(brand.mono, "Mono · claro", "light", "mono")}${sample(brand.color, "Color · oscuro", "dark", "color")}${sample(brand.color, "Color · claro", "light", "color")}</div><p>${escapeHtml(attribution(brand.mono))}</p><p>${escapeHtml(attribution(brand.color))}</p></article>`,
+					`<article class="brand"><h2>${escapeHtml(brand.name)}</h2><p>${escapeHtml(brand.slug ?? brand.name.toLowerCase())}</p><div class="samples">${sample(brand.mono, "Mono · oscuro", "dark", "mono")}${sample(brand.mono, "Mono · claro", "light", "mono")}${sample(brand.color, "Color · oscuro", "dark", "color")}${sample(brand.color, "Color · claro", "light", "color")}</div><p>${escapeHtml(attribution(brand.mono))}</p><p>${escapeHtml(attribution(brand.color))}</p></article>`,
 			)
 			.join("\n");
 	const accepted = brands.filter(
