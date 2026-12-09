@@ -143,7 +143,10 @@ export function IconSheet({
 		lastArtworkRef.current = artworkKey;
 		if (!open || !changed || reducedMotion || !stage) return;
 		const context = gsap.context(() => {
-			gsap.from(stage.querySelector("svg"), SHEET_MOTION.changeStage);
+			gsap.from(
+				stage.querySelector("[data-base-icon]"),
+				SHEET_MOTION.changeStage,
+			);
 		}, stage);
 		return () => context.revert();
 	}, [availableVariant, entry.slug, open, reducedMotion, stage]);

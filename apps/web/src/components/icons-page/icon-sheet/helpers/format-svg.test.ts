@@ -43,6 +43,20 @@ describe("formatSvg", () => {
 		);
 	});
 
+	it.each([false, true])(
+		"copies only clean icon markup while anatomy is %s",
+		(anatomyEnabled) => {
+			const copiedSvg = formatSvg(
+				`<svg data-copyable-icon="" data-base-icon="" data-anatomy-hidden="${anatomyEnabled}" style="opacity:${anatomyEnabled ? 0 : 1}" viewBox="0 0 24 24"><path data-internal="" fill="currentColor"/></svg>`,
+				{ size: 96 },
+			);
+
+			expect(copiedSvg).toContain('<path fill="#000000"/>');
+			expect(copiedSvg).not.toContain("data-");
+			expect(copiedSvg).not.toContain("opacity");
+		},
+	);
+
 	it("preserves width and height attributes on child geometry", () => {
 		expect(
 			formatSvg(

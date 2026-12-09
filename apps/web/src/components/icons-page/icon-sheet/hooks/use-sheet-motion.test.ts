@@ -113,8 +113,9 @@ describe("useSheetMotion", () => {
 		);
 		expect(mocks.gsapFrom).toHaveBeenCalledWith(
 			svg,
-			expect.objectContaining({ clearProps: "transform,opacity" }),
+			expect.objectContaining({ clearProps: "transform" }),
 		);
+		expect(stage.querySelector).toHaveBeenCalledWith("[data-base-icon]");
 	});
 
 	it("animates closing with the approved timings", () => {

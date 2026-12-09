@@ -30,6 +30,7 @@ export function SheetAnatomy({
 	const { t } = useI18n();
 	const [enabled, setEnabled] = useState(false);
 	const [grid, setGrid] = useState<HTMLDivElement | null>(null);
+	const anatomyEnabled = enabled && !brand;
 	const Icon = resolveIcon(name, variant);
 	const iconKey = `${name}-${variant}`;
 	const stageRef = useCallback(
@@ -41,10 +42,13 @@ export function SheetAnatomy({
 	);
 	useEffect(() => {
 		if (grid) grid.dataset.iconKey = iconKey;
-		onSvg(grid?.querySelector("svg") ?? null);
+		onSvg(grid?.querySelector("[data-copyable-icon]") ?? null);
 	}, [grid, iconKey, onSvg]);
+	useEffect(() => {
+		if (brand) setEnabled(false);
+	}, [brand]);
 
-	useAnatomyMotion({ enabled, reducedMotion, grid });
+	useAnatomyMotion({ enabled: anatomyEnabled, reducedMotion, grid });
 
 	return (
 		<div className="grid gap-2">
@@ -66,13 +70,20 @@ export function SheetAnatomy({
 					<Icon
 						size={96}
 						aria-hidden="true"
-						style={{ color: "var(--icon-primary, var(--fg))" }}
+						data-copyable-icon=""
+						data-base-icon=""
+						style={{
+							color: "var(--icon-primary, var(--fg))",
+							opacity: anatomyEnabled ? 0 : 1,
+						}}
 					/>
 				) : null}
-				{enabled ? (
+				{Icon && !brand ? (
 					<svg
 						aria-hidden="true"
+						data-anatomy-layer="grid"
 						className="pointer-events-none absolute top-1/2 left-1/2 size-[196px] -translate-x-1/2 -translate-y-1/2"
+						style={{ opacity: anatomyEnabled ? 1 : 0 }}
 						viewBox="0 0 24 24"
 					>
 						<path
@@ -108,8 +119,9 @@ export function SheetAnatomy({
 							r="10"
 							fill="none"
 							stroke="var(--indigo)"
-							strokeOpacity=".55"
-							strokeDasharray="3 3"
+							strokeOpacity=".3"
+							strokeWidth=".5"
+							vectorEffect="non-scaling-stroke"
 						/>
 						<rect
 							data-pixel=""
@@ -120,10 +132,11 @@ export function SheetAnatomy({
 							rx="2"
 							fill="none"
 							stroke="var(--indigo)"
-							strokeOpacity=".55"
-							strokeDasharray="3 3"
+							strokeOpacity=".3"
+							strokeWidth=".5"
+							vectorEffect="non-scaling-stroke"
 						/>
-						{Icon && !brand ? (
+						{Icon && anatomyEnabled ? (
 							<g
 								data-pixel=""
 								color="var(--fg)"
@@ -136,22 +149,25 @@ export function SheetAnatomy({
 				) : null}
 			</div>
 			<div className="flex items-center justify-between">
-				<button
-					type="button"
-					aria-pressed={enabled}
-					onClick={() => setEnabled((value) => !value)}
-					className="text-quiet flex items-center gap-2 text-[13px]"
-				>
-					<span
-						className={`relative h-[18px] w-[30px] rounded-full ${enabled ? "bg-indigo" : "bg-surface"}`}
+				{!brand ? (
+					<button
+						type="button"
+						role="switch"
+						aria-checked={anatomyEnabled}
+						onClick={() => setEnabled((value) => !value)}
+						className="text-quiet focus-visible:outline-indigo flex items-center gap-3 text-[13px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
 					>
 						<span
-							className={`bg-fg absolute top-[3px] size-3 rounded-full transition-transform ${enabled ? "translate-x-3" : "translate-x-[3px]"}`}
-						/>
-					</span>
-					{t("icons.anatomy")}
-				</button>
-				{enabled && !brand ? (
+							className={`relative h-[18px] w-[30px] shrink-0 rounded-full ${anatomyEnabled ? "bg-indigo" : "bg-surface"}`}
+						>
+							<span
+								className={`bg-fg absolute top-[3px] left-[3px] size-3 rounded-full transition-transform duration-200 motion-reduce:transition-none ${anatomyEnabled ? "translate-x-3" : "translate-x-0"}`}
+							/>
+						</span>
+						{t("icons.anatomy")}
+					</button>
+				) : null}
+				{anatomyEnabled ? (
 					<fieldset
 						className="text-dim flex items-center gap-2 text-xs"
 						aria-label={t("icons.anatomy")}
