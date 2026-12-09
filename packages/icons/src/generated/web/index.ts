@@ -171,3 +171,7 @@ export * from "./smart-car-duo-tone";
 export * from "./smart-car-duo-tone-outline";
 export * from "./smart-car-fill";
 export * from "./smart-car-outline";
+export * from "./smartphone-duo-tone";
+export * from "./smartphone-duo-tone-outline";
+export * from "./smartphone-fill";
+export * from "./smartphone-outline";
