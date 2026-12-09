@@ -257,7 +257,9 @@ async function main(): Promise<void> {
 	}
 	const applied = applyRegistration(result.plan);
 	if (applied.kind === "error") report(applied.problems);
-	console.log(`${normalized.name}${variant} registrado correctamente.`);
+	console.log(
+		`${normalized.name}${variant} registrado correctamente. El icono saldrá en la próxima \`bun run registry:release --version <X.Y.Z>\`.`,
+	);
 }
 
 if (import.meta.main)

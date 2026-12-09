@@ -90,7 +90,11 @@
 			"close": "cerrar",
 			"other": "otro icono"
 		},
-		"install": "Instalar",
+		"install": {
+			"firstTime": "¿Primera vez? Conecta el registry en tu components.json:",
+			"heading": "Instalar",
+			"upcoming": "Llega en la próxima versión"
+		},
 		"lead": "{count, plural, one {# icono} other {# iconos}} en cuatro variantes para web y React Native. El color principal sigue al texto y el secundario, al tema.",
 		"managerLabel": "Gestor de paquetes",
 		"noResults": "No hay ningún icono que coincida con «{query}».",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { installCommand } from "./commands";
+import { installCommand, registryItemName } from "./commands";
 
 describe("installCommand", () => {
 	const runners = {
@@ -24,4 +24,12 @@ describe("installCommand", () => {
 			});
 		}
 	}
+});
+
+describe("registryItemName", () => {
+	it("uses the native registry namespace and variant slug", () => {
+		expect(registryItemName("react-native", "users", "DuoToneOutline")).toBe(
+			"icon-native/users-duo-tone-outline",
+		);
+	});
 });

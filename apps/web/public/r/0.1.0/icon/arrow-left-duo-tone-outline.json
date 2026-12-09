@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/arrow-left-duo-tone-outline",
+	"title": "ArrowLeft DuoToneOutline",
+	"description": "ArrowLeft DuoToneOutline. Source: Feather Icons. Author: Cole Bemis. License: MIT. Attribution: https://github.com/feathericons/feather.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/arrow-left-duo-tone-outline.ts",
+			"content": "import { createDuoToneIcon } from \"./core/web/factory\";\nimport type { DuoToneIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// ArrowLeft — adaptado de Feather Icons (Cole Bemis) · MIT · https://github.com/feathericons/feather\n\nconst ArrowLeftDuoToneOutlineSource: DuoToneIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M19 11.25L5 11.25A0.75 0.75 0 0 0 5 12.75L19 12.75A0.75 0.75 0 0 0 19 11.25Z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M11.47 4.47L4.47 11.47A0.75 0.75 0 0 0 4.47 12.53L11.47 19.53A0.75 0.75 0 0 0 12.53 18.47L6.061 12L12.53 5.53A0.75 0.75 0 0 0 11.47 4.47Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"primaryColor\": \"#000000\",\n  \"secondaryColor\": \"#aaaaaa\"\n};\nexport const ArrowLeftDuoToneOutline = createDuoToneIcon(\"ArrowLeftDuoToneOutline\", ArrowLeftDuoToneOutlineSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/arrow-left-duo-tone-outline.ts"
+		}
+	],
+	"type": "registry:component"
+}

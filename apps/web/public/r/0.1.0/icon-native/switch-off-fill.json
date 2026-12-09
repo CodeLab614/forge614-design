@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/switch-off-fill",
+	"title": "SwitchOff Fill",
+	"description": "SwitchOff Fill. Source: Iconsax (original: ToggleOffCircle). Author: Vuesax. License: MIT. Attribution: https://github.com/rendinjast/iconsax-react.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/switch-off-fill.ts",
+			"content": "import { createFillIcon } from \"./core/native/factory\";\nimport type { FillIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// SwitchOff — adaptado de Iconsax «ToggleOffCircle» (Vuesax) · MIT · https://github.com/rendinjast/iconsax-react\n\nconst SwitchOffFillSource: FillIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M13.86 3.86h-3.72C5.65 3.86 2 7.51 2 12s3.65 8.14 8.14 8.14h3.72c4.49 0 8.14-3.65 8.14-8.14s-3.65-8.14-8.14-8.14Zm-3.72 12.56c-2.44 0-4.42-1.98-4.42-4.42s1.98-4.42 4.42-4.42 4.42 1.98 4.42 4.42-1.98 4.42-4.42 4.42Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\"\n};\nexport const SwitchOffFill = createFillIcon(\"SwitchOffFill\", SwitchOffFillSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/switch-off-fill.ts"
+		}
+	],
+	"type": "registry:component"
+}

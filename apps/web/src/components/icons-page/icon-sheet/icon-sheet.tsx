@@ -52,6 +52,7 @@ export function IconSheet({
 	resolveIcon,
 	dock,
 	returnFocusTarget,
+	publishedItems,
 }: {
 	readonly entry: IconCatalogEntry;
 	readonly variant: IconVariant;
@@ -68,6 +69,7 @@ export function IconSheet({
 	readonly resolveIcon: IconResolver;
 	readonly dock: HTMLElement | null;
 	readonly returnFocusTarget: HTMLElement | null;
+	readonly publishedItems: readonly string[];
 }) {
 	const { t } = useI18n();
 	const reducedMotion = useReducedMotion();
@@ -297,7 +299,11 @@ export function IconSheet({
 							variant={availableVariant}
 							resolveIcon={resolveIcon}
 						/>
-						<SheetInstall slug={entry.slug} variant={availableVariant} />
+						<SheetInstall
+							slug={entry.slug}
+							variant={availableVariant}
+							publishedItems={publishedItems}
+						/>
 						<SheetUsage
 							name={entry.name}
 							slug={entry.slug}

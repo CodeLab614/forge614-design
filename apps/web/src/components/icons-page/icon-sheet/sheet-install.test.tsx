@@ -11,28 +11,64 @@ import { I18nProvider } from "@forge614-design/i18n/react";
 import { SheetInstall } from "./sheet-install";
 
 describe("SheetInstall", () => {
-	it("renders one React Native install command when that platform is remembered", () => {
+	it("renders the install command when its registry item is published", () => {
 		mockUseStoredChoice.mockImplementation((key: string) =>
-			key === "platform" ? ["react-native", vi.fn()] : ["bun", vi.fn()],
+			key === "platform" ? ["web", vi.fn()] : ["bun", vi.fn()],
 		);
 
 		const html = renderToStaticMarkup(
 			<I18nProvider locale="en">
-				<SheetInstall slug="users" variant="Fill" />
+				<SheetInstall
+					slug="users"
+					variant="Fill"
+					publishedItems={["icon/users-fill"]}
+				/>
 			</I18nProvider>,
 		);
-		const section = html.match(/<section\b[^>]*>(.*?)<\/section>/)?.[1] ?? "";
+		expect(html).toContain(
+			"bunx --bun shadcn@latest add @forge614-design/icon/users-fill",
+		);
+		expect(
+			html.match(/aria-label="Copy the installation command"/g),
+		).toHaveLength(2);
+		expect(html).toContain("Same icon, built for your platform.");
+	});
 
-		expect(
-			section.match(
-				/bunx --bun shadcn@latest add @forge614-design\/icon-native\/users-fill/g,
-			),
-		).toHaveLength(1);
-		expect(section).not.toContain("@forge614-design/icon/");
-		expect(
-			section.match(/aria-label="Copy the installation command"/g),
-		).toHaveLength(1);
-		expect(section).toContain("Your choice is remembered for all icons.");
-		expect(section).not.toContain("Copy the command for web and React Native");
+	it("shows the upcoming message instead of an unavailable command", () => {
+		mockUseStoredChoice.mockImplementation((key: string) =>
+			key === "platform" ? ["web", vi.fn()] : ["bun", vi.fn()],
+		);
+
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<SheetInstall slug="users" variant="Fill" publishedItems={[]} />
+			</I18nProvider>,
+		);
+		expect(html).toContain("Coming in the next release");
+		expect(html).not.toContain("shadcn@latest add");
+		expect(html).not.toContain("Copy the installation command");
+	});
+
+	it("shows the setup snippet when the selected item is published", () => {
+		mockUseStoredChoice.mockImplementation((key: string) =>
+			key === "platform" ? ["web", vi.fn()] : ["bun", vi.fn()],
+		);
+
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<SheetInstall
+					slug="users"
+					variant="Fill"
+					publishedItems={["icon/users-fill"]}
+				/>
+			</I18nProvider>,
+		);
+
+		expect(html).toContain(
+			"First time? Connect the registry in your components.json:",
+		);
+		expect(html.replaceAll("&quot;", '"')).toContain(
+			'"@forge614-design": "http://localhost:3001/r/{name}.json"',
+		);
 	});
 });

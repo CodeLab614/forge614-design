@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/copy-outline",
+	"title": "Copy Outline",
+	"description": "Copy Outline. Source: Solar Icons. Author: 480 Design. License: CC-BY-4.0. Attribution: https://icon-sets.iconify.design/solar/.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/copy-outline.ts",
+			"content": "import { createOutlineIcon } from \"./core/web/factory\";\nimport type { StrokedOutlineIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Copy — adaptado de Solar Icons (480 Design) · CC-BY-4.0 · https://icon-sets.iconify.design/solar/\n\nconst CopyOutlineSource: StrokedOutlineIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M12 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V11C21 8.17157 21 6.75736 20.1213 5.87868C19.2426 5 17.8284 5 15 5H12C9.17157 5 7.75736 5 6.87868 5.87868C6 6.75736 6 8.17157 6 11V16C6 18.8284 6 20.2426 6.87868 21.1213C7.75736 22 9.17157 22 12 22Z\",\n        \"paint\": {\n          \"fill\": \"none\",\n          \"stroke\": \"primary\",\n          \"strokeLinecap\": \"round\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5\",\n        \"paint\": {\n          \"fill\": \"none\",\n          \"stroke\": \"primary\",\n          \"strokeLinecap\": \"round\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\",\n  \"strokeWidth\": 1.5\n};\nexport const CopyOutline = createOutlineIcon(\"CopyOutline\", CopyOutlineSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/copy-outline.ts"
+		}
+	],
+	"type": "registry:component"
+}

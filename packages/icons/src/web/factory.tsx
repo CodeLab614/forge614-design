@@ -1,3 +1,4 @@
+// Copyright (c) 2026 CodeLab614 · MIT · https://github.com/CodeLab614/forge614-design
 /**
  * Las fábricas de componentes **Web**.
  *

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 CodeLab614 · MIT · https://github.com/CodeLab614/forge614-design
 /**
  * El núcleo de las fábricas de componentes, común a Web y a React Native.
  *

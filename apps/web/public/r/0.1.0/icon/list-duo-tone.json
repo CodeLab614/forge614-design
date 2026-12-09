@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/list-duo-tone",
+	"title": "List DuoTone",
+	"description": "List DuoTone. Source: Iconsax. Author: Vuesax. License: MIT. Attribution: https://github.com/rendinjast/iconsax-react.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/list-duo-tone.ts",
+			"content": "import { createDuoToneIcon } from \"./core/web/factory\";\nimport type { DuoToneIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// List — adaptado de Iconsax (Vuesax) · MIT · https://github.com/rendinjast/iconsax-react\n\nconst ListDuoToneSource: DuoToneIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"m22 5.99996v2.42c0 1.58-1 2.58004-2.58 2.58004h-3.42v-6.99004c0-1.11.91-2.02 2.02-2.01 1.09.01 2.09.45 2.81 1.17.72.73 1.17 1.73 1.17 2.83z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"m2 7v14c0 .83.94 1.3 1.6.8l1.71-1.28c.4-.3.96-.26 1.32.1l1.66 1.67c.39.39 1.03.39 1.42 0l1.68-1.68c.35-.35.91-.39 1.3-.09l1.71 1.28c.66.49 1.6.02 1.6-.8v-17c0-1.1.9-2 2-2h-11-1c-3 0-4 1.79-4 4z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"m12 12.26h-3c-.41 0-.75.34-.75.75s.34.75.75.75h3c.41 0 .75-.34.75-.75s-.34-.75-.75-.75z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"m9 9.76001h3c.41 0 .75-.34.75-.75s-.34-.75-.75-.75h-3c-.41 0-.75.34-.75.75s.34.75.75.75z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"m5.96997 8.01001c-.56 0-1 .45-1 1s.45.99999 1 .99999 1-.44999 1-.99999-.45-1-1-1z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"m5.96997 12.01c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"primaryColor\": \"#000000\",\n  \"secondaryColor\": \"#aaaaaa\"\n};\nexport const ListDuoTone = createDuoToneIcon(\"ListDuoTone\", ListDuoToneSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/list-duo-tone.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -52,10 +52,10 @@ const entry: IconCatalogEntry = {
 const resolveIcon: IconResolver = () => TestIcon as never;
 
 describe("IconSheet", () => {
-	it("renders segmented install choices with eight-pixel radii and accessible labels", () => {
+	it("renders the platform selector with accessible labels before publication", () => {
 		const html = renderToStaticMarkup(
 			<I18nProvider locale="en">
-				<SheetInstall slug="users" variant="Fill" />
+				<SheetInstall slug="users" variant="Fill" publishedItems={[]} />
 			</I18nProvider>,
 		);
 		const indicators =
@@ -66,12 +66,12 @@ describe("IconSheet", () => {
 			html.match(/<span aria-hidden="true" class="invisible[^"]*"/g) ?? [];
 		const items = html.match(/<button\b[^>]*data-segmented-item[^>]*>/g) ?? [];
 
-		expect(html.match(/data-slot="segmented"/g)).toHaveLength(2);
+		expect(html.match(/data-slot="segmented"/g)).toHaveLength(1);
 		expect(html).toContain('aria-label="Your platform"');
-		expect(html).toContain('aria-label="Package manager"');
-		expect(indicators).toHaveLength(2);
+		expect(html).not.toContain('aria-label="Package manager"');
+		expect(indicators).toHaveLength(1);
 		expect(invisibleLabels).toHaveLength(2);
-		expect(items).toHaveLength(6);
+		expect(items).toHaveLength(2);
 		expect(html).toContain("[&amp;_[data-segmented-item]]:rounded-[8px]");
 		expect(items.slice(2).every((item) => item.includes("rounded-[8px]"))).toBe(
 			true,
@@ -175,6 +175,7 @@ describe("IconSheet", () => {
 					secondary="#5b8def"
 					open
 					catalog={[entry]}
+					publishedItems={["icon/users-fill"]}
 					resolveIcon={resolveIcon}
 					dock={null}
 					returnFocusTarget={null}

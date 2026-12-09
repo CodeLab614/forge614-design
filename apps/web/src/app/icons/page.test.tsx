@@ -10,11 +10,9 @@ vi.mock("../../i18n/locale", () => ({
 }));
 
 describe("/icons page", () => {
-	it("shows the empty state with the active bare header and no dock", () => {
+	it("shows the empty state with the active bare header and no dock", async () => {
 		const html = renderToStaticMarkup(
-			<I18nProvider locale="en">
-				<IconsPage />
-			</I18nProvider>,
+			<I18nProvider locale="en">{await IconsPage()}</I18nProvider>,
 		);
 
 		expect(html).toContain("No icons yet");

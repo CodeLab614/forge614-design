@@ -21,16 +21,21 @@ export function variantSlug(variant: IconVariant): string {
 	return VARIANT_SLUGS[variant];
 }
 
+export function registryItemName(
+	platform: IconPlatform,
+	slug: string,
+	variant: IconVariant,
+): string {
+	const namespace = platform === "web" ? "icon" : "icon-native";
+	return `${namespace}/${slug}-${variantSlug(variant)}`;
+}
+
 export function installCommand(
 	pm: PackageManager,
 	platform: IconPlatform,
 	slug: string,
 	variant: IconVariant,
 ): string {
-	const suffix = `${slug}-${variantSlug(variant)}`;
-	const packageName =
-		platform === "web"
-			? `@forge614-design/icon/${suffix}`
-			: `@forge614-design/icon-native/${suffix}`;
+	const packageName = `@forge614-design/${registryItemName(platform, slug, variant)}`;
 	return `${RUNNERS[pm]} ${packageName}`;
 }

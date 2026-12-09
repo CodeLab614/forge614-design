@@ -1,3 +1,4 @@
+// Copyright (c) 2026 CodeLab614 · MIT · https://github.com/CodeLab614/forge614-design
 import type { FillRule, StrokeLinecap, StrokeLinejoin } from "../geometry";
 
 /** La pintura ya resuelta a valores concretos. Sus nombres son props de React en las dos plataformas. */

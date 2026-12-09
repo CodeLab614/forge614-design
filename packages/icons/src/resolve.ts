@@ -1,3 +1,4 @@
+// Copyright (c) 2026 CodeLab614 · MIT · https://github.com/CodeLab614/forge614-design
 /**
  * De props a atributos: las funciones **puras** que deciden qué se dibuja.
  *

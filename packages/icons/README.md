@@ -53,3 +53,27 @@ bun run icons:validate
 Comprueba el registro, sus atribuciones y los archivos generados.
 
 Consulta [CREDITS.md](./CREDITS.md) para conocer los conjuntos de origen y sus licencias.
+
+## Instalar con shadcn
+
+Añade el registry a `components.json` para instalar iconos con shadcn:
+
+```json
+{
+	"registries": {
+		"@forge614-design": "https://<dominio>/r/{name}.json"
+	}
+}
+```
+
+Para fijar una versión, usa su ruta congelada; por ejemplo:
+
+```json
+{
+	"registries": {
+		"@forge614-design": "https://<dominio>/r/0.1.0/{name}.json"
+	}
+}
+```
+
+Mantén todos los paquetes `@forge614-design` de un proyecto en la misma versión para evitar mezclar iconos con bases incompatibles. Si un cambio incompatible en el núcleo afecta iconos ya instalados, requiere una nueva versión mayor. El núcleo y sus fábricas se distribuyen bajo MIT; cada icono conserva la licencia y atribución de su origen, indicadas en [CREDITS.md](./CREDITS.md) y en su archivo.

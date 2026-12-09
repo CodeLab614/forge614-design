@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/arrow-left-fill",
+	"title": "ArrowLeft Fill",
+	"description": "ArrowLeft Fill. Source: Feather Icons. Author: Cole Bemis. License: MIT. Attribution: https://github.com/feathericons/feather.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/arrow-left-fill.ts",
+			"content": "import { createFillIcon } from \"./core/web/factory\";\nimport type { FillIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// ArrowLeft — adaptado de Feather Icons (Cole Bemis) · MIT · https://github.com/feathericons/feather\n\nconst ArrowLeftFillSource: FillIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M19 10.75L5 10.75A1.25 1.25 0 0 0 5 13.25L19 13.25A1.25 1.25 0 0 0 19 10.75Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M11.116 4.116L4.116 11.116A1.25 1.25 0 0 0 4.116 12.884L11.116 19.884A1.25 1.25 0 0 0 12.884 18.116L6.768 12L12.884 5.884A1.25 1.25 0 0 0 11.116 4.116Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\"\n};\nexport const ArrowLeftFill = createFillIcon(\"ArrowLeftFill\", ArrowLeftFillSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/arrow-left-fill.ts"
+		}
+	],
+	"type": "registry:component"
+}

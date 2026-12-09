@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/search-duo-tone-outline",
+	"title": "Search DuoToneOutline",
+	"description": "Search DuoToneOutline. Source: Solar Icons. Author: 480 Design. License: CC-BY-4.0. Attribution: https://icon-sets.iconify.design/solar/.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/search-duo-tone-outline.ts",
+			"content": "import { createDuoToneIcon } from \"./core/web/factory\";\nimport type { DuoToneIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Search — adaptado de Solar Icons (480 Design) · CC-BY-4.0 · https://icon-sets.iconify.design/solar/\n\nconst SearchDuoToneOutlineSource: DuoToneIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M20.25 11.5 C20.25 16.3324915607269 16.3324915607269 20.25 11.5 20.25 C6.667508439273097 20.25 2.75 16.332491560726904 2.75 11.5 C2.75 6.667508439273094 6.667508439273094 2.75 11.5 2.75 C16.332491560726904 2.75 20.25 6.667508439273097 20.25 11.5 Z M21.75 11.5 C21.75 5.839081314526905 17.160918685473092 1.25 11.5 1.25 C5.839081314526905 1.25 1.25 5.839081314526905 1.25 11.5 C1.25 17.160918685473092 5.839081314526906 21.75 11.5 21.75 C17.160918685473092 21.75 21.75 17.160918685473092 21.75 11.5 Z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M17.96966991411009 19.03033008588991 L21.46966991411009 22.53033008588991 C21.762563132923542 22.823223304703365 22.237436867076458 22.823223304703365 22.53033008588991 22.53033008588991 C22.823223304703365 22.237436867076458 22.823223304703365 21.762563132923542 22.53033008588991 21.46966991411009 L19.03033008588991 17.96966991411009 C18.737436867076458 17.676776695296635 18.262563132923542 17.676776695296635 17.96966991411009 17.96966991411009 C17.676776695296635 18.262563132923542 17.676776695296635 18.737436867076458 17.96966991411009 19.03033008588991 Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"primaryColor\": \"#000000\",\n  \"secondaryColor\": \"#aaaaaa\"\n};\nexport const SearchDuoToneOutline = createDuoToneIcon(\"SearchDuoToneOutline\", SearchDuoToneOutlineSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/search-duo-tone-outline.ts"
+		}
+	],
+	"type": "registry:component"
+}

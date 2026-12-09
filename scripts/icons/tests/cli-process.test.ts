@@ -70,6 +70,7 @@ describe("icon:register como proceso con SVG por tubería", () => {
 			];
 			const first = register(root, flags);
 			expect(first.status, output(first)).toBe(0);
+			expect(output(first)).toContain("registry:release");
 			const iconDirectory = join(root, "packages/icons/icons/users");
 			rmSync(join(iconDirectory, "fill.svg"));
 

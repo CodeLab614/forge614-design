@@ -8,6 +8,7 @@ import {
 	type IconPlatform,
 	installCommand,
 	type PackageManager,
+	registryItemName,
 } from "./helpers/commands";
 import { useStoredChoice } from "./hooks/use-stored-choice";
 
@@ -16,9 +17,11 @@ const MANAGERS = ["bun", "pnpm", "npm", "yarn"] as const;
 export function SheetInstall({
 	slug,
 	variant,
+	publishedItems,
 }: {
 	readonly slug: string;
 	readonly variant: IconVariant;
+	readonly publishedItems: readonly string[];
 }) {
 	const { t } = useI18n();
 	const [platform, setPlatform] = useStoredChoice<IconPlatform>(
@@ -27,12 +30,23 @@ export function SheetInstall({
 		["web", "react-native"],
 	);
 	const [pm, setPm] = useStoredChoice<PackageManager>("pm", "bun", MANAGERS);
-	const command = installCommand(pm, platform, slug, variant);
+	const itemName = registryItemName(platform, slug, variant);
+	const isPublished = publishedItems.includes(itemName);
+	const command = isPublished
+		? installCommand(pm, platform, slug, variant)
+		: "";
+	const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001";
+	const registryUrl = `${siteUrl}/r/{name}.json`;
+	const registryConfig = JSON.stringify(
+		{ registries: { "@forge614-design": registryUrl } },
+		null,
+		2,
+	);
 	return (
 		<section className="grid gap-2">
 			<div className="flex items-center justify-between gap-2">
 				<h3 className="text-quiet text-[13px] font-medium">
-					{t("icons.install")}
+					{t("icons.install.heading")}
 				</h3>
 				<Segmented
 					value={platform}
@@ -72,41 +86,66 @@ export function SheetInstall({
 					</SegmentedItem>
 				</Segmented>
 			</div>
-			<div className="bg-surface grid gap-2 rounded-[15px] p-2">
-				<div className="flex items-center justify-between gap-1">
-					<Segmented
-						value={pm}
-						onValueChange={(value) => setPm(value as PackageManager)}
-						display="full"
-						indicatorAxis="both"
-						indicatorClassName="bg-raised rounded-[8px]"
-						aria-label={t("icons.managerLabel")}
-						className="w-auto flex-1 rounded-none bg-transparent p-0"
-					>
-						{MANAGERS.map((manager) => (
-							<SegmentedItem
-								key={manager}
-								value={manager}
-								className="h-auto flex-none rounded-[8px] px-[10px] py-[6px] font-mono text-[12px]"
-							>
-								{/* i18n-ignore: Package manager names are code identifiers. */}
-								{manager}
-							</SegmentedItem>
-						))}
-					</Segmented>
-					<CopyButton
-						text={command}
-						label={t("icons.copy.installLabel")}
-						className="text-dim px-2 text-[13px]"
-					/>
+			{isPublished ? (
+				<div className="bg-surface grid gap-2 rounded-[15px] p-2">
+					<div className="flex items-center justify-between gap-1">
+						<Segmented
+							value={pm}
+							onValueChange={(value) => setPm(value as PackageManager)}
+							display="full"
+							indicatorAxis="both"
+							indicatorClassName="bg-raised rounded-[8px]"
+							aria-label={t("icons.managerLabel")}
+							className="w-auto flex-1 rounded-none bg-transparent p-0"
+						>
+							{MANAGERS.map((manager) => (
+								<SegmentedItem
+									key={manager}
+									value={manager}
+									className="h-auto flex-none rounded-[8px] px-[10px] py-[6px] font-mono text-[12px]"
+								>
+									{/* i18n-ignore: Package manager names are code identifiers. */}
+									{manager}
+								</SegmentedItem>
+							))}
+						</Segmented>
+						<CopyButton
+							text={command}
+							label={t("icons.copy.installLabel")}
+							className="text-dim px-2 text-[13px]"
+						/>
+					</div>
+					<code className="text-code-text block px-2 pb-1 font-mono text-[12.5px] leading-[1.7] break-all">
+						{command}
+					</code>
+					<p className="text-dim px-2 pb-1 text-[12.5px] leading-5">
+						{t("icons.platform.noteWeb")}
+					</p>
 				</div>
-				<code className="text-code-text block px-2 pb-1 font-mono text-[12.5px] leading-[1.7] break-all">
-					{command}
-				</code>
-				<p className="text-dim px-2 pb-1 text-[12.5px] leading-5">
-					{t("icons.platform.noteWeb")}
+			) : (
+				<p className="text-dim bg-surface rounded-[15px] p-4 text-[13px] leading-5">
+					{t("icons.install.upcoming")}
 				</p>
-			</div>
+			)}
+			{isPublished ? (
+				<div className="grid gap-2">
+					<p className="text-dim px-1 text-[12.5px] leading-5">
+						{t("icons.install.firstTime")}
+					</p>
+					<div className="bg-surface grid gap-2 rounded-[15px] p-2">
+						<div className="flex items-center justify-end">
+							<CopyButton
+								text={registryConfig}
+								label={t("icons.copy.installLabel")}
+								className="text-dim px-2 text-[13px]"
+							/>
+						</div>
+						<code className="text-code-text block overflow-x-auto px-2 pb-1 font-mono text-[12.5px] leading-[1.7] whitespace-pre">
+							{registryConfig}
+						</code>
+					</div>
+				</div>
+			) : null}
 		</section>
 	);
 }

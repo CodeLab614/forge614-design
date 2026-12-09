@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/shopping-bag-fill",
+	"title": "ShoppingBag Fill",
+	"description": "ShoppingBag Fill. Source: forge614-design. Author: CodeLab614. License: MIT. Attribution: https://github.com/CodeLab614/forge614-design.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/shopping-bag-fill.ts",
+			"content": "import { createFillIcon } from \"./core/native/factory\";\nimport type { FillIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// ShoppingBag — adaptado de forge614-design (CodeLab614) · MIT · https://github.com/CodeLab614/forge614-design\n\nconst ShoppingBagFillSource: FillIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M4.5 7h15l-1.2 12.1a2 2 0 0 1-2 1.9H7.7a2 2 0 0 1-2-1.9L4.5 7Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M8.5 9a.9.9 0 0 1-.9-.9V7a4.4 4.4 0 0 1 8.8 0v1.1a.9.9 0 0 1-1.8 0V7a2.6 2.6 0 0 0-5.2 0v1.1a.9.9 0 0 1-.9.9Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\"\n};\nexport const ShoppingBagFill = createFillIcon(\"ShoppingBagFill\", ShoppingBagFillSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/shopping-bag-fill.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -61,9 +61,11 @@ const INITIAL_STATE: IconsStudioState = {
 
 export function IconsStudio({
 	catalog,
+	publishedItems,
 	resolveIcon = lookupWebIcon,
 }: {
 	readonly catalog: readonly IconCatalogEntry[];
+	readonly publishedItems: readonly string[];
 	readonly resolveIcon?: IconResolver;
 }) {
 	const [state, setState] = useState(INITIAL_STATE);
@@ -224,6 +226,7 @@ export function IconsStudio({
 					primary={state.primary}
 					secondary={state.secondary}
 					catalog={catalog}
+					publishedItems={publishedItems}
 					query={state.query}
 					resolveIcon={resolveIcon}
 					dock={dock}

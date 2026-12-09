@@ -90,7 +90,11 @@
 			"close": "to close",
 			"other": "switch icon"
 		},
-		"install": "Install",
+		"install": {
+			"firstTime": "First time? Connect the registry in your components.json:",
+			"heading": "Install",
+			"upcoming": "Coming in the next release"
+		},
 		"lead": "{count, plural, one {# icon} other {# icons}} in four variants for web and React Native. The primary color follows the text and the secondary follows the theme.",
 		"managerLabel": "Package manager",
 		"noResults": "No icons match “{query}”.",

@@ -57,7 +57,11 @@ const resolve = (
 function render() {
 	return renderToStaticMarkup(
 		<I18nProvider locale="es">
-			<IconsStudio catalog={catalog} resolveIcon={resolve} />
+			<IconsStudio
+				catalog={catalog}
+				publishedItems={[]}
+				resolveIcon={resolve}
+			/>
 		</I18nProvider>,
 	);
 }

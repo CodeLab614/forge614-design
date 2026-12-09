@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/drag-handle-duo-tone-outline",
+	"title": "DragHandle DuoToneOutline",
+	"description": "DragHandle DuoToneOutline. Source: forge614-design. Author: CodeLab614. License: MIT. Attribution: https://github.com/CodeLab614/forge614-design.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/drag-handle-duo-tone-outline.ts",
+			"content": "import { createDuoToneIcon } from \"./core/web/factory\";\nimport type { DuoToneIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// DragHandle — adaptado de forge614-design (CodeLab614) · MIT · https://github.com/CodeLab614/forge614-design\n\nconst DragHandleDuoToneOutlineSource: DuoToneIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M5.75 5a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0ZM7.25 5a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\",\n          \"fillRule\": \"evenodd\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M12.75 5a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0ZM14.25 5a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\",\n          \"fillRule\": \"evenodd\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M5.75 12a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0ZM7.25 12a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\",\n          \"fillRule\": \"evenodd\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M12.75 12a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0ZM14.25 12a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\",\n          \"fillRule\": \"evenodd\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M5.75 19a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0ZM7.25 19a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\",\n          \"fillRule\": \"evenodd\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M12.75 19a2.75 2.75 0 1 0 5.5 0a2.75 2.75 0 1 0 -5.5 0ZM14.25 19a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\",\n          \"fillRule\": \"evenodd\"\n        }\n      }\n    ]\n  },\n  \"primaryColor\": \"#000000\",\n  \"secondaryColor\": \"#aaaaaa\"\n};\nexport const DragHandleDuoToneOutline = createDuoToneIcon(\"DragHandleDuoToneOutline\", DragHandleDuoToneOutlineSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/drag-handle-duo-tone-outline.ts"
+		}
+	],
+	"type": "registry:component"
+}

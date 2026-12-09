@@ -35,9 +35,11 @@ docs/adr/         decisiones de arquitectura, en es/ y en/
 | `bun run i18n:validate`                                       | Comprueba catálogos y texto visible sin traducir               |
 | `bun run icon:register`                                       | Registra iconos; la primera variante requiere `--category`     |
 | `bun run icons:validate`                                      | Comprueba registro, atribución, sondas y artefactos de iconos  |
+| `bun run registry:release --version <X.Y.Z>`                  | Publica una versión congelada del registry de iconos           |
+| `bun run registry:validate`                                   | Comprueba las versiones publicadas del registry                |
 | `bun run deps:check`                                          | Comprueba que todas las dependencias van a versión exacta      |
 
-Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos que la CI (`.github/workflows/ci.yml`): `deps:check`, `lint`, `format:check`, `adr:index --check`, `i18n:validate`, `icons:validate`, `check-types`, `test` y `build`.
+Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos que la CI (`.github/workflows/ci.yml`): `deps:check`, `lint`, `format:check`, `adr:index --check`, `i18n:validate`, `icons:validate`, `registry:validate`, `check-types`, `test` y `build`.
 
 ## Flujo de trabajo
 

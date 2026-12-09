@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/chevron-down-duo-tone",
+	"title": "ChevronDown DuoTone",
+	"description": "ChevronDown DuoTone. Source: Solar Icons. Author: 480 Design. License: CC-BY-4.0. Attribution: https://icon-sets.iconify.design/solar/.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/chevron-down-duo-tone.ts",
+			"content": "import { createDuoToneIcon } from \"./core/web/factory\";\nimport type { DuoToneIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// ChevronDown — adaptado de Solar Icons (480 Design) · CC-BY-4.0 · https://icon-sets.iconify.design/solar/\n\nconst ChevronDownDuoToneSource: DuoToneIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M4.187 9.949L11.187 15.949A1.25 1.25 0 0 0 12.813 15.949L19.813 9.949A1.25 1.25 0 0 0 18.187 8.051L12 13.354L5.813 8.051A1.25 1.25 0 0 0 4.187 9.949Z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M7.687 12.949L11.187 15.949A1.25 1.25 0 0 0 12.813 15.949L19.813 9.949A1.25 1.25 0 0 0 18.187 8.051L12 13.354L9.313 11.051A1.25 1.25 0 0 0 7.687 12.949Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"primaryColor\": \"#000000\",\n  \"secondaryColor\": \"#aaaaaa\"\n};\nexport const ChevronDownDuoTone = createDuoToneIcon(\"ChevronDownDuoTone\", ChevronDownDuoToneSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/chevron-down-duo-tone.ts"
+		}
+	],
+	"type": "registry:component"
+}

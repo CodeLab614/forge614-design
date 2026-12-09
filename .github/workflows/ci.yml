@@ -66,6 +66,9 @@ jobs:
       - name: Iconos
         run: bun run icons:validate
 
+      - name: Registry
+        run: bun run registry:validate
+
       - name: Tipos
         run: bun run check-types
 

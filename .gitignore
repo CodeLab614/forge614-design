@@ -55,5 +55,6 @@ packages/icons/.typecheck-*
 # Misc
 *.tgz
 .cache
+.registry-staging/
 tmp
 temp
