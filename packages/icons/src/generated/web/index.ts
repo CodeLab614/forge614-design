@@ -167,3 +167,7 @@ export * from "./shopping-bag-duo-tone";
 export * from "./shopping-bag-duo-tone-outline";
 export * from "./shopping-bag-fill";
 export * from "./shopping-bag-outline";
+export * from "./smart-car-duo-tone";
+export * from "./smart-car-duo-tone-outline";
+export * from "./smart-car-fill";
+export * from "./smart-car-outline";
