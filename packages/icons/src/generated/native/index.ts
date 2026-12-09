@@ -179,3 +179,7 @@ export * from "./sort-duo-tone";
 export * from "./sort-duo-tone-outline";
 export * from "./sort-fill";
 export * from "./sort-outline";
+export * from "./star-duo-tone";
+export * from "./star-duo-tone-outline";
+export * from "./star-fill";
+export * from "./star-outline";
