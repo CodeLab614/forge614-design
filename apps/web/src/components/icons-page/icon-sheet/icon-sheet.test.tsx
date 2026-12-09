@@ -197,4 +197,34 @@ describe("IconSheet", () => {
 			'href="https://creativecommons.org/licenses/by/4.0/"',
 		);
 	});
+
+	it("constrains the sheet and its scroll area to one grid column", () => {
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<IconSheet
+					entry={entry}
+					variant="Fill"
+					size={28}
+					open
+					catalog={[entry]}
+					publishedItems={[]}
+					resolveIcon={resolveIcon}
+					dock={null}
+					returnFocusTarget={null}
+					onClose={() => {}}
+					onPrev={() => {}}
+					onNext={() => {}}
+				/>
+			</I18nProvider>,
+		);
+		const sheet = html.match(
+			/<div\b(?=[^>]*aria-label="Icon details")[^>]*>/,
+		)?.[0];
+		const scrollArea = html.match(
+			/<div\b(?=[^>]*data-sheet-body="")[^>]*>/,
+		)?.[0];
+
+		expect(sheet).toContain("grid-cols-[minmax(0,1fr)]");
+		expect(scrollArea).toContain("grid-cols-[minmax(0,1fr)]");
+	});
 });
