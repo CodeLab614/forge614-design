@@ -1,9 +1,10 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { normalizeRegistry } from "../register.ts";
 import { applyBatch } from "./apply.ts";
 import { renderContactSheet } from "./contact-sheet.ts";
-import { suggestBatch } from "./match.ts";
+import { suggestBatch, validateBatch } from "./match.ts";
 import { type PreparedBrand, prepareBrand } from "./prepare.ts";
 import { LOGOS_SHA, loadLogos, loadSimpleIcons } from "./sources.ts";
 
@@ -101,9 +102,11 @@ async function main(): Promise<void> {
 	if (!batch)
 		throw new Error('Indica --batch <nombre> o --suggest "marca, marca".');
 	const batchPath = resolve(`scripts/icons/import/batches/${batch}.json`);
-	const entries = JSON.parse(readFileSync(batchPath, "utf8")) as Parameters<
+	const rawEntries = JSON.parse(readFileSync(batchPath, "utf8")) as Parameters<
 		typeof prepareBrand
 	>[0][];
+	const registry = normalizeRegistry();
+	const entries = validateBatch(rawEntries, registry.icons);
 	const brands: PreparedBrand[] = entries.map((entry) =>
 		prepareBrand(entry, si, logos),
 	);
@@ -119,6 +122,8 @@ async function main(): Promise<void> {
 	const report = brands.map((brand) => ({
 		name: brand.name,
 		slug: brand.slug ?? brand.name.toLowerCase(),
+		...(brand.needsName ? { needsName: true } : {}),
+		...(brand.reviewReason ? { reviewReason: brand.reviewReason } : {}),
 		mono: describeVariant(brand.mono, "Simple Icons"),
 		color: describeVariant(brand.color, "gilbarbara/logos"),
 		admitted: brand.mono.status === "ok" || brand.color.status === "ok",

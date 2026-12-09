@@ -8,13 +8,127 @@ import { parseXml } from "../../xml.ts";
 import { applyBatch } from "../apply.ts";
 import { applyAndValidate } from "../cli.ts";
 import { renderContactSheet } from "../contact-sheet.ts";
-import { suggestBatch } from "../match.ts";
+import { suggestBatch, validateBatch } from "../match.ts";
 import { prepareBrand, squareViewBox } from "../prepare.ts";
 import { loadLogos, loadSimpleIcons } from "../sources.ts";
 
 const fixtures = resolve("scripts/icons/import/tests/fixtures");
 
 describe("importador de marcas", () => {
+	it("propone slugs y nombres conservando las grafías de marca válidas", () => {
+		const suggestions = suggestBatch(
+			["Dotnet", "Dotenv", "Next.js", "100tb", "AWS Amplify", "Bun Color"],
+			[
+				{ title: "Dotnet", slug: "dotnet", svg: "" },
+				{ title: "Dotenv", slug: "dotenv", svg: "" },
+				{ title: "Next.js", slug: "nextdotjs", svg: "" },
+				{ title: "100tb", slug: "100tb", svg: "" },
+				{ title: "AWS Amplify", slug: "aws-amplify", svg: "" },
+				{ title: "Bun Color", slug: "bun-color", svg: "" },
+			],
+			[],
+		);
+		expect(suggestions).toMatchObject([
+			{ name: "Dotnet", slug: "dotnet" },
+			{ name: "Dotenv", slug: "dotenv" },
+			{ name: "NextJs", slug: "nextjs" },
+			{ name: "", needsName: true },
+			{ name: "AWSAmplify", slug: "aws-amplify" },
+			{ name: "", needsName: true },
+		]);
+	});
+
+	it("usa el shortname y conserva dot cuando no forma el sufijo dotjs", () => {
+		expect(
+			suggestBatch(
+				["Dotnet", "Dotenv", "Node.js"],
+				[
+					{ title: "Dotnet", slug: "dotnet", svg: "" },
+					{ title: "Dotenv", slug: "dotenv", svg: "" },
+					{ title: "Node.js", slug: "nodedotjs", svg: "" },
+				],
+				[{ name: "Dotnet", shortname: "dotnet-icon", files: [], svgs: {} }],
+			),
+		).toMatchObject([
+			{ slug: "dotnet" },
+			{ slug: "dotenv" },
+			{ slug: "nodejs" },
+		]);
+	});
+
+	it("separa la segunda entrada con el mismo slug y slugs ocupados", () => {
+		const entries = [
+			{ name: "First Brand", slug: "shared", simpleIcons: null, logos: null },
+			{ name: "Second Brand", slug: "shared", simpleIcons: null, logos: null },
+			{
+				name: "Different Brand",
+				slug: "registered",
+				simpleIcons: null,
+				logos: null,
+			},
+		];
+		expect(
+			validateBatch(entries, [{ name: "Registered", slug: "registered" }]),
+		).toMatchObject([
+			{},
+			{ reviewReason: "slug ocupado por FirstBrand" },
+			{ reviewReason: "slug ocupado por Registered" },
+		]);
+	});
+
+	it("acepta el nombre que se escribió para una sugerencia pendiente", () => {
+		expect(
+			validateBatch(
+				[
+					{
+						name: "OneHundredTb",
+						slug: "100tb",
+						simpleIcons: null,
+						logos: null,
+						needsName: true,
+						reviewReason: "nombre por revisar",
+					},
+				],
+				[],
+			),
+		).toEqual([
+			{ name: "OneHundredTb", slug: "100tb", simpleIcons: null, logos: null },
+		]);
+	});
+
+	it("mantiene las entradas para revisar separadas y fuera de apply", () => {
+		const brand = prepareBrand(
+			{
+				name: "",
+				slug: "100tb",
+				simpleIcons: null,
+				logos: null,
+				needsName: true,
+				reviewReason: "nombre por revisar",
+			},
+			[],
+			[],
+		);
+		expect(brand.mono).toEqual({
+			status: "separated",
+			reason: "nombre por revisar",
+		});
+		expect(brand.color).toEqual({
+			status: "separated",
+			reason: "nombre por revisar",
+		});
+		const root = mkdtempSync(join(tmpdir(), "forge614-import-review-"));
+		try {
+			expect(applyBatch([brand], root)).toEqual({
+				registered: [],
+				skipped: [],
+				problems: [],
+			});
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
 	it("lee fuentes de fixtures, empareja alias y detecta faltantes", async () => {
 		const si = await loadSimpleIcons(fixtures);
 		const logos = await loadLogos({
@@ -50,9 +164,9 @@ describe("importador de marcas", () => {
 				logos: "alpha",
 			},
 			{ name: "NoExiste", slug: "noexiste", simpleIcons: null, logos: null },
-			{ name: "MongoDb", slug: "mongodb", simpleIcons: null, logos: null },
+			{ name: "MongoDB", slug: "mongodb", simpleIcons: null, logos: null },
 			{
-				name: "PostgreSql",
+				name: "PostgreSQL",
 				slug: "postgresql",
 				simpleIcons: null,
 				logos: null,

@@ -714,5 +714,9 @@ export function prepareBrand(
 			}
 		}
 	}
+	if (entry.reviewReason) {
+		mono = { status: "separated", reason: entry.reviewReason };
+		color = { status: "separated", reason: entry.reviewReason };
+	}
 	return { ...entry, mono, color };
 }

@@ -17,6 +17,7 @@ export function applyBatch(
 	const skipped: string[] = [];
 	const problems: string[] = [];
 	for (const brand of brands) {
+		if (brand.needsName || brand.reviewReason) continue;
 		for (const [status, variant] of [
 			[brand.mono, "Mono"],
 			[brand.color, "Color"],
