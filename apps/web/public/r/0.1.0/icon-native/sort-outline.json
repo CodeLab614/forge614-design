@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/sort-outline",
+	"title": "Sort Outline",
+	"description": "Sort Outline. Source: Solar Icons. Author: 480 Design. License: CC-BY-4.0. Attribution: https://icon-sets.iconify.design/solar/.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/sort-outline.ts",
+			"content": "import { createOutlineIcon } from \"./core/native/factory\";\nimport type { StrokedOutlineIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Sort — adaptado de Solar Icons (480 Design) · CC-BY-4.0 · https://icon-sets.iconify.design/solar/\n\nconst SortOutlineSource: StrokedOutlineIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M16 18L16 6M12 10.125L16 6L20 10.125\",\n        \"paint\": {\n          \"fill\": \"none\",\n          \"stroke\": \"primary\",\n          \"strokeLinecap\": \"round\",\n          \"strokeLinejoin\": \"round\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M8 6L8 18M4 13.875L8 18L12 13.875\",\n        \"paint\": {\n          \"fill\": \"none\",\n          \"stroke\": \"primary\",\n          \"strokeLinecap\": \"round\",\n          \"strokeLinejoin\": \"round\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\",\n  \"strokeWidth\": 1.5\n};\nexport const SortOutline = createOutlineIcon(\"SortOutline\", SortOutlineSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/sort-outline.ts"
+		}
+	],
+	"type": "registry:component"
+}

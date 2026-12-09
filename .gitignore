@@ -9,7 +9,7 @@ build
 *.tsbuildinfo
 
 # Generated files
-apps/docs/src/routeTree.gen.ts
+apps/web/src/routeTree.gen.ts
 local.db
 local.db-*
 
@@ -50,9 +50,11 @@ lerna-debug.log*
 # Testing
 coverage
 .nyc_output
+packages/icons/.typecheck-*
 
 # Misc
 *.tgz
 .cache
+.registry-staging/
 tmp
 temp

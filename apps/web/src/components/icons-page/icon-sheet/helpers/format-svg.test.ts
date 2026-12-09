@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { formatSvg } from "./format-svg";
+
+const svg =
+	'<svg aria-hidden="true" aria-label="Users" role="img" focusable="false" viewBox="0 0 24 24"><path fill="currentColor"/><path fill="var(--icon-secondary, color-mix(in srgb, currentColor 38%, transparent))"/></svg>';
+
+describe("formatSvg", () => {
+	it("adds dimensions and fallback colors, removing accessibility attributes", () => {
+		expect(formatSvg(svg, { size: 28 })).toBe(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><path fill="#000000"/><path fill="#aaaaaa"/></svg>',
+		);
+	});
+
+	it("uses the chosen colors", () => {
+		expect(
+			formatSvg(svg, { size: 48, primary: "#123456", secondary: "#abcdef" }),
+		).toBe(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"><path fill="#123456"/><path fill="#abcdef"/></svg>',
+		);
+	});
+
+	it("removes inline root styles so the SVG does not depend on page tokens", () => {
+		expect(
+			formatSvg(
+				'<svg style="color:var(--icon-primary,var(--fg))" viewBox="0 0 24 24"></svg>',
+				{ size: 24 },
+			),
+		).toBe(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"></svg>',
+		);
+	});
+
+	it("preserves width and height attributes on child geometry", () => {
+		expect(
+			formatSvg(
+				'<svg viewBox="0 0 24 24"><rect width="12" height="8"/></svg>',
+				{ size: 32 },
+			),
+		).toBe(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><rect width="12" height="8"/></svg>',
+		);
+	});
+});

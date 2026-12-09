@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/star-duo-tone-outline",
+	"title": "Star DuoToneOutline",
+	"description": "Star DuoToneOutline. Source: Iconsax. Author: Vuesax. License: MIT. Attribution: https://github.com/rendinjast/iconsax-react.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/star-duo-tone-outline.ts",
+			"content": "import { createDuoToneIcon } from \"./core/web/factory\";\nimport type { DuoToneIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Star — adaptado de Iconsax (Vuesax) · MIT · https://github.com/rendinjast/iconsax-react\n\nconst StarDuoToneOutlineSource: DuoToneIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"m8 5.75h-6c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h6c.41 0 .75.34.75.75s-.34.75-.75.75z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"m5 19.75h-3c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h3c.41 0 .75.34.75.75s-.34.75-.75.75z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"m3 12.75h-1c-.41 0-.75-.34-.75-.75s.34-.75.75-.75h1c.41 0 .75.34.75.75s-.34.75-.75.75z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"m9.4802 20.6901c-.5 0-.85-.17-1.06-.33-.4-.29-1.02001-1.04-.63001-2.72l.56998-2.46c.05-.21-.05999-.59-.20999-.75l-1.98999-1.99c-1.05-1.05-.96001-1.96-.82001-2.41.14-.45004.6-1.24005 2.06-1.49005l2.55002-.41999c.19-.03.5-.26.58-.43l1.41-2.82c.68-1.36 1.58-1.56 2.06-1.56s1.38.2 2.06 1.56l1.41 2.82c.09.17.39.4.58.43l2.55.41999c1.46.24 1.92 1.04001 2.06 1.49005.14.45.23 1.36-.82 2.41l-1.99 1.99c-.15.15-.26.54-.21.75l.57 2.46c.39 1.69-.23 2.43-.63 2.72s-1.29.66-2.79-.23l-2.39-1.42c-.2-.12-.62-.12-.82 0l-2.39 1.42c-.69.42-1.27.56-1.71.56zm4.52-15.88004c-.16 0-.45.18999-.72.72999l-1.41 2.82001c-.3.61-1.01 1.13001-1.68 1.24001l-2.55.42003c-.57.1-.83.31-.88.47s.03998.48.44998.89l1.99002 1.99c.51.51.77999 1.44.61999 2.14l-.57 2.46c-.17.71-.06002 1.09.04998 1.18.11.08.51001.07 1.13003-.31l2.4-1.42c.67-.4 1.68-.4 2.34 0l2.39 1.42c.63.37 1.03.39 1.14.31s.22-.46.05-1.18l-.57-2.46c-.16-.71.1-1.63.62-2.14l1.99-1.99c.41-.41.5-.74.45-.89s-.31-.37-.88-.47l-2.55-.42003c-.67-.11-1.38-.63001-1.68-1.24001l-1.41-2.82001c-.27-.54-.56-.72999-.72-.72999z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"primaryColor\": \"#000000\",\n  \"secondaryColor\": \"#aaaaaa\"\n};\nexport const StarDuoToneOutline = createDuoToneIcon(\"StarDuoToneOutline\", StarDuoToneOutlineSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/star-duo-tone-outline.ts"
+		}
+	],
+	"type": "registry:component"
+}

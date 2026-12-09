@@ -1,0 +1,132 @@
+:root {
+	color-scheme: light;
+	--ink: #ececec;
+	--surface: #f6f6f6;
+	--panel: #f6f6f6;
+	--raised: #ffffff;
+	--soft: #e6e6e9;
+	--fg: #232325;
+	--quiet: #6b6b71;
+	--dim: #9a9aa0;
+	--indigo: hsl(243 75.4% 58.6%);
+	--glow: hsla(243, 75%, 59%, 0.1);
+	--on-fg: #ffffff;
+	--dot: rgba(0, 0, 0, 0.07);
+	--copy: color-mix(in srgb, var(--quiet), var(--fg) 30%);
+	--code-kw: hsl(243 60% 50%);
+	--code-str: #2f7d55;
+	--code-tag: #a25b0c;
+	--code-attr: #2a63b8;
+	--code-num: #b4502e;
+	--code-text: #3a3a3e;
+
+	--background: var(--ink);
+	--foreground: var(--fg);
+	--card: var(--panel);
+	--popover: var(--raised);
+	--popover-foreground: var(--fg);
+	--muted-foreground: var(--quiet);
+	--border: transparent;
+	--ring: var(--indigo);
+	--radius: 14px;
+}
+
+[data-icons-dock][data-dock-enter] {
+	transform: translateY(120px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-icons-dock][data-dock-enter] {
+		transform: none;
+	}
+}
+
+.dark {
+	color-scheme: dark;
+	--ink: #0d0d0e;
+	--surface: #131316;
+	--panel: #18191c;
+	--raised: #1d1e22;
+	--soft: #26272c;
+	--fg: #f2f2f3;
+	--quiet: #8b8c92;
+	--dim: #5b5c62;
+	--indigo: hsl(246 70% 74%);
+	--glow: hsla(246, 70%, 74%, 0.16);
+	--on-fg: #0d0d0e;
+	--dot: rgba(255, 255, 255, 0.05);
+	--copy: color-mix(in srgb, var(--quiet), var(--fg) 30%);
+	--code-kw: hsl(246 70% 78%);
+	--code-str: #9ed0b4;
+	--code-tag: #e6c07b;
+	--code-attr: #8fb7ee;
+	--code-num: #e59a7a;
+	--code-text: #c9c9ce;
+
+	--background: var(--ink);
+	--foreground: var(--fg);
+	--card: var(--panel);
+	--popover: var(--raised);
+	--popover-foreground: var(--fg);
+	--muted-foreground: var(--quiet);
+	--border: transparent;
+	--ring: var(--indigo);
+}
+
+@theme inline {
+	--color-ink: var(--ink);
+	--color-surface: var(--surface);
+	--color-panel: var(--panel);
+	--color-raised: var(--raised);
+	--color-soft: var(--soft);
+	--color-fg: var(--fg);
+	--color-quiet: var(--quiet);
+	--color-dim: var(--dim);
+	--color-copy: var(--copy);
+	--color-indigo: var(--indigo);
+	--color-code-kw: var(--code-kw);
+	--color-code-str: var(--code-str);
+	--color-code-tag: var(--code-tag);
+	--color-code-attr: var(--code-attr);
+	--color-code-num: var(--code-num);
+	--color-code-text: var(--code-text);
+	--color-on-fg: var(--on-fg);
+	--font-sans: var(--font-geist-sans);
+	--font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+	body {
+		@apply bg-ink text-fg font-sans antialiased;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		body {
+			transition:
+				background-color 0.25s,
+				color 0.25s;
+		}
+	}
+
+	* {
+		scrollbar-width: none;
+	}
+
+	*::-webkit-scrollbar {
+		display: none;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--indigo);
+		outline-offset: 2px;
+	}
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
+	box-shadow: none;
+}
+
+[data-sonner-toaster] [data-sonner-toast]:focus-visible {
+	outline: 2px solid var(--indigo);
+	outline-offset: 2px;
+}

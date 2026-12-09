@@ -1,0 +1,123 @@
+import { spawnSync } from "node:child_process";
+import {
+	cpSync,
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { releaseRegistry } from "../release";
+import { validateRegistry } from "../validate";
+
+const repositoryRoot = resolve(import.meta.dirname, "../../../");
+
+function createRoot(): string {
+	const root = mkdtempSync(join(tmpdir(), "forge614-registry-release-"));
+	const iconsSource = join(root, "packages/icons/src");
+	mkdirSync(iconsSource, { recursive: true });
+	cpSync(join(repositoryRoot, "packages/icons/src"), iconsSource, {
+		recursive: true,
+	});
+	return root;
+}
+
+describe("registry:release", () => {
+	it.each(["v0.1.0", "0.1", "0.1.0-beta"])(
+		"rechaza la versión inválida %s antes de crear public/r",
+		async (version) => {
+			const root = createRoot();
+			try {
+				await expect(
+					releaseRegistry({ version, repoRoot: root, build: async () => {} }),
+				).rejects.toThrow(version);
+				expect(existsSync(join(root, "apps/web/public/r"))).toBe(false);
+			} finally {
+				rmSync(root, { recursive: true, force: true });
+			}
+		},
+	);
+
+	it("exige --version en la CLI y no escribe en el repositorio", () => {
+		const root = createRoot();
+		try {
+			const result = spawnSync(
+				"bun",
+				["run", join(repositoryRoot, "scripts/registry/release.ts")],
+				{ cwd: root, encoding: "utf8" },
+			);
+			expect(result.status).toBe(1);
+			expect(`${result.stdout}${result.stderr}`).toContain("--version");
+			expect(existsSync(join(root, "apps/web/public/r"))).toBe(false);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("rechaza una versión existente sin alterar su contenido", async () => {
+		const root = createRoot();
+		const outDir = join(root, "apps/web/public/r/0.1.0");
+		try {
+			mkdirSync(outDir, { recursive: true });
+			writeFileSync(join(outDir, "preserve.json"), "published\n");
+			await expect(
+				releaseRegistry({
+					version: "0.1.0",
+					repoRoot: root,
+					build: async () => {},
+				}),
+			).rejects.toThrow("0.1.0");
+			expect(readFileSync(join(outDir, "preserve.json"), "utf8")).toBe(
+				"published\n",
+			);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("limpia el staging y la salida parcial si shadcn build falla", async () => {
+		const root = createRoot();
+		try {
+			await expect(
+				releaseRegistry({
+					version: "0.1.0",
+					repoRoot: root,
+					build: async (_registryPath, outDir) => {
+						mkdirSync(outDir, { recursive: true });
+						writeFileSync(join(outDir, "partial.json"), "partial");
+						throw new Error("build failed");
+					},
+				}),
+			).rejects.toThrow("build failed");
+			expect(existsSync(join(root, "apps/web/public/r/0.1.0"))).toBe(false);
+			expect(existsSync(join(root, ".registry-staging"))).toBe(false);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("builds a complete registry with shadcn", async () => {
+		const root = createRoot();
+		try {
+			const result = await releaseRegistry({
+				version: "0.1.0",
+				repoRoot: root,
+			});
+			expect(result.itemCount).toBeGreaterThan(3);
+			expect(existsSync(join(result.outDir, "registry.json"))).toBe(true);
+			expect(existsSync(join(result.outDir, "icon-core.json"))).toBe(true);
+			expect(existsSync(join(result.outDir, "icon/users-fill.json"))).toBe(
+				true,
+			);
+			expect(await validateRegistry(join(root, "apps/web/public/r"))).toEqual(
+				[],
+			);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	}, 120_000);
+});

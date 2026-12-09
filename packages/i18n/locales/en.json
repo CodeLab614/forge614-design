@@ -1,0 +1,147 @@
+{
+	"app": {
+		"name": "forge614-design",
+		"description": "Themes, GSAP-animated components and icons for web and React Native."
+	},
+	"home": {
+		"titleLine1": "Living interfaces.",
+		"titleLine2": "In one command.",
+		"lead": "Complete themes with GSAP-animated components and icons for web and React Native. Pick a theme, copy what you need and the code stays in your project.",
+		"copyCommand": "Copy the install command",
+		"exploreIcons": "Browse icons"
+	},
+	"language": {
+		"toggle": "Change language",
+		"names": {
+			"es": "Español",
+			"en": "English"
+		},
+		"changing": "Switching to {language}…"
+	},
+	"errors": {
+		"generic": "Something went wrong. Please try again."
+	},
+	"nav": {
+		"comingSoon": "Coming soon",
+		"docs": "Docs",
+		"github": "GitHub",
+		"home": "forge614-design home",
+		"icons": "Icons",
+		"label": "Main navigation",
+		"themes": "Themes"
+	},
+	"theme": {
+		"dark": "Dark",
+		"label": "Site theme",
+		"light": "Light",
+		"system": "System"
+	},
+	"common": {
+		"copied": "Copied",
+		"copy": "Copy"
+	},
+	"icons": {
+		"anatomy": "Anatomy",
+		"anatomyPrimary": "Primary",
+		"anatomySecondary": "Secondary",
+		"category": {
+			"actions": "Actions",
+			"all": "All",
+			"arrows": "Arrows",
+			"brands": "Brands",
+			"charts": "Charts",
+			"commerce": "Commerce",
+			"communication": "Communication",
+			"devices": "Devices",
+			"label": "Category",
+			"navigation": "Navigation",
+			"people": "People",
+			"status": "Status",
+			"weather": "Weather"
+		},
+		"color": {
+			"eyedropper": "Pick a color from the screen",
+			"hex": "Hexadecimal color",
+			"hue": "Hue",
+			"picker": "Color picker",
+			"primary": "Primary",
+			"primaryLabel": "Primary color",
+			"saturationBrightness": "Saturation and brightness",
+			"saturationBrightnessValue": "Saturation {saturation}%, brightness {brightness}%",
+			"secondary": "Secondary",
+			"secondaryLabel": "Secondary color",
+			"useTheme": "Use theme color"
+		},
+		"copy": {
+			"installLabel": "Copy the installation command",
+			"usageLabel": "Copy the usage code"
+		},
+		"copyJsx": "Copy JSX",
+		"copySvg": "Copy SVG",
+		"dock": {
+			"label": "Icon controls"
+		},
+		"empty": {
+			"home": "Back to home",
+			"text": "They are added one at a time and each one is reviewed before it is published. Check back soon.",
+			"title": "No icons yet"
+		},
+		"hint": {
+			"close": "to close",
+			"other": "switch icon"
+		},
+		"install": {
+			"firstTime": "First time? Connect the registry in your components.json:",
+			"heading": "Install",
+			"upcoming": "Coming in the next release"
+		},
+		"lead": "{count, plural, one {# icon} other {# icons}} in four variants for web and React Native. The primary color follows the text and the secondary follows the theme.",
+		"managerLabel": "Package manager",
+		"noResults": "No icons match “{query}”.",
+		"noResultsCategory": "No {category} icons with the {variant} variant.",
+		"noVariant": "No icon has the {variant} variant.",
+		"platform": {
+			"label": "Your platform",
+			"native": "React Native",
+			"noteWeb": "Same icon, built for your platform. Your choice is remembered for all icons.",
+			"web": "Web"
+		},
+		"reset": "Reset",
+		"search": {
+			"count": "{shown} / {total}",
+			"label": "Search icons",
+			"placeholder": "Search by name…"
+		},
+		"sheet": {
+			"close": "Close",
+			"label": "Icon details",
+			"next": "Next icon",
+			"prev": "Previous icon"
+		},
+		"size": {
+			"label": "Size",
+			"larger": "Increase size",
+			"smaller": "Decrease size",
+			"unit": "px",
+			"value": "{size} px"
+		},
+		"source": "Source",
+		"sourceAdaptedFrom": "Adapted from",
+		"sourceCredits": "Full credits",
+		"sourceOriginal": "original",
+		"specimen": {
+			"counter": "{current} / {total}",
+			"open": "Open the {name} detail sheet"
+		},
+		"title": "Icons",
+		"usage": "Usage",
+		"usagePropsMiddle": "and",
+		"usagePropsPrefix": "Props:",
+		"usagePropsSuffix": "on both platforms;",
+		"usagePropsWebOnly": "on web only.",
+		"usageSame": "Same on web and React Native",
+		"variant": {
+			"label": "Variant"
+		}
+	}
+}

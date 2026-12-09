@@ -27,7 +27,10 @@
 			"!**/.svelte-kit",
 			"!**/wrangler.jsonc",
 			"!**/.source",
-			"!**/convex/_generated"
+			"!**/convex/_generated",
+			"!packages/icons/icons",
+			"!packages/icons/src/generated",
+			"!packages/icons/.typecheck-*"
 		]
 	},
 	"formatter": {

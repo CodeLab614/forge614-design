@@ -1,0 +1,292 @@
+/** Comprueba colores, opacidades y rasgos por variante; genera las ranuras canónicas. */
+import type { IconVariant } from "./contract.ts";
+import type {
+	DuoToneIconSource,
+	ExpandedOutlineIconSource,
+	FillIconSource,
+	IconGeometry,
+	IconPaint,
+	IconShape,
+	StrokedOutlineIconSource,
+} from "./foundation.ts";
+import {
+	decorations,
+	type FlatShape,
+	flatten,
+	resolveViewBox,
+	shapeIdentity,
+	toIconShape,
+} from "./normalize-tree.ts";
+import type { SafeElement } from "./security.ts";
+
+export type NormalizedIcon =
+	| ({ readonly variant: "Fill" } & FillIconSource)
+	| ({ readonly variant: "Outline" } & (
+			| ExpandedOutlineIconSource
+			| StrokedOutlineIconSource
+	  ))
+	| ({ readonly variant: "DuoTone" | "DuoToneOutline" } & DuoToneIconSource);
+
+export type NormalizeResult =
+	| {
+			readonly kind: "ok";
+			readonly icon: NormalizedIcon;
+			readonly conversions: readonly string[];
+	  }
+	| { readonly kind: "error"; readonly problems: readonly string[] };
+
+const INITIAL_STROKE_WIDTH = "1";
+
+/** Luminancia relativa sRGB de un color hexadecimal canónico. */
+function colorLuminance(color: string): number {
+	const channels = [1, 3, 5].map(
+		(offset) => Number.parseInt(color.slice(offset, offset + 2), 16) / 255,
+	);
+	const [red = 0, green = 0, blue = 0] = channels.map((channel) =>
+		channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4,
+	);
+	return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+export function normalizeIcon(
+	root: SafeElement,
+	variant: IconVariant,
+): NormalizeResult {
+	const problems: string[] = [];
+	const conversions: string[] = [];
+	const viewBox = resolveViewBox(root);
+	if ("problem" in viewBox) problems.push(viewBox.problem);
+
+	const flat: FlatShape[] = [];
+	flatten(root, new Map(), flat);
+	if (flat.length === 0)
+		problems.push("el <svg> no contiene ninguna forma dibujable");
+	for (const shape of flat) {
+		for (const color of [shape.paint.fill, shape.paint.stroke]) {
+			if (color === "currentColor") {
+				problems.push(
+					`<${shape.tag}> usa "currentColor", que no existe en React Native. ` +
+						"Sustitúyelo por un color hexadecimal: el color por defecto tiene que ser concreto",
+				);
+			}
+		}
+	}
+
+	const stroked = flat.filter((shape) => shape.paint.stroke !== "none");
+	const filled = flat.filter((shape) => shape.paint.fill !== "none");
+	const expandedOutline =
+		variant === "Outline" &&
+		stroked.length === 0 &&
+		filled.length === flat.length;
+	if (variant === "Outline") {
+		if (stroked.length > 0 && filled.length > 0) {
+			problems.push(
+				"un Outline no mezcla formas con trazo y formas con relleno; elige una sola técnica o usa DuoToneOutline si son dos colores",
+			);
+		} else if (stroked.length !== flat.length && !expandedOutline) {
+			problems.push(
+				"un Outline necesita todas sus formas con trazo o todas expandidas como relleno; añade trazos o expande las líneas a relleno",
+			);
+		}
+	} else if (stroked.length > 0) {
+		problems.push(
+			`un ${variant} se dibuja solo con relleno, y ${stroked.length} forma(s) llevan trazo. Registra el icono como Outline`,
+		);
+	} else if (filled.length !== flat.length) {
+		problems.push(
+			`un ${variant} se dibuja solo con relleno, y ${flat.length - filled.length} forma(s) no lo tienen`,
+		);
+	}
+
+	const twoTone = variant === "DuoTone" || variant === "DuoToneOutline";
+	const colors: string[] = [];
+	for (const shape of variant === "Outline" && !expandedOutline
+		? stroked
+		: filled) {
+		const color =
+			variant === "Outline" && !expandedOutline
+				? shape.paint.stroke
+				: shape.paint.fill;
+		if (color !== "none" && color !== "currentColor" && !colors.includes(color))
+			colors.push(color);
+	}
+
+	const opacityOf = (shape: FlatShape): number =>
+		shape.paint.opacity *
+		(variant === "Outline" && !expandedOutline
+			? shape.paint.strokeOpacity
+			: shape.paint.fillOpacity);
+	const translucent = flat.filter((shape) => opacityOf(shape) < 1);
+	if (translucent.some((shape) => opacityOf(shape) === 0)) {
+		problems.push(
+			"la opacidad 0 no se admite; quita opacity/fill-opacity/stroke-opacity del SVG",
+		);
+	}
+	if (!twoTone && translucent.length > 0) {
+		problems.push(
+			variant === "Outline"
+				? "un Outline no admite opacidad; quita opacity/fill-opacity/stroke-opacity"
+				: `la opacidad no cabe en ${variant}; quita opacity/fill-opacity/stroke-opacity o elige DuoTone`,
+		);
+	}
+	if (twoTone && colors.length > 1) {
+		for (const color of colors) {
+			const levels = new Set(
+				flat.filter((shape) => shape.paint.fill === color).map(opacityOf),
+			);
+			if (levels.size > 1)
+				problems.push(
+					`varios niveles de opacidad en ${color}; unifica la opacidad de ese tono`,
+				);
+		}
+	}
+
+	const inferredSecondary =
+		twoTone && colors.length === 1 && translucent.length > 0;
+	if (inferredSecondary) {
+		for (const shape of translucent)
+			conversions.push(`${shape.location} opacity → secondary`);
+		const hasPrimary = flat.some((shape) => opacityOf(shape) === 1);
+		const levels = new Set(translucent.map(opacityOf));
+		if (levels.size > 1) {
+			problems.push(
+				"varios niveles de opacidad en el tono secundario; unifica opacity/fill-opacity/stroke-opacity",
+			);
+		}
+		if (!hasPrimary) {
+			problems.push(
+				"la opacidad dejaría un solo color; quítala en algunas formas para crear el tono primario",
+			);
+		}
+		if (hasPrimary && levels.size === 1) colors.push(colors[0] ?? "");
+	}
+
+	if (twoTone && !inferredSecondary && colors.length === 2) {
+		const [first, second] = colors;
+		if (
+			first !== undefined &&
+			second !== undefined &&
+			colorLuminance(first) === colorLuminance(second)
+		) {
+			problems.push(
+				`los dos colores DuoTone tienen la misma luminancia (${first} y ${second}); ` +
+					"elige dos tonos con luminancias distintas para identificar el claro y el oscuro",
+			);
+		}
+	}
+
+	if (variant === "Outline" && colors.length > 1) {
+		problems.push(
+			`un Outline tiene dos colores: ${colors.join(", ")}; registra como DuoToneOutline`,
+		);
+	}
+	if (problems.length === 0 && colors.length !== (twoTone ? 2 : 1)) {
+		problems.push(
+			twoTone
+				? `un ${variant} son exactamente dos colores reales y este tiene ${colors.length}` +
+						(colors.length < 2
+							? ": si solo tiene uno, la variante correcta es Fill"
+							: `: ${colors.join(", ")}`)
+				: `un ${variant} tiene exactamente un color y este tiene ${colors.length}` +
+						(colors.length > 1
+							? `: ${colors.join(", ")}. Si son dos, la variante correcta es DuoTone`
+							: ""),
+		);
+	}
+
+	if (variant === "Outline" && !expandedOutline) {
+		const widths = [
+			...new Set(stroked.map((shape) => shape.paint.strokeWidth)),
+		];
+		if (problems.length === 0 && widths.length !== 1) {
+			problems.push(
+				`un Outline tiene un solo grosor de trazo y este tiene ${widths.length}: ${widths.join(", ")}`,
+			);
+		}
+	}
+	if (problems.length > 0) return { kind: "error", problems };
+
+	const normalizedColors =
+		twoTone && !inferredSecondary && colors.length === 2
+			? [...colors].sort(
+					(left, right) => colorLuminance(left) - colorLuminance(right),
+				)
+			: colors;
+	const [primary, secondary] = normalizedColors;
+	const shapes: IconShape[] = [];
+	const seen = new Set<string>();
+	for (const shape of flat) {
+		const paint: IconPaint =
+			variant === "Outline" && !expandedOutline
+				? { fill: "none", stroke: "primary", ...decorations(shape.paint) }
+				: variant === "Outline"
+					? { fill: "primary", stroke: "none", ...decorations(shape.paint) }
+					: {
+							fill: inferredSecondary
+								? opacityOf(shape) < 1
+									? "secondary"
+									: "primary"
+								: shape.paint.fill === secondary
+									? "secondary"
+									: "primary",
+							stroke: "none",
+							...decorations(shape.paint),
+						};
+		const built = toIconShape(shape, paint, problems);
+		if (built === undefined) continue;
+		const identity = shapeIdentity(built);
+		if (seen.has(identity)) {
+			problems.push(
+				`<${shape.tag}> aparece dos veces con la misma geometría y la misma pintura: una forma duplicada solo añade peso al bundle`,
+			);
+			continue;
+		}
+		seen.add(identity);
+		shapes.push(built);
+	}
+	if (problems.length > 0 || primary === undefined) {
+		return {
+			kind: "error",
+			problems:
+				problems.length > 0
+					? problems
+					: ["no se pudo determinar el color del icono"],
+		};
+	}
+
+	const geometry: IconGeometry = {
+		viewBox: "value" in viewBox ? viewBox.value : "",
+		shapes,
+	};
+	if (variant === "Fill")
+		return {
+			kind: "ok",
+			icon: { variant, geometry, color: primary },
+			conversions,
+		};
+	if (variant === "Outline") {
+		if (expandedOutline) {
+			return {
+				kind: "ok",
+				icon: { variant, geometry, color: primary },
+				conversions,
+			};
+		}
+		const width = stroked[0]?.paint.strokeWidth ?? INITIAL_STROKE_WIDTH;
+		return {
+			kind: "ok",
+			icon: { variant, geometry, color: primary, strokeWidth: Number(width) },
+			conversions,
+		};
+	}
+	return {
+		kind: "ok",
+		icon: {
+			variant,
+			geometry,
+			primaryColor: primary,
+			secondaryColor: secondary ?? primary,
+		},
+		conversions,
+	};
+}

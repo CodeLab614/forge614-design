@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/panel-left-close-outline",
+	"title": "PanelLeftClose Outline",
+	"description": "PanelLeftClose Outline. Source: Solar Icons Extended (original: panel-left-close). Author: Hakim Saoudi. License: MIT. Attribution: https://github.com/saoudi-h/solar-icons.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/panel-left-close-outline.ts",
+			"content": "import { createOutlineIcon } from \"./core/native/factory\";\nimport type { StrokedOutlineIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// PanelLeftClose — adaptado de Solar Icons Extended «panel-left-close» (Hakim Saoudi) · MIT · https://github.com/saoudi-h/solar-icons\n\nconst PanelLeftCloseOutlineSource: StrokedOutlineIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M14 21H10C6.22876 21 4.34315 21 3.17157 19.8284C2 18.6569 2 16.7712 2 13V11C2 7.22876 2 5.34315 3.17157 4.17157C4.34315 3 6.22876 3 10 3H14C17.7712 3 19.6569 3 20.8284 4.17157C22 5.34315 22 7.22876 22 11V13C22 16.7712 22 18.6569 20.8284 19.8284C19.6569 21 17.7712 21 14 21Z\",\n        \"paint\": {\n          \"fill\": \"none\",\n          \"stroke\": \"primary\",\n          \"strokeLinecap\": \"round\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M9 21L9 3\",\n        \"paint\": {\n          \"fill\": \"none\",\n          \"stroke\": \"primary\",\n          \"strokeLinecap\": \"round\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M16.7832 9L14.2118 12L16.7832 15\",\n        \"paint\": {\n          \"fill\": \"none\",\n          \"stroke\": \"primary\",\n          \"strokeLinecap\": \"round\",\n          \"strokeLinejoin\": \"round\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\",\n  \"strokeWidth\": 1.5\n};\nexport const PanelLeftCloseOutline = createOutlineIcon(\"PanelLeftCloseOutline\", PanelLeftCloseOutlineSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/panel-left-close-outline.ts"
+		}
+	],
+	"type": "registry:component"
+}
