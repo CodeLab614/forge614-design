@@ -1,0 +1,21 @@
+// GENERADO POR `bun run icon:register`. No lo edites a mano.
+// Docker — adaptado de Simple Icons «Docker» (Simple Icons contributors) · CC0-1.0 · https://github.com/simple-icons/simple-icons
+import { createFillIcon } from "../../web/factory";
+import type { FillIconSource } from "../../geometry";
+const DockerMonoSource: FillIconSource = {
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "shapes": [
+      {
+        "tag": "path",
+        "d": "M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z",
+        "paint": {
+          "fill": "primary",
+          "stroke": "none"
+        }
+      }
+    ]
+  },
+  "color": "#000000"
+};
+export const DockerMono = createFillIcon("DockerMono", DockerMonoSource);
