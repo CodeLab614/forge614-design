@@ -199,3 +199,7 @@ export * from "./ticket-duo-tone";
 export * from "./ticket-duo-tone-outline";
 export * from "./ticket-fill";
 export * from "./ticket-outline";
+export * from "./trash-duo-tone";
+export * from "./trash-duo-tone-outline";
+export * from "./trash-fill";
+export * from "./trash-outline";
