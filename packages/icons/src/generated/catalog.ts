@@ -822,5 +822,22 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "url": "https://github.com/rendinjast/iconsax-react",
       "original": "ToggleOffCircle"
     }
+  },
+  {
+    "slug": "tag",
+    "name": "Tag",
+    "variants": [
+      "Fill",
+      "Outline",
+      "DuoTone",
+      "DuoToneOutline"
+    ],
+    "category": "commerce",
+    "attribution": {
+      "source": "Iconsax",
+      "author": "Vuesax",
+      "license": "MIT",
+      "url": "https://github.com/rendinjast/iconsax-react"
+    }
   }
 ];

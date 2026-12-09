@@ -191,3 +191,7 @@ export * from "./switch-off-duo-tone";
 export * from "./switch-off-duo-tone-outline";
 export * from "./switch-off-fill";
 export * from "./switch-off-outline";
+export * from "./tag-duo-tone";
+export * from "./tag-duo-tone-outline";
+export * from "./tag-fill";
+export * from "./tag-outline";
