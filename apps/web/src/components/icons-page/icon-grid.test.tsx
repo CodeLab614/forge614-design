@@ -67,9 +67,7 @@ function render() {
 describe("IconsStudio", () => {
 	it("renders only tiles with the selected variant and one roving tab stop", () => {
 		const html = render();
-		expect(html.indexOf('data-slug="first"')).toBeLessThan(
-			html.indexOf('data-slug="second"'),
-		);
+		expect(html).toContain('data-slug="first"');
 		expect(html).toContain('role="list"');
 		expect(html).not.toContain('role="grid"');
 		expect(html).not.toContain('aria-disabled="true"');
@@ -83,11 +81,8 @@ describe("IconsStudio", () => {
 				) ?? []
 			).length,
 		).toBe(1);
-		expect((html.match(/data-tile-button=""/g) ?? []).length).toBe(2);
-		expect((html.match(/<li/g) ?? []).length).toBe(2);
-		expect(html).toContain(
-			'<li hidden="" data-icon-tile="" class="list-none"><button type="button" aria-label="Second"',
-		);
+		expect((html.match(/data-tile-button=""/g) ?? []).length).toBe(1);
+		expect(html).not.toContain('data-slug="second"');
 		expect((html.match(/1 \/ 2/g) ?? []).length).toBe(2);
 		expect(html).toContain("visibility:hidden");
 	});
@@ -127,7 +122,7 @@ describe("IconsStudio", () => {
 			</I18nProvider>,
 		);
 		expect(html).toContain("No hay ningún icono que coincida con «x».");
-		expect((html.match(/data-icon-tile=""/g) ?? []).length).toBe(2);
+		expect((html.match(/data-icon-tile=""/g) ?? []).length).toBe(0);
 		expect(html).toContain('hidden=""');
 	});
 });
@@ -160,5 +155,39 @@ describe("IconGrid color variables", () => {
 		expect(html).toContain('style="color:var(--icon-primary, currentColor)"');
 		expect(renderGrid()).not.toContain("--icon-primary:#");
 		expect(renderGrid()).not.toContain("--icon-secondary:#");
+	});
+});
+
+describe("IconGrid virtualization", () => {
+	it("mounts only virtual rows and filters the full catalog", () => {
+		const largeCatalog = Array.from({ length: 2000 }, (_, index) => ({
+			slug: `sample-${index}`,
+			name: `Sample ${index}`,
+			variants: ["Outline", "Fill"],
+			category: index % 2 === 0 ? "actions" : "brands",
+			attribution: {},
+		})) as unknown as readonly IconCatalogEntry[];
+		const renderLarge = (query: string, category: "all" | "actions" = "all") =>
+			renderToStaticMarkup(
+				<I18nProvider locale="en">
+					<IconGrid
+						catalog={largeCatalog}
+						query={query}
+						variant="Outline"
+						category={category}
+						size={28}
+						resolveIcon={() => undefined}
+						onOpen={() => {}}
+						onBeforeFilter={() => {}}
+					/>
+				</I18nProvider>,
+			);
+		const all = renderLarge("");
+		const filtered = renderLarge("Sample 1998", "actions");
+
+		expect((all.match(/data-icon-tile=""/g) ?? []).length).toBeLessThan(80);
+		expect(all).toContain("2000 / 2000");
+		expect(filtered).toContain("1 / 2000");
+		expect((filtered.match(/data-icon-tile=""/g) ?? []).length).toBe(1);
 	});
 });

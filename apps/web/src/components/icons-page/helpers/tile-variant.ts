@@ -1,9 +1,6 @@
-import {
-	type AnyIconVariant,
-	BRAND_VARIANTS,
-	type IconVariant,
-} from "@forge614-design/icons";
+import type { AnyIconVariant, IconVariant } from "@forge614-design/icons";
 import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
+import { BRAND_VARIANTS } from "@forge614-design/icons/catalog-types";
 
 export function tileVariant(
 	entry: IconCatalogEntry,

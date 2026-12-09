@@ -1,5 +1,7 @@
 import type { AnyIconVariant, BrandVariant, IconVariant } from "./contract";
 
+export { BRAND_VARIANTS, ICON_VARIANTS } from "./contract";
+
 export const ICON_LICENSES = ["CC-BY-4.0", "MIT", "CC0-1.0"] as const;
 export type IconLicense = (typeof ICON_LICENSES)[number];
 

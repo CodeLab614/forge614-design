@@ -1,11 +1,12 @@
 "use client";
 
 import { useI18n } from "@forge614-design/i18n/react";
-import { ICON_VARIANTS, type IconVariant } from "@forge614-design/icons";
+import type { IconVariant } from "@forge614-design/icons";
 import type {
 	IconCatalogEntry,
 	IconCategory,
 } from "@forge614-design/icons/catalog-types";
+import { ICON_VARIANTS } from "@forge614-design/icons/catalog-types";
 import { RotateCcw, Search } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../../hooks/use-reduced-motion";

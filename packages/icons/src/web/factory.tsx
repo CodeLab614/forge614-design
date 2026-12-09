@@ -53,6 +53,14 @@ import {
 	shapeKey,
 } from "../resolve";
 
+export type {
+	ColorIconSource,
+	DuoToneIconSource,
+	ExpandedOutlineIconSource,
+	FillIconSource,
+	StrokedOutlineIconSource,
+} from "../geometry";
+
 /** Un componente de icono, con nombre para las herramientas de desarrollo de React. */
 export type IconComponent<TProps> = CoreIconComponent<TProps, ReactElement>;
 

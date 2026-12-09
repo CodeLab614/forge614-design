@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type {
 	IconCatalogEntry,
 	IconCategory,
@@ -156,6 +157,32 @@ function renderCatalog(icons: readonly GeneratedIcon[]): string {
 	return `${GENERATED_BANNER}import type { IconCatalogEntry } from "../catalog";\nexport const ICON_CATALOG: readonly IconCatalogEntry[] = ${JSON.stringify(catalog, null, 2)};\n`;
 }
 
+function renderIconData(icons: readonly GeneratedIcon[]): GeneratedArtifact[] {
+	const sources = Object.fromEntries(
+		[...icons]
+			.sort((a, b) => binarySort(variantSlug(a), variantSlug(b)))
+			.map((entry) => [
+				variantSlug(entry),
+				JSON.parse(sourceLiteral(entry.icon)),
+			]),
+	);
+	const serialized = JSON.stringify(sources);
+	const version = createHash("sha256")
+		.update(serialized)
+		.digest("hex")
+		.slice(0, 16);
+	return [
+		{
+			path: `${ICONS_PACKAGE_DIR}/src/generated/icon-data.ts`,
+			content: `${GENERATED_BANNER}export const ICON_DATA = ${JSON.stringify(sources, null, 2)} as const;\n`,
+		},
+		{
+			path: `${ICONS_PACKAGE_DIR}/src/generated/icon-data-version.ts`,
+			content: `${GENERATED_BANNER}export const ICON_DATA_VERSION = ${JSON.stringify(version)};\n`,
+		},
+	];
+}
+
 export function generateArtifacts(
 	icons: readonly GeneratedIcon[],
 ): GeneratedArtifact[] {
@@ -183,5 +210,6 @@ export function generateArtifacts(
 		path: `${ICONS_PACKAGE_DIR}/src/generated/catalog.ts`,
 		content: renderCatalog(sorted),
 	});
+	artifacts.push(...renderIconData(sorted));
 	return artifacts;
 }

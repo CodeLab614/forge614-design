@@ -95,9 +95,9 @@ export function IconSheet({
 	const [scrim, setScrim] = useState<HTMLDivElement | null>(null);
 	const [body, setBody] = useState<HTMLDivElement | null>(null);
 	const [stage, setStage] = useState<HTMLDivElement | null>(null);
-	const svgRef = useRef<SVGSVGElement | null>(null);
+	const [hasSvg, setHasSvg] = useState(false);
 	const setSvg = useCallback((node: SVGSVGElement | null) => {
-		svgRef.current = node;
+		setHasSvg(node !== null);
 	}, []);
 	const panelRef = useRef<HTMLDivElement | null>(null);
 	const setPanelRef = useCallback((node: HTMLDivElement | null) => {
@@ -115,14 +115,14 @@ export function IconSheet({
 		secondary,
 	});
 	const copySvg = useCallback(() => {
-		const svg = svgRef.current;
+		const svg = stage?.querySelector<SVGSVGElement>("[data-base-icon]");
 		return svg
 			? formatSvg(svg.outerHTML, {
 					size,
 					...sheetSvgColors(availableVariant, primary, secondary),
 				})
 			: "";
-	}, [availableVariant, primary, secondary, size]);
+	}, [availableVariant, primary, secondary, size, stage]);
 
 	useEffect(() => {
 		if (
@@ -332,6 +332,7 @@ export function IconSheet({
 							<CopyButton
 								text=""
 								getText={copySvg}
+								disabled={!hasSvg}
 								label={t("icons.copySvg")}
 								idleText="icons.copySvg"
 								className="bg-soft text-fg h-10 rounded-xl text-[13px]"

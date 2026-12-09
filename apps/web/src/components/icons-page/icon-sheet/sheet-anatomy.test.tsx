@@ -213,6 +213,11 @@ describe("SheetAnatomy", () => {
 
 			expect(querySelector).toHaveBeenCalledWith("[data-copyable-icon]");
 			expect(onSvg).toHaveBeenCalledWith(svg);
+			const icon = findElements(
+				render(false, onSvg),
+				(element) => element.props["data-copyable-icon"] === "",
+			)[0];
+			expect(icon?.props.ref).toBe(onSvg);
 		},
 	);
 });

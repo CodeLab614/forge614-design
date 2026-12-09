@@ -31,4 +31,22 @@ describe("CopyButton", () => {
 		expect(html).toContain(">Copiar JSX</button>");
 		expect(html).toContain('aria-label="Copiar JSX"');
 	});
+
+	it("disables copying while the source is unavailable", () => {
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<CopyButton
+					text=""
+					getText={() => ""}
+					label="Copy SVG"
+					idleText="icons.copySvg"
+					className="button"
+					disabled
+				/>
+			</I18nProvider>,
+		);
+
+		expect(html).toContain('aria-label="Copy SVG" disabled=""');
+		expect(html).not.toContain("Copied");
+	});
 });

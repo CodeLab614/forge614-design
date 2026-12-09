@@ -68,6 +68,7 @@ export function SheetAnatomy({
 			>
 				{Icon ? (
 					<Icon
+						ref={onSvg}
 						size={96}
 						aria-hidden="true"
 						data-copyable-icon=""
