@@ -195,3 +195,7 @@ export * from "./tag-duo-tone";
 export * from "./tag-duo-tone-outline";
 export * from "./tag-fill";
 export * from "./tag-outline";
+export * from "./ticket-duo-tone";
+export * from "./ticket-duo-tone-outline";
+export * from "./ticket-fill";
+export * from "./ticket-outline";
