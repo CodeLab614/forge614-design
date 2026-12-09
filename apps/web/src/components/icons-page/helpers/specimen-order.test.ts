@@ -22,6 +22,13 @@ const catalog = [
 		variants: ["Outline", "DuoTone"],
 		attribution: {},
 	},
+	{
+		slug: "google",
+		name: "Google",
+		category: "brands",
+		variants: ["Mono", "Color"],
+		attribution: {},
+	},
 ] as unknown as readonly IconCatalogEntry[];
 
 describe("specimenOrder", () => {
@@ -30,6 +37,12 @@ describe("specimenOrder", () => {
 			"pair-a",
 			"pair-b",
 		]);
+	});
+
+	it("excludes brands even when no drawing pairs are available", () => {
+		expect(
+			specimenOrder(catalog.filter((entry) => entry.category === "brands")),
+		).toEqual([]);
 	});
 
 	it("uses entries with either drawing variant when there are no pairs", () => {

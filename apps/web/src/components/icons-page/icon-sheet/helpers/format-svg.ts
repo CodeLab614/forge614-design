@@ -1,3 +1,16 @@
+import type { AnyIconVariant } from "@forge614-design/icons";
+
+export function sheetSvgColors(
+	variant: AnyIconVariant,
+	primary?: string,
+	secondary?: string,
+): { readonly primary?: string; readonly secondary?: string } {
+	if (variant === "Color") {
+		return { primary: undefined, secondary: undefined };
+	}
+	return { primary, secondary };
+}
+
 export function formatSvg(
 	svgElementHtml: string,
 	{

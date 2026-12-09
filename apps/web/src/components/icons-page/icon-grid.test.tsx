@@ -1,4 +1,5 @@
 import { I18nProvider } from "@forge614-design/i18n/react";
+import type { AnyIconVariant } from "@forge614-design/icons";
 import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -42,10 +43,7 @@ const catalog = [
 	},
 	{ slug: "second", name: "Second", variants: ["Fill"], attribution: {} },
 ] as unknown as readonly IconCatalogEntry[];
-const resolve = (
-	name: string,
-	variant: "Fill" | "Outline" | "DuoTone" | "DuoToneOutline",
-) => {
+const resolve = (name: string, variant: AnyIconVariant) => {
 	if (name === "First")
 		return { Fill: FillIcon, Outline: OutlineIcon, DuoTone: DuoToneIcon }[
 			variant as "Fill" | "Outline" | "DuoTone"

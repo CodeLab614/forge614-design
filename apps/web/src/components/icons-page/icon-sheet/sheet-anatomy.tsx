@@ -1,7 +1,7 @@
 "use client";
 
 import { useI18n } from "@forge614-design/i18n/react";
-import type { IconVariant } from "@forge614-design/icons";
+import type { AnyIconVariant } from "@forge614-design/icons";
 import { type CSSProperties, useCallback, useEffect, useState } from "react";
 import type { IconResolver } from "../icon-tile";
 import { useAnatomyMotion } from "./hooks/use-anatomy-motion";
@@ -9,6 +9,7 @@ import { useAnatomyMotion } from "./hooks/use-anatomy-motion";
 export function SheetAnatomy({
 	name,
 	variant,
+	brand,
 	resolveIcon,
 	reducedMotion,
 	onSvg,
@@ -17,7 +18,8 @@ export function SheetAnatomy({
 	secondary,
 }: {
 	readonly name: string;
-	readonly variant: IconVariant;
+	readonly variant: AnyIconVariant;
+	readonly brand: boolean;
 	readonly resolveIcon: IconResolver;
 	readonly reducedMotion: boolean;
 	readonly onSvg: (node: SVGSVGElement | null) => void;
@@ -121,7 +123,7 @@ export function SheetAnatomy({
 							strokeOpacity=".55"
 							strokeDasharray="3 3"
 						/>
-						{Icon ? (
+						{Icon && !brand ? (
 							<g
 								data-pixel=""
 								color="var(--fg)"
@@ -149,7 +151,7 @@ export function SheetAnatomy({
 					</span>
 					{t("icons.anatomy")}
 				</button>
-				{enabled ? (
+				{enabled && !brand ? (
 					<fieldset
 						className="text-dim flex items-center gap-2 text-xs"
 						aria-label={t("icons.anatomy")}

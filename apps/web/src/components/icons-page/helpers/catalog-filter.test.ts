@@ -20,7 +20,14 @@ const catalog = [
 	{
 		slug: "google",
 		name: "Google",
-		variants: ["Fill"],
+		variants: ["Mono"],
+		category: "brands",
+		attribution: {},
+	},
+	{
+		slug: "github",
+		name: "GitHub",
+		variants: ["Color"],
 		category: "brands",
 		attribution: {},
 	},
@@ -37,6 +44,8 @@ describe("filterCatalog", () => {
 	it("returns the full catalog for an empty query", () => {
 		expect(filterCatalog(catalog, "  ", "Outline", "all")).toEqual([
 			catalog[0],
+			catalog[2],
+			catalog[3],
 		]);
 	});
 
@@ -44,21 +53,24 @@ describe("filterCatalog", () => {
 		expect(filterCatalog(catalog, "cafe", "Outline", "all")).toEqual([]);
 	});
 
-	it("filters by category together with the query and variant", () => {
-		expect(filterCatalog(catalog, "goo", "Fill", "brands")).toEqual([
+	it("keeps brands across drawing variants while respecting category and query", () => {
+		expect(filterCatalog(catalog, "goo", "Outline", "brands")).toEqual([
 			catalog[2],
 		]);
-		expect(filterCatalog(catalog, "goo", "Outline", "brands")).toEqual([]);
-		expect(filterCatalog(catalog, "", "Fill", "brands")).toEqual([catalog[2]]);
+		expect(filterCatalog(catalog, "", "Outline", "brands")).toEqual([
+			catalog[2],
+			catalog[3],
+		]);
+		expect(filterCatalog(catalog, "missing", "Outline", "all")).toEqual([]);
 	});
 
 	it("counts categories after applying the query and variant", () => {
-		expect(categoryCounts(catalog, "", "Fill")).toMatchObject({
-			brands: 1,
-			commerce: 1,
-			people: 0,
+		expect(categoryCounts(catalog, "", "Outline")).toMatchObject({
+			brands: 2,
+			commerce: 0,
+			people: 1,
 		});
-		expect(categoryCounts(catalog, "goo", "Fill")).toMatchObject({
+		expect(categoryCounts(catalog, "goo", "Outline")).toMatchObject({
 			brands: 1,
 			commerce: 0,
 			people: 0,

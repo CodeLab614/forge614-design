@@ -1,5 +1,6 @@
 import type {
-	IconVariant,
+	AnyIconVariant,
+	WebColorIconProps,
 	WebDuoToneIconProps,
 	WebExpandedOutlineIconProps,
 	WebFillIconProps,
@@ -10,6 +11,7 @@ import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
 import type { ComponentType } from "react";
 
 export type WebIconProps =
+	| WebColorIconProps
 	| WebFillIconProps
 	| WebOutlineIconProps
 	| WebExpandedOutlineIconProps
@@ -17,7 +19,7 @@ export type WebIconProps =
 
 export function lookupWebIcon(
 	name: string,
-	variant: IconVariant,
+	variant: AnyIconVariant,
 ): ComponentType<WebIconProps> | undefined {
 	const componentName = `${name}${variant}`;
 	const component = (webIcons as Record<string, unknown>)[componentName];
@@ -28,7 +30,7 @@ export function lookupWebIcon(
 
 export function lookupCatalogIcon(
 	entry: IconCatalogEntry,
-	variant: IconVariant,
+	variant: AnyIconVariant,
 ): ComponentType<WebIconProps> | undefined {
 	return lookupWebIcon(entry.name, variant);
 }

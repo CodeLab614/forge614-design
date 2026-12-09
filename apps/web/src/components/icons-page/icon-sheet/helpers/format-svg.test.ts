@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatSvg } from "./format-svg";
+import { formatSvg, sheetSvgColors } from "./format-svg";
 
 const svg =
 	'<svg aria-hidden="true" aria-label="Users" role="img" focusable="false" viewBox="0 0 24 24"><path fill="currentColor"/><path fill="var(--icon-secondary, color-mix(in srgb, currentColor 38%, transparent))"/></svg>';
@@ -16,6 +16,19 @@ describe("formatSvg", () => {
 			formatSvg(svg, { size: 48, primary: "#123456", secondary: "#abcdef" }),
 		).toBe(
 			'<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"><path fill="#123456"/><path fill="#abcdef"/></svg>',
+		);
+	});
+
+	it("does not apply dock colors when copying a Color brand SVG", () => {
+		const colors = sheetSvgColors("Color", "#ff0000", "#00ff00");
+		expect(colors).toEqual({ primary: undefined, secondary: undefined });
+		expect(
+			formatSvg(
+				'<svg viewBox="0 0 24 24"><path fill="#4285f4"/><path fill="#34a853"/></svg>',
+				{ size: 32, ...colors },
+			),
+		).toBe(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="#4285f4"/><path fill="#34a853"/></svg>',
 		);
 	});
 

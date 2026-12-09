@@ -142,6 +142,7 @@
 		"usageSame": "Same on web and React Native",
 		"variant": {
 			"label": "Variant"
-		}
+		},
+		"variants": "Variants"
 	}
 }

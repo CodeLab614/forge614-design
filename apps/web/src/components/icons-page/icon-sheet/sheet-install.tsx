@@ -1,7 +1,7 @@
 "use client";
 
 import { useI18n } from "@forge614-design/i18n/react";
-import type { IconVariant } from "@forge614-design/icons";
+import type { AnyIconVariant } from "@forge614-design/icons";
 import { CopyButton } from "../../copy";
 import { Segmented, SegmentedItem } from "../../segmented";
 import {
@@ -20,7 +20,7 @@ export function SheetInstall({
 	publishedItems,
 }: {
 	readonly slug: string;
-	readonly variant: IconVariant;
+	readonly variant: AnyIconVariant;
 	readonly publishedItems: readonly string[];
 }) {
 	const { t } = useI18n();

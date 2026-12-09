@@ -208,8 +208,10 @@ export function IconDock({
 							className="bg-soft pointer-events-none absolute top-0 left-0 rounded-xl opacity-0"
 						/>
 						{ICON_VARIANTS.map((option, index) => {
-							const sample = catalog.find((entry) =>
-								(entry.variants as readonly IconVariant[]).includes(option),
+							const sample = catalog.find(
+								(entry) =>
+									entry.category !== "brands" &&
+									entry.variants.includes(option),
 							);
 							const SampleIcon = sample
 								? resolveIcon(sample.name, option)

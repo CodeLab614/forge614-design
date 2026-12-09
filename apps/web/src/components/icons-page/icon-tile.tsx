@@ -1,13 +1,14 @@
 "use client";
 
-import type { IconVariant } from "@forge614-design/icons";
+import type { AnyIconVariant, IconVariant } from "@forge614-design/icons";
 import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
 import type { ComponentType } from "react";
 import type { WebIconProps } from "./helpers/icon-lookup";
+import { tileVariant } from "./helpers/tile-variant";
 
 export type IconResolver = (
 	name: string,
-	variant: IconVariant,
+	variant: AnyIconVariant,
 ) => ComponentType<WebIconProps> | undefined;
 
 export function IconTile({
@@ -31,7 +32,7 @@ export function IconTile({
 	readonly onOpen: () => void;
 	readonly onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => void;
 }) {
-	const Icon = resolveIcon(entry.name, variant);
+	const Icon = resolveIcon(entry.name, tileVariant(entry, variant));
 
 	return (
 		<li hidden={hidden} data-icon-tile="" className="list-none">

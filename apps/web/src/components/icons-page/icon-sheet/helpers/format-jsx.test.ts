@@ -32,4 +32,16 @@ describe("formatJsx", () => {
 			}),
 		).toBe('<UsersFill size={28} label="Users" />');
 	});
+
+	it("keeps the original colors for Color variants", () => {
+		expect(
+			formatJsx({
+				name: "Google",
+				variant: "Color",
+				size: 28,
+				primary: "#123456",
+				secondary: "#abcdef",
+			}),
+		).toBe('<GoogleColor size={28} label="Google" />');
+	});
 });
