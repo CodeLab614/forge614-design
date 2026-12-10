@@ -111,8 +111,10 @@ export function useSpecimenMotion(
 				const shapes = Array.from(
 					draw.querySelectorAll<SVGGeometryElement>(DRAWABLE_SHAPES),
 				);
-				timeline.to(shapes, SPECIMEN_MOTION.draw);
-				if (hasDuoTone && filled) {
+				if (shapes.length > 0) {
+					timeline.to(shapes, SPECIMEN_MOTION.draw);
+				}
+				if (hasDuoTone && filled && shapes.length > 0) {
 					timeline.to(shapes, SPECIMEN_MOTION.fill, SPECIMEN_MOTION.fillAt);
 					timeline.to(
 						draw,

@@ -1,9 +1,9 @@
 "use client";
 
 import { useI18n } from "@forge614-design/i18n/react";
-import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { Segmented, SegmentedItem } from "../segmented";
+import { useTheme } from "../theme-provider";
 import { THEME_OPTIONS } from "./constants";
 
 export function ThemeSwitcher() {
@@ -20,8 +20,12 @@ export function ThemeSwitcher() {
 			aria-label={t("theme.label")}
 			className="w-[196px] max-[399px]:w-[172px]"
 			display="reveal"
-			value={mounted ? (theme ?? "") : ""}
-			onValueChange={setTheme}
+			value={mounted ? theme : ""}
+			onValueChange={(value) => {
+				if (value === "light" || value === "dark" || value === "system") {
+					setTheme(value);
+				}
+			}}
 		>
 			{THEME_OPTIONS.map(({ value, Icon }) => (
 				<SegmentedItem

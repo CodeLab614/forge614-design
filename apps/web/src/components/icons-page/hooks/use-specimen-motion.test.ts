@@ -230,6 +230,18 @@ describe("useSpecimenMotion", () => {
 		);
 	});
 
+	it("does not pass an empty shape list to GSAP", () => {
+		draw = { querySelectorAll: () => [] };
+		useSpecimenMotion({ current: panel }, true, true, () => {});
+		runEffectOnce();
+
+		expect(
+			timeline.to.mock.calls.some(
+				([target]) => Array.isArray(target) && target.length === 0,
+			),
+		).toBe(false);
+	});
+
 	it("pauses for pointer and focus and resumes only when both clear and in view", () => {
 		const handlers = useSpecimenMotion(
 			{ current: panel },

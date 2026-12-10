@@ -2,7 +2,7 @@ import { I18nProvider } from "@forge614-design/i18n/react";
 import type { AnyIconVariant } from "@forge614-design/icons";
 import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
 	createDuoToneIcon,
 	createFillIcon,
@@ -10,6 +10,25 @@ import {
 } from "../../../../../packages/icons/src/web/factory";
 import { IconGrid } from "./icon-grid";
 import { IconsStudio } from "./icons-studio";
+
+const virtualizerOptions = vi.hoisted(
+	() => [] as Array<Record<string, unknown>>,
+);
+const virtualizers = vi.hoisted(() => [] as unknown[]);
+
+vi.mock("@tanstack/react-virtual", async (importOriginal) => {
+	const actual =
+		await importOriginal<typeof import("@tanstack/react-virtual")>();
+	return {
+		...actual,
+		useWindowVirtualizer: (options: Record<string, unknown>) => {
+			virtualizerOptions.push(options);
+			const virtualizer = actual.useWindowVirtualizer(options as never);
+			virtualizers.push(virtualizer);
+			return virtualizer;
+		},
+	};
+});
 
 const geometry = {
 	viewBox: "0 0 24 24",
@@ -51,6 +70,10 @@ const resolve = (name: string, variant: AnyIconVariant) => {
 	if (name === "Second" && variant === "Fill") return FillIcon;
 	return undefined;
 };
+
+afterEach(() => {
+	vi.unstubAllGlobals();
+});
 
 function render() {
 	return renderToStaticMarkup(
@@ -186,8 +209,77 @@ describe("IconGrid virtualization", () => {
 		const filtered = renderLarge("Sample 1998", "actions");
 
 		expect((all.match(/data-icon-tile=""/g) ?? []).length).toBeLessThan(80);
+		expect(all).toContain('data-index="0"');
 		expect(all).toContain("2000 / 2000");
 		expect(filtered).toContain("1 / 2000");
 		expect((filtered.match(/data-icon-tile=""/g) ?? []).length).toBe(1);
+	});
+
+	it("matches the server before hydration and preserves a restored scroll offset", () => {
+		const largeCatalog = Array.from({ length: 2000 }, (_, index) => ({
+			slug: `sample-${index}`,
+			name: `Sample ${index}`,
+			variants: ["Outline"],
+			attribution: {},
+		})) as unknown as readonly IconCatalogEntry[];
+		const renderLarge = () =>
+			renderToStaticMarkup(
+				<I18nProvider locale="en">
+					<IconGrid
+						catalog={largeCatalog}
+						query=""
+						variant="Outline"
+						category="all"
+						size={28}
+						resolveIcon={() => undefined}
+						onOpen={() => {}}
+						onBeforeFilter={() => {}}
+					/>
+				</I18nProvider>,
+			);
+		const serverHtml = renderLarge();
+		virtualizerOptions.length = 0;
+		virtualizers.length = 0;
+		vi.stubGlobal("window", { scrollY: 9000, scrollX: 0 });
+		vi.stubGlobal("document", {});
+		const clientHtml = renderLarge();
+
+		const rowIndexes = (html: string) =>
+			[...html.matchAll(/data-index="(\d+)"/g)].map(([, index]) => index);
+		const listHeight = (html: string) =>
+			html.match(/height:(\d+(?:\.\d+)?)px/)?.[1];
+		expect(rowIndexes(clientHtml)).toEqual(rowIndexes(serverHtml));
+		expect(listHeight(clientHtml)).toBe(listHeight(serverHtml));
+		expect(virtualizerOptions.at(-1)).not.toHaveProperty("initialOffset");
+
+		const virtualizer = virtualizers.at(-1) as {
+			options: Record<string, unknown>;
+			setOptions: (options: Record<string, unknown>) => void;
+			_willUpdate: () => void;
+		};
+		const scrollTo = vi.fn();
+		const restoredWindow = {
+			scrollY: 9000,
+			scrollX: 0,
+			innerHeight: 900,
+			document: {
+				documentElement: {
+					scrollHeight: 50_000,
+					scrollWidth: 1280,
+					clientHeight: 900,
+					clientWidth: 1280,
+				},
+			},
+		};
+		Object.assign(restoredWindow, { window: restoredWindow });
+		virtualizer.setOptions({
+			...virtualizer.options,
+			getScrollElement: () => restoredWindow,
+			observeElementRect: () => () => {},
+			observeElementOffset: () => () => {},
+			scrollToFn: scrollTo,
+		});
+		virtualizer._willUpdate();
+		expect(scrollTo.mock.calls.map(([offset]) => offset)).toEqual([9000]);
 	});
 });

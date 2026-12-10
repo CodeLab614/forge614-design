@@ -2,13 +2,18 @@
 
 import { Toaster } from "@forge614-design/ui/components/sonner";
 
-import { ThemeProvider } from "./theme-provider";
+import { ThemeProvider, useTheme } from "./theme-provider";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
 	return (
-		<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+		<ThemeProvider>
 			{children}
-			<Toaster />
+			<ThemedToaster />
 		</ThemeProvider>
 	);
+}
+
+function ThemedToaster() {
+	const { theme } = useTheme();
+	return <Toaster theme={theme} />;
 }

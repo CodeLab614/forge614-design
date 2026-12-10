@@ -1,6 +1,7 @@
 import { I18nProvider } from "@forge614-design/i18n/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { ThemeProvider } from "../theme-provider";
 import { ThemeSwitcher } from "./theme-switcher";
 
 vi.mock("gsap", () => ({
@@ -12,7 +13,9 @@ describe("ThemeSwitcher", () => {
 	it("does not select an option during server rendering", () => {
 		const html = renderToStaticMarkup(
 			<I18nProvider locale="es">
-				<ThemeSwitcher />
+				<ThemeProvider>
+					<ThemeSwitcher />
+				</ThemeProvider>
 			</I18nProvider>,
 		);
 		expect(html).toContain("max-[399px]:w-[172px]");

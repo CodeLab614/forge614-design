@@ -2,6 +2,7 @@ import { I18nProvider } from "@forge614-design/i18n/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { HomeShell } from "../home/home-shell";
+import { ThemeProvider } from "../theme-provider";
 import { GITHUB_URL } from "./constants";
 import { SiteHeader } from "./site-header";
 
@@ -17,9 +18,11 @@ function render(
 ) {
 	return renderToStaticMarkup(
 		<I18nProvider locale={locale}>
-			<HomeShell>
-				<SiteHeader variant={variant} active={active} />
-			</HomeShell>
+			<ThemeProvider>
+				<HomeShell>
+					<SiteHeader variant={variant} active={active} />
+				</HomeShell>
+			</ThemeProvider>
 		</I18nProvider>,
 	);
 }
