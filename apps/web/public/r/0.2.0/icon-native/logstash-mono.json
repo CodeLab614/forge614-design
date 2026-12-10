@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/logstash-mono",
+	"title": "Logstash Mono",
+	"description": "Logstash Mono. Source: Simple Icons (original: Logstash). Author: Simple Icons contributors. License: CC0-1.0. Attribution: https://github.com/simple-icons/simple-icons.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/logstash-mono.ts",
+			"content": "import { createFillIcon } from \"./core/native/factory\";\nimport type { FillIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Logstash — adaptado de Simple Icons «Logstash» (Simple Icons contributors) · CC0-1.0 · https://github.com/simple-icons/simple-icons\n\nconst LogstashMonoSource: FillIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M13.745 24h8.291v-9.164h-8.29zm-2.618 0h.437v-9.164h-9.6A9.163 9.163 0 0011.127 24m.438-9.164h-9.6V0h.873a8.727 8.727 0 018.727 8.727z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\"\n};\nexport const LogstashMono = createFillIcon(\"LogstashMono\", LogstashMonoSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/logstash-mono.ts"
+		}
+	],
+	"type": "registry:component"
+}

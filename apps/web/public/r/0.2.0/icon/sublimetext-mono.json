@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/sublimetext-mono",
+	"title": "SublimeText Mono",
+	"description": "SublimeText Mono. Source: Simple Icons (original: Sublime Text). Author: Simple Icons contributors. License: CC0-1.0. Attribution: https://github.com/simple-icons/simple-icons.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/sublimetext-mono.ts",
+			"content": "import { createFillIcon } from \"./core/web/factory\";\nimport type { FillIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// SublimeText — adaptado de Simple Icons «Sublime Text» (Simple Icons contributors) · CC0-1.0 · https://github.com/simple-icons/simple-icons\n\nconst SublimeTextMonoSource: FillIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M20.953.004a.397.397 0 0 0-.18.017L3.225 5.585c-.175.055-.323.214-.402.398a.42.42 0 0 0-.06.22v5.726a.42.42 0 0 0 .06.22c.079.183.227.341.402.397l7.454 2.364-7.454 2.363c-.255.08-.463.374-.463.655v5.688c0 .282.208.444.463.363l17.55-5.565c.237-.075.426-.336.452-.6.003-.022.013-.04.013-.065V12.06c0-.281-.208-.575-.463-.656L13.4 9.065l7.375-2.339c.255-.08.462-.375.462-.656V.384c0-.211-.117-.355-.283-.38z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\"\n};\nexport const SublimeTextMono = createFillIcon(\"SublimeTextMono\", SublimeTextMonoSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/sublimetext-mono.ts"
+		}
+	],
+	"type": "registry:component"
+}

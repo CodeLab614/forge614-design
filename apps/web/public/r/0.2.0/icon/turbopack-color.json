@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/turbopack-color",
+	"title": "Turbopack Color",
+	"description": "Turbopack Color. Source: SVG Logos (original: turbopack-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/turbopack-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Turbopack — adaptado de SVG Logos «turbopack-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst TurbopackColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-18.5 0 293 293\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M128,0 L46.16,46.768 L46.32,83.52 L128,36.848 L224,91.712 L256,110 L256,73.136 L128,0 Z M113.6,247.488 L32,200.864 L32,91.792 L31.968,91.776 L31.792,54.976 L0,73.136 L0,121.904 L0,170.672 L0,219.424 L81.68,266.096 L113.6,247.488 Z M224,200.864 L224,108.304 L256,126.592 L256,170.672 L256,219.424 L128,292.576 L96.112,274.352 L128,255.76 L128,255.712 L224,200.864 Z\",\n        \"fill\": {\n          \"gradient\": \"turbopackLinearGradient-1\"\n        }\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"46.4 108.368615 46.4 192.496615 128 239.136615 128 154.992615\",\n        \"fill\": \"#000000\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"128 53.4406154 53.648 95.9206154 135.264 142.560615 209.6 100.064615\",\n        \"fill\": \"#000000\"\n      }\n    ],\n    \"gradients\": [\n      {\n        \"id\": \"turbopackLinearGradient-1\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0\",\n            \"color\": \"#0096ff\"\n          },\n          {\n            \"offset\": \"1\",\n            \"color\": \"#ff1e56\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"50.000184%\",\n        \"y1\": \"7.89569995%\",\n        \"x2\": \"49.8553456%\",\n        \"y2\": \"93.3433732%\"\n      }\n    ]\n  }\n};\nexport const TurbopackColor = createColorIcon(\"TurbopackColor\", TurbopackColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/turbopack-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

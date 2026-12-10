@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/sensu-color",
+	"title": "Sensu Color",
+	"description": "Sensu Color. Source: SVG Logos (original: sensu-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/sensu-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Sensu — adaptado de SVG Logos «sensu-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst SensuColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M256,127.948408 L128.051592,0 L0,127.948408 L128.051592,256 L256,127.948408 Z M128.051592,34.0232702 L175.15174,81.1922074 C159.722263,77.0442026 143.852533,74.9117291 127.989682,74.9117291 C112.058041,74.8979712 96.1951901,77.0098079 80.8276233,81.1922074 L128.051592,34.0232702 Z M86.1037754,179.856939 C98.9456908,172.765441 113.381787,169.06054 128.051592,169.091197 C142.965148,169.091197 157.287115,172.840414 169.999409,179.856939 L128.051592,221.804756 L86.1037754,179.856939 Z M187.49257,162.363778 C169.380304,150.827784 148.695311,145.028832 127.989682,145.028832 C106.906413,145.017692 86.2590877,151.032171 68.479914,162.363778 L35.46097,129.344834 C62.165041,109.726078 94.3103587,99.0774688 128.099745,99.0774688 C161.889131,99.0774688 194.000054,109.657289 220.738519,129.344834 L187.49257,162.363778 Z\",\n        \"fill\": \"#73cc58\"\n      }\n    ]\n  }\n};\nexport const SensuColor = createColorIcon(\"SensuColor\", SensuColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/sensu-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

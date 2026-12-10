@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/pi-code-mono",
+	"title": "Pi Mono",
+	"description": "Pi Mono. Source: Simple Icons (original: Pi). Author: Simple Icons contributors. License: CC0-1.0. Attribution: https://github.com/simple-icons/simple-icons.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/pi-code-mono.ts",
+			"content": "import { createFillIcon } from \"./core/native/factory\";\nimport type { FillIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Pi — adaptado de Simple Icons «Pi» (Simple Icons contributors) · CC0-1.0 · https://github.com/simple-icons/simple-icons\n\nconst PiMonoSource: FillIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M0 0v24h6v-6h6v-6H6V6h6v6h6V0Zm18 12v12h6V12Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\"\n};\nexport const PiMono = createFillIcon(\"PiMono\", PiMonoSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/pi-code-mono.ts"
+		}
+	],
+	"type": "registry:component"
+}

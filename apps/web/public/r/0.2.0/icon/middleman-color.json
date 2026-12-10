@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/middleman-color",
+	"title": "Middleman Color",
+	"description": "Middleman Color. Source: SVG Logos (original: middleman). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/middleman-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Middleman — adaptado de SVG Logos «middleman» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst MiddlemanColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"rect\",\n        \"x\": \"0\",\n        \"y\": \"0\",\n        \"width\": \"256\",\n        \"height\": \"256\",\n        \"rx\": \"22\",\n        \"fill\": \"#f1c761\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M118.096798 189.196758L118.096798 68.218472 88.675509 72.350193 66.177276 115.95099 44.795748 77.541635 20.064107 81.449675 20.064107 176.803296 43.343947 180.766618 43.343947 120.417807 66.121143 163.348412 66.623788 163.348412 90.629954 120.250259 90.629954 185.12117 118.096798 189.196758\",\n        \"fill\": \"#000000\",\n        \"opacity\": 0.35\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M19.561462 53.982831L19.561462 66.487708 128.425249 48.455442 128.425249 32.489037 19.561462 53.982831\",\n        \"fill\": \"#000000\",\n        \"opacity\": 0.35\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M19.561462 201.870033L128.425249 223.307694 128.425249 207.396572 19.561462 189.308173 19.561462 201.870033\",\n        \"fill\": \"#000000\",\n        \"opacity\": 0.35\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M128.425249 32.489037L128.425249 48.455442 237.289036 66.487708 237.289036 53.982831 128.425249 32.489037\",\n        \"fill\": \"#ffffff\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M236.786392 176.803296L236.786392 81.449675 212.054751 77.541635 190.673222 115.95099 168.174139 72.350193 138.753701 68.218472 138.753701 189.196758 166.220545 185.12117 166.220545 120.250259 190.226711 163.348412 190.728505 163.348412 213.506551 120.417807 213.506551 180.766618 236.786392 176.803296\",\n        \"fill\": \"#ffffff\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M128.425249 223.307694L237.289036 201.870033 237.289036 189.308173 128.425249 207.396572 128.425249 223.307694\",\n        \"fill\": \"#ffffff\"\n      }\n    ]\n  }\n};\nexport const MiddlemanColor = createColorIcon(\"MiddlemanColor\", MiddlemanColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/middleman-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

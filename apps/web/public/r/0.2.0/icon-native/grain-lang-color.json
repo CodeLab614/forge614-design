@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/grain-lang-color",
+	"title": "Grain Color",
+	"description": "Grain Color. Source: SVG Logos (original: grain-lang). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/grain-lang-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Grain — adaptado de SVG Logos «grain-lang» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst GrainColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-8 0 272 272\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"128.5512 0 82.5624 95.0312 129.2592 135.7188 174.5752 95.0312\",\n        \"fill\": \"#faa520\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"3.57572 47.0936 0 161.6592 129.2216 272.0008 194.0804 215.2288\",\n        \"fill\": \"#f78f28\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"255.9992 161.694 255.9992 45.756 140.1952 148.0024 206.7888 204.4228\",\n        \"fill\": \"#e18026\"\n      }\n    ]\n  }\n};\nexport const GrainColor = createColorIcon(\"GrainColor\", GrainColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/grain-lang-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

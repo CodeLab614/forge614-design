@@ -1,6 +1,13 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
+import {
+	mkdir,
+	readdir,
+	readFile,
+	rename,
+	rm,
+	writeFile,
+} from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { isRegistryVersion } from "../../apps/web/src/lib/registry/versions";
 import { ICON_CATALOG } from "../../packages/icons/src/generated/catalog";
@@ -74,9 +81,28 @@ export async function releaseRegistry(
 		if (!existsSync(join(buildDir, "registry.json")))
 			await writeFile(
 				join(buildDir, "registry.json"),
-				await Bun.file(registryJsonPath).text(),
+				await readFile(registryJsonPath, "utf8"),
 				"utf8",
 			);
+		const compiledRegistryPath = join(buildDir, "registry.json");
+		const registry = JSON.parse(
+			await readFile(compiledRegistryPath, "utf8"),
+		) as {
+			items: {
+				files: { content?: string; [key: string]: unknown }[];
+				[key: string]: unknown;
+			}[];
+			[key: string]: unknown;
+		};
+		registry.items = registry.items.map((item) => ({
+			...item,
+			files: item.files.map(({ content: _content, ...file }) => file),
+		}));
+		await writeFile(
+			compiledRegistryPath,
+			JSON.stringify(registry, null, 2),
+			"utf8",
+		);
 		await mkdir(publicRDir, { recursive: true });
 		if (existsSync(outDir))
 			throw new Error(

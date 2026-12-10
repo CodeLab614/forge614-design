@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/asana-color",
+	"title": "Asana Color",
+	"description": "Asana Color. Source: SVG Logos (original: asana-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/asana-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Asana — adaptado de SVG Logos «asana-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst AsanaColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -9.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M200.324957,125.270044 C169.575962,125.270044 144.649915,150.19729 144.649915,180.947483 C144.649915,211.696478 169.575962,236.623724 200.324957,236.623724 C231.073952,236.623724 256,211.696478 256,180.947483 C256,150.19729 231.073952,125.270044 200.324957,125.270044 L200.324957,125.270044 Z M55.6754021,125.274837 C24.9270063,125.274837 0,150.19729 0,180.947483 C0,211.696478 24.9270063,236.623724 55.6754021,236.623724 C86.425116,236.623724 111.35332,211.696478 111.35332,180.947483 C111.35332,150.19729 86.425116,125.274837 55.6754021,125.274837 L55.6754021,125.274837 Z M183.674444,55.674204 C183.674444,86.425116 158.748396,111.354638 128.000599,111.354638 C97.2505258,111.354638 72.3247177,86.425116 72.3247177,55.674204 C72.3247177,24.9294026 97.2505258,0 128.000599,0 C158.748396,0 183.674444,24.9294026 183.674444,55.674204 L183.674444,55.674204 Z\",\n        \"fill\": \"#f06a6a\"\n      }\n    ]\n  }\n};\nexport const AsanaColor = createColorIcon(\"AsanaColor\", AsanaColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/asana-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

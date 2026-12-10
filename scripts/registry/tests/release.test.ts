@@ -108,9 +108,23 @@ describe("registry:release", () => {
 				repoRoot: root,
 			});
 			expect(result.itemCount).toBeGreaterThan(3);
-			expect(existsSync(join(result.outDir, "registry.json"))).toBe(true);
+			const registry = JSON.parse(
+				readFileSync(join(result.outDir, "registry.json"), "utf8"),
+			) as { items: { files: { content?: string }[] }[] };
+			expect(registry.items.length).toBeGreaterThan(3);
+			expect(
+				registry.items.every((item) =>
+					item.files.every((file) => file.content === undefined),
+				),
+			).toBe(true);
 			expect(existsSync(join(result.outDir, "icon-core.json"))).toBe(true);
 			expect(existsSync(join(result.outDir, "icon/users-fill.json"))).toBe(
+				true,
+			);
+			const icon = JSON.parse(
+				readFileSync(join(result.outDir, "icon/users-fill.json"), "utf8"),
+			) as { files: { content?: string }[] };
+			expect(icon.files.every((file) => typeof file.content === "string")).toBe(
 				true,
 			);
 			expect(await validateRegistry(join(root, "apps/web/public/r"))).toEqual(

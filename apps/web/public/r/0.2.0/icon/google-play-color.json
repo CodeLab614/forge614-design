@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/google-play-color",
+	"title": "GooglePlay Color",
+	"description": "GooglePlay Color. Source: SVG Logos (original: google-play-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/google-play-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// GooglePlay — adaptado de SVG Logos «google-play-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst GooglePlayColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-13.5 0 283 283\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M119.553141,134.916362 L1.0599006,259.060547 C3.75619448,268.616998 10.7182836,276.3906 19.9208658,280.119977 C29.1234481,283.849353 39.5331235,283.115716 48.121672,278.132484 L181.448642,202.197919 L119.553141,134.916362 Z\",\n        \"fill\": \"#ea4335\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M239.370822,113.813616 L181.71353,80.7909097 L116.815965,137.741834 L181.978418,202.021326 L239.19423,169.351804 C249.525723,163.942452 256,153.24465 256,141.58271 C256,129.92077 249.525723,119.222968 239.19423,113.813616 L239.370822,113.813616 Z\",\n        \"fill\": \"#fbbc04\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M1.0599006,23.4868015 C0.343633396,26.134699 -0.0127538816,28.8670014 -9.94374397e-15,31.6100341 L-9.94374397e-15,250.937314 C0.00751268399,253.679042 0.363556675,256.408712 1.0599006,259.060547 L123.614758,138.095018 L1.0599006,23.4868015 Z\",\n        \"fill\": \"#4285f4\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M120.436101,141.273674 L181.71353,80.7909097 L48.5631521,4.50316009 C43.5539929,1.56944036 37.8568091,0.0156629668 32.0517989,0 C17.6444261,-0.0284873284 4.97836875,9.53420553 1.0599006,23.3985055 L120.436101,141.273674 Z\",\n        \"fill\": \"#34a853\"\n      }\n    ]\n  }\n};\nexport const GooglePlayColor = createColorIcon(\"GooglePlayColor\", GooglePlayColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/google-play-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

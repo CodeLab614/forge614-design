@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/htmx-color",
+	"title": "Htmx Color",
+	"description": "Htmx Color. Source: SVG Logos (original: htmx-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/htmx-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Htmx — adaptado de SVG Logos «htmx-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst HtmxColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -44 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"181.394935 42.749283 256 74.2039835 256 96.0617321 181.394935 127.078518 175.477838 105.581524 230.646979 84.8771384 175.477838 64.0931689\",\n        \"fill\": \"#111111\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"74.6050654 42.7484751 6.6060424e-14 74.2039835 1.83634114e-13 96.0617321 74.6050654 127.078518 80.5221623 105.581524 25.3530206 84.8771384 80.5221623 64.0931689\",\n        \"fill\": \"#111111\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"144.339858 -1.59458264e-15 170.003907 -1.59458264e-15 112.990192 167.110525 85.996093 167.110525\",\n        \"fill\": \"#4065c5\"\n      }\n    ]\n  }\n};\nexport const HtmxColor = createColorIcon(\"HtmxColor\", HtmxColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/htmx-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

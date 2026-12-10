@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/close-circle-outline",
+	"title": "CloseCircle Outline",
+	"description": "CloseCircle Outline. Source: Solar Icons. Author: 480 Design. License: CC-BY-4.0. Attribution: https://icon-sets.iconify.design/solar/.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/close-circle-outline.ts",
+			"content": "import { createOutlineIcon } from \"./core/web/factory\";\nimport type { StrokedOutlineIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// CloseCircle — adaptado de Solar Icons (480 Design) · CC-BY-4.0 · https://icon-sets.iconify.design/solar/\n\nconst CloseCircleOutlineSource: StrokedOutlineIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"circle\",\n        \"cx\": \"12\",\n        \"cy\": \"12\",\n        \"r\": \"10\",\n        \"paint\": {\n          \"fill\": \"none\",\n          \"stroke\": \"primary\",\n          \"strokeLinecap\": \"round\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M14.5 9.50002L12 12M12 12L9.5 14.5M12 12L9.49998 9.5M12 12L14.5 14.5\",\n        \"paint\": {\n          \"fill\": \"none\",\n          \"stroke\": \"primary\",\n          \"strokeLinecap\": \"round\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\",\n  \"strokeWidth\": 1.5\n};\nexport const CloseCircleOutline = createOutlineIcon(\"CloseCircleOutline\", CloseCircleOutlineSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/close-circle-outline.ts"
+		}
+	],
+	"type": "registry:component"
+}

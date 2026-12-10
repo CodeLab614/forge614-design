@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/bazel-color",
+	"title": "Bazel Color",
+	"description": "Bazel Color. Source: SVG Logos (original: bazel-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/bazel-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Bazel — adaptado de SVG Logos «bazel-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst BazelColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -0.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M63.985311,0 L127.970622,63.985311 L192.014689,0 L256,63.985311 L256,126.795501 L192.014689,190.839569 L127.970622,254.82488 L63.985311,190.839569 L0,126.795501 L0,63.985311 L63.985311,0 Z\",\n        \"fill\": \"#76d275\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"127.970622 192.014689 127.970622 254.82488 63.985311 190.839569 63.985311 128.029378\",\n        \"fill\": \"#00701a\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"127.970622 192.014689 192.014689 128.029378 192.014689 190.839569 127.970622 254.82488\",\n        \"fill\": \"#004300\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"63.985311 128.029378 63.985311 190.839569 0 126.795501 0 63.985311\",\n        \"fill\": \"#43a047\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 63.985311 256 126.795501 192.014689 190.839569 192.014689 128.029378\",\n        \"fill\": \"#43a047\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"127.970622 192.014689 63.985311 128.029378 127.970622 63.985311 192.014689 128.029378\",\n        \"fill\": \"#43a047\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"63.985311 128.029378 0 63.985311 63.985311 0 127.970622 63.985311\",\n        \"fill\": \"#76d275\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"192.014689 128.029378 127.970622 63.985311 192.014689 0 256 63.985311\",\n        \"fill\": \"#76d275\"\n      }\n    ]\n  }\n};\nexport const BazelColor = createColorIcon(\"BazelColor\", BazelColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/bazel-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

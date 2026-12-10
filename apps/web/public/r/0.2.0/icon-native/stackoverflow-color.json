@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/stackoverflow-color",
+	"title": "StackOverflow Color",
+	"description": "StackOverflow Color. Source: SVG Logos (original: stackoverflow-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/stackoverflow-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// StackOverflow — adaptado de SVG Logos «stackoverflow-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst StackOverflowColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-24 0 304 304\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"216.329708 276.187929 216.329708 194.976776 243.28341 194.976776 243.28341 303.14163 0 303.14163 0 194.976776 26.9537015 194.976776 26.9537015 276.187929\",\n        \"fill\": \"#bcbbbb\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M56.7077876,187.275718 L189.025959,214.929516 L194.626728,188.325863 L62.3085568,160.672065 L56.7077876,187.275718 L56.7077876,187.275718 Z M74.2101912,124.267065 L196.727016,181.324901 L207.928555,156.821536 L85.4117295,99.4136524 L74.2101912,124.267065 Z M108.164854,64.0587971 L212.129132,150.520671 L229.281487,129.867835 L125.31721,43.4059609 L108.164854,64.0587971 L108.164854,64.0587971 Z M175.374084,0 L153.671104,16.1022113 L234.18216,124.617114 L255.88514,108.514902 L175.374084,0 Z M53.9074031,248.884179 L189.025959,248.884179 L189.025959,221.930478 L53.9074031,221.930478 L53.9074031,248.884179 Z\",\n        \"fill\": \"#f48023\"\n      }\n    ]\n  }\n};\nexport const StackOverflowColor = createColorIcon(\"StackOverflowColor\", StackOverflowColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/stackoverflow-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

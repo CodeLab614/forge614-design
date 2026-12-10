@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/cockpit-color",
+	"title": "Cockpit Color",
+	"description": "Cockpit Color. Source: SVG Logos (original: cockpit). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/cockpit-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Cockpit — adaptado de SVG Logos «cockpit» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst CockpitColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M256,128 C256,198.692 198.692,256 128,256 C57.308,256 0,198.692 0,128 C0,57.308 57.308,0 128,0 C198.692,0 256,57.308 256,128\",\n        \"fill\": \"#000000\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M86.8123,61.6718 L111.2843,86.1438 L74.3753,123.0518 C64.7473,132.6808 74.1083,142.0408 83.7363,132.4128 L138.8313,77.3178 C174.6703,41.4788 231.5043,98.3128 195.6653,134.1518 L179.2173,150.5998 L202.4853,173.8678 L174.6703,201.6828 L129.7383,156.7508 L171.1933,115.2958 C179.0383,107.4508 167.9393,96.3518 160.0943,104.1968 L102.0573,162.2338 C65.4163,194.0608 14.0653,143.2448 45.0893,105.2668 L86.8123,61.6718 Z\",\n        \"fill\": \"#ffffff\"\n      }\n    ]\n  }\n};\nexport const CockpitColor = createColorIcon(\"CockpitColor\", CockpitColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/cockpit-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/jwt-color",
+	"title": "Jwt Color",
+	"description": "Jwt Color. Source: SVG Logos (original: jwt-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/jwt-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Jwt — adaptado de SVG Logos «jwt-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst JwtColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-0.5 0 257 257\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"147.386158 69.0712136 147.129388 -1.0975284e-14 108.613842 -1.0975284e-14 108.870612 69.0712136 128.128385 95.5185557\",\n        \"fill\": \"#ffffff\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"108.870612 187.442327 108.870612 256.770311 147.386158 256.770311 147.386158 187.442327 128.128385 160.994985\",\n        \"fill\": \"#ffffff\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"147.386158 187.442327 187.955868 243.418255 219.025075 220.822467 178.455366 164.84654 147.386158 154.832497\",\n        \"fill\": \"#00f2e6\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"108.870612 69.0712136 68.0441324 13.0952859 36.9749248 35.6910732 77.5446339 91.667001 108.870612 101.681043\",\n        \"fill\": \"#00f2e6\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"77.5446339 91.667001 11.8114343 70.3550652 3.70594005e-15 106.816449 65.7331996 128.385155 96.8024072 118.114343\",\n        \"fill\": \"#00b9f1\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"159.197593 138.399198 178.455366 164.84654 244.188566 186.158475 256 149.697091 190.2668 128.385155\",\n        \"fill\": \"#00b9f1\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"190.2668 128.385155 256 106.816449 244.188566 70.3550652 178.455366 91.667001 159.197593 118.114343\",\n        \"fill\": \"#d63aff\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"65.7331996 128.385155 3.70594005e-15 149.697091 11.8114343 186.158475 77.5446339 164.84654 96.8024072 138.399198\",\n        \"fill\": \"#d63aff\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"77.5446339 164.84654 36.9749248 220.822467 68.0441324 243.418255 108.870612 187.442327 108.870612 154.832497\",\n        \"fill\": \"#fb015b\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"178.455366 91.667001 219.025075 35.6910732 187.955868 13.0952859 147.386158 69.0712136 147.386158 101.681043\",\n        \"fill\": \"#fb015b\"\n      }\n    ]\n  }\n};\nexport const JwtColor = createColorIcon(\"JwtColor\", JwtColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/jwt-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

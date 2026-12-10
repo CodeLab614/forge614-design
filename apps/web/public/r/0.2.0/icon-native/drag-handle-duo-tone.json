@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/drag-handle-duo-tone",
+	"title": "DragHandle DuoTone",
+	"description": "DragHandle DuoTone. Source: forge614-design. Author: CodeLab614. License: MIT. Attribution: https://github.com/CodeLab614/forge614-design.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/drag-handle-duo-tone.ts",
+			"content": "import { createDuoToneIcon } from \"./core/native/factory\";\nimport type { DuoToneIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// DragHandle — adaptado de forge614-design (CodeLab614) · MIT · https://github.com/CodeLab614/forge614-design\n\nconst DragHandleDuoToneSource: DuoToneIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M6.5 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M13.5 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M6.5 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M13.5 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M6.5 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M13.5 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"primaryColor\": \"#000000\",\n  \"secondaryColor\": \"#aaaaaa\"\n};\nexport const DragHandleDuoTone = createDuoToneIcon(\"DragHandleDuoTone\", DragHandleDuoToneSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/drag-handle-duo-tone.ts"
+		}
+	],
+	"type": "registry:component"
+}

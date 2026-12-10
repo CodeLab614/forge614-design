@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/bulma-color",
+	"title": "Bulma Color",
+	"description": "Bulma Color. Source: SVG Logos (original: bulma). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/bulma-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Bulma — adaptado de SVG Logos «bulma» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst BulmaColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-58.5 0 373 373\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"0 256 23.2727273 93.0909091 116.363636 0 232.727273 116.363636 162.909091 186.181818 256 279.272727 116.363636 372.363636\",\n        \"fill\": \"#00d1b2\"\n      }\n    ]\n  }\n};\nexport const BulmaColor = createColorIcon(\"BulmaColor\", BulmaColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/bulma-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

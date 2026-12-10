@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/coderwall-color",
+	"title": "Coderwall Color",
+	"description": "Coderwall Color. Source: SVG Logos (original: coderwall). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/coderwall-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Coderwall — adaptado de SVG Logos «coderwall» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst CoderwallColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"circle\",\n        \"cx\": \"28.8232446\",\n        \"cy\": \"28.8232446\",\n        \"r\": \"28.0511535\",\n        \"fill\": \"#3e8dcc\"\n      },\n      {\n        \"tag\": \"circle\",\n        \"cx\": \"128\",\n        \"cy\": \"28.8232446\",\n        \"r\": \"28.0511535\",\n        \"fill\": \"#3e8dcc\"\n      },\n      {\n        \"tag\": \"circle\",\n        \"cx\": \"227.176755\",\n        \"cy\": \"28.8232446\",\n        \"r\": \"28.0511535\",\n        \"fill\": \"#3e8dcc\"\n      },\n      {\n        \"tag\": \"circle\",\n        \"cx\": \"128\",\n        \"cy\": \"128\",\n        \"r\": \"28.0511535\",\n        \"fill\": \"#3e8dcc\"\n      },\n      {\n        \"tag\": \"circle\",\n        \"cx\": \"227.176755\",\n        \"cy\": \"128\",\n        \"r\": \"28.0511535\",\n        \"fill\": \"#3e8dcc\"\n      },\n      {\n        \"tag\": \"circle\",\n        \"cx\": \"227.176755\",\n        \"cy\": \"227.176755\",\n        \"r\": \"28.0511535\",\n        \"fill\": \"#3e8dcc\"\n      }\n    ]\n  }\n};\nexport const CoderwallColor = createColorIcon(\"CoderwallColor\", CoderwallColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/coderwall-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/miro-color",
+	"title": "Miro Color",
+	"description": "Miro Color. Source: SVG Logos (original: miro-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/miro-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Miro — adaptado de SVG Logos «miro-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst MiroColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M0,64 C0,28.65376 28.65376,0 64,0 L192,0 C227.3464,0 256,28.65376 256,64 L256,192 C256,227.3464 227.3464,256 192,256 L64,256 C28.65376,256 0,227.3464 0,192 L0,64 Z\",\n        \"fill\": \"#ffdd33\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"170.1952 48.8 146.956 48.8 166.3216 82.8256 123.7168 48.8 100.4784 48.8 121.7808 90.388 77.23904 48.8 54 48.8 77.23904 101.7368 54 207.6 77.23904 207.6 121.7808 94.1744 100.4784 207.6 123.7168 207.6 166.3216 86.612 146.956 207.6 170.1952 207.6 212.8 75.26344\",\n        \"fill\": \"#000000\"\n      }\n    ]\n  }\n};\nexport const MiroColor = createColorIcon(\"MiroColor\", MiroColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/miro-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

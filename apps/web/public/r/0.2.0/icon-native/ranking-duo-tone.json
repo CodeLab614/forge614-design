@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/ranking-duo-tone",
+	"title": "Ranking DuoTone",
+	"description": "Ranking DuoTone. Source: Iconsax. Author: Vuesax. License: MIT. Attribution: https://github.com/rendinjast/iconsax-react.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/ranking-duo-tone.ts",
+			"content": "import { createDuoToneIcon } from \"./core/native/factory\";\nimport type { DuoToneIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Ranking — adaptado de Iconsax (Vuesax) · MIT · https://github.com/rendinjast/iconsax-react\n\nconst RankingDuoToneSource: DuoToneIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"m6 9.75c-.41 0-.75-.34-.75-.75v-7c0-.41.34-.75.75-.75s.75.34.75.75v7c0 .41-.34.75-.75.75z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"m18 9.75c-.41 0-.75-.34-.75-.75v-7c0-.41.34-.75.75-.75s.75.34.75.75v7c0 .41-.34.75-.75.75z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"m12 4.75c-.41 0-.75-.34-.75-.75v-2c0-.41.34-.75.75-.75s.75.34.75.75v2c0 .41-.34.75-.75.75z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"m13.3 8.1101 1.32 2.64c.18.36.66.72 1.06.78l2.39.4c1.53.26 1.89 1.36.79 2.46l-1.86 1.86c-.31.31-.49.92-.39 1.36l.53 2.31c.42 1.82-.55 2.53-2.16 1.58l-2.24-1.33c-.41-.24-1.07-.24-1.48 0l-2.24004 1.33c-1.61.95-2.58001.24-2.16001-1.58l.53003-2.31c.1-.43-.08001-1.04-.39001-1.36l-1.85999-1.86c-1.1-1.1-.74002-2.21.78998-2.46l2.39001-.4c.4-.07.88-.42 1.06-.78l1.32003-2.64c.71-1.43 1.89-1.43 2.6 0z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"primaryColor\": \"#000000\",\n  \"secondaryColor\": \"#aaaaaa\"\n};\nexport const RankingDuoTone = createDuoToneIcon(\"RankingDuoTone\", RankingDuoToneSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/ranking-duo-tone.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/noysi-color",
+	"title": "Noysi Color",
+	"description": "Noysi Color. Source: SVG Logos (original: noysi). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/noysi-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Noysi — adaptado de SVG Logos «noysi» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst NoysiColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M256,186.0781 C256,224.6951 224.695,256.0001 186.078,256.0001 L69.922,256.0001 C31.305,256.0001 0,224.6951 0,186.0781 L0,69.9221 C0,31.3051 31.305,0.0001 69.922,0.0001 L186.078,0.0001 C224.695,0.0001 256,31.3051 256,69.9221 L256,186.0781 Z\",\n        \"fill\": \"#17b6a7\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M146.3435,56.18 C141.4645,56.18 140.0895,59.195 143.2865,62.88 L194.9635,122.439 C198.1605,126.124 200.7765,125.147 200.7765,120.268 L200.7765,65.05 C200.7765,60.172 196.7845,56.18 191.9065,56.18 L146.3435,56.18 Z\",\n        \"fill\": \"#ffffff\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M64.094,56.18 C59.215,56.18 55.224,60.172 55.224,65.05 L55.224,97.861 C55.224,102.74 57.82,109.764 60.993,113.47 L129.153,193.082 C132.326,196.788 138.914,199.82 143.793,199.82 L191.906,199.82 C196.785,199.82 200.776,195.828 200.776,190.95 L200.776,156.044 C200.776,151.165 198.15,144.168 194.939,140.494 L127.097,62.859 C123.886,59.186 117.268,56.18 112.389,56.18 L64.094,56.18 Z\",\n        \"fill\": \"#ffffff\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M55.2236,190.9496 C55.2236,195.8286 59.2156,199.8196 64.0936,199.8196 L109.5656,199.8196 C114.4446,199.8196 115.8446,196.7836 112.6776,193.0736 L60.9826,132.5156 C57.8156,128.8046 55.2236,129.7606 55.2236,134.6396 L55.2236,190.9496 Z\",\n        \"fill\": \"#ffffff\"\n      }\n    ]\n  }\n};\nexport const NoysiColor = createColorIcon(\"NoysiColor\", NoysiColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/noysi-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

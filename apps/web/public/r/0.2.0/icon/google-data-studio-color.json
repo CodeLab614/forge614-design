@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/google-data-studio-color",
+	"title": "GoogleDataStudio Color",
+	"description": "GoogleDataStudio Color. Source: SVG Logos (original: google-data-studio). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/google-data-studio-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// GoogleDataStudio — adaptado de SVG Logos «google-data-studio» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst GoogleDataStudioColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -8.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M224.021661,173.15874 L131.06335,173.15874 C108.582501,173.15874 95.9932253,188.895334 95.9932253,205.643566 C95.9932253,221.09915 106.671629,238.128393 131.06335,238.128393 L224.021661,238.128393 L224.021661,173.15874 Z\",\n        \"fill\": \"#669df6\"\n      },\n      {\n        \"tag\": \"ellipse\",\n        \"cx\": \"224.021661\",\n        \"cy\": \"205.587364\",\n        \"rx\": \"31.9790077\",\n        \"ry\": \"32.4848268\",\n        \"fill\": \"#1a73e8\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M128.028435,86.5512687 L35.0701245,86.5512687 C12.5892755,86.5512687 0,102.287863 0,119.036096 C0,134.491679 10.6784033,151.520922 35.0701245,151.520922 L128.028435,151.520922 L128.028435,86.5512687 Z\",\n        \"fill\": \"#669df6\"\n      },\n      {\n        \"tag\": \"ellipse\",\n        \"cx\": \"128.028435\",\n        \"cy\": \"119.036096\",\n        \"rx\": \"31.9790077\",\n        \"ry\": \"32.4848268\",\n        \"fill\": \"#1a73e8\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M224.021661,7.10542736e-15 L131.06335,7.10542736e-15 C108.582501,7.10542736e-15 95.9932253,15.7365943 95.9932253,32.4848268 C95.9932253,47.9404105 106.671629,64.9696537 131.06335,64.9696537 L224.021661,64.9696537 L224.021661,7.10542736e-15 Z\",\n        \"fill\": \"#669df6\"\n      },\n      {\n        \"tag\": \"ellipse\",\n        \"cx\": \"224.021661\",\n        \"cy\": \"32.4848268\",\n        \"rx\": \"31.9790077\",\n        \"ry\": \"32.4848268\",\n        \"fill\": \"#1a73e8\"\n      }\n    ]\n  }\n};\nexport const GoogleDataStudioColor = createColorIcon(\"GoogleDataStudioColor\", GoogleDataStudioColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/google-data-studio-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/google-fonts-color",
+	"title": "GoogleFonts Color",
+	"description": "GoogleFonts Color. Source: SVG Logos (original: google-fonts-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/google-fonts-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// GoogleFonts — adaptado de SVG Logos «google-fonts-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst GoogleFontsColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -29.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M0,196.266667 L123.733333,0 L200.533333,0 L200.533333,27.306665 L93.8666667,196.266667\",\n        \"fill\": \"#fbbc04\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M200.533333,196.266667 L123.733333,196.266667 L123.733333,0 L200.533333,0 L200.533333,196.266667 Z\",\n        \"fill\": \"#1a73e8\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M256,140.8 C256,171.434667 231.168,196.266667 200.533333,196.266667 L200.533333,85.3333333 C231.168,85.3333333 256,110.165333 256,140.8 Z\",\n        \"fill\": \"#34a853\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M200.533333,196.266667 C169.898667,196.266667 145.066667,171.434667 145.066667,140.8 C145.066667,110.165333 169.898667,85.3333333 200.533333,85.3333333 L200.533333,196.266667 Z\",\n        \"fill\": \"#0d652d\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M243.2,42.6666667 C243.2,66.2272 224.1024,85.3333333 200.533333,85.3333333 L200.533333,1.69585708e-13 C224.1024,1.69585708e-13 243.2,19.1061342 243.2,42.6666667 Z\",\n        \"fill\": \"#1a73e8\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M200.533333,85.3333333 C176.964267,85.3333333 157.866667,66.2272 157.866667,42.6666667 C157.866667,19.1061342 176.964267,1.69585708e-13 200.533333,1.69585708e-13 L200.533333,85.3333333 Z\",\n        \"fill\": \"#174ea6\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M4.26666667,38.4 C4.26666667,17.1946675 21.4613342,1.69585708e-13 42.6666667,1.69585708e-13 C63.8719991,1.69585708e-13 81.0666667,17.1946675 81.0666667,38.4 C81.0666667,59.6053333 63.8719991,76.8 42.6666667,76.8 C21.4613342,76.8 4.26666667,59.6053333 4.26666667,38.4 Z\",\n        \"fill\": \"#ea4335\"\n      }\n    ]\n  }\n};\nexport const GoogleFontsColor = createColorIcon(\"GoogleFontsColor\", GoogleFontsColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/google-fonts-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

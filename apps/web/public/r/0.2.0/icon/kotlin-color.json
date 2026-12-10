@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/kotlin-color",
+	"title": "Kotlin Color",
+	"description": "Kotlin Color. Source: SVG Logos (original: kotlin-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/kotlin-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Kotlin — adaptado de SVG Logos «kotlin-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst KotlinColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 256 0 256 0 0 256 0 128 127.948759\",\n        \"fill\": {\n          \"gradient\": \"linearGradient-1\"\n        }\n      }\n    ],\n    \"gradients\": [\n      {\n        \"id\": \"linearGradient-1\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0.003435144\",\n            \"color\": \"#e44857\"\n          },\n          {\n            \"offset\": \"0.4689\",\n            \"color\": \"#c711e1\"\n          },\n          {\n            \"offset\": \"1\",\n            \"color\": \"#7f52ff\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"99.9909179%\",\n        \"y1\": \"-0.0107311249%\",\n        \"x2\": \"0.00995772309%\",\n        \"y2\": \"100.010253%\"\n      }\n    ]\n  }\n};\nexport const KotlinColor = createColorIcon(\"KotlinColor\", KotlinColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/kotlin-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/heap-color",
+	"title": "Heap Color",
+	"description": "Heap Color. Source: SVG Logos (original: heap-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/heap-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Heap — adaptado de SVG Logos «heap-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst HeapColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-79.5 0 415 415\",\n    \"shapes\": [\n      {\n        \"tag\": \"rect\",\n        \"x\": \"-7.44077544e-15\",\n        \"y\": \"89.6132271\",\n        \"width\": \"47.9991526\",\n        \"height\": \"235.195644\",\n        \"fill\": \"#000000\"\n      },\n      {\n        \"tag\": \"rect\",\n        \"x\": \"104.025152\",\n        \"y\": \"1.48815509e-14\",\n        \"width\": \"47.9991526\",\n        \"height\": \"179.196377\",\n        \"fill\": \"#000000\"\n      },\n      {\n        \"tag\": \"rect\",\n        \"x\": \"104.025152\",\n        \"y\": \"235.228683\",\n        \"width\": \"47.9991526\",\n        \"height\": \"179.196377\",\n        \"fill\": \"#31d891\"\n      },\n      {\n        \"tag\": \"rect\",\n        \"x\": \"208.000847\",\n        \"y\": \"89.6132271\",\n        \"width\": \"47.9991526\",\n        \"height\": \"235.195644\",\n        \"fill\": \"#31d891\"\n      }\n    ]\n  }\n};\nexport const HeapColor = createColorIcon(\"HeapColor\", HeapColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/heap-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

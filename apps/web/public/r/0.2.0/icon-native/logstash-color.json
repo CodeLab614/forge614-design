@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/logstash-color",
+	"title": "Logstash Color",
+	"description": "Logstash Color. Source: SVG Logos (original: logstash). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/logstash-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Logstash — adaptado de SVG Logos «logstash» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst LogstashColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-25.5 0 307 307\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M122.434516,189.21698 L0,189.21698 L0,0 L11.1304106,0 C72.6036683,0 122.434516,49.8308482 122.434516,111.304106 L122.434516,189.21698 Z\",\n        \"fill\": \"#fec514\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M116.869311,306.086291 L122.434516,306.086291 L122.434516,189.21698 L0,189.21698 C0,253.762231 52.3240602,306.086291 116.869311,306.086291\",\n        \"fill\": \"#343741\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"150.261099 306.086291 256 306.086291 256 189.21698 150.261099 189.21698\",\n        \"fill\": \"#00bfb3\"\n      }\n    ]\n  }\n};\nexport const LogstashColor = createColorIcon(\"LogstashColor\", LogstashColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/logstash-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

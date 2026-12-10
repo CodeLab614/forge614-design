@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/zube-color",
+	"title": "Zube Color",
+	"description": "Zube Color. Source: SVG Logos (original: zube). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/zube-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Zube — adaptado de SVG Logos «zube» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst ZubeColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -39 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M5.10597431e-08,63.22837 L119.833448,126.457752 L119.833448,177.201696 L5.10597431e-08,113.971145 L5.10597431e-08,63.22837 Z M119.833904,1.42108547e-14 L8.99445476,58.4829443 L57.0800284,83.8548476 L119.833904,50.7438069 L119.833904,1.42108547e-14 Z M136.167451,0 L136.167451,50.7438069 L207.914378,88.6005284 L136.167451,126.457251 L136.167451,177.201056 L256,113.971507 L256,63.2283663 L136.167451,0 Z\",\n        \"fill\": \"#0d83dd\"\n      }\n    ]\n  }\n};\nexport const ZubeColor = createColorIcon(\"ZubeColor\", ZubeColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/zube-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

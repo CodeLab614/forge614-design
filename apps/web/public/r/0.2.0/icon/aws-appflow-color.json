@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/aws-appflow-color",
+	"title": "AWSAppFlow Color",
+	"description": "AWSAppFlow Color. Source: SVG Logos (original: aws-appflow). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/aws-appflow-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// AWSAppFlow — adaptado de SVG Logos «aws-appflow» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst AWSAppFlowColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"rect\",\n        \"x\": \"0\",\n        \"y\": \"0\",\n        \"width\": \"256\",\n        \"height\": \"256\",\n        \"fill\": {\n          \"gradient\": \"linearGradient-1\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M133.3024,60.8 L83.0816,145.2384 L79.76,132.848 L73.5808,134.5056 L79.8336,157.8464 L103.1744,151.5904 L101.52,145.4112 L88.32,148.944 L136.9408,67.2032 L184.9888,67.2032 L209.008,108.8 L184.9888,150.4 L159.8816,150.4 L159.8816,156.8032 L188.6816,156.8032 L216.3968,108.8 L188.6816,60.8 L133.3024,60.8 Z M148.9312,104.4096 L150.5888,110.592 L163.9424,107.0112 L117.808,188.8032 L69.808,188.8032 L45.7888,147.2 L69.808,105.6 L89.4848,105.6 L89.4848,99.2032 L66.1152,99.2032 L38.4,147.2 L66.1152,195.2 L121.5456,195.2 L169.0784,110.9408 L172.3488,123.152 L178.5312,121.4944 L172.2752,98.1568 L148.9312,104.4096 Z\",\n        \"fill\": \"#ffffff\"\n      }\n    ],\n    \"gradients\": [\n      {\n        \"id\": \"linearGradient-1\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0\",\n            \"color\": \"#b0084d\"\n          },\n          {\n            \"offset\": \"1\",\n            \"color\": \"#ff4f8b\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"0%\",\n        \"y1\": \"100%\",\n        \"x2\": \"100%\",\n        \"y2\": \"0%\"\n      }\n    ]\n  }\n};\nexport const AWSAppFlowColor = createColorIcon(\"AWSAppFlowColor\", AWSAppFlowColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/aws-appflow-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/testcafe-color",
+	"title": "TestCafe Color",
+	"description": "TestCafe Color. Source: SVG Logos (original: testcafe). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/testcafe-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// TestCafe — adaptado de SVG Logos «testcafe» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst TestCafeColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -46 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"158.898436 109.30245 150.072263 118.40871 185.383786 118.40871 220.695309 150.290868 35.3115227 150.290868 70.6230453 118.40871 97.1083952 118.40871 88.2685595 109.30245 61.7968725 109.30245 0 163.953675 256 163.953675 194.209959 109.30245\",\n        \"fill\": \"#404142\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"237.425415 22.0790948 215.462454 0 123.238512 92.7567914 88.1114373 57.4179431 66.1553077 79.5038693 123.245343 136.921812 237.425415 22.0859262\",\n        \"fill\": \"#37b5e5\"\n      }\n    ]\n  }\n};\nexport const TestCafeColor = createColorIcon(\"TestCafeColor\", TestCafeColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/testcafe-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

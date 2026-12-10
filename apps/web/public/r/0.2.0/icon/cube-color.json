@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/cube-color",
+	"title": "Cube Color",
+	"description": "Cube Color. Source: SVG Logos (original: cube-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/cube-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Cube — adaptado de SVG Logos «cube-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst CubeColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-20 0 296 296\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 74.2490728 128.031649 0 128.031649 51.3772356 256 125.299266 256 74.238523\",\n        \"fill\": \"#ff6492\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 125.299266 217.609495 147.696365 128 95.8021924 76.8021099 125.341465 38.401055 104.590126 128.021099 51.3772356 256 125.299266\",\n        \"fill\": \"#141446\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"76.8021099 125.341465 38.401055 104.590126 38.401055 147.696365\",\n        \"fill\": \"#a14474\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"1.87401035e-14 221.143658 128 147.696365 256 221.143658 128 295.392731\",\n        \"fill\": \"#141446\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 170.167312 128 95.0004121 128 147.696365 256 221.143658\",\n        \"fill\": \"#ff6492\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"38.401055 147.696365 38.401055 104.590126 128.021099 51.3772356 128.021099 0 9.37005174e-15 74.2490728 9.37005174e-15 221.143658 128 147.696365 128 95.0004121\",\n        \"fill\": \"#7a77ff\"\n      }\n    ]\n  }\n};\nexport const CubeColor = createColorIcon(\"CubeColor\", CubeColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/cube-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

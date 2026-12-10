@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/shopping-bag-duo-tone",
+	"title": "ShoppingBag DuoTone",
+	"description": "ShoppingBag DuoTone. Source: forge614-design. Author: CodeLab614. License: MIT. Attribution: https://github.com/CodeLab614/forge614-design.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/shopping-bag-duo-tone.ts",
+			"content": "import { createDuoToneIcon } from \"./core/web/factory\";\nimport type { DuoToneIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// ShoppingBag — adaptado de forge614-design (CodeLab614) · MIT · https://github.com/CodeLab614/forge614-design\n\nconst ShoppingBagDuoToneSource: DuoToneIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M4.5 7h15l-1.2 12.1a2 2 0 0 1-2 1.9H7.7a2 2 0 0 1-2-1.9L4.5 7Z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M8.5 9a.9.9 0 0 1-.9-.9V7a4.4 4.4 0 0 1 8.8 0v1.1a.9.9 0 0 1-1.8 0V7a2.6 2.6 0 0 0-5.2 0v1.1a.9.9 0 0 1-.9.9Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"primaryColor\": \"#000000\",\n  \"secondaryColor\": \"#aaaaaa\"\n};\nexport const ShoppingBagDuoTone = createDuoToneIcon(\"ShoppingBagDuoTone\", ShoppingBagDuoToneSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/shopping-bag-duo-tone.ts"
+		}
+	],
+	"type": "registry:component"
+}

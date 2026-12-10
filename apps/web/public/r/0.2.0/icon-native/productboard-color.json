@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/productboard-color",
+	"title": "Productboard Color",
+	"description": "Productboard Color. Source: SVG Logos (original: productboard-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/productboard-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Productboard — adaptado de SVG Logos «productboard-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst ProductboardColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -44 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"85.326959 83.9967251 170.653918 167.99345 0 167.99345\",\n        \"fill\": \"#ff2638\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"0 0 85.326959 83.9967251 170.653918 0\",\n        \"fill\": \"#ffc600\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"85.3406727 83.9967251 170.667632 167.99345 255.994591 83.9967251 170.667632 0\",\n        \"fill\": \"#0079f2\"\n      }\n    ]\n  }\n};\nexport const ProductboardColor = createColorIcon(\"ProductboardColor\", ProductboardColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/productboard-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

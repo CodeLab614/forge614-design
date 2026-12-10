@@ -1,6 +1,6 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { MIT_NOTICE } from "../items";
 import { validateRegistry } from "../validate";
@@ -49,6 +49,7 @@ const validRegistry = {
 		},
 	],
 };
+const repositoryRoot = resolve(import.meta.dirname, "../../../");
 
 function createRoot(): string {
 	return mkdtempSync(join(tmpdir(), "forge614-registry-validate-"));
@@ -61,12 +62,16 @@ function writeVersion(
 		name: string;
 		[key: string]: unknown;
 	}[] = validRegistry.items,
+	pieceItems: readonly {
+		name: string;
+		[key: string]: unknown;
+	}[] = items,
 ) {
 	const versionDir = join(root, version);
 	mkdirSync(versionDir, { recursive: true });
 	const registry = { ...validRegistry, items };
 	writeFileSync(join(versionDir, "registry.json"), JSON.stringify(registry));
-	for (const item of items) {
+	for (const item of pieceItems) {
 		mkdirSync(dirname(join(versionDir, `${item.name}.json`)), {
 			recursive: true,
 		});
@@ -76,6 +81,85 @@ function writeVersion(
 }
 
 describe("registry:validate", () => {
+	it("acepta el registry publicado 0.1.0 sin cambios", async () => {
+		const publicRDir = join(repositoryRoot, "apps/web/public/r");
+		expect(await validateRegistry(publicRDir)).toEqual([]);
+	});
+
+	it("acepta un índice ligero cuando las piezas conservan su contenido", async () => {
+		const root = createRoot();
+		try {
+			const lightItems = validRegistry.items.map((item) => ({
+				...item,
+				files: item.files.map(({ content: _content, ...file }) => file),
+			}));
+			writeVersion(root, "0.2.0", lightItems, validRegistry.items);
+			expect(await validateRegistry(root)).toEqual([]);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("rechaza un índice ligero que lista una pieza sin su archivo", async () => {
+		const root = createRoot();
+		try {
+			const lightItems = validRegistry.items.map((item) => ({
+				...item,
+				files: item.files.map(({ content: _content, ...file }) => file),
+			}));
+			writeVersion(root, "0.2.0", lightItems, []);
+			const errors = await validateRegistry(root);
+			expect(errors.join("\n")).toContain("falta el JSON de la pieza");
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("rechaza piezas sin content aunque el índice sea ligero", async () => {
+		const root = createRoot();
+		try {
+			const lightItems = validRegistry.items.map((item) => ({
+				...item,
+				files: item.files.map(({ content: _content, ...file }) => file),
+			}));
+			const incompletePieces = validRegistry.items.map((item) => ({
+				...item,
+				files: item.files.map(({ content: _content, ...file }) => file),
+			}));
+			writeVersion(root, "0.2.0", lightItems, incompletePieces);
+			expect((await validateRegistry(root)).join("\n")).toContain(
+				"contenido completo",
+			);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("rechaza rutas de archivo distintas entre el índice y la pieza", async () => {
+		const root = createRoot();
+		try {
+			const lightItems = validRegistry.items.map((item) => ({
+				...item,
+				files: item.files.map(({ content: _content, ...file }) => file),
+			}));
+			const differentPieces = validRegistry.items.map((item) =>
+				item.name === "icon/users-fill"
+					? {
+							...item,
+							files: item.files.map((file) => ({
+								...file,
+								path: "different.ts",
+							})),
+						}
+					: item,
+			);
+			writeVersion(root, "0.2.0", lightItems, differentPieces);
+			expect((await validateRegistry(root)).join("\n")).toContain("files.path");
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
 	it("acepta un directorio public/r que aún no existe", async () => {
 		const root = createRoot();
 		try {

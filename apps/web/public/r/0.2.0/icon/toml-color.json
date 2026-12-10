@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/toml-color",
+	"title": "Toml Color",
+	"description": "Toml Color. Source: SVG Logos (original: toml). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/toml-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Toml — adaptado de SVG Logos «toml» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst TomlColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"198.47191 0 198.47191 28.764045 224.35955 28.764045 224.35955 227.235956 198.47191 227.235956 198.47191 256 256 256 256 1.41709366e-14\",\n        \"fill\": \"#9c4221\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"64.7191012 83.4157304 64.7191012 51.7752808 191.280899 51.7752808 191.280899 83.4157304 143.820225 83.4157304 143.820225 221.483146 112.179775 221.483146 112.179775 83.4157304\",\n        \"fill\": \"#000000\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"57.5280898 0 57.5280898 28.764045 31.6404494 28.764045 31.6404494 227.235956 57.5280898 227.235956 57.5280898 256 0 256 0 0\",\n        \"fill\": \"#9c4221\"\n      }\n    ]\n  }\n};\nexport const TomlColor = createColorIcon(\"TomlColor\", TomlColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/toml-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

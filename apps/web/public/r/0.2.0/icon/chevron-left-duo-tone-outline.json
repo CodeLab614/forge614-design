@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/chevron-left-duo-tone-outline",
+	"title": "ChevronLeft DuoToneOutline",
+	"description": "ChevronLeft DuoToneOutline. Source: Solar Icons. Author: 480 Design. License: CC-BY-4.0. Attribution: https://icon-sets.iconify.design/solar/.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/chevron-left-duo-tone-outline.ts",
+			"content": "import { createDuoToneIcon } from \"./core/web/factory\";\nimport type { DuoToneIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// ChevronLeft — adaptado de Solar Icons (480 Design) · CC-BY-4.0 · https://icon-sets.iconify.design/solar/\n\nconst ChevronLeftDuoToneOutlineSource: DuoToneIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M14.431 4.512L8.431 11.512A0.75 0.75 0 0 0 8.431 12.488L14.431 19.488A0.75 0.75 0 0 0 15.569 18.512L9.988 12L15.569 5.488A0.75 0.75 0 0 0 14.431 4.512Z\",\n        \"paint\": {\n          \"fill\": \"secondary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M11.431 8.012L8.431 11.512A0.75 0.75 0 0 0 8.431 12.488L14.431 19.488A0.75 0.75 0 0 0 15.569 18.512L9.988 12L12.569 8.988A0.75 0.75 0 0 0 11.431 8.012Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"primaryColor\": \"#000000\",\n  \"secondaryColor\": \"#aaaaaa\"\n};\nexport const ChevronLeftDuoToneOutline = createDuoToneIcon(\"ChevronLeftDuoToneOutline\", ChevronLeftDuoToneOutlineSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/chevron-left-duo-tone-outline.ts"
+		}
+	],
+	"type": "registry:component"
+}

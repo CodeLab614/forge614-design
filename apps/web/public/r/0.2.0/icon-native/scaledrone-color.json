@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/scaledrone-color",
+	"title": "Scaledrone Color",
+	"description": "Scaledrone Color. Source: SVG Logos (original: scaledrone). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/scaledrone-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Scaledrone — adaptado de SVG Logos «scaledrone» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst ScaledroneColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"circle\",\n        \"cx\": \"128\",\n        \"cy\": \"128\",\n        \"r\": \"128\",\n        \"fill\": {\n          \"gradient\": \"linearGradient-1\"\n        },\n        \"opacity\": 0.5\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M205.6,83.2 L238.9,64 C208.9,12 142.3,-5.9 90.3,24.2 C38.3,54.2 20.4,120.8 50.5,172.8 L17.1,192 C47.1,244 113.7,261.9 165.7,231.8 C217.8,201.8 235.6,135.2 205.6,83.2 L205.6,83.2 Z\",\n        \"fill\": \"#6466bb\"\n      }\n    ],\n    \"gradients\": [\n      {\n        \"id\": \"linearGradient-1\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0\",\n            \"color\": \"#ffffff\",\n            \"opacity\": 0\n          },\n          {\n            \"offset\": \"0.4752\",\n            \"color\": \"#6466bb\"\n          },\n          {\n            \"offset\": \"1\",\n            \"color\": \"#ffffff\",\n            \"opacity\": 0\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"75.09375%\",\n        \"y1\": \"93.380625%\",\n        \"x2\": \"26.26375%\",\n        \"y2\": \"8.970625%\"\n      }\n    ]\n  }\n};\nexport const ScaledroneColor = createColorIcon(\"ScaledroneColor\", ScaledroneColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/scaledrone-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

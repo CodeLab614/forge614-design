@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/aws-amplify-color",
+	"title": "AWSAmplify Color",
+	"description": "AWSAmplify Color. Source: SVG Logos (original: aws-amplify). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/aws-amplify-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// AWSAmplify — adaptado de SVG Logos «aws-amplify» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst AWSAmplifyColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -32.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M55.7091852,158.47619 L127.815882,158.47619 L146.285714,190.984127 L145.765368,190.984127 L0,190.984127 L51.3642878,101.977675 L72.8892597,64.7056839 L91.3696717,96.728228 L55.7091852,158.47619 Z M82.6014712,47.8501573 L100.345402,17.1043291 L200.765899,190.983604 L165.203074,190.983604 L82.6014712,47.8501573 Z M110.221481,0 L145.736961,0 L256,190.984127 L220.439804,190.984127 L110.221481,0 Z\",\n        \"fill\": {\n          \"gradient\": \"Amplify-linearGradient-1\"\n        }\n      }\n    ],\n    \"gradients\": [\n      {\n        \"id\": \"Amplify-linearGradient-1\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0\",\n            \"color\": \"#ff9900\"\n          },\n          {\n            \"offset\": \"1\",\n            \"color\": \"#ffc300\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"100%\",\n        \"y1\": \"22.1718317%\",\n        \"x2\": \"0%\",\n        \"y2\": \"77.8281683%\"\n      }\n    ]\n  }\n};\nexport const AWSAmplifyColor = createColorIcon(\"AWSAmplifyColor\", AWSAmplifyColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/aws-amplify-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

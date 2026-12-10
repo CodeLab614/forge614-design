@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/ktor-color",
+	"title": "Ktor Color",
+	"description": "Ktor Color. Source: SVG Logos (original: ktor-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/ktor-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Ktor — adaptado de SVG Logos «ktor-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst KtorColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"170.666667 85.3333333 128.176988 42.8436543 85.3333333 0 40.2773333 45.056 0 85.3333333 85.3333333 170.666667\",\n        \"fill\": {\n          \"gradient\": \"ktorLinearGradient-1\"\n        }\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"85.3333333 170.666667 127.823012 213.156346 170.666667 256 215.722667 210.944 256 170.666667 170.666667 85.3333333\",\n        \"fill\": {\n          \"gradient\": \"ktorLinearGradient-2\"\n        }\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"170.666667 85.3333333 85.3333333 85.3333333 85.3333333 170.666667 170.666667 170.666667\",\n        \"fill\": \"#000000\"\n      }\n    ],\n    \"gradients\": [\n      {\n        \"id\": \"ktorLinearGradient-1\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0.29600000000000004\",\n            \"color\": \"#00afff\"\n          },\n          {\n            \"offset\": \"0.6940000000000001\",\n            \"color\": \"#5282ff\"\n          },\n          {\n            \"offset\": \"1\",\n            \"color\": \"#945dff\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"23.9648148%\",\n        \"y1\": \"23.9648148%\",\n        \"x2\": \"74.6407407%\",\n        \"y2\": \"74.6407407%\"\n      },\n      {\n        \"id\": \"ktorLinearGradient-2\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0.10800000000000001\",\n            \"color\": \"#c757bc\"\n          },\n          {\n            \"offset\": \"0.17300000000000001\",\n            \"color\": \"#cd5ca9\"\n          },\n          {\n            \"offset\": \"0.49200000000000005\",\n            \"color\": \"#e8744f\"\n          },\n          {\n            \"offset\": \"0.716\",\n            \"color\": \"#f88316\"\n          },\n          {\n            \"offset\": \"0.823\",\n            \"color\": \"#ff8900\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"26.2055556%\",\n        \"y1\": \"26.2055556%\",\n        \"x2\": \"74.1166667%\",\n        \"y2\": \"74.1166667%\"\n      }\n    ]\n  }\n};\nexport const KtorColor = createColorIcon(\"KtorColor\", KtorColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/ktor-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

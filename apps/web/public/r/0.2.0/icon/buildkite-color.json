@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/buildkite-color",
+	"title": "Buildkite Color",
+	"description": "Buildkite Color. Source: SVG Logos (original: buildkite-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/buildkite-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Buildkite — adaptado de SVG Logos «buildkite-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst BuildkiteColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -42.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"0 0 85.3333333 41.8133333 85.3333333 127.146667 0 85.3333333\",\n        \"fill\": \"#30f2a2\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"171.52 7.10542736e-15 256 41.8133333 171.52 85.3333333\",\n        \"fill\": \"#30f2a2\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"171.52 0 85.3333333 41.8133333 85.3333333 127.146667 171.52 85.3333333\",\n        \"fill\": \"#14cc80\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 41.8133333 171.52 85.3333333 171.52 170.666667 256 127.146667\",\n        \"fill\": \"#14cc80\"\n      }\n    ]\n  }\n};\nexport const BuildkiteColor = createColorIcon(\"BuildkiteColor\", BuildkiteColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/buildkite-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

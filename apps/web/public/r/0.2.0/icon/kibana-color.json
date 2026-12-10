@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/kibana-color",
+	"title": "Kibana Color",
+	"description": "Kibana Color. Source: SVG Logos (original: kibana). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/kibana-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Kibana — adaptado de SVG Logos «kibana» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst KibanaColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-36 0 328 328\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 0 -4.7684239e-17 0 2.20275616e-13 294.78912\",\n        \"fill\": \"#f04e98\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M2.27373675e-13,122.88 L2.27373675e-13,294.78912 L122.19392,154.08128 C85.8624,134.27712 44.288,122.88 2.27373675e-13,122.88\",\n        \"fill\": \"#343741\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M148.589568,170.540032 L23.200768,314.944512 L12.131328,327.683072 L250.866688,327.683072 C237.769728,263.130112 200.301568,207.496192 148.589568,170.540032\",\n        \"fill\": \"#00bfb3\"\n      }\n    ]\n  }\n};\nexport const KibanaColor = createColorIcon(\"KibanaColor\", KibanaColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/kibana-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/trello-color",
+	"title": "Trello Color",
+	"description": "Trello Color. Source: SVG Logos (original: trello). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/trello-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Trello — adaptado de SVG Logos «trello» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst TrelloColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"rect\",\n        \"x\": \"0\",\n        \"y\": \"0\",\n        \"width\": \"256\",\n        \"height\": \"256\",\n        \"rx\": \"25\",\n        \"fill\": {\n          \"gradient\": \"linearGradient-1\"\n        }\n      },\n      {\n        \"tag\": \"rect\",\n        \"x\": \"144.64\",\n        \"y\": \"33.28\",\n        \"width\": \"78.08\",\n        \"height\": \"112\",\n        \"rx\": \"12\",\n        \"fill\": \"#ffffff\"\n      },\n      {\n        \"tag\": \"rect\",\n        \"x\": \"33.28\",\n        \"y\": \"33.28\",\n        \"width\": \"78.08\",\n        \"height\": \"176\",\n        \"rx\": \"12\",\n        \"fill\": \"#ffffff\"\n      }\n    ],\n    \"gradients\": [\n      {\n        \"id\": \"linearGradient-1\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0\",\n            \"color\": \"#0091e6\"\n          },\n          {\n            \"offset\": \"1\",\n            \"color\": \"#0079bf\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"50%\",\n        \"y1\": \"0%\",\n        \"x2\": \"50%\",\n        \"y2\": \"100%\"\n      }\n    ]\n  }\n};\nexport const TrelloColor = createColorIcon(\"TrelloColor\", TrelloColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/trello-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

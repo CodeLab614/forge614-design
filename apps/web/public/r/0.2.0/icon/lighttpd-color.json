@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/lighttpd-color",
+	"title": "Lighttpd Color",
+	"description": "Lighttpd Color. Source: SVG Logos (original: lighttpd). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/lighttpd-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Lighttpd — adaptado de SVG Logos «lighttpd» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst LighttpdColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -22.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M46.081,194.998 L65.928,176.413 L65.79,175.543 L50.626,165.316 L45.983,193.058 L46.081,194.998\",\n        \"fill\": \"#316682\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M46.081,194.998 L51.096,166.472 L52.272,166.256 L251.732,4.664 L256,0 L248.439,4.193 L31.524,151.445 L31.347,152.679 L46.081,194.998\",\n        \"fill\": \"#8194a6\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M31.347,152.679 L256,0 L0,123.839 L31.347,152.679\",\n        \"fill\": \"#d9e2e9\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M117.239,210.672 L51.096,166.472 L256,0 L117.239,210.672\",\n        \"fill\": \"#d7e0e5\"\n      }\n    ]\n  }\n};\nexport const LighttpdColor = createColorIcon(\"LighttpdColor\", LighttpdColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/lighttpd-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

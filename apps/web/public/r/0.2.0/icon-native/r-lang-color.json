@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/r-lang-color",
+	"title": "R Color",
+	"description": "R Color. Source: SVG Logos (original: r-lang). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/r-lang-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// R — adaptado de SVG Logos «r-lang» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst RColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -31.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M149.333,149.333 C96,149.333 50.674,122.62 50.674,90.62 C50.674,58.62 90.667,32 144,32 C211.357,32 242.572,57.911 242.572,89.911 C242.572,121.911 208.165,149.333 149.333,149.333 M128,0 C58.667,0 0,37.333 0,85.333 C0,130.667 58.312,168.302 127.646,168.302 C196.979,168.302 256,133.333 256,85.333 C256,37.333 197.333,0 128,0\",\n        \"fill\": {\n          \"gradient\": \"linearGradient-1\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M105.946,51.829 L105.946,192.938 L148.589,192.938 L148.589,138.063 C159.25,138.063 165.6,135.735 172.575,148.515 C183.236,166.807 196.562,192.938 196.562,192.938 L247.2,192.938 C247.2,192.938 215.218,140.676 212.553,138.063 C207.638,132.836 201.892,132.836 193.897,130.223 C209.888,127.61 224.796,120.975 229.979,106.759 C234.51,93.694 233.977,77.074 224.265,65.929 C215.854,57.11 207.223,51.829 185.901,51.829 L105.946,51.829 L105.946,51.829 Z M148.589,81.217 L176.573,81.217 C183.209,81.217 188.566,87.75 188.566,94.282 C188.566,100.815 183.236,107.348 176.573,107.348 L148.589,107.348 L148.589,81.217 L148.589,81.217 Z\",\n        \"fill\": \"#2165b6\"\n      }\n    ],\n    \"gradients\": [\n      {\n        \"id\": \"linearGradient-1\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0\",\n            \"color\": \"#c9cbce\"\n          },\n          {\n            \"offset\": \"1\",\n            \"color\": \"#7b7a81\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"37.9725688%\",\n        \"y1\": \"16.9988952%\",\n        \"x2\": \"91.1208363%\",\n        \"y2\": \"76.3260008%\"\n      }\n    ]\n  }\n};\nexport const RColor = createColorIcon(\"RColor\", RColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/r-lang-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

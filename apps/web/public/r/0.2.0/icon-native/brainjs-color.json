@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/brainjs-color",
+	"title": "BrainJs Color",
+	"description": "BrainJs Color. Source: SVG Logos (original: brainjs). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/brainjs-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// BrainJs — adaptado de SVG Logos «brainjs» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst BrainJsColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"rect\",\n        \"x\": \"0\",\n        \"y\": \"0\",\n        \"width\": \"256\",\n        \"height\": \"256\",\n        \"fill\": \"#f3df49\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M175.744,196.096 L208.768,214.528 L198.656,238.336 L189.952,238.336 L182.784,227.456 L129.664,213.248 L175.744,196.096 Z M134.144,141.312 L171.648,171.008 L171.648,190.336 L121.344,209.792 L95.104,211.072 L74.88,183.936 L93.952,157.824 L134.144,141.312 Z M189.952,132.48 L236.8,161.28 L231.04,196.608 L212.992,209.92 L178.432,190.336 L178.432,171.008 L171.904,133.632 L189.952,132.48 Z M164.992,134.784 L170.88,162.56 L142.208,138.624 L164.992,134.784 Z\",\n        \"fill\": \"#2e2e2c\"\n      }\n    ]\n  }\n};\nexport const BrainJsColor = createColorIcon(\"BrainJsColor\", BrainJsColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/brainjs-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

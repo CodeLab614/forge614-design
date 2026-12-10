@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/chevrons-up-fill",
+	"title": "ChevronsUp Fill",
+	"description": "ChevronsUp Fill. Source: Solar Icons. Author: 480 Design. License: CC-BY-4.0. Attribution: https://icon-sets.iconify.design/solar/.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/chevrons-up-fill.ts",
+			"content": "import { createFillIcon } from \"./core/web/factory\";\nimport type { FillIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// ChevronsUp — adaptado de Solar Icons (480 Design) · CC-BY-4.0 · https://icon-sets.iconify.design/solar/\n\nconst ChevronsUpFillSource: FillIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M19.651 16.241L12.651 10.241A1 1 0 0 0 11.349 10.241L4.349 16.241A1 1 0 0 0 5.651 17.759L12 12.317L18.349 17.759A1 1 0 0 0 19.651 16.241Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M19.651 12.241L12.651 6.241A1 1 0 0 0 11.349 6.241L4.349 12.241A1 1 0 0 0 5.651 13.759L12 8.317L18.349 13.759A1 1 0 0 0 19.651 12.241Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\"\n};\nexport const ChevronsUpFill = createFillIcon(\"ChevronsUpFill\", ChevronsUpFillSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/chevrons-up-fill.ts"
+		}
+	],
+	"type": "registry:component"
+}

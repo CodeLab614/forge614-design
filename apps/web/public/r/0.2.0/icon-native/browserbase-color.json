@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/browserbase-color",
+	"title": "Browserbase Color",
+	"description": "Browserbase Color. Source: SVG Logos (original: browserbase-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/browserbase-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Browserbase — adaptado de SVG Logos «browserbase-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst BrowserbaseColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 256 0 256 0 0 256 0\",\n        \"fill\": \"#ff4500\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M161.16736,67.16928 L182.39488,88.39168 L182.39488,111.3856 L168.2432,125.53216 L185.9328,143.22176 L185.9328,167.98208 L164.7104,189.20448 L70.96832,189.20448 L70.97344,67.16928 L161.16736,67.16928 Z M106.45504,140.66688 L106.45504,149.62688 L142.29504,149.62688 L142.29504,140.66688 L106.45504,140.66688 Z M142.29504,101.376 L106.45504,101.376 L106.45504,110.336 L142.29504,110.336 L142.29504,101.376 Z\",\n        \"fill\": \"#ffffff\"\n      }\n    ]\n  }\n};\nexport const BrowserbaseColor = createColorIcon(\"BrowserbaseColor\", BrowserbaseColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/browserbase-color.ts"
+		}
+	],
+	"type": "registry:component"
+}
