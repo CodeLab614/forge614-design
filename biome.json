@@ -30,6 +30,7 @@
 			"!**/convex/_generated",
 			"!packages/icons/icons",
 			"!packages/icons/src/generated",
+			"!apps/web/registry/store",
 			"!packages/icons/.typecheck-*"
 		]
 	},

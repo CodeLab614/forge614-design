@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function IconsPage() {
-	const published = await readPublishedItems(join(process.cwd(), "public/r"));
+	const published = await readPublishedItems(join(process.cwd(), "registry"));
 	return (
 		<IconsPageFrame>
 			<SiteHeader active="icons" />

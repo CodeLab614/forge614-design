@@ -1,6 +1,14 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import {
+	mkdirSync,
+	mkdtempSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { MIT_NOTICE } from "../items";
 import { validateRegistry } from "../validate";
@@ -67,23 +75,36 @@ function writeVersion(
 		[key: string]: unknown;
 	}[] = items,
 ) {
-	const versionDir = join(root, version);
-	mkdirSync(versionDir, { recursive: true });
+	const versionDir = join(root);
+	const storeDir = join(root, "store");
+	const versionsDir = join(root, "versions");
+	mkdirSync(storeDir, { recursive: true });
+	mkdirSync(versionsDir, { recursive: true });
 	const registry = { ...validRegistry, items };
-	writeFileSync(join(versionDir, "registry.json"), JSON.stringify(registry));
+	const files: Record<string, string> = {};
+	const writeStored = (path: string, content: string) => {
+		const hash = createHash("sha256").update(content).digest("hex");
+		writeFileSync(join(storeDir, `${hash}.json`), content);
+		files[path] = hash;
+	};
+	writeStored("registry.json", JSON.stringify(registry));
 	for (const item of pieceItems) {
-		mkdirSync(dirname(join(versionDir, `${item.name}.json`)), {
-			recursive: true,
-		});
-		writeFileSync(join(versionDir, `${item.name}.json`), JSON.stringify(item));
+		writeStored(`${item.name}.json`, JSON.stringify(item));
 	}
+	writeFileSync(
+		join(versionsDir, `${version}.json`),
+		JSON.stringify({
+			version,
+			files: Object.fromEntries(Object.entries(files).sort()),
+		}),
+	);
 	return versionDir;
 }
 
 describe("registry:validate", () => {
 	it("acepta el registry publicado 0.1.0 sin cambios", async () => {
-		const publicRDir = join(repositoryRoot, "apps/web/public/r");
-		expect(await validateRegistry(publicRDir)).toEqual([]);
+		const registryRoot = join(repositoryRoot, "apps/web/registry");
+		expect(await validateRegistry(registryRoot)).toEqual([]);
 	});
 
 	it("acepta un índice ligero cuando las piezas conservan su contenido", async () => {
@@ -160,7 +181,7 @@ describe("registry:validate", () => {
 		}
 	});
 
-	it("acepta un directorio public/r que aún no existe", async () => {
+	it("acepta un almacén que aún no existe", async () => {
 		const root = createRoot();
 		try {
 			expect(await validateRegistry(join(root, "missing"))).toEqual([]);
@@ -182,7 +203,11 @@ describe("registry:validate", () => {
 	it("exige registry.json dentro de cada versión", async () => {
 		const root = createRoot();
 		try {
-			mkdirSync(join(root, "0.1.0"));
+			mkdirSync(join(root, "versions"), { recursive: true });
+			writeFileSync(
+				join(root, "versions/0.1.0.json"),
+				JSON.stringify({ version: "0.1.0", files: {} }),
+			);
 			expect((await validateRegistry(root)).join("\n")).toContain(
 				"registry.json",
 			);
@@ -365,14 +390,39 @@ describe("registry:validate", () => {
 	it("detecta archivos de pieza que faltan en la carpeta", async () => {
 		const root = createRoot();
 		try {
-			const versionDir = writeVersion(root, "0.1.0");
-			writeFileSync(
-				join(versionDir, "registry.json"),
-				JSON.stringify(validRegistry),
+			writeVersion(root, "0.1.0");
+			const manifestPath = join(root, "versions/0.1.0.json");
+			const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
+				version: string;
+				files: Record<string, string>;
+			};
+			delete manifest.files["icon/users-fill.json"];
+			writeFileSync(manifestPath, JSON.stringify(manifest));
+			expect((await validateRegistry(root)).join("\n")).toContain(
+				"falta el JSON de la pieza",
 			);
-			const iconFile = join(versionDir, "icon/users-fill.json");
-			rmSync(iconFile);
-			expect((await validateRegistry(root)).join("\n")).toContain("users-fill");
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("detecta contenido alterado y huellas huérfanas en el almacén", async () => {
+		const root = createRoot();
+		try {
+			writeVersion(root, "0.1.0");
+			const storeDir = join(root, "store");
+			const referencedHash = readdirSync(storeDir)[0]?.replace(/\.json$/, "");
+			if (!referencedHash) throw new Error("No se creó el fixture de almacén.");
+			writeFileSync(join(storeDir, `${referencedHash}.json`), "altered");
+			const orphanContent = "orphan";
+			const orphanHash = createHash("sha256")
+				.update(orphanContent)
+				.digest("hex");
+			writeFileSync(join(storeDir, `${orphanHash}.json`), orphanContent);
+
+			const errors = (await validateRegistry(root)).join("\n");
+			expect(errors).toContain("no coincide");
+			expect(errors).toContain("huérfana");
 		} finally {
 			rmSync(root, { recursive: true, force: true });
 		}

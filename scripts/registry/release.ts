@@ -1,14 +1,17 @@
 import { spawn } from "node:child_process";
+import { createHash, randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import {
+	link,
 	mkdir,
 	readdir,
 	readFile,
-	rename,
 	rm,
+	unlink,
 	writeFile,
 } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
+import { readRegistryVersions } from "../../apps/web/src/lib/registry/storage";
 import { isRegistryVersion } from "../../apps/web/src/lib/registry/versions";
 import { ICON_CATALOG } from "../../packages/icons/src/generated/catalog";
 import { buildRegistry, writeStaging } from "./items";
@@ -73,15 +76,17 @@ async function runBiomeFormat(
 
 export async function releaseRegistry(
 	options: ReleaseRegistryOptions,
-): Promise<{ outDir: string; itemCount: number }> {
+): Promise<{ manifestPath: string; itemCount: number }> {
 	if (!isRegistryVersion(options.version))
 		throw new Error(
 			`Versión inválida: ${options.version}. Usa semver sin "v", por ejemplo 0.1.0.`,
 		);
 	const repoRoot = resolve(options.repoRoot);
-	const publicRDir = join(repoRoot, "apps/web/public/r");
-	const outDir = join(publicRDir, options.version);
-	if (existsSync(outDir))
+	const registryRoot = join(repoRoot, "apps/web/registry");
+	const versionsDir = join(registryRoot, "versions");
+	const storeDir = join(registryRoot, "store");
+	const manifestPath = join(versionsDir, `${options.version}.json`);
+	if (readRegistryVersions(registryRoot).includes(options.version))
 		throw new Error(
 			`La versión ${options.version} ya existe; no se sobrescribe.`,
 		);
@@ -89,6 +94,10 @@ export async function releaseRegistry(
 	const stagingRoot = join(repoRoot, ".registry-staging");
 	const stagingDir = join(stagingRoot, `${options.version}-${process.pid}`);
 	const buildDir = join(stagingRoot, `${options.version}-${process.pid}-out`);
+	const writtenStoreFiles: string[] = [];
+	const storeTempFiles: string[] = [];
+	let manifestTempPath: string | undefined;
+	let manifestCommitted = false;
 	try {
 		const built = await buildRegistry({
 			catalog: ICON_CATALOG,
@@ -128,18 +137,93 @@ export async function releaseRegistry(
 		await (
 			options.format ?? ((directory) => runBiomeFormat(directory, repoRoot))
 		)(buildDir);
-		await mkdir(publicRDir, { recursive: true });
-		if (existsSync(outDir))
+		if (readRegistryVersions(registryRoot).includes(options.version))
 			throw new Error(
 				`La versión ${options.version} ya existe; no se sobrescribe.`,
 			);
-		await rename(buildDir, outDir);
-		return { outDir, itemCount: built.registry.items.length };
+		await mkdir(storeDir, { recursive: true });
+		await mkdir(versionsDir, { recursive: true });
+		const files: Record<string, string> = {};
+		const collectFiles = async (
+			directory: string,
+			prefix = "",
+		): Promise<string[]> => {
+			const entries = await readdir(directory, { withFileTypes: true });
+			const paths: string[] = [];
+			for (const entry of entries) {
+				const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name;
+				if (entry.isDirectory())
+					paths.push(
+						...(await collectFiles(join(directory, entry.name), relativePath)),
+					);
+				else if (entry.isFile()) paths.push(relativePath);
+			}
+			return paths;
+		};
+		for (const relativePath of (await collectFiles(buildDir)).sort()) {
+			const content = await readFile(join(buildDir, relativePath));
+			const hash = createHash("sha256").update(content).digest("hex");
+			const storePath = join(storeDir, `${hash}.json`);
+			files[relativePath] = hash;
+			if (existsSync(storePath)) {
+				const existing = await readFile(storePath);
+				if (createHash("sha256").update(existing).digest("hex") !== hash)
+					throw new Error(`El almacén contiene contenido alterado: ${hash}.`);
+				continue;
+			}
+			const storeTempPath = `${storePath}.${randomUUID()}.tmp`;
+			storeTempFiles.push(storeTempPath);
+			await writeFile(storeTempPath, content, { flag: "wx" });
+			try {
+				await link(storeTempPath, storePath);
+				writtenStoreFiles.push(storePath);
+			} catch (error) {
+				if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+				const existing = await readFile(storePath);
+				if (createHash("sha256").update(existing).digest("hex") !== hash)
+					throw new Error(`El almacén contiene contenido alterado: ${hash}.`);
+			}
+		}
+		const manifest = {
+			version: options.version,
+			files: Object.fromEntries(
+				Object.entries(files).sort(([a], [b]) => a.localeCompare(b)),
+			),
+		};
+		manifestTempPath = `${manifestPath}.${process.pid}.tmp`;
+		await writeFile(
+			manifestTempPath,
+			`${JSON.stringify(manifest, null, "\t")}\n`,
+			{ flag: "wx" },
+		);
+		try {
+			await link(manifestTempPath, manifestPath);
+			manifestCommitted = true;
+		} catch (error) {
+			if ((error as NodeJS.ErrnoException).code === "EEXIST")
+				throw new Error(
+					`La versión ${options.version} ya existe; no se sobrescribe.`,
+				);
+			throw error;
+		}
+		return { manifestPath, itemCount: built.registry.items.length };
 	} finally {
 		await Promise.all([
 			rm(stagingDir, { recursive: true, force: true }),
 			rm(buildDir, { recursive: true, force: true }),
 		]);
+		if (manifestTempPath) await unlink(manifestTempPath).catch(() => {});
+		await Promise.all(
+			storeTempFiles.map((path) => unlink(path).catch(() => {})),
+		);
+		if (!manifestCommitted)
+			await Promise.all(
+				writtenStoreFiles.map((path) => rm(path, { force: true })),
+			);
+		if (!manifestCommitted) {
+			await rm(storeDir).catch(() => {});
+			await rm(versionsDir).catch(() => {});
+		}
 		try {
 			if ((await readdir(stagingRoot)).length === 0)
 				await rm(stagingRoot, { recursive: true, force: true });
@@ -155,7 +239,7 @@ async function main(args: readonly string[]): Promise<void> {
 	if (!version) throw new Error("Falta --version. Ejemplo: --version 0.1.0.");
 	const result = await releaseRegistry({ version, repoRoot: process.cwd() });
 	console.log(
-		`Registry ${version} publicado en ${result.outDir} (${result.itemCount} piezas).`,
+		`Registry ${version} publicado en ${result.manifestPath} (${result.itemCount} piezas).`,
 	);
 }
 
