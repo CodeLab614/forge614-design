@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+  <linearGradient id="edgioLinearGradient-1" gradientUnits="objectBoundingBox" x1="3.18474651%" y1="2.86627895%" x2="57.3248613%" y2="58.9172635%">
+    <stop offset="0" stop-color="#793092"/>
+    <stop offset="1" stop-color="#6144a1"/>
+  </linearGradient>
+  <radialGradient id="edgioRadialGradient-2" gradientUnits="objectBoundingBox" cx="104.36188%" cy="13.087638%" r="94.5754841%" fx="104.36188%" fy="13.087638%">
+    <stop offset="0" stop-color="#01b07d"/>
+    <stop offset="1" stop-color="#01b07d" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="edgioRadialGradient-3" gradientUnits="objectBoundingBox" cx="68.748982%" cy="120.915701%" r="68.4871381%" fx="68.748982%" fy="120.915701%">
+    <stop offset="0" stop-color="#00aae5"/>
+    <stop offset="1" stop-color="#00aae5" stop-opacity="0"/>
+  </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="256" fill="url(#edgioLinearGradient-1)"/>
+  <rect x="0" y="0" width="256" height="256" fill="url(#edgioRadialGradient-2)"/>
+  <rect x="0" y="0" width="256" height="256" fill="url(#edgioRadialGradient-3)"/>
+  <polygon points="170.908427 77.2014079 187.133362 47.9481495 68.8666627 47.9481495 68.8666627 208.051403 187.133362 208.051403 170.989449 178.757831 100.749379 178.757831 100.749379 141.938707 156.504312 141.938707 165.486678 112.645136 100.749379 112.645136 100.749379 77.2014079" fill="#ffffff"/>
+</svg>
