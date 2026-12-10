@@ -95,7 +95,7 @@
 			"heading": "Instalar",
 			"upcoming": "Llega en la próxima versión"
 		},
-		"lead": "{count, plural, one {# icono} other {# iconos}} en cuatro variantes para web y React Native. El color principal sigue al texto y el secundario, al tema.",
+		"lead": "{icons, plural, one {# icono} other {# iconos}} y {brands, plural, one {# marca} other {# marcas}} para web y React Native.",
 		"managerLabel": "Gestor de paquetes",
 		"noResults": "No hay ningún icono que coincida con «{query}».",
 		"noResultsCategory": "No hay iconos de {category} con la variante {variant}.",

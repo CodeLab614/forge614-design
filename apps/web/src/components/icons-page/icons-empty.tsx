@@ -10,7 +10,7 @@ export function IconsEmpty() {
 
 	return (
 		<section role="status" className="mx-auto w-full max-w-[1440px] pb-[120px]">
-			<IconsHero count={0} />
+			<IconsHero iconCount={0} brandCount={0} />
 			<div
 				aria-hidden="true"
 				className={`${SPECIMEN_PANEL_CLASS} mt-8 grid h-[300px] place-items-center`}

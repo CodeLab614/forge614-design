@@ -4,11 +4,13 @@ import { useI18n } from "@forge614-design/i18n/react";
 import type { ReactNode } from "react";
 
 export function IconsHero({
-	count,
+	iconCount,
+	brandCount,
 	contentWidth,
 	specimen,
 }: {
-	readonly count: number;
+	readonly iconCount: number;
+	readonly brandCount: number;
 	readonly contentWidth?: number;
 	readonly specimen?: ReactNode;
 }) {
@@ -33,7 +35,7 @@ export function IconsHero({
 					data-icons-lead
 					className="text-copy mt-[22px] max-w-[44ch] text-[17px] leading-[1.55]"
 				>
-					{t("icons.lead", { count })}
+					{t("icons.lead", { icons: iconCount, brands: brandCount })}
 				</p>
 			</div>
 			{specimen}
