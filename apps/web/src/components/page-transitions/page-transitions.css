@@ -1,0 +1,61 @@
+/*
+ * In this Next.js 16.5 setup, ViewTransition enter/exit styles do not start on navigation.
+ * The shared header pair starts React's transition; root moves with CSS and content staggers with GSAP.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+}
+
+html[data-page-transition-direction="forward"]::view-transition-old(root),
+html[data-page-transition-direction="back"]::view-transition-old(root) {
+	animation: 300ms cubic-bezier(0.64, 0, 0.78, 0) both page-up-out;
+}
+
+html[data-page-transition-direction="forward"]::view-transition-new(root),
+html[data-page-transition-direction="back"]::view-transition-new(root) {
+	animation: none;
+}
+
+::view-transition-group(forge614-site-header) {
+	animation: none;
+	z-index: 100;
+}
+
+::view-transition-group(forge614-icons-dock) {
+	animation-duration: 650ms;
+	animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(forge614-icons-dock),
+::view-transition-new(forge614-icons-dock) {
+	height: 100%;
+	object-fit: contain;
+}
+
+::view-transition-old(forge614-site-header) {
+	display: none;
+	animation: none;
+}
+
+::view-transition-new(forge614-site-header) {
+	animation: none;
+}
+
+@keyframes page-up-out {
+	to {
+		opacity: 0;
+		transform: translateY(-24px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-old(*),
+	::view-transition-new(*),
+	::view-transition-group(*) {
+		/* biome-ignore lint/complexity/noImportantStyles: Reduced motion must override transition timing. */
+		animation-duration: 0s !important;
+		/* biome-ignore lint/complexity/noImportantStyles: Reduced motion must override transition timing. */
+		animation-delay: 0s !important;
+	}
+}

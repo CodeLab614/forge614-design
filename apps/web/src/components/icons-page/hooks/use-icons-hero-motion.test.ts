@@ -1,5 +1,5 @@
 import type * as React from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useIconsHeroMotion } from "./use-icons-hero-motion";
 
 const mocks = vi.hoisted(() => ({
@@ -39,6 +39,7 @@ describe("useIconsHeroMotion", () => {
 			}
 		});
 	});
+	afterEach(() => vi.unstubAllGlobals());
 
 	it("animates the header, title and lead only when motion is allowed", () => {
 		const header = {};
@@ -92,5 +93,41 @@ describe("useIconsHeroMotion", () => {
 		expect(mocks.from).not.toHaveBeenCalled();
 		cleanup();
 		expect(mocks.revert).toHaveBeenCalledOnce();
+	});
+
+	it("animates the incoming title and lead without moving the shared header", () => {
+		vi.stubGlobal("document", {
+			documentElement: {
+				dataset: { pageTransitionDirection: "forward" },
+				hasAttribute: () => true,
+			},
+		});
+		const headline = {};
+		const lead = {};
+		const root = {
+			querySelector: vi.fn(),
+		} as unknown as HTMLElement;
+		vi.spyOn(root, "querySelector").mockImplementation((selector: string) => {
+			if (selector === "[data-site-header]") return {} as Element;
+			if (selector === "[data-icons-headline]") return headline as Element;
+			return lead as Element;
+		});
+
+		useIconsHeroMotion({ current: root });
+		mocks.effect.mock.calls[0][0]();
+
+		expect(mocks.from).toHaveBeenNthCalledWith(
+			1,
+			headline,
+			expect.objectContaining({ duration: 0.48 }),
+			0.15,
+		);
+		expect(mocks.from).toHaveBeenNthCalledWith(
+			2,
+			lead,
+			expect.objectContaining({ duration: 0.34 }),
+			0.28,
+		);
+		expect(mocks.from).toHaveBeenCalledTimes(2);
 	});
 });

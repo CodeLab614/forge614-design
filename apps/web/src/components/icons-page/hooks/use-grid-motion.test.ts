@@ -1,5 +1,5 @@
 import type * as React from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useGridMotion } from "./use-grid-motion";
 
 const mocks = vi.hoisted(() => ({
@@ -47,6 +47,7 @@ describe("useGridMotion", () => {
 		mocks.reduced = false;
 		mocks.layoutEffect.mockImplementation(() => {});
 	});
+	afterEach(() => vi.unstubAllGlobals());
 
 	it("captures and animates a filtered layout with Flip", () => {
 		const tiles = [{}, {}] as Element[];
@@ -77,5 +78,29 @@ describe("useGridMotion", () => {
 		mocks.layoutEffect.mock.calls[0][0]();
 		expect(mocks.getState).not.toHaveBeenCalled();
 		expect(mocks.flipFrom).not.toHaveBeenCalled();
+	});
+
+	it("stagger animates newly mounted rows on transition arrival", () => {
+		vi.stubGlobal("document", {
+			documentElement: {
+				dataset: { pageTransitionDirection: "forward" },
+				hasAttribute: () => true,
+			},
+		});
+		const tiles = [
+			{ hasAttribute: () => false },
+			{ hasAttribute: () => false },
+		];
+		const grid = { querySelectorAll: () => tiles } as unknown as HTMLDivElement;
+		useGridMotion({ current: grid }, "users");
+		mocks.layoutEffect.mock.calls[0][0]();
+		expect(mocks.from).toHaveBeenCalledWith(
+			tiles,
+			expect.objectContaining({
+				duration: 0.3,
+				delay: 0.15,
+				stagger: { amount: 0.008 },
+			}),
+		);
 	});
 });

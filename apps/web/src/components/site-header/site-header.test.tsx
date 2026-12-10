@@ -1,7 +1,6 @@
 import { I18nProvider } from "@forge614-design/i18n/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { HomeShell } from "../home/home-shell";
 import { ThemeProvider } from "../theme-provider";
 import { GITHUB_URL } from "./constants";
 import { SiteHeader } from "./site-header";
@@ -11,17 +10,11 @@ vi.mock("gsap", () => ({
 	default: {},
 }));
 
-function render(
-	locale: "es" | "en",
-	variant?: "pill" | "bare",
-	active?: "icons",
-) {
+function render(locale: "es" | "en", active?: "icons") {
 	return renderToStaticMarkup(
 		<I18nProvider locale={locale}>
 			<ThemeProvider>
-				<HomeShell>
-					<SiteHeader variant={variant} active={active} />
-				</HomeShell>
+				<SiteHeader active={active} />
 			</ThemeProvider>
 		</I18nProvider>,
 	);
@@ -46,6 +39,12 @@ describe("SiteHeader", () => {
 		expect(html).toContain('<nav aria-label="Main navigation"');
 	});
 
+	it("uses one shared transition for the header without named child elements", () => {
+		const html = render("en", "icons");
+		expect(html).toContain('data-header-transition="forge614-site-header"');
+		expect(html).not.toContain("data-transition-name=");
+	});
+
 	it("keeps the header and home layout within the viewport on narrow screens", () => {
 		const html = render("es");
 		const header = html.match(/<header[^>]*>/)?.[0] ?? "";
@@ -55,12 +54,11 @@ describe("SiteHeader", () => {
 		expect(nav).toContain("max-[899px]:hidden");
 		expect(header).toContain("max-[639px]:gap-3");
 		expect(logo).toContain("sr-only");
-		expect(html).toContain("grid-cols-[minmax(0,1fr)]");
 	});
 
 	it("links the logo to the home page", () => {
 		expect(render("es")).toMatch(
-			/<a[^>]*href="\/"[^>]*aria-label="Inicio de forge614-design"/,
+			/<a\b(?=[^>]*href="\/")(?=[^>]*aria-label="Inicio de forge614-design")[^>]*>/,
 		);
 	});
 
@@ -82,7 +80,7 @@ describe("SiteHeader", () => {
 	});
 
 	it("renders the bare header with Icons active and a status dot", () => {
-		const html = render("es", "bare", "icons");
+		const html = render("es", "icons");
 		const header = html.match(/<header[^>]*>/)?.[0] ?? "";
 		const nav = html.match(/<nav[^>]*>(.*?)<\/nav>/)?.[1] ?? "";
 

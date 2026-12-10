@@ -44,6 +44,7 @@ describe("HomeHero", () => {
 			expect(visibleText).toContain(INSTALL_COMMAND);
 			expect(html).toContain(`aria-label="${label}"`);
 			expect(html).toContain(`href="/icons"`);
+			expect(html).toContain('data-transition-name="forge614-icons-dock"');
 			expect(visibleText).toContain(explore);
 		},
 	);

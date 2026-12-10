@@ -17,7 +17,7 @@ export default async function IconsPage() {
 	const published = await readPublishedItems(join(process.cwd(), "public/r"));
 	return (
 		<IconsPageFrame>
-			<SiteHeader variant="bare" active="icons" />
+			<SiteHeader active="icons" />
 			<main
 				className={`mx-auto w-full max-w-[1440px] px-[46px] pt-7 max-[639px]:px-4 ${ICON_CATALOG.length ? "pb-[160px] max-[639px]:pb-[220px]" : ""}`}
 			>

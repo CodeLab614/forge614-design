@@ -1,5 +1,5 @@
 import type * as React from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HOME_MOTION } from "../constants";
 import { useHomeMotion } from "./use-home-motion";
 
@@ -38,13 +38,14 @@ describe("useHomeMotion", () => {
 			}
 		});
 	});
+	afterEach(() => vi.unstubAllGlobals());
 
 	it("animates the header, headline and copy inside the motion preference", () => {
 		const header = {};
 		const headlines = [{ name: "first headline" }, { name: "second headline" }];
 		const copy = [{ name: "lead" }, { name: "command" }];
 		const root = {
-			querySelector: vi.fn(() => header),
+			ownerDocument: { querySelector: vi.fn(() => header) },
 			querySelectorAll: vi.fn((selector: string) =>
 				selector === "[data-home-headline]" ? headlines : copy,
 			),
@@ -58,7 +59,9 @@ describe("useHomeMotion", () => {
 			expect.any(Function),
 			root,
 		);
-		expect(root.querySelector).toHaveBeenCalledWith("[data-site-header]");
+		expect(root.ownerDocument.querySelector).toHaveBeenCalledWith(
+			"[data-site-header]",
+		);
 		expect(mocks.from).toHaveBeenNthCalledWith(
 			1,
 			header,
@@ -94,6 +97,46 @@ describe("useHomeMotion", () => {
 		expect(mocks.from).not.toHaveBeenCalled();
 		cleanup();
 		expect(mocks.revert).toHaveBeenCalledOnce();
+	});
+
+	it("runs a staggered arrival without moving the shared dock", () => {
+		vi.stubGlobal("document", {
+			documentElement: {
+				dataset: { pageTransitionDirection: "forward" },
+				hasAttribute: () => true,
+			},
+		});
+		const dock = {};
+		const copyExtra = {};
+		const lead = {};
+		const headline = {};
+		const root = {
+			ownerDocument: { querySelector: vi.fn(() => dock) },
+			querySelectorAll: vi.fn((selector: string) =>
+				selector === "[data-home-headline]" ? [headline] : [lead, copyExtra],
+			),
+		} as unknown as HTMLElement;
+		useHomeMotion({ current: root });
+		mocks.effect.mock.calls[0][0]();
+		expect(mocks.from).toHaveBeenNthCalledWith(
+			1,
+			[headline],
+			expect.objectContaining({ duration: 0.48, stagger: 0.05 }),
+			0.15,
+		);
+		expect(mocks.from).toHaveBeenNthCalledWith(
+			2,
+			[lead, copyExtra],
+			expect.objectContaining({ duration: 0.34, stagger: 0.04 }),
+			0.28,
+		);
+		expect(mocks.from).toHaveBeenCalledTimes(2);
+		expect(mocks.from).not.toHaveBeenCalledWith(
+			dock,
+			expect.anything(),
+			expect.anything(),
+		);
+		expect(root.ownerDocument.querySelector).not.toHaveBeenCalled();
 	});
 
 	it("skips setup when there is no home root", () => {

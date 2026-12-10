@@ -29,6 +29,7 @@ vi.mock("react", async (importOriginal) => ({
 vi.mock("gsap", () => ({
 	gsap: {
 		set: mocks.set,
+		from: mocks.from,
 		context: mocks.context,
 		timeline: mocks.timeline,
 	},
@@ -317,6 +318,28 @@ describe("useSpecimenMotion", () => {
 		expect(mocks.timeline).not.toHaveBeenCalled();
 		expect(mocks.context).not.toHaveBeenCalled();
 		expect(mocks.observe).not.toHaveBeenCalled();
+	});
+
+	it("stages the specimen on transition arrival", () => {
+		vi.stubGlobal("document", {
+			documentElement: {
+				dataset: { pageTransitionDirection: "forward" },
+				hasAttribute: () => true,
+			},
+		});
+		useSpecimenMotion({ current: panel }, true, true, () => {});
+		runEffectOnce();
+		expect(mocks.from).toHaveBeenCalledWith(
+			panel,
+			expect.objectContaining({
+				duration: 0.45,
+				delay: 0.15,
+				ease: "power3.out",
+			}),
+		);
+		expect(mocks.timeline).toHaveBeenCalledWith(
+			expect.objectContaining({ delay: 0.15 }),
+		);
 	});
 
 	it("reverts the context and disconnects the observer on cleanup", () => {

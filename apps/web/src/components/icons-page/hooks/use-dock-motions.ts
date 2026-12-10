@@ -16,11 +16,12 @@ const useIsomorphicLayoutEffect =
 export function useDockEntranceMotion(
 	dockRef: RefObject<HTMLElement | null>,
 	reducedMotion: boolean,
+	transitionArrival = false,
 ): void {
 	useIsomorphicLayoutEffect(() => {
 		const dock = dockRef.current;
 		if (!dock) return undefined;
-		if (reducedMotion) {
+		if (reducedMotion || transitionArrival) {
 			dock.removeAttribute("data-dock-enter");
 			return undefined;
 		}
@@ -39,7 +40,7 @@ export function useDockEntranceMotion(
 			});
 		}, dock);
 		return () => context.revert();
-	}, [dockRef, reducedMotion]);
+	}, [dockRef, reducedMotion, transitionArrival]);
 }
 
 export function useDockSearchMotion(

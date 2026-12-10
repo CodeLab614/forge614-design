@@ -50,11 +50,11 @@ describe("useAnatomyMotion", () => {
 				callback();
 			},
 		);
-		// biome-ignore lint/correctness/useHookAtTopLevel: Tests mock hook effects to verify a late portal node.
+		// biome-ignore lint/correctness/useHookAtTopLevel: Tests mock hook effects to verify a late-mounted node.
 		useAnatomyMotion({ enabled, reducedMotion, grid });
 	}
 
-	it("does not animate when the portal node arrives after the first render", () => {
+	it("does not animate when the mounted node arrives after the first render", () => {
 		const pixels = [{}, {}];
 		const grid = {
 			querySelectorAll: vi.fn(() => pixels),

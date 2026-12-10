@@ -3,6 +3,7 @@
 import { gsap } from "gsap";
 import { useCallback, useLayoutEffect, useRef } from "react";
 import { useReducedMotion } from "../../../hooks/use-reduced-motion";
+import { isPageTransitionArrival } from "../../page-transitions";
 import { SPECIMEN_MOTION } from "../constants";
 
 const DRAWABLE_SHAPES = "path, circle, rect, line, polyline, polygon, ellipse";
@@ -62,6 +63,7 @@ export function useSpecimenMotion(
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: cycleKey intentionally rebuilds the animation for each displayed icon cycle.
 	useLayoutEffect(() => {
+		const arriving = isPageTransitionArrival();
 		const panel = panelRef.current;
 		if (!panel || reduced || !enabled) return;
 		const draw = panel.querySelector<HTMLElement>("[data-specimen-draw]");
@@ -69,6 +71,17 @@ export function useSpecimenMotion(
 		const name = panel.querySelector<HTMLElement>("[data-specimen-name]");
 		let timeline: gsap.core.Timeline | undefined;
 		const context = gsap.context(() => {
+			if (arriving) {
+				gsap.from(panel, {
+					y: 12,
+					opacity: 0,
+					duration: 0.45,
+					delay: 0.15,
+					ease: "power3.out",
+					clearProps: "transform,opacity",
+					overwrite: "auto",
+				});
+			}
 			if (hasOutline && draw) {
 				const shapes = Array.from(
 					draw.querySelectorAll<SVGGeometryElement>(DRAWABLE_SHAPES),
@@ -105,6 +118,7 @@ export function useSpecimenMotion(
 			}
 
 			timeline = gsap.timeline({
+				delay: arriving ? 0.15 : 0,
 				onComplete: () => completeRef.current(),
 			});
 			if (hasOutline && draw) {
@@ -112,7 +126,17 @@ export function useSpecimenMotion(
 					draw.querySelectorAll<SVGGeometryElement>(DRAWABLE_SHAPES),
 				);
 				if (shapes.length > 0) {
-					timeline.to(shapes, SPECIMEN_MOTION.draw);
+					timeline.to(
+						shapes,
+						arriving
+							? {
+									...SPECIMEN_MOTION.draw,
+									duration: 0.44,
+									stagger: 0.035,
+									ease: "power3.out",
+								}
+							: SPECIMEN_MOTION.draw,
+					);
 				}
 				if (hasDuoTone && filled && shapes.length > 0) {
 					timeline.to(shapes, SPECIMEN_MOTION.fill, SPECIMEN_MOTION.fillAt);

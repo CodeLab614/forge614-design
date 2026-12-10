@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 
 import "../index.css";
+import { PageTransitionProvider } from "@/components/page-transitions";
 import Providers from "@/components/providers";
 import { THEME_SCRIPT } from "@/components/theme-script";
 import { AppI18nProvider } from "@/i18n/i18n-provider";
@@ -39,7 +40,9 @@ export default async function RootLayout({
 				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 			>
 				<AppI18nProvider locale={locale}>
-					<Providers>{children}</Providers>
+					<PageTransitionProvider>
+						<Providers>{children}</Providers>
+					</PageTransitionProvider>
 				</AppI18nProvider>
 			</body>
 		</html>
