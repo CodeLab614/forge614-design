@@ -1,0 +1,902 @@
+[
+	{
+		"name": "Koa",
+		"slug": "koa",
+		"simpleIcons": "koa",
+		"logos": "koa"
+	},
+	{
+		"name": "Kong",
+		"slug": "kong",
+		"simpleIcons": "kong",
+		"logos": "kong"
+	},
+	{
+		"name": "Kore",
+		"slug": "koreio",
+		"simpleIcons": null,
+		"logos": "koreio"
+	},
+	{
+		"name": "Kotlin",
+		"slug": "kotlin",
+		"simpleIcons": "kotlin",
+		"logos": "kotlin"
+	},
+	{
+		"name": "Kraken",
+		"slug": "kraken",
+		"simpleIcons": null,
+		"logos": "kraken"
+	},
+	{
+		"name": "Krakenjs",
+		"slug": "krakenjs",
+		"simpleIcons": null,
+		"logos": "krakenjs"
+	},
+	{
+		"name": "Ktor",
+		"slug": "ktor",
+		"simpleIcons": "ktor",
+		"logos": "ktor"
+	},
+	{
+		"name": "LangChain",
+		"slug": "langchain",
+		"simpleIcons": "langchain",
+		"logos": "langchain"
+	},
+	{
+		"name": "Langfuse",
+		"slug": "langfuse",
+		"simpleIcons": null,
+		"logos": "langfuse"
+	},
+	{
+		"name": "LanguageTool",
+		"slug": "languagetool",
+		"simpleIcons": "languagetool",
+		"logos": "languagetool"
+	},
+	{
+		"name": "Laravel",
+		"slug": "laravel",
+		"simpleIcons": "laravel",
+		"logos": "laravel"
+	},
+	{
+		"name": "LastFm",
+		"slug": "lastfm",
+		"simpleIcons": "lastdotfm",
+		"logos": "lastfm"
+	},
+	{
+		"name": "Launchrock",
+		"slug": "launchrock",
+		"simpleIcons": null,
+		"logos": "launchrock"
+	},
+	{
+		"name": "Leaflet",
+		"slug": "leaflet",
+		"simpleIcons": "leaflet",
+		"logos": "leaflet"
+	},
+	{
+		"name": "Leankit",
+		"slug": "leankit",
+		"simpleIcons": null,
+		"logos": "leankit"
+	},
+	{
+		"name": "Lerna",
+		"slug": "lerna",
+		"simpleIcons": "lerna",
+		"logos": "lerna"
+	},
+	{
+		"name": "Less",
+		"slug": "less",
+		"simpleIcons": "less",
+		"logos": "less"
+	},
+	{
+		"name": "LetsEncrypt",
+		"slug": "letsencrypt",
+		"simpleIcons": "letsencrypt",
+		"logos": "letsencrypt"
+	},
+	{
+		"name": "LevelDB",
+		"slug": "leveldb",
+		"simpleIcons": null,
+		"logos": "leveldb"
+	},
+	{
+		"name": "Lexical",
+		"slug": "lexical",
+		"simpleIcons": null,
+		"logos": "lexical"
+	},
+	{
+		"name": "Lift",
+		"slug": "liftweb",
+		"simpleIcons": null,
+		"logos": "liftweb"
+	},
+	{
+		"name": "Lighthouse",
+		"slug": "lighthouse",
+		"simpleIcons": "lighthouse",
+		"logos": "lighthouse"
+	},
+	{
+		"name": "Lightstep",
+		"slug": "lightstep",
+		"simpleIcons": null,
+		"logos": "lightstep"
+	},
+	{
+		"name": "Lighttpd",
+		"slug": "lighttpd",
+		"simpleIcons": null,
+		"logos": "lighttpd"
+	},
+	{
+		"name": "Linear",
+		"slug": "linear",
+		"simpleIcons": "linear",
+		"logos": "linear"
+	},
+	{
+		"name": "LinkedIn",
+		"slug": "linkedin",
+		"simpleIcons": null,
+		"logos": "linkedin"
+	},
+	{
+		"name": "Linkerd",
+		"slug": "linkerd",
+		"simpleIcons": "linkerd",
+		"logos": "linkerd"
+	},
+	{
+		"name": "Linode",
+		"slug": "linode",
+		"simpleIcons": null,
+		"logos": "linode"
+	},
+	{
+		"name": "LinuxMint",
+		"slug": "linux-mint",
+		"simpleIcons": "linuxmint",
+		"logos": "linux-mint"
+	},
+	{
+		"name": "Lit",
+		"slug": "lit",
+		"simpleIcons": "lit",
+		"logos": "lit"
+	},
+	{
+		"name": "Litmus",
+		"slug": "litmus",
+		"simpleIcons": null,
+		"logos": "litmus"
+	},
+	{
+		"name": "LiveKit",
+		"slug": "livekit",
+		"simpleIcons": "livekit",
+		"logos": "livekit"
+	},
+	{
+		"name": "LlamaIndex",
+		"slug": "llama-index",
+		"simpleIcons": null,
+		"logos": "llama-index"
+	},
+	{
+		"name": "Loader",
+		"slug": "loader",
+		"simpleIcons": null,
+		"logos": "loader"
+	},
+	{
+		"name": "Lodash",
+		"slug": "lodash",
+		"simpleIcons": "lodash",
+		"logos": "lodash"
+	},
+	{
+		"name": "Logentries",
+		"slug": "logentries",
+		"simpleIcons": null,
+		"logos": "logentries"
+	},
+	{
+		"name": "Logstash",
+		"slug": "logstash",
+		"simpleIcons": "logstash",
+		"logos": "logstash"
+	},
+	{
+		"name": "Looker",
+		"slug": "looker",
+		"simpleIcons": "looker",
+		"logos": "looker"
+	},
+	{
+		"name": "Loom",
+		"slug": "loom",
+		"simpleIcons": "loom",
+		"logos": "loom"
+	},
+	{
+		"name": "Loopback",
+		"slug": "loopback",
+		"simpleIcons": "loopback",
+		"logos": "loopback"
+	},
+	{
+		"name": "Losant",
+		"slug": "losant",
+		"simpleIcons": null,
+		"logos": "losant"
+	},
+	{
+		"name": "Lua",
+		"slug": "lua",
+		"simpleIcons": "lua",
+		"logos": "lua"
+	},
+	{
+		"name": "Lumen",
+		"slug": "lumen",
+		"simpleIcons": "lumen",
+		"logos": "lumen"
+	},
+	{
+		"name": "MacOS",
+		"slug": "macos",
+		"simpleIcons": "macos",
+		"logos": "macos"
+	},
+	{
+		"name": "Maestro",
+		"slug": "maestro",
+		"simpleIcons": null,
+		"logos": "maestro"
+	},
+	{
+		"name": "Mailchimp",
+		"slug": "mailchimp",
+		"simpleIcons": "mailchimp",
+		"logos": "mailchimp"
+	},
+	{
+		"name": "Mailgun",
+		"slug": "mailgun",
+		"simpleIcons": "mailgun",
+		"logos": "mailgun"
+	},
+	{
+		"name": "Mailjet",
+		"slug": "mailjet",
+		"simpleIcons": null,
+		"logos": "mailjet"
+	},
+	{
+		"name": "MalinaJs",
+		"slug": "malinajs",
+		"simpleIcons": null,
+		"logos": "malinajs"
+	},
+	{
+		"name": "Manjaro",
+		"slug": "manjaro",
+		"simpleIcons": "manjaro",
+		"logos": "manjaro"
+	},
+	{
+		"name": "Mantine",
+		"slug": "mantine",
+		"simpleIcons": "mantine",
+		"logos": "mantine"
+	},
+	{
+		"name": "Mapbox",
+		"slug": "mapbox",
+		"simpleIcons": "mapbox",
+		"logos": "mapbox"
+	},
+	{
+		"name": "MAPSME",
+		"slug": "maps-me",
+		"simpleIcons": null,
+		"logos": "maps-me"
+	},
+	{
+		"name": "Mapzen",
+		"slug": "mapzen",
+		"simpleIcons": null,
+		"logos": "mapzen"
+	},
+	{
+		"name": "MariaDB",
+		"slug": "mariadb",
+		"simpleIcons": "mariadb",
+		"logos": "mariadb"
+	},
+	{
+		"name": "MarionetteJs",
+		"slug": "marionette",
+		"simpleIcons": null,
+		"logos": "marionette"
+	},
+	{
+		"name": "Markdown",
+		"slug": "markdown",
+		"simpleIcons": "markdown",
+		"logos": "markdown"
+	},
+	{
+		"name": "Marko",
+		"slug": "marko",
+		"simpleIcons": "marko",
+		"logos": "marko"
+	},
+	{
+		"name": "Mastercard",
+		"slug": "mastercard",
+		"simpleIcons": "mastercard",
+		"logos": "mastercard"
+	},
+	{
+		"name": "Mastodon",
+		"slug": "mastodon",
+		"simpleIcons": "mastodon",
+		"logos": "mastodon"
+	},
+	{
+		"name": "MaterialUI",
+		"slug": "material-ui",
+		"simpleIcons": "mui",
+		"logos": "material-ui"
+	},
+	{
+		"name": "Matomo",
+		"slug": "matomo",
+		"simpleIcons": "matomo",
+		"logos": "matomo"
+	},
+	{
+		"name": "Mattermost",
+		"slug": "mattermost",
+		"simpleIcons": "mattermost",
+		"logos": "mattermost"
+	},
+	{
+		"name": "Mautic",
+		"slug": "mautic",
+		"simpleIcons": "mautic",
+		"logos": "mautic"
+	},
+	{
+		"name": "MDX",
+		"slug": "mdx",
+		"simpleIcons": "mdx",
+		"logos": "mdx"
+	},
+	{
+		"name": "Medium",
+		"slug": "medium",
+		"simpleIcons": "medium",
+		"logos": "medium"
+	},
+	{
+		"name": "Medusa",
+		"slug": "medusa",
+		"simpleIcons": "medusa",
+		"logos": "medusa"
+	},
+	{
+		"name": "Meilisearch",
+		"slug": "meilisearch",
+		"simpleIcons": "meilisearch",
+		"logos": "meilisearch"
+	},
+	{
+		"name": "Memgraph",
+		"slug": "memgraph",
+		"simpleIcons": null,
+		"logos": "memgraph"
+	},
+	{
+		"name": "Mercurial",
+		"slug": "mercurial",
+		"simpleIcons": "mercurial",
+		"logos": "mercurial"
+	},
+	{
+		"name": "Mermaid",
+		"slug": "mermaid",
+		"simpleIcons": "mermaid",
+		"logos": "mermaid"
+	},
+	{
+		"name": "Mesos",
+		"slug": "mesos",
+		"simpleIcons": null,
+		"logos": "mesos"
+	},
+	{
+		"name": "Messenger",
+		"slug": "messenger",
+		"simpleIcons": "messenger",
+		"logos": "messenger"
+	},
+	{
+		"name": "Meta",
+		"slug": "meta",
+		"simpleIcons": "meta",
+		"logos": "meta"
+	},
+	{
+		"name": "MetaAI",
+		"slug": "meta-ai",
+		"simpleIcons": "metaai",
+		"logos": "meta-ai"
+	},
+	{
+		"name": "Metabase",
+		"slug": "metabase",
+		"simpleIcons": "metabase",
+		"logos": "metabase"
+	},
+	{
+		"name": "MetaMask",
+		"slug": "metamask",
+		"simpleIcons": null,
+		"logos": "metamask"
+	},
+	{
+		"name": "Meteor",
+		"slug": "meteor",
+		"simpleIcons": "meteor",
+		"logos": "meteor"
+	},
+	{
+		"name": "Micro",
+		"slug": "micro",
+		"simpleIcons": null,
+		"logos": "micro"
+	},
+	{
+		"name": "Microcosm",
+		"slug": "microcosm",
+		"simpleIcons": null,
+		"logos": "microcosm"
+	},
+	{
+		"name": "MicroPython",
+		"slug": "micropython",
+		"simpleIcons": "micropython",
+		"logos": "micropython"
+	},
+	{
+		"name": "Microsoft",
+		"slug": "microsoft",
+		"simpleIcons": null,
+		"logos": "microsoft"
+	},
+	{
+		"name": "MicrosoftAzure",
+		"slug": "microsoft-azure",
+		"simpleIcons": null,
+		"logos": "microsoft-azure"
+	},
+	{
+		"name": "MicrosoftOneDrive",
+		"slug": "microsoft-onedrive",
+		"simpleIcons": null,
+		"logos": "microsoft-onedrive"
+	},
+	{
+		"name": "MicrosoftTeams",
+		"slug": "microsoft-teams",
+		"simpleIcons": null,
+		"logos": "microsoft-teams"
+	},
+	{
+		"name": "MicrosoftWindows",
+		"slug": "microsoft-windows",
+		"simpleIcons": null,
+		"logos": "microsoft-windows"
+	},
+	{
+		"name": "Mida",
+		"slug": "mida",
+		"simpleIcons": null,
+		"logos": "mida"
+	},
+	{
+		"name": "Middleman",
+		"slug": "middleman",
+		"simpleIcons": null,
+		"logos": "middleman"
+	},
+	{
+		"name": "Midjourney",
+		"slug": "midjourney",
+		"simpleIcons": null,
+		"logos": "midjourney"
+	},
+	{
+		"name": "Milligram",
+		"slug": "milligram",
+		"simpleIcons": null,
+		"logos": "milligram"
+	},
+	{
+		"name": "Milvus",
+		"slug": "milvus",
+		"simpleIcons": "milvus",
+		"logos": "milvus"
+	},
+	{
+		"name": "MindsDB",
+		"slug": "mindsdb",
+		"simpleIcons": null,
+		"logos": "mindsdb"
+	},
+	{
+		"name": "MiniMax",
+		"slug": "minimax",
+		"simpleIcons": "minimax",
+		"logos": "minimax"
+	},
+	{
+		"name": "Miro",
+		"slug": "miro",
+		"simpleIcons": "miro",
+		"logos": "miro"
+	},
+	{
+		"name": "MistIo",
+		"slug": "mist",
+		"simpleIcons": null,
+		"logos": "mist"
+	},
+	{
+		"name": "MistralAI",
+		"slug": "mistral-ai",
+		"simpleIcons": "mistralai",
+		"logos": "mistral-ai"
+	},
+	{
+		"name": "Mixmax",
+		"slug": "mixmax",
+		"simpleIcons": null,
+		"logos": "mixmax"
+	},
+	{
+		"name": "Mixpanel",
+		"slug": "mixpanel",
+		"simpleIcons": "mixpanel",
+		"logos": "mixpanel"
+	},
+	{
+		"name": "MobX",
+		"slug": "mobx",
+		"simpleIcons": "mobx",
+		"logos": "mobx"
+	},
+	{
+		"name": "Mocha",
+		"slug": "mocha",
+		"simpleIcons": "mocha",
+		"logos": "mocha"
+	},
+	{
+		"name": "Mockflow",
+		"slug": "mockflow",
+		"simpleIcons": null,
+		"logos": "mockflow"
+	},
+	{
+		"name": "MODX",
+		"slug": "modx",
+		"simpleIcons": "modx",
+		"logos": "modx"
+	},
+	{
+		"name": "MomentJs",
+		"slug": "momentjs",
+		"simpleIcons": null,
+		"logos": "momentjs"
+	},
+	{
+		"name": "Monday",
+		"slug": "monday",
+		"simpleIcons": null,
+		"logos": "monday"
+	},
+	{
+		"name": "Monero",
+		"slug": "monero",
+		"simpleIcons": "monero",
+		"logos": "monero"
+	},
+	{
+		"name": "MoonshotAI",
+		"slug": "moonshot-ai",
+		"simpleIcons": "moonshotai",
+		"logos": "moonshot-ai"
+	},
+	{
+		"name": "Morpheus",
+		"slug": "morpheus",
+		"simpleIcons": null,
+		"logos": "morpheus"
+	},
+	{
+		"name": "Mozilla",
+		"slug": "mozilla",
+		"simpleIcons": "mozilla",
+		"logos": "mozilla"
+	},
+	{
+		"name": "MPS",
+		"slug": "mps",
+		"simpleIcons": null,
+		"logos": "mps"
+	},
+	{
+		"name": "MSW",
+		"slug": "msw",
+		"simpleIcons": null,
+		"logos": "msw"
+	},
+	{
+		"name": "Multipass",
+		"slug": "multipass",
+		"simpleIcons": null,
+		"logos": "multipass"
+	},
+	{
+		"name": "Muse",
+		"slug": "meta-muse",
+		"simpleIcons": null,
+		"logos": "meta-muse"
+	},
+	{
+		"name": "MySQL",
+		"slug": "mysql",
+		"simpleIcons": "mysql",
+		"logos": "mysql"
+	},
+	{
+		"name": "N8n",
+		"slug": "n8n",
+		"simpleIcons": "n8n",
+		"logos": "n8n"
+	},
+	{
+		"name": "NaiveUI",
+		"slug": "naiveui",
+		"simpleIcons": null,
+		"logos": "naiveui"
+	},
+	{
+		"name": "Namecheap",
+		"slug": "namecheap",
+		"simpleIcons": "namecheap",
+		"logos": "namecheap"
+	},
+	{
+		"name": "Nanonets",
+		"slug": "nanonets",
+		"simpleIcons": null,
+		"logos": "nanonets"
+	},
+	{
+		"name": "NativeScript",
+		"slug": "nativescript",
+		"simpleIcons": "nativescript",
+		"logos": "nativescript"
+	},
+	{
+		"name": "NATS",
+		"slug": "nats",
+		"simpleIcons": null,
+		"logos": "nats"
+	},
+	{
+		"name": "Neo4j",
+		"slug": "neo4j",
+		"simpleIcons": "neo4j",
+		"logos": "neo4j"
+	},
+	{
+		"name": "Neon",
+		"slug": "neon",
+		"simpleIcons": "neon",
+		"logos": "neon"
+	},
+	{
+		"name": "NestJS",
+		"slug": "nestjs",
+		"simpleIcons": "nestjs",
+		"logos": "nestjs"
+	},
+	{
+		"name": "NetBeans",
+		"slug": "netbeans",
+		"simpleIcons": null,
+		"logos": "netbeans"
+	},
+	{
+		"name": "Netflix",
+		"slug": "netflix",
+		"simpleIcons": "netflix",
+		"logos": "netflix"
+	},
+	{
+		"name": "NetwideAssembler",
+		"slug": "nasm",
+		"simpleIcons": null,
+		"logos": "nasm"
+	},
+	{
+		"name": "Neverinstall",
+		"slug": "neverinstall",
+		"simpleIcons": null,
+		"logos": "neverinstall"
+	},
+	{
+		"name": "NewRelic",
+		"slug": "new-relic",
+		"simpleIcons": "newrelic",
+		"logos": "new-relic"
+	},
+	{
+		"name": "Nextflow",
+		"slug": "nextflow",
+		"simpleIcons": "nextflow",
+		"logos": "nextflow"
+	},
+	{
+		"name": "NGINX",
+		"slug": "nginx",
+		"simpleIcons": "nginx",
+		"logos": "nginx"
+	},
+	{
+		"name": "Ngrok",
+		"slug": "ngrok",
+		"simpleIcons": "ngrok",
+		"logos": "ngrok"
+	},
+	{
+		"name": "Nhost",
+		"slug": "nhost",
+		"simpleIcons": "nhost",
+		"logos": "nhost"
+	},
+	{
+		"name": "NightwatchJs",
+		"slug": "nightwatch",
+		"simpleIcons": null,
+		"logos": "nightwatch"
+	},
+	{
+		"name": "Nim",
+		"slug": "nim-lang",
+		"simpleIcons": "nim",
+		"logos": "nim-lang"
+	},
+	{
+		"name": "NocoDB",
+		"slug": "nocodb",
+		"simpleIcons": null,
+		"logos": "nocodb"
+	},
+	{
+		"name": "Nodal",
+		"slug": "nodal",
+		"simpleIcons": null,
+		"logos": "nodal"
+	},
+	{
+		"name": "NodeOS",
+		"slug": "nodeos",
+		"simpleIcons": null,
+		"logos": "nodeos"
+	},
+	{
+		"name": "NodeSass",
+		"slug": "node-sass",
+		"simpleIcons": null,
+		"logos": "node-sass"
+	},
+	{
+		"name": "NodeBots",
+		"slug": "nodebots",
+		"simpleIcons": null,
+		"logos": "nodebots"
+	},
+	{
+		"name": "Nodemon",
+		"slug": "nodemon",
+		"simpleIcons": "nodemon",
+		"logos": "nodemon"
+	},
+	{
+		"name": "Nomad",
+		"slug": "nomad",
+		"simpleIcons": "nomad",
+		"logos": "nomad"
+	},
+	{
+		"name": "NotebookLM",
+		"slug": "notebook-lm",
+		"simpleIcons": "notebooklm",
+		"logos": "notebook-lm"
+	},
+	{
+		"name": "Noysi",
+		"slug": "noysi",
+		"simpleIcons": null,
+		"logos": "noysi"
+	},
+	{
+		"name": "Nuclide",
+		"slug": "nuclide",
+		"simpleIcons": null,
+		"logos": "nuclide"
+	},
+	{
+		"name": "NuGet",
+		"slug": "nuget",
+		"simpleIcons": "nuget",
+		"logos": "nuget"
+	},
+	{
+		"name": "NumPy",
+		"slug": "numpy",
+		"simpleIcons": "numpy",
+		"logos": "numpy"
+	},
+	{
+		"name": "Nuxt",
+		"slug": "nuxt",
+		"simpleIcons": "nuxt",
+		"logos": "nuxt"
+	},
+	{
+		"name": "Nvidia",
+		"slug": "nvidia",
+		"simpleIcons": "nvidia",
+		"logos": "nvidia"
+	},
+	{
+		"name": "Nvm",
+		"slug": "nvm",
+		"simpleIcons": "nvm",
+		"logos": "nvm"
+	},
+	{
+		"name": "Nx",
+		"slug": "nx",
+		"simpleIcons": "nx",
+		"logos": "nx"
+	},
+	{
+		"name": "OReilly",
+		"slug": "oreilly",
+		"simpleIcons": "oreilly",
+		"logos": "oreilly"
+	}
+]
