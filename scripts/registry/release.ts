@@ -17,6 +17,7 @@ export interface ReleaseRegistryOptions {
 	version: string;
 	repoRoot: string;
 	build?: (registryJsonPath: string, outDir: string) => Promise<void>;
+	format?: (buildDir: string) => Promise<void>;
 }
 
 async function runShadcnBuild(
@@ -44,6 +45,27 @@ async function runShadcnBuild(
 				? resolvePromise()
 				: reject(
 						new Error(`shadcn build terminó con código ${code ?? "nulo"}`),
+					),
+		);
+	});
+}
+
+async function runBiomeFormat(
+	buildDir: string,
+	repoRoot: string,
+): Promise<void> {
+	await new Promise<void>((resolvePromise, reject) => {
+		const child = spawn(
+			join(repoRoot, "node_modules/.bin/biome"),
+			["format", "--write", "--vcs-use-ignore-file=false", buildDir],
+			{ cwd: repoRoot, stdio: "inherit" },
+		);
+		child.once("error", reject);
+		child.once("exit", (code) =>
+			code === 0
+				? resolvePromise()
+				: reject(
+						new Error(`biome format terminó con código ${code ?? "nulo"}`),
 					),
 		);
 	});
@@ -100,9 +122,12 @@ export async function releaseRegistry(
 		}));
 		await writeFile(
 			compiledRegistryPath,
-			JSON.stringify(registry, null, 2),
+			JSON.stringify(registry, null, "\t"),
 			"utf8",
 		);
+		await (
+			options.format ?? ((directory) => runBiomeFormat(directory, repoRoot))
+		)(buildDir);
 		await mkdir(publicRDir, { recursive: true });
 		if (existsSync(outDir))
 			throw new Error(

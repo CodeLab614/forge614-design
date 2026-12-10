@@ -4,8 +4,10 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
+	readdirSync,
 	readFileSync,
 	rmSync,
+	symlinkSync,
 	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -23,6 +25,7 @@ function createRoot(): string {
 	cpSync(join(repositoryRoot, "packages/icons/src"), iconsSource, {
 		recursive: true,
 	});
+
 	return root;
 }
 
@@ -100,12 +103,149 @@ describe("registry:release", () => {
 		}
 	});
 
+	it("formatea el índice y las piezas antes de publicar", async () => {
+		const root = createRoot();
+		try {
+			const result = await releaseRegistry({
+				version: "0.1.0",
+				repoRoot: root,
+				build: async (_registryPath, outDir) => {
+					mkdirSync(outDir, { recursive: true });
+					writeFileSync(
+						join(outDir, "registry.json"),
+						JSON.stringify(
+							{ items: [{ name: "example", files: [] }] },
+							null,
+							2,
+						),
+					);
+					writeFileSync(
+						join(outDir, "example.json"),
+						'{\n  "name": "example"\n}\n',
+					);
+				},
+				format: async (buildDir) => {
+					const biomePath = join(repositoryRoot, "node_modules/.bin/biome");
+					const formatResult = spawnSync(
+						biomePath,
+						["format", "--write", buildDir],
+						{ cwd: repositoryRoot, encoding: "utf8" },
+					);
+					if (formatResult.status !== 0)
+						throw new Error(`${formatResult.stdout}${formatResult.stderr}`);
+				},
+			});
+
+			const registryText = readFileSync(
+				join(result.outDir, "registry.json"),
+				"utf8",
+			);
+			const itemText = readFileSync(
+				join(result.outDir, "example.json"),
+				"utf8",
+			);
+			expect(registryText).toContain('\n\t"items"');
+			expect(itemText).toContain('\n\t"name"');
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("formatea archivos dentro del staging ignorado con Biome real", async () => {
+		const stagingRoot = join(repositoryRoot, ".registry-staging");
+		let root = "";
+		try {
+			mkdirSync(stagingRoot, { recursive: true });
+			root = mkdtempSync(join(stagingRoot, "biome-format-test-"));
+			const iconsSource = join(root, "packages/icons/src");
+			mkdirSync(iconsSource, { recursive: true });
+			cpSync(join(repositoryRoot, "packages/icons/src"), iconsSource, {
+				recursive: true,
+			});
+			symlinkSync(
+				join(repositoryRoot, "node_modules"),
+				join(root, "node_modules"),
+			);
+			const result = await releaseRegistry({
+				version: "0.1.0",
+				repoRoot: root,
+				build: async (_registryPath, outDir) => {
+					mkdirSync(outDir, { recursive: true });
+					writeFileSync(join(outDir, "registry.json"), '{\n  "items": []\n}\n');
+				},
+			});
+
+			expect(readFileSync(join(result.outDir, "registry.json"), "utf8")).toBe(
+				'{\n\t"items": []\n}\n',
+			);
+		} finally {
+			if (root) rmSync(root, { recursive: true, force: true });
+			if (existsSync(stagingRoot) && readdirSync(stagingRoot).length === 0)
+				rmSync(stagingRoot, { recursive: true, force: true });
+		}
+	});
+
+	it("no publica la versión si falla el formateo", async () => {
+		const root = createRoot();
+		try {
+			await expect(
+				releaseRegistry({
+					version: "0.1.0",
+					repoRoot: root,
+					build: async (_registryPath, outDir) => {
+						mkdirSync(outDir, { recursive: true });
+						writeFileSync(join(outDir, "registry.json"), '{"items":[]}');
+					},
+					format: async () => {
+						throw new Error("format failed");
+					},
+				}),
+			).rejects.toThrow("format failed");
+			expect(existsSync(join(root, "apps/web/public/r/0.1.0"))).toBe(false);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
+	it("termina el formateo antes de mover buildDir", async () => {
+		const root = createRoot();
+		let versionExistsDuringFormat = true;
+		try {
+			const result = await releaseRegistry({
+				version: "0.1.0",
+				repoRoot: root,
+				build: async (_registryPath, outDir) => {
+					mkdirSync(outDir, { recursive: true });
+					writeFileSync(join(outDir, "registry.json"), '{"items":[]}');
+				},
+				format: async () => {
+					versionExistsDuringFormat = existsSync(
+						join(root, "apps/web/public/r/0.1.0"),
+					);
+				},
+			});
+			expect(versionExistsDuringFormat).toBe(false);
+			expect(existsSync(result.outDir)).toBe(true);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
 	it("builds a complete registry with shadcn", async () => {
 		const root = createRoot();
 		try {
 			const result = await releaseRegistry({
 				version: "0.1.0",
 				repoRoot: root,
+				format: async (buildDir) => {
+					const formatResult = spawnSync(
+						join(repositoryRoot, "node_modules/.bin/biome"),
+						["format", "--write", buildDir],
+						{ cwd: repositoryRoot, encoding: "utf8" },
+					);
+					if (formatResult.status !== 0)
+						throw new Error(`${formatResult.stdout}${formatResult.stderr}`);
+				},
 			});
 			expect(result.itemCount).toBeGreaterThan(3);
 			const registry = JSON.parse(
