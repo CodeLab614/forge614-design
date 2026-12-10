@@ -1,0 +1,21 @@
+// GENERADO POR `bun run icon:register`. No lo edites a mano.
+// Qdrant — adaptado de Simple Icons «Qdrant» (Simple Icons contributors) · CC0-1.0 · https://github.com/simple-icons/simple-icons
+import { createFillIcon } from "../../web/factory";
+import type { FillIconSource } from "../../geometry";
+const QdrantMonoSource: FillIconSource = {
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "shapes": [
+      {
+        "tag": "path",
+        "d": "m12 16.5 3.897-2.25v-4.5L12 7.5 8.103 9.75v4.5zM1.607 18 12 24l3.897-2.25v-4.5L12 19.5l-6.495-3.75v-7.5L12 4.5l6.495 3.75v15L22.393 21V6L12 0 1.607 6Z",
+        "paint": {
+          "fill": "primary",
+          "stroke": "none"
+        }
+      }
+    ]
+  },
+  "color": "#000000"
+};
+export const QdrantMono = createFillIcon("QdrantMono", QdrantMonoSource);

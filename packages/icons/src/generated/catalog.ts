@@ -14774,6 +14774,236 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
     }
   },
   {
+    "slug": "origin",
+    "name": "Origin",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Origin"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "origin"
+      }
+    }
+  },
+  {
+    "slug": "ory",
+    "name": "Ory",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Ory"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "ory-icon"
+      }
+    }
+  },
+  {
+    "slug": "osquery",
+    "name": "Osquery",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "osquery"
+    }
+  },
+  {
+    "slug": "overloop",
+    "name": "Overloop",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "overloop-icon"
+    }
+  },
+  {
+    "slug": "oxc",
+    "name": "Oxc",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Oxc"
+    }
+  },
+  {
+    "slug": "p5js",
+    "name": "P5Js",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "p5.js"
+    }
+  },
+  {
+    "slug": "packer",
+    "name": "Packer",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Packer"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "packer"
+      }
+    }
+  },
+  {
+    "slug": "pagekit",
+    "name": "Pagekit",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pagekit"
+    }
+  },
+  {
+    "slug": "pagekite",
+    "name": "PageKite",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "pagekite"
+    }
+  },
+  {
+    "slug": "pagerduty",
+    "name": "PagerDuty",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PagerDuty"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pagerduty-icon"
+      }
+    }
+  },
+  {
+    "slug": "panda",
+    "name": "Panda",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "panda"
+    }
+  },
+  {
+    "slug": "pandas",
+    "name": "Pandas",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "pandas"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pandas-icon"
+      }
+    }
+  },
+  {
     "slug": "panel-left-close",
     "name": "PanelLeftClose",
     "variants": [
@@ -14810,6 +15040,191 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
     }
   },
   {
+    "slug": "pangolin",
+    "name": "Pangolin",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pangolin"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pangolin-icon"
+      }
+    }
+  },
+  {
+    "slug": "parcel",
+    "name": "Parcel",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "parcel-icon"
+    }
+  },
+  {
+    "slug": "parse",
+    "name": "Parse",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "parse"
+    }
+  },
+  {
+    "slug": "parsehub",
+    "name": "ParseHub",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "parsehub"
+    }
+  },
+  {
+    "slug": "partytown",
+    "name": "Partytown",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "partytown-icon"
+    }
+  },
+  {
+    "slug": "passbolt",
+    "name": "Passbolt",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Passbolt"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "passbolt-icon"
+      }
+    }
+  },
+  {
+    "slug": "passport",
+    "name": "Passport",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Passport"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "passport"
+      }
+    }
+  },
+  {
+    "slug": "patreon",
+    "name": "Patreon",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Patreon"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "patreon"
+      }
+    }
+  },
+  {
+    "slug": "paypal",
+    "name": "PayPal",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PayPal"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "paypal"
+      }
+    }
+  },
+  {
     "slug": "pen",
     "name": "Pen",
     "variants": [
@@ -14827,6 +15242,181 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
     }
   },
   {
+    "slug": "penpot",
+    "name": "Penpot",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Penpot"
+    }
+  },
+  {
+    "slug": "pepperoni",
+    "name": "Pepperoni",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "pepperoni"
+    }
+  },
+  {
+    "slug": "percona",
+    "name": "Percona",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "percona"
+    }
+  },
+  {
+    "slug": "percy",
+    "name": "Percy",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Percy"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "percy-icon"
+      }
+    }
+  },
+  {
+    "slug": "perl",
+    "name": "Perl",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Perl"
+    }
+  },
+  {
+    "slug": "perplexity",
+    "name": "Perplexity",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Perplexity"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "perplexity-icon"
+      }
+    }
+  },
+  {
+    "slug": "phoenix",
+    "name": "Phoenix",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "phoenix"
+    }
+  },
+  {
+    "slug": "phpstorm",
+    "name": "PhpStorm",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PhpStorm"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "phpstorm"
+      }
+    }
+  },
+  {
+    "slug": "pi-code",
+    "name": "Pi",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pi"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pi-code"
+      }
+    }
+  },
+  {
     "slug": "pie-chart",
     "name": "PieChart",
     "variants": [
@@ -14841,6 +15431,331 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "author": "Vuesax",
       "license": "MIT",
       "url": "https://github.com/rendinjast/iconsax-react"
+    }
+  },
+  {
+    "slug": "pinia",
+    "name": "Pinia",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pinia"
+    }
+  },
+  {
+    "slug": "pinterest",
+    "name": "Pinterest",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pinterest"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pinterest"
+      }
+    }
+  },
+  {
+    "slug": "pipecat",
+    "name": "Pipecat",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pipecat"
+    }
+  },
+  {
+    "slug": "planetscale",
+    "name": "PlanetScale",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PlanetScale"
+    }
+  },
+  {
+    "slug": "planless",
+    "name": "Planless",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "planless-icon"
+    }
+  },
+  {
+    "slug": "plasmic",
+    "name": "Plasmic",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "plasmic"
+    }
+  },
+  {
+    "slug": "plastic-scm",
+    "name": "PlasticSCM",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "plastic-scm"
+    }
+  },
+  {
+    "slug": "platformio",
+    "name": "PlatformIO",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PlatformIO"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "platformio"
+      }
+    }
+  },
+  {
+    "slug": "play",
+    "name": "PlayFramework",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "play"
+    }
+  },
+  {
+    "slug": "playwright",
+    "name": "Playwright",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "playwright"
+    }
+  },
+  {
+    "slug": "pluralsight",
+    "name": "Pluralsight",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pluralsight"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pluralsight-icon"
+      }
+    }
+  },
+  {
+    "slug": "pm2",
+    "name": "Pm2",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PM2"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pm2-icon"
+      }
+    }
+  },
+  {
+    "slug": "pnpm",
+    "name": "Pnpm",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "pnpm"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pnpm"
+      }
+    }
+  },
+  {
+    "slug": "pocket-base",
+    "name": "PocketBase",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PocketBase"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pocket-base"
+      }
+    }
+  },
+  {
+    "slug": "poeditor",
+    "name": "POEditor",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "poeditor"
+    }
+  },
+  {
+    "slug": "postcss",
+    "name": "PostCSS",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PostCSS"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "postcss"
+      }
+    }
+  },
+  {
+    "slug": "postgraphile",
+    "name": "Postgraphile",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "postgraphile"
     }
   },
   {
@@ -14869,6 +15784,1086 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
     }
   },
   {
+    "slug": "posthog",
+    "name": "PostHog",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PostHog"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "posthog-icon"
+      }
+    }
+  },
+  {
+    "slug": "postman",
+    "name": "Postman",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Postman"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "postman-icon"
+      }
+    }
+  },
+  {
+    "slug": "pouchdb",
+    "name": "PouchDB",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "pouchdb"
+    }
+  },
+  {
+    "slug": "preact",
+    "name": "Preact",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Preact"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "preact"
+      }
+    }
+  },
+  {
+    "slug": "prerender",
+    "name": "Prerender",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "prerender-icon"
+    }
+  },
+  {
+    "slug": "prestashop",
+    "name": "PrestaShop",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PrestaShop"
+    }
+  },
+  {
+    "slug": "presto",
+    "name": "Presto",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Presto"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "presto-icon"
+      }
+    }
+  },
+  {
+    "slug": "prettier",
+    "name": "Prettier",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Prettier"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "prettier"
+      }
+    }
+  },
+  {
+    "slug": "prisma",
+    "name": "Prisma",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Prisma"
+    }
+  },
+  {
+    "slug": "prismic",
+    "name": "Prismic",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Prismic"
+    }
+  },
+  {
+    "slug": "processing",
+    "name": "Processing",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "processing"
+    }
+  },
+  {
+    "slug": "processwire",
+    "name": "ProcessWire",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "ProcessWire"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "processwire-icon"
+      }
+    }
+  },
+  {
+    "slug": "productboard",
+    "name": "Productboard",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "productboard-icon"
+    }
+  },
+  {
+    "slug": "producthunt",
+    "name": "ProductHunt",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Product Hunt"
+    }
+  },
+  {
+    "slug": "progress",
+    "name": "Progress",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Progress"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "progress"
+      }
+    }
+  },
+  {
+    "slug": "prometheus",
+    "name": "Prometheus",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Prometheus"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "prometheus"
+      }
+    }
+  },
+  {
+    "slug": "promises",
+    "name": "PromisesAPlus",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "promises"
+    }
+  },
+  {
+    "slug": "proofy",
+    "name": "Proofy",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "proofy"
+    }
+  },
+  {
+    "slug": "protoio",
+    "name": "ProtoIo",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Proto.io"
+    }
+  },
+  {
+    "slug": "protractor",
+    "name": "Protractor",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Protractor"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "protractor"
+      }
+    }
+  },
+  {
+    "slug": "pug",
+    "name": "Pug",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pug"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pug"
+      }
+    }
+  },
+  {
+    "slug": "pulumi",
+    "name": "Pulumi",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pulumi"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pulumi-icon"
+      }
+    }
+  },
+  {
+    "slug": "pumpkindb",
+    "name": "PumpkinDB",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "pumpkindb"
+    }
+  },
+  {
+    "slug": "puppet",
+    "name": "Puppet",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Puppet"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "puppet-icon"
+      }
+    }
+  },
+  {
+    "slug": "puppeteer",
+    "name": "Puppeteer",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Puppeteer"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "puppeteer"
+      }
+    }
+  },
+  {
+    "slug": "purescript",
+    "name": "PureScript",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PureScript"
+    }
+  },
+  {
+    "slug": "pushbullet",
+    "name": "Pushbullet",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pushbullet"
+    }
+  },
+  {
+    "slug": "pusher",
+    "name": "Pusher",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pusher"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pusher-icon"
+      }
+    }
+  },
+  {
+    "slug": "pwa",
+    "name": "Pwa",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PWA"
+    }
+  },
+  {
+    "slug": "pycharm",
+    "name": "PyCharm",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PyCharm"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pycharm"
+      }
+    }
+  },
+  {
+    "slug": "pydantic",
+    "name": "Pydantic",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Pydantic"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pydantic-icon"
+      }
+    }
+  },
+  {
+    "slug": "pypi",
+    "name": "PyPI",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PyPI"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pypi"
+      }
+    }
+  },
+  {
+    "slug": "python",
+    "name": "Python",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Python"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "python"
+      }
+    }
+  },
+  {
+    "slug": "pytorch",
+    "name": "PyTorch",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PyTorch"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pytorch-icon"
+      }
+    }
+  },
+  {
+    "slug": "pyup",
+    "name": "PyUp",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "PyUp"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "pyup"
+      }
+    }
+  },
+  {
+    "slug": "q",
+    "name": "Q",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "q"
+    }
+  },
+  {
+    "slug": "qdrant",
+    "name": "Qdrant",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Qdrant"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "qdrant-icon"
+      }
+    }
+  },
+  {
+    "slug": "qlik",
+    "name": "Qlik",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Qlik"
+    }
+  },
+  {
+    "slug": "qodo",
+    "name": "Qodo",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Qodo"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "qodo-icon"
+      }
+    }
+  },
+  {
+    "slug": "qt",
+    "name": "Qt",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Qt"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "qt"
+      }
+    }
+  },
+  {
+    "slug": "qualcomm",
+    "name": "Qualcomm",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Qualcomm"
+    }
+  },
+  {
+    "slug": "quarkus",
+    "name": "Quarkus",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Quarkus"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "quarkus-icon"
+      }
+    }
+  },
+  {
+    "slug": "quay",
+    "name": "Quay",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "quay"
+    }
+  },
+  {
+    "slug": "quobyte",
+    "name": "Quobyte",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "quobyte"
+    }
+  },
+  {
+    "slug": "quora",
+    "name": "Quora",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Quora"
+    }
+  },
+  {
+    "slug": "qwen-code",
+    "name": "QwenCode",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "qwen-code"
+    }
+  },
+  {
+    "slug": "qwik",
+    "name": "Qwik",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Qwik"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "qwik-icon"
+      }
+    }
+  },
+  {
+    "slug": "r-lang",
+    "name": "R",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "r-lang"
+    }
+  },
+  {
+    "slug": "rabbitmq",
+    "name": "RabbitMQ",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "RabbitMQ"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "rabbitmq-icon"
+      }
+    }
+  },
+  {
+    "slug": "rackspace",
+    "name": "Rackspace",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "rackspace-icon"
+    }
+  },
+  {
+    "slug": "radix",
+    "name": "RadixUI",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Radix UI"
+    }
+  },
+  {
+    "slug": "ragflow",
+    "name": "RAGFlow",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "ragflow"
+    }
+  },
+  {
+    "slug": "railway",
+    "name": "Railway",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Railway"
+    }
+  },
+  {
+    "slug": "rancher",
+    "name": "Rancher",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Rancher"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "rancher-icon"
+      }
+    }
+  },
+  {
     "slug": "ranking",
     "name": "Ranking",
     "variants": [
@@ -14883,6 +16878,61 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "author": "Vuesax",
       "license": "MIT",
       "url": "https://github.com/rendinjast/iconsax-react"
+    }
+  },
+  {
+    "slug": "raphael",
+    "name": "Raphael",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "raphael"
+    }
+  },
+  {
+    "slug": "raspberry-pi",
+    "name": "RaspberryPi",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Raspberry Pi"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "raspberry-pi"
+      }
+    }
+  },
+  {
+    "slug": "rax",
+    "name": "Rax",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "rax"
     }
   },
   {
@@ -14907,6 +16957,206 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
         "license": "CC0-1.0",
         "url": "https://github.com/gilbarbara/logos",
         "original": "react"
+      }
+    }
+  },
+  {
+    "slug": "react-query",
+    "name": "ReactQuery",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "React Query"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "react-query-icon"
+      }
+    }
+  },
+  {
+    "slug": "react-router",
+    "name": "ReactRouter",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "React Router"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "react-router"
+      }
+    }
+  },
+  {
+    "slug": "reactivex",
+    "name": "ReactiveX",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "reactivex"
+    }
+  },
+  {
+    "slug": "reapp",
+    "name": "Reapp",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "reapp"
+    }
+  },
+  {
+    "slug": "reasonml",
+    "name": "ReasonML",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "reasonml-icon"
+    }
+  },
+  {
+    "slug": "recaptcha",
+    "name": "ReCAPTCHA",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "recaptcha"
+    }
+  },
+  {
+    "slug": "recoil",
+    "name": "Recoil",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Recoil"
+    }
+  },
+  {
+    "slug": "red-lang",
+    "name": "Red",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Red"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "red-lang"
+      }
+    }
+  },
+  {
+    "slug": "reddit",
+    "name": "Reddit",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Reddit"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "reddit-icon"
+      }
+    }
+  },
+  {
+    "slug": "redhat",
+    "name": "RedHat",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Red Hat"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "redhat-icon"
       }
     }
   },
@@ -14936,6 +17186,256 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
     }
   },
   {
+    "slug": "redsmin",
+    "name": "Redsmin",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "redsmin"
+    }
+  },
+  {
+    "slug": "redux",
+    "name": "Redux",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Redux"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "redux"
+      }
+    }
+  },
+  {
+    "slug": "redux-saga",
+    "name": "ReduxSaga",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Redux-Saga"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "redux-saga"
+      }
+    }
+  },
+  {
+    "slug": "redwoodjs",
+    "name": "RedwoodJS",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "RedwoodJS"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "redwoodjs"
+      }
+    }
+  },
+  {
+    "slug": "reindex",
+    "name": "Reindex",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "reindex"
+    }
+  },
+  {
+    "slug": "relay",
+    "name": "Relay",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Relay"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "relay"
+      }
+    }
+  },
+  {
+    "slug": "remix",
+    "name": "Remix",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Remix"
+    }
+  },
+  {
+    "slug": "renovatebot",
+    "name": "Renovate",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Renovate"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "renovatebot"
+      }
+    }
+  },
+  {
+    "slug": "replay",
+    "name": "Replay",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "replay-icon"
+    }
+  },
+  {
+    "slug": "replit",
+    "name": "Replit",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Replit"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "replit-icon"
+      }
+    }
+  },
+  {
+    "slug": "rescript",
+    "name": "ReScript",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "ReScript"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "rescript-icon"
+      }
+    }
+  },
+  {
+    "slug": "resend",
+    "name": "Resend",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Resend"
+    }
+  },
+  {
     "slug": "restore",
     "name": "Restore",
     "variants": [
@@ -14950,6 +17450,456 @@ export const ICON_CATALOG: readonly IconCatalogEntry[] = [
       "author": "480 Design",
       "license": "CC-BY-4.0",
       "url": "https://icon-sets.iconify.design/solar/"
+    }
+  },
+  {
+    "slug": "retell",
+    "name": "Retell",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "retell-icon"
+    }
+  },
+  {
+    "slug": "retool",
+    "name": "Retool",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Retool"
+    }
+  },
+  {
+    "slug": "riak",
+    "name": "Riak",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "riak"
+    }
+  },
+  {
+    "slug": "rider",
+    "name": "Rider",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Rider"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "rider"
+      }
+    }
+  },
+  {
+    "slug": "risc-v",
+    "name": "Riscv",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "RISC-V"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "risc-v-icon"
+      }
+    }
+  },
+  {
+    "slug": "risingwave",
+    "name": "RisingWave",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "risingwave-icon"
+    }
+  },
+  {
+    "slug": "rocket-chat",
+    "name": "RocketChat",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Rocket.Chat"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "rocket-chat-icon"
+      }
+    }
+  },
+  {
+    "slug": "rocksdb",
+    "name": "RocksDB",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "RocksDB"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "rocksdb"
+      }
+    }
+  },
+  {
+    "slug": "rocky-linux",
+    "name": "RockyLinux",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "rocky-linux-icon"
+    }
+  },
+  {
+    "slug": "rollbar",
+    "name": "Rollbar",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Rollbar"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "rollbar-icon"
+      }
+    }
+  },
+  {
+    "slug": "rolldown",
+    "name": "Rolldown",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Rolldown"
+    }
+  },
+  {
+    "slug": "rollupjs",
+    "name": "RollupJs",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "rollup.js"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "rollupjs"
+      }
+    }
+  },
+  {
+    "slug": "ros",
+    "name": "Ros",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "ROS"
+    }
+  },
+  {
+    "slug": "rsa",
+    "name": "Rsa",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "rsa"
+    }
+  },
+  {
+    "slug": "rsmq",
+    "name": "Rsmq",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "rsmq"
+    }
+  },
+  {
+    "slug": "rubocop",
+    "name": "RuboCop",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "rubocop"
+    }
+  },
+  {
+    "slug": "ruby",
+    "name": "Ruby",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "ruby"
+    }
+  },
+  {
+    "slug": "rubygems",
+    "name": "RubyGems",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "RubyGems"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "rubygems"
+      }
+    }
+  },
+  {
+    "slug": "rubymine",
+    "name": "RubyMine",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "RubyMine"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "rubymine"
+      }
+    }
+  },
+  {
+    "slug": "runscope",
+    "name": "Runscope",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "runscope"
+    }
+  },
+  {
+    "slug": "rxdb",
+    "name": "RxDB",
+    "variants": [
+      "Mono",
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "RxDB"
+    },
+    "variantAttributions": {
+      "Color": {
+        "source": "SVG Logos",
+        "author": "Gil Barbara",
+        "license": "CC0-1.0",
+        "url": "https://github.com/gilbarbara/logos",
+        "original": "rxdb"
+      }
+    }
+  },
+  {
+    "slug": "safari",
+    "name": "Safari",
+    "variants": [
+      "Mono"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "Simple Icons",
+      "author": "Simple Icons contributors",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons",
+      "original": "Safari"
+    }
+  },
+  {
+    "slug": "sagui",
+    "name": "Sagui",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "sagui"
+    }
+  },
+  {
+    "slug": "sails",
+    "name": "Sails",
+    "variants": [
+      "Color"
+    ],
+    "category": "brands",
+    "attribution": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "sails"
     }
   },
   {

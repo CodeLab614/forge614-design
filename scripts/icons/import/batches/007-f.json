@@ -1,0 +1,902 @@
+[
+	{
+		"name": "Origin",
+		"slug": "origin",
+		"simpleIcons": "origin",
+		"logos": "origin"
+	},
+	{
+		"name": "Ory",
+		"slug": "ory",
+		"simpleIcons": "ory",
+		"logos": "ory"
+	},
+	{
+		"name": "Osquery",
+		"slug": "osquery",
+		"simpleIcons": null,
+		"logos": "osquery"
+	},
+	{
+		"name": "Overloop",
+		"slug": "overloop",
+		"simpleIcons": null,
+		"logos": "overloop"
+	},
+	{
+		"name": "OXC",
+		"slug": "oxc",
+		"simpleIcons": "oxc",
+		"logos": "oxc"
+	},
+	{
+		"name": "P5Js",
+		"slug": "p5js",
+		"simpleIcons": "p5dotjs",
+		"logos": "p5js"
+	},
+	{
+		"name": "Packer",
+		"slug": "packer",
+		"simpleIcons": "packer",
+		"logos": "packer"
+	},
+	{
+		"name": "Pagekit",
+		"slug": "pagekit",
+		"simpleIcons": "pagekit",
+		"logos": "pagekit"
+	},
+	{
+		"name": "PageKite",
+		"slug": "pagekite",
+		"simpleIcons": null,
+		"logos": "pagekite"
+	},
+	{
+		"name": "PagerDuty",
+		"slug": "pagerduty",
+		"simpleIcons": "pagerduty",
+		"logos": "pagerduty"
+	},
+	{
+		"name": "Panda",
+		"slug": "panda",
+		"simpleIcons": null,
+		"logos": "panda"
+	},
+	{
+		"name": "Pandas",
+		"slug": "pandas",
+		"simpleIcons": "pandas",
+		"logos": "pandas"
+	},
+	{
+		"name": "Pangolin",
+		"slug": "pangolin",
+		"simpleIcons": "pangolin",
+		"logos": "pangolin"
+	},
+	{
+		"name": "Parcel",
+		"slug": "parcel",
+		"simpleIcons": null,
+		"logos": "parcel"
+	},
+	{
+		"name": "Parse",
+		"slug": "parse",
+		"simpleIcons": null,
+		"logos": "parse"
+	},
+	{
+		"name": "ParseHub",
+		"slug": "parsehub",
+		"simpleIcons": null,
+		"logos": "parsehub"
+	},
+	{
+		"name": "Partytown",
+		"slug": "partytown",
+		"simpleIcons": null,
+		"logos": "partytown"
+	},
+	{
+		"name": "Passbolt",
+		"slug": "passbolt",
+		"simpleIcons": "passbolt",
+		"logos": "passbolt"
+	},
+	{
+		"name": "Passport",
+		"slug": "passport",
+		"simpleIcons": "passport",
+		"logos": "passport"
+	},
+	{
+		"name": "Patreon",
+		"slug": "patreon",
+		"simpleIcons": "patreon",
+		"logos": "patreon"
+	},
+	{
+		"name": "PayPal",
+		"slug": "paypal",
+		"simpleIcons": "paypal",
+		"logos": "paypal"
+	},
+	{
+		"name": "Penpot",
+		"slug": "penpot",
+		"simpleIcons": "penpot",
+		"logos": "penpot"
+	},
+	{
+		"name": "Pepperoni",
+		"slug": "pepperoni",
+		"simpleIcons": null,
+		"logos": "pepperoni"
+	},
+	{
+		"name": "Percona",
+		"slug": "percona",
+		"simpleIcons": null,
+		"logos": "percona"
+	},
+	{
+		"name": "Percy",
+		"slug": "percy",
+		"simpleIcons": "percy",
+		"logos": "percy"
+	},
+	{
+		"name": "Perl",
+		"slug": "perl",
+		"simpleIcons": "perl",
+		"logos": "perl"
+	},
+	{
+		"name": "Perplexity",
+		"slug": "perplexity",
+		"simpleIcons": "perplexity",
+		"logos": "perplexity"
+	},
+	{
+		"name": "Phoenix",
+		"slug": "phoenix",
+		"simpleIcons": null,
+		"logos": "phoenix"
+	},
+	{
+		"name": "PhpStorm",
+		"slug": "phpstorm",
+		"simpleIcons": "phpstorm",
+		"logos": "phpstorm"
+	},
+	{
+		"name": "Pi",
+		"slug": "pi-code",
+		"simpleIcons": "pi",
+		"logos": "pi-code"
+	},
+	{
+		"name": "Pinia",
+		"slug": "pinia",
+		"simpleIcons": "pinia",
+		"logos": "pinia"
+	},
+	{
+		"name": "Pinterest",
+		"slug": "pinterest",
+		"simpleIcons": "pinterest",
+		"logos": "pinterest"
+	},
+	{
+		"name": "Pipecat",
+		"slug": "pipecat",
+		"simpleIcons": "pipecat",
+		"logos": "pipecat"
+	},
+	{
+		"name": "PlanetScale",
+		"slug": "planetscale",
+		"simpleIcons": "planetscale",
+		"logos": "planetscale"
+	},
+	{
+		"name": "Planless",
+		"slug": "planless",
+		"simpleIcons": null,
+		"logos": "planless"
+	},
+	{
+		"name": "Plasmic",
+		"slug": "plasmic",
+		"simpleIcons": null,
+		"logos": "plasmic"
+	},
+	{
+		"name": "PlasticSCM",
+		"slug": "plastic-scm",
+		"simpleIcons": null,
+		"logos": "plastic-scm"
+	},
+	{
+		"name": "PlatformIO",
+		"slug": "platformio",
+		"simpleIcons": "platformio",
+		"logos": "platformio"
+	},
+	{
+		"name": "PlayFramework",
+		"slug": "play",
+		"simpleIcons": null,
+		"logos": "play"
+	},
+	{
+		"name": "Playwright",
+		"slug": "playwright",
+		"simpleIcons": null,
+		"logos": "playwright"
+	},
+	{
+		"name": "Pluralsight",
+		"slug": "pluralsight",
+		"simpleIcons": "pluralsight",
+		"logos": "pluralsight"
+	},
+	{
+		"name": "PM2",
+		"slug": "pm2",
+		"simpleIcons": "pm2",
+		"logos": "pm2"
+	},
+	{
+		"name": "Pnpm",
+		"slug": "pnpm",
+		"simpleIcons": "pnpm",
+		"logos": "pnpm"
+	},
+	{
+		"name": "PocketBase",
+		"slug": "pocket-base",
+		"simpleIcons": "pocketbase",
+		"logos": "pocket-base"
+	},
+	{
+		"name": "POEditor",
+		"slug": "poeditor",
+		"simpleIcons": null,
+		"logos": "poeditor"
+	},
+	{
+		"name": "PostCSS",
+		"slug": "postcss",
+		"simpleIcons": "postcss",
+		"logos": "postcss"
+	},
+	{
+		"name": "Postgraphile",
+		"slug": "postgraphile",
+		"simpleIcons": null,
+		"logos": "postgraphile"
+	},
+	{
+		"name": "PostHog",
+		"slug": "posthog",
+		"simpleIcons": "posthog",
+		"logos": "posthog"
+	},
+	{
+		"name": "Postman",
+		"slug": "postman",
+		"simpleIcons": "postman",
+		"logos": "postman"
+	},
+	{
+		"name": "PouchDB",
+		"slug": "pouchdb",
+		"simpleIcons": null,
+		"logos": "pouchdb"
+	},
+	{
+		"name": "Preact",
+		"slug": "preact",
+		"simpleIcons": "preact",
+		"logos": "preact"
+	},
+	{
+		"name": "Prerender",
+		"slug": "prerender",
+		"simpleIcons": null,
+		"logos": "prerender"
+	},
+	{
+		"name": "PrestaShop",
+		"slug": "prestashop",
+		"simpleIcons": "prestashop",
+		"logos": "prestashop"
+	},
+	{
+		"name": "Presto",
+		"slug": "presto",
+		"simpleIcons": "presto",
+		"logos": "presto"
+	},
+	{
+		"name": "Prettier",
+		"slug": "prettier",
+		"simpleIcons": "prettier",
+		"logos": "prettier"
+	},
+	{
+		"name": "Prisma",
+		"slug": "prisma",
+		"simpleIcons": "prisma",
+		"logos": "prisma"
+	},
+	{
+		"name": "Prismic",
+		"slug": "prismic",
+		"simpleIcons": "prismic",
+		"logos": "prismic"
+	},
+	{
+		"name": "Processing",
+		"slug": "processing",
+		"simpleIcons": null,
+		"logos": "processing"
+	},
+	{
+		"name": "ProcessWire",
+		"slug": "processwire",
+		"simpleIcons": "processwire",
+		"logos": "processwire"
+	},
+	{
+		"name": "ProductHunt",
+		"slug": "producthunt",
+		"simpleIcons": "producthunt",
+		"logos": "producthunt"
+	},
+	{
+		"name": "Productboard",
+		"slug": "productboard",
+		"simpleIcons": null,
+		"logos": "productboard"
+	},
+	{
+		"name": "Progress",
+		"slug": "progress",
+		"simpleIcons": "progress",
+		"logos": "progress"
+	},
+	{
+		"name": "Prometheus",
+		"slug": "prometheus",
+		"simpleIcons": "prometheus",
+		"logos": "prometheus"
+	},
+	{
+		"name": "PromisesAPlus",
+		"slug": "promises",
+		"simpleIcons": null,
+		"logos": "promises"
+	},
+	{
+		"name": "Proofy",
+		"slug": "proofy",
+		"simpleIcons": null,
+		"logos": "proofy"
+	},
+	{
+		"name": "ProtoIo",
+		"slug": "protoio",
+		"simpleIcons": "protodotio",
+		"logos": "protoio"
+	},
+	{
+		"name": "Protractor",
+		"slug": "protractor",
+		"simpleIcons": "protractor",
+		"logos": "protractor"
+	},
+	{
+		"name": "Pug",
+		"slug": "pug",
+		"simpleIcons": "pug",
+		"logos": "pug"
+	},
+	{
+		"name": "Pulumi",
+		"slug": "pulumi",
+		"simpleIcons": "pulumi",
+		"logos": "pulumi"
+	},
+	{
+		"name": "PumpkinDB",
+		"slug": "pumpkindb",
+		"simpleIcons": null,
+		"logos": "pumpkindb"
+	},
+	{
+		"name": "Puppet",
+		"slug": "puppet",
+		"simpleIcons": "puppet",
+		"logos": "puppet"
+	},
+	{
+		"name": "Puppeteer",
+		"slug": "puppeteer",
+		"simpleIcons": "puppeteer",
+		"logos": "puppeteer"
+	},
+	{
+		"name": "PureScript",
+		"slug": "purescript",
+		"simpleIcons": "purescript",
+		"logos": "purescript"
+	},
+	{
+		"name": "Pushbullet",
+		"slug": "pushbullet",
+		"simpleIcons": "pushbullet",
+		"logos": "pushbullet"
+	},
+	{
+		"name": "Pusher",
+		"slug": "pusher",
+		"simpleIcons": "pusher",
+		"logos": "pusher"
+	},
+	{
+		"name": "PWA",
+		"slug": "pwa",
+		"simpleIcons": "pwa",
+		"logos": "pwa"
+	},
+	{
+		"name": "PyCharm",
+		"slug": "pycharm",
+		"simpleIcons": "pycharm",
+		"logos": "pycharm"
+	},
+	{
+		"name": "Pydantic",
+		"slug": "pydantic",
+		"simpleIcons": "pydantic",
+		"logos": "pydantic"
+	},
+	{
+		"name": "PyPI",
+		"slug": "pypi",
+		"simpleIcons": "pypi",
+		"logos": "pypi"
+	},
+	{
+		"name": "Python",
+		"slug": "python",
+		"simpleIcons": "python",
+		"logos": "python"
+	},
+	{
+		"name": "PyTorch",
+		"slug": "pytorch",
+		"simpleIcons": "pytorch",
+		"logos": "pytorch"
+	},
+	{
+		"name": "PyUp",
+		"slug": "pyup",
+		"simpleIcons": "pyup",
+		"logos": "pyup"
+	},
+	{
+		"name": "Q",
+		"slug": "q",
+		"simpleIcons": null,
+		"logos": "q"
+	},
+	{
+		"name": "Qdrant",
+		"slug": "qdrant",
+		"simpleIcons": "qdrant",
+		"logos": "qdrant"
+	},
+	{
+		"name": "Qlik",
+		"slug": "qlik",
+		"simpleIcons": "qlik",
+		"logos": "qlik"
+	},
+	{
+		"name": "Qodo",
+		"slug": "qodo",
+		"simpleIcons": "qodo",
+		"logos": "qodo"
+	},
+	{
+		"name": "Qt",
+		"slug": "qt",
+		"simpleIcons": "qt",
+		"logos": "qt"
+	},
+	{
+		"name": "Qualcomm",
+		"slug": "qualcomm",
+		"simpleIcons": "qualcomm",
+		"logos": "qualcomm"
+	},
+	{
+		"name": "Quarkus",
+		"slug": "quarkus",
+		"simpleIcons": "quarkus",
+		"logos": "quarkus"
+	},
+	{
+		"name": "Quay",
+		"slug": "quay",
+		"simpleIcons": null,
+		"logos": "quay"
+	},
+	{
+		"name": "Quobyte",
+		"slug": "quobyte",
+		"simpleIcons": null,
+		"logos": "quobyte"
+	},
+	{
+		"name": "Quora",
+		"slug": "quora",
+		"simpleIcons": "quora",
+		"logos": "quora"
+	},
+	{
+		"name": "QwenCode",
+		"slug": "qwen-code",
+		"simpleIcons": null,
+		"logos": "qwen-code"
+	},
+	{
+		"name": "Qwik",
+		"slug": "qwik",
+		"simpleIcons": "qwik",
+		"logos": "qwik"
+	},
+	{
+		"name": "R",
+		"slug": "r-lang",
+		"simpleIcons": null,
+		"logos": "r-lang"
+	},
+	{
+		"name": "RabbitMQ",
+		"slug": "rabbitmq",
+		"simpleIcons": "rabbitmq",
+		"logos": "rabbitmq"
+	},
+	{
+		"name": "Rackspace",
+		"slug": "rackspace",
+		"simpleIcons": null,
+		"logos": "rackspace"
+	},
+	{
+		"name": "RadixUI",
+		"slug": "radix",
+		"simpleIcons": "radixui",
+		"logos": "radix"
+	},
+	{
+		"name": "RAGFlow",
+		"slug": "ragflow",
+		"simpleIcons": null,
+		"logos": "ragflow"
+	},
+	{
+		"name": "Railway",
+		"slug": "railway",
+		"simpleIcons": "railway",
+		"logos": "railway"
+	},
+	{
+		"name": "Rancher",
+		"slug": "rancher",
+		"simpleIcons": "rancher",
+		"logos": "rancher"
+	},
+	{
+		"name": "Raphael",
+		"slug": "raphael",
+		"simpleIcons": null,
+		"logos": "raphael"
+	},
+	{
+		"name": "RaspberryPi",
+		"slug": "raspberry-pi",
+		"simpleIcons": "raspberrypi",
+		"logos": "raspberry-pi"
+	},
+	{
+		"name": "Rax",
+		"slug": "rax",
+		"simpleIcons": null,
+		"logos": "rax"
+	},
+	{
+		"name": "ReactQuery",
+		"slug": "react-query",
+		"simpleIcons": "reactquery",
+		"logos": "react-query"
+	},
+	{
+		"name": "ReactRouter",
+		"slug": "react-router",
+		"simpleIcons": "reactrouter",
+		"logos": "react-router"
+	},
+	{
+		"name": "ReactiveX",
+		"slug": "reactivex",
+		"simpleIcons": null,
+		"logos": "reactivex"
+	},
+	{
+		"name": "Reapp",
+		"slug": "reapp",
+		"simpleIcons": null,
+		"logos": "reapp"
+	},
+	{
+		"name": "ReasonML",
+		"slug": "reasonml",
+		"simpleIcons": null,
+		"logos": "reasonml"
+	},
+	{
+		"name": "ReCAPTCHA",
+		"slug": "recaptcha",
+		"simpleIcons": null,
+		"logos": "recaptcha"
+	},
+	{
+		"name": "Recoil",
+		"slug": "recoil",
+		"simpleIcons": "recoil",
+		"logos": "recoil"
+	},
+	{
+		"name": "Red",
+		"slug": "red-lang",
+		"simpleIcons": "red",
+		"logos": "red-lang"
+	},
+	{
+		"name": "Reddit",
+		"slug": "reddit",
+		"simpleIcons": "reddit",
+		"logos": "reddit"
+	},
+	{
+		"name": "RedHat",
+		"slug": "redhat",
+		"simpleIcons": "redhat",
+		"logos": "redhat"
+	},
+	{
+		"name": "Redsmin",
+		"slug": "redsmin",
+		"simpleIcons": null,
+		"logos": "redsmin"
+	},
+	{
+		"name": "Redux",
+		"slug": "redux",
+		"simpleIcons": "redux",
+		"logos": "redux"
+	},
+	{
+		"name": "ReduxSaga",
+		"slug": "redux-saga",
+		"simpleIcons": "reduxsaga",
+		"logos": "redux-saga"
+	},
+	{
+		"name": "RedwoodJS",
+		"slug": "redwoodjs",
+		"simpleIcons": "redwoodjs",
+		"logos": "redwoodjs"
+	},
+	{
+		"name": "Reindex",
+		"slug": "reindex",
+		"simpleIcons": null,
+		"logos": "reindex"
+	},
+	{
+		"name": "Relay",
+		"slug": "relay",
+		"simpleIcons": "relay",
+		"logos": "relay"
+	},
+	{
+		"name": "Remix",
+		"slug": "remix",
+		"simpleIcons": "remix",
+		"logos": "remix"
+	},
+	{
+		"name": "Renovate",
+		"slug": "renovatebot",
+		"simpleIcons": "renovate",
+		"logos": "renovatebot"
+	},
+	{
+		"name": "Replay",
+		"slug": "replay",
+		"simpleIcons": null,
+		"logos": "replay"
+	},
+	{
+		"name": "Replit",
+		"slug": "replit",
+		"simpleIcons": "replit",
+		"logos": "replit"
+	},
+	{
+		"name": "ReScript",
+		"slug": "rescript",
+		"simpleIcons": "rescript",
+		"logos": "rescript"
+	},
+	{
+		"name": "Resend",
+		"slug": "resend",
+		"simpleIcons": "resend",
+		"logos": "resend"
+	},
+	{
+		"name": "Retell",
+		"slug": "retell",
+		"simpleIcons": null,
+		"logos": "retell"
+	},
+	{
+		"name": "Retool",
+		"slug": "retool",
+		"simpleIcons": "retool",
+		"logos": "retool"
+	},
+	{
+		"name": "Riak",
+		"slug": "riak",
+		"simpleIcons": null,
+		"logos": "riak"
+	},
+	{
+		"name": "Rider",
+		"slug": "rider",
+		"simpleIcons": "rider",
+		"logos": "rider"
+	},
+	{
+		"name": "RISCV",
+		"slug": "risc-v",
+		"simpleIcons": "riscv",
+		"logos": "risc-v"
+	},
+	{
+		"name": "RisingWave",
+		"slug": "risingwave",
+		"simpleIcons": null,
+		"logos": "risingwave"
+	},
+	{
+		"name": "RocketChat",
+		"slug": "rocket-chat",
+		"simpleIcons": "rocketdotchat",
+		"logos": "rocket-chat"
+	},
+	{
+		"name": "RocksDB",
+		"slug": "rocksdb",
+		"simpleIcons": "rocksdb",
+		"logos": "rocksdb"
+	},
+	{
+		"name": "RockyLinux",
+		"slug": "rocky-linux",
+		"simpleIcons": "rockylinux",
+		"logos": "rocky-linux"
+	},
+	{
+		"name": "Rollbar",
+		"slug": "rollbar",
+		"simpleIcons": "rollbar",
+		"logos": "rollbar"
+	},
+	{
+		"name": "Rolldown",
+		"slug": "rolldown",
+		"simpleIcons": "rolldown",
+		"logos": "rolldown"
+	},
+	{
+		"name": "RollupJs",
+		"slug": "rollupjs",
+		"simpleIcons": "rollupdotjs",
+		"logos": "rollupjs"
+	},
+	{
+		"name": "ROS",
+		"slug": "ros",
+		"simpleIcons": "ros",
+		"logos": "ros"
+	},
+	{
+		"name": "RSA",
+		"slug": "rsa",
+		"simpleIcons": null,
+		"logos": "rsa"
+	},
+	{
+		"name": "RSMQ",
+		"slug": "rsmq",
+		"simpleIcons": null,
+		"logos": "rsmq"
+	},
+	{
+		"name": "RuboCop",
+		"slug": "rubocop",
+		"simpleIcons": "rubocop",
+		"logos": "rubocop"
+	},
+	{
+		"name": "Ruby",
+		"slug": "ruby",
+		"simpleIcons": "ruby",
+		"logos": "ruby"
+	},
+	{
+		"name": "RubyGems",
+		"slug": "rubygems",
+		"simpleIcons": "rubygems",
+		"logos": "rubygems"
+	},
+	{
+		"name": "RubyMine",
+		"slug": "rubymine",
+		"simpleIcons": "rubymine",
+		"logos": "rubymine"
+	},
+	{
+		"name": "Runscope",
+		"slug": "runscope",
+		"simpleIcons": null,
+		"logos": "runscope"
+	},
+	{
+		"name": "RxDB",
+		"slug": "rxdb",
+		"simpleIcons": "rxdb",
+		"logos": "rxdb"
+	},
+	{
+		"name": "Safari",
+		"slug": "safari",
+		"simpleIcons": "safari",
+		"logos": "safari"
+	},
+	{
+		"name": "Sagui",
+		"slug": "sagui",
+		"simpleIcons": null,
+		"logos": "sagui"
+	},
+	{
+		"name": "Sails",
+		"slug": "sails",
+		"simpleIcons": null,
+		"logos": "sails"
+	}
+]
