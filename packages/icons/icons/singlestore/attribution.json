@@ -1,0 +1,16 @@
+{
+  "source": "Simple Icons",
+  "author": "Simple Icons contributors",
+  "license": "CC0-1.0",
+  "url": "https://github.com/simple-icons/simple-icons",
+  "original": "SingleStore",
+  "variants": {
+    "color": {
+      "source": "SVG Logos",
+      "author": "Gil Barbara",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos",
+      "original": "singlestore-icon"
+    }
+  }
+}
