@@ -8,11 +8,12 @@ import {
 	serializeIconMetadata,
 } from "./category.ts";
 import {
+	BRAND_VARIANTS,
 	ICON_VARIANTS,
 	ICONS_SOURCE_DIR,
-	type IconVariant,
 	VARIANT_BY_SLUG,
 	VARIANT_SLUGS,
+	type Variant,
 } from "./contract.ts";
 import { nameFromSlug } from "./naming.ts";
 
@@ -26,11 +27,12 @@ export interface RegisteredAttribution {
 	readonly slug: string;
 	readonly attribution: IconAttribution;
 	readonly category: IconCategory;
+	readonly variants?: Partial<Record<Variant, IconAttribution>>;
 }
 export interface RegisteredIcon {
 	readonly name: string;
 	readonly slug: string;
-	readonly variant: IconVariant;
+	readonly variant: Variant;
 	readonly sourcePath: string;
 	readonly svg: string;
 	readonly attribution: IconAttribution;
@@ -41,6 +43,8 @@ export interface RegistryResult {
 	readonly attributions: readonly RegisteredAttribution[];
 	readonly problems: readonly RegistryProblem[];
 }
+
+const ALL_VARIANTS: readonly Variant[] = [...ICON_VARIANTS, ...BRAND_VARIANTS];
 
 function sortedEntries(directory: string): string[] {
 	return readdirSync(directory).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
@@ -71,6 +75,7 @@ export function discoverIcons(root = "."): RegistryResult {
 		const attributionPath = join(directory, "attribution.json");
 		const metadataPath = join(directory, "meta.json");
 		let category: IconCategory | undefined;
+		let iconName = named.name;
 		if (!files.includes("meta.json")) {
 			problems.push({
 				scope: `${scope}/meta.json`,
@@ -84,13 +89,16 @@ export function discoverIcons(root = "."): RegistryResult {
 					scope: `${scope}/meta.json`,
 					message: parsed.problem,
 				});
-			else if (content !== serializeIconMetadata(parsed.category))
+			else if (content !== serializeIconMetadata(parsed.category, parsed.name))
 				problems.push({
 					scope: `${scope}/meta.json`,
 					message:
 						"los metadatos no están en forma canónica: vuelve a registrar o normalízalos",
 				});
-			else category = parsed.category;
+			else {
+				category = parsed.category;
+				iconName = parsed.name ?? named.name;
+			}
 		}
 		let attribution: IconAttribution | undefined;
 		if (!files.includes("attribution.json")) {
@@ -106,7 +114,9 @@ export function discoverIcons(root = "."): RegistryResult {
 					scope: `${scope}/attribution.json`,
 					message: parsed.problem,
 				});
-			else if (content !== serializeAttribution(parsed.attribution))
+			else if (
+				content !== serializeAttribution(parsed.attribution, parsed.variants)
+			)
 				problems.push({
 					scope: `${scope}/attribution.json`,
 					message:
@@ -115,12 +125,28 @@ export function discoverIcons(root = "."): RegistryResult {
 			else {
 				attribution = parsed.attribution;
 				if (category !== undefined)
-					attributions.push({ name: named.name, slug, attribution, category });
+					attributions.push({
+						name: iconName,
+						slug,
+						attribution,
+						category,
+						...(parsed.variants ? { variants: parsed.variants } : {}),
+					});
 			}
 		}
 		const variants = files.filter(
 			(file) => file !== "attribution.json" && file !== "meta.json",
 		);
+		const registeredFiles = new Set(variants);
+		for (const variant of Object.keys(
+			attributions.find((entry) => entry.slug === slug)?.variants ?? {},
+		) as Variant[]) {
+			if (!registeredFiles.has(`${VARIANT_SLUGS[variant]}.svg`))
+				problems.push({
+					scope: `${scope}/attribution.json`,
+					message: `variants.${VARIANT_SLUGS[variant]} apunta a una variante inexistente`,
+				});
+		}
 		for (const file of variants) {
 			const variant = file.endsWith(".svg")
 				? VARIANT_BY_SLUG.get(file.slice(0, -4))
@@ -132,21 +158,38 @@ export function discoverIcons(root = "."): RegistryResult {
 				});
 				continue;
 			}
-			if (attribution !== undefined && category !== undefined)
+			if (attribution !== undefined && category !== undefined) {
+				if (
+					(category === "brands") !==
+					(BRAND_VARIANTS as readonly string[]).includes(variant)
+				) {
+					problems.push({
+						scope: `${scope}/${file}`,
+						message:
+							category === "brands"
+								? `las marcas solo admiten variantes: ${BRAND_VARIANTS.map((item) => item.toLowerCase()).join(", ")}`
+								: "esta categoría no admite variantes de marca",
+					});
+					continue;
+				}
 				icons.push({
-					name: named.name,
+					name: iconName,
 					slug,
 					variant,
 					sourcePath: `${scope}/${file}`,
 					svg: readFileSync(join(directory, file), "utf8"),
-					attribution,
+					attribution:
+						attributions.find((entry) => entry.slug === slug)?.variants?.[
+							variant
+						] ?? attribution,
 					category,
 				});
+			}
 		}
 	}
 	icons.sort((a, b) =>
 		a.slug === b.slug
-			? ICON_VARIANTS.indexOf(a.variant) - ICON_VARIANTS.indexOf(b.variant)
+			? ALL_VARIANTS.indexOf(a.variant) - ALL_VARIANTS.indexOf(b.variant)
 			: a.slug < b.slug
 				? -1
 				: 1,

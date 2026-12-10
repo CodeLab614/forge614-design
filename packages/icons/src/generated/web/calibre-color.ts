@@ -1,0 +1,17 @@
+// GENERADO POR `bun run icon:register`. No lo edites a mano.
+// Calibre — adaptado de SVG Logos «calibre-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos
+import { createColorIcon } from "../../web/factory";
+import type { ColorIconSource } from "../../geometry";
+const CalibreColorSource: ColorIconSource = {
+  "geometry": {
+    "viewBox": "-13.5 0 283 283",
+    "shapes": [
+      {
+        "tag": "path",
+        "d": "M28.4229773,222.249943 C76.4470616,252.109477 113.00237,214.038571 113.00237,214.038571 C99.938824,260.716714 69.9096333,269.222157 69.9096333,269.222157 L76.6845806,282.760742 L179.315419,282.760742 L186.101677,269.222157 C186.101677,269.222157 156.061176,260.716714 143.00894,214.02726 C143.00894,214.02726 179.552938,252.109477 227.577023,222.238632 C275.601107,192.390409 275.092138,76.4585045 128,2.84217094e-14 C-19.0921378,76.4358837 -19.6011071,192.379098 28.4229773,222.249943 Z",
+        "fill": "#3057f4"
+      }
+    ]
+  }
+};
+export const CalibreColor = createColorIcon("CalibreColor", CalibreColorSource);

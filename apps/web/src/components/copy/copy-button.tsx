@@ -11,12 +11,14 @@ export function CopyButton({
 	label,
 	idleText,
 	className,
+	disabled = false,
 }: {
 	readonly text: string;
 	readonly getText?: () => string;
 	readonly label: string;
 	readonly idleText?: TranslationKey;
 	readonly className: string;
+	readonly disabled?: boolean;
 }): JSX.Element {
 	const { t } = useI18n();
 	const { copied, copy } = useCopy();
@@ -26,7 +28,11 @@ export function CopyButton({
 			<button
 				type="button"
 				aria-label={label}
-				onClick={() => void copy(getText ? getText() : text)}
+				disabled={disabled}
+				onClick={() => {
+					const value = getText ? getText() : text;
+					if (value) void copy(value);
+				}}
 				className={className}
 			>
 				{t(copied ? "common.copied" : (idleText ?? "common.copy"))}

@@ -1,3 +1,4 @@
+import type { Variant } from "./contract.ts";
 import { ICON_LICENSES, type IconLicense } from "./foundation.ts";
 
 export { ICON_LICENSES, type IconLicense };
@@ -10,8 +11,29 @@ export interface IconAttribution {
 	readonly original?: string;
 }
 
+const VARIANT_BY_SLUG: Readonly<Record<string, Variant>> = {
+	mono: "Mono",
+	color: "Color",
+	fill: "Fill",
+	outline: "Outline",
+	"duo-tone": "DuoTone",
+	"duo-tone-outline": "DuoToneOutline",
+};
+
+const VARIANT_SLUG_BY_NAME: Readonly<Record<Variant, string>> = {
+	Mono: "mono",
+	Color: "color",
+	Fill: "fill",
+	Outline: "outline",
+	DuoTone: "duo-tone",
+	DuoToneOutline: "duo-tone-outline",
+};
+
 export type AttributionResult =
-	| { readonly attribution: IconAttribution }
+	| {
+			readonly attribution: IconAttribution;
+			readonly variants?: Partial<Record<Variant, IconAttribution>>;
+	  }
 	| { readonly problem: string };
 
 function validateTextField(
@@ -69,20 +91,40 @@ export function parseAttribution(json: string): AttributionResult {
 	} catch {
 		return { problem: "el campo url debe ser una URL válida" };
 	}
-	return {
-		attribution: {
-			source: record.source as string,
-			author: record.author as string,
-			license: record.license as IconLicense,
-			url: record.url as string,
-			...(record.original === undefined
-				? {}
-				: { original: record.original as string }),
-		},
+	const attribution: IconAttribution = {
+		source: record.source as string,
+		author: record.author as string,
+		license: record.license as IconLicense,
+		url: record.url as string,
+		...(record.original === undefined
+			? {}
+			: { original: record.original as string }),
 	};
+	const variantsRecord = record.variants;
+	if (variantsRecord === undefined) return { attribution };
+	if (
+		typeof variantsRecord !== "object" ||
+		variantsRecord === null ||
+		Array.isArray(variantsRecord)
+	)
+		return { problem: "el campo variants debe ser un mapa de variantes" };
+	const variants: Partial<Record<Variant, IconAttribution>> = {};
+	for (const [slug, candidate] of Object.entries(variantsRecord)) {
+		const variant = VARIANT_BY_SLUG[slug];
+		if (variant === undefined)
+			return { problem: `variants.${slug} apunta a una variante desconocida` };
+		const parsed = parseAttribution(JSON.stringify(candidate));
+		if ("problem" in parsed)
+			return { problem: `variants.${slug}: ${parsed.problem}` };
+		variants[variant] = parsed.attribution;
+	}
+	return { attribution, ...(Object.keys(variants).length ? { variants } : {}) };
 }
 
-export function serializeAttribution(attribution: IconAttribution): string {
+export function serializeAttribution(
+	attribution: IconAttribution,
+	variants?: Partial<Record<Variant, IconAttribution>>,
+): string {
 	const ordered = {
 		source: attribution.source,
 		author: attribution.author,
@@ -92,7 +134,16 @@ export function serializeAttribution(attribution: IconAttribution): string {
 			? {}
 			: { original: attribution.original }),
 	};
-	return `${JSON.stringify(ordered, null, 2)}\n`;
+	const serializedVariants =
+		variants && Object.keys(variants).length
+			? Object.fromEntries(
+					Object.entries(variants).map(([variant, value]) => [
+						VARIANT_SLUG_BY_NAME[variant as Variant],
+						JSON.parse(serializeAttribution(value)),
+					]),
+				)
+			: undefined;
+	return `${JSON.stringify({ ...ordered, ...(serializedVariants ? { variants: serializedVariants } : {}) }, null, 2)}\n`;
 }
 
 export function attributionComment(

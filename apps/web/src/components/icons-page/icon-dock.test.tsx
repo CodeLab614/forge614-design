@@ -8,12 +8,24 @@ const entry: IconCatalogEntry = {
 	slug: "users",
 	name: "Users",
 	variants: ["Fill", "Outline", "DuoTone", "DuoToneOutline"],
-	category: "brands",
+	category: "people",
 	attribution: {
 		source: "Example",
 		author: "Author",
 		license: "MIT",
 		url: "https://example.com",
+	},
+};
+const brandEntry: IconCatalogEntry = {
+	slug: "google",
+	name: "Google",
+	category: "brands",
+	variants: ["Mono", "Color"],
+	attribution: {
+		source: "Simple Icons",
+		author: "Simple Icons",
+		license: "CC0-1.0",
+		url: "https://example.com/simple-icons",
 	},
 };
 
@@ -26,7 +38,7 @@ describe("IconDock", () => {
 		const html = renderToStaticMarkup(
 			<I18nProvider locale="en">
 				<IconDock
-					catalog={[entry]}
+					catalog={[entry, brandEntry]}
 					query=""
 					variant="Outline"
 					category="brands"

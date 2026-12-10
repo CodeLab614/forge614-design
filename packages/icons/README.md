@@ -23,21 +23,33 @@ import { UsersDuoTone } from "@forge614-design/icons";
 
 Cada variante se exporta por nombre desde un archivo por icono y variante, con el nombre `<slug>-<variante>.ts`:
 
+El slug se deriva de `--name` de forma predeterminada. Para conservar nombres de marca como `GitHub`, se puede indicar `icon:register --name GitHub --slug github`; el slug determina las rutas y el catálogo, y el nombre determina el componente (`GitHubMono`). Los nombres con mayúsculas seguidas, como `PostgreSQL`, requieren `--slug` porque el nombre no permite derivarlo sin ambigüedad. Las variantes de un mismo icono reutilizan el slug registrado.
+
 | Variante         | Nombre de archivo            |
 | ---------------- | ---------------------------- |
 | `Fill`           | `<slug>-fill.ts`             |
 | `Outline`        | `<slug>-outline.ts`          |
 | `DuoTone`        | `<slug>-duo-tone.ts`         |
 | `DuoToneOutline` | `<slug>-duo-tone-outline.ts` |
+| `Mono`           | `<slug>-mono.ts`             |
+| `Color`          | `<slug>-color.ts`            |
 
 `Outline` admite `strokeWidth`. Las variantes de dos tonos admiten `color` y `secondaryColor`.
+Las marcas usan `Mono` (como `Fill`, con color configurable) y `Color` (rellenos hexadecimales fijos; solo `size` y `label`, más `className` en web). `Color` no admite efectos, transparencia, trazos ni colores CSS dinámicos.
 
 ## Registrar un icono
 
-`bun run icon:register` pregunta los datos que falten en una terminal y lee el SVG desde stdin si se le pasa una tubería. La primera variante necesita una categoría (`--category`) y atribución (`--source`, `--author`, `--license` y `--url`); con una tubería también hay que pasar `--name` y `--variant`, y la CLI falla con un error en lugar de preguntar si falta una flag. Las variantes posteriores reutilizan la categoría y atribución registradas. También se puede pasar `--original` y `--dry-run`. Las variantes usan los valores `fill`, `outline`, `duo-tone` y `duo-tone-outline`; las categorías aceptadas son `arrows`, `status`, `actions`, `navigation`, `communication`, `devices`, `people`, `charts`, `commerce`, `weather` y `brands`; las licencias aceptadas son `CC-BY-4.0`, `MIT` y `CC0-1.0`.
+`bun run icon:register` pregunta los datos que falten en una terminal y lee el SVG desde stdin si se le pasa una tubería. La primera variante necesita una categoría (`--category`) y atribución (`--source`, `--author`, `--license` y `--url`); con una tubería también hay que pasar `--name` y `--variant`, y la CLI falla con un error en lugar de preguntar si falta una flag. Las variantes posteriores reutilizan la categoría y atribución registradas. También se puede pasar `--original` y `--dry-run`. Las variantes ordinarias son `fill`, `outline`, `duo-tone` y `duo-tone-outline`; `brands` acepta `mono` y `color`. Las categorías aceptadas son `arrows`, `status`, `actions`, `navigation`, `communication`, `devices`, `people`, `charts`, `commerce`, `weather` y `brands`; las licencias aceptadas son `CC-BY-4.0`, `MIT` y `CC0-1.0`.
 
 ```bash
 cat users.svg | bun run icon:register --name Users --variant duo-tone --category people --source Iconsax --author Vuesax --license MIT --url https://iconsax.io/
+```
+
+Para preparar una tanda de marcas, primero revisa las coincidencias sugeridas y guárdalas en `scripts/icons/import/batches/`. El dry-run escribe `report.json` y `contact-sheet.html` bajo `.cache/brand-import/`; la escritura real requiere `--apply` tras aprobar la tanda.
+
+```bash
+bun run icons:import --suggest "GitHub, React, Next.js"
+bun run icons:import --batch 001-web-dev
 ```
 
 Sin `--force`, para cambiar un icono hay que borrar su SVG y volver a registrarlo. Si era la única variante, se conserva `attribution.json`; al registrarla otra vez, la atribución válida se reutiliza sin repetir sus flags.

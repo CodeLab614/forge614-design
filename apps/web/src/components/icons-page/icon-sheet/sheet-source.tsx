@@ -1,10 +1,12 @@
 "use client";
 
 import { useI18n } from "@forge614-design/i18n/react";
+import type { AnyIconVariant } from "@forge614-design/icons";
 import type {
 	IconCatalogEntry,
 	IconLicense,
 } from "@forge614-design/icons/catalog-types";
+import { effectiveAttribution } from "@forge614-design/icons/catalog-types";
 import { GITHUB_URL } from "../../site-header/constants";
 
 const LICENSE_URLS = {
@@ -13,8 +15,15 @@ const LICENSE_URLS = {
 	"CC0-1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
 } satisfies Record<IconLicense, string>;
 
-export function SheetSource({ entry }: { readonly entry: IconCatalogEntry }) {
+export function SheetSource({
+	entry,
+	variant,
+}: {
+	readonly entry: IconCatalogEntry;
+	readonly variant: AnyIconVariant;
+}) {
 	const { t } = useI18n();
+	const attribution = effectiveAttribution(entry, variant);
 	return (
 		<section className="grid gap-2">
 			<h3 className="text-quiet text-[13px] font-medium">
@@ -23,19 +32,19 @@ export function SheetSource({ entry }: { readonly entry: IconCatalogEntry }) {
 			<div className="bg-surface grid gap-1 rounded-[15px] p-3 text-[12.5px]">
 				<div>
 					<a
-						href={entry.attribution.url}
+						href={attribution.url}
 						target="_blank"
 						rel="noreferrer"
 						className="text-fg hover:text-indigo"
 					>
-						{entry.attribution.source}
+						{attribution.source}
 					</a>
-					{entry.attribution.original ? (
+					{attribution.original ? (
 						<>
 							{" "}
 							· {t("icons.sourceAdaptedFrom")}{" "}
 							<a
-								href={entry.attribution.original}
+								href={attribution.original}
 								target="_blank"
 								rel="noreferrer"
 								className="text-fg hover:text-indigo"
@@ -46,14 +55,14 @@ export function SheetSource({ entry }: { readonly entry: IconCatalogEntry }) {
 					) : null}
 				</div>
 				<div className="text-dim">
-					{entry.attribution.author} ·{" "}
+					{attribution.author} ·{" "}
 					<a
-						href={LICENSE_URLS[entry.attribution.license]}
+						href={LICENSE_URLS[attribution.license]}
 						target="_blank"
 						rel="noreferrer"
 						className="hover:text-indigo"
 					>
-						{entry.attribution.license}
+						{attribution.license}
 					</a>
 				</div>
 				<a

@@ -7,10 +7,11 @@ import {
 } from "./attribution.ts";
 import { ICON_CATEGORIES } from "./category.ts";
 import {
+	BRAND_VARIANTS,
 	ICON_VARIANTS,
-	type IconVariant,
 	VARIANT_BY_SLUG,
 	VARIANT_SLUGS,
+	type Variant,
 } from "./contract.ts";
 import { normalizeIconName } from "./naming.ts";
 import { applyRegistration, planRegistration } from "./register.ts";
@@ -176,6 +177,7 @@ async function main(): Promise<void> {
 			arg.startsWith("--") &&
 			![
 				"--name",
+				"--slug",
 				"--variant",
 				"--category",
 				"--source",
@@ -194,6 +196,21 @@ async function main(): Promise<void> {
 	const normalized = normalizeIconName(rawName);
 	if (normalized.kind === "error")
 		report([{ scope: "nombre", message: normalized.problem }]);
+	const slug = strictFlag("slug") ?? normalized.slug;
+	if (slug === undefined)
+		report([
+			{
+				scope: "slug",
+				message: `"${normalized.name}" lleva mayúsculas seguidas; indica --slug explícitamente`,
+			},
+		]);
+	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
+		report([
+			{
+				scope: "slug",
+				message: `"${slug}" no es válido: se espera kebab-case en minúsculas`,
+			},
+		]);
 	const variantFlag = strictFlag("variant");
 	requireFlags(variantFlag === undefined ? ["variant"] : []);
 	const rawVariant =
@@ -201,7 +218,7 @@ async function main(): Promise<void> {
 		response(
 			await p.select({
 				message: "Variante",
-				options: ICON_VARIANTS.map((value) => ({
+				options: [...ICON_VARIANTS, ...BRAND_VARIANTS].map((value) => ({
 					value: VARIANT_SLUGS[value],
 					label: VARIANT_SLUGS[value],
 				})),
@@ -214,11 +231,13 @@ async function main(): Promise<void> {
 		]);
 	const current = discoverIcons();
 	if (current.problems.length) report(current.problems);
-	const existing = current.attributions.find(
-		(icon) => icon.slug === normalized.slug,
-	)?.attribution;
+	const attributionRecord = current.attributions.find(
+		(icon) => icon.slug === slug,
+	);
+	const existing =
+		attributionRecord?.variants?.[variant] ?? attributionRecord?.attribution;
 	const existingCategory = current.attributions.find(
-		(icon) => icon.slug === normalized.slug,
+		(icon) => icon.slug === slug,
 	)?.category;
 	const categoryFlag = strictFlag("category");
 	let category = categoryFlag ?? existingCategory;
@@ -243,7 +262,8 @@ async function main(): Promise<void> {
 	if (process.exitCode === 130) return;
 	const result = planRegistration({
 		name: rawName,
-		variant: variant as IconVariant,
+		slug,
+		variant: variant as Variant,
 		svg,
 		category,
 		...(attribution === undefined ? {} : { attribution }),

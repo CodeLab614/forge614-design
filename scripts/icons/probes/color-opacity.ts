@@ -204,6 +204,7 @@ export async function probeColorOpacityConversions(): Promise<ProbeResult> {
 	run.check(
 		roleMutant?.kind === "error" ||
 			(roleMutant?.kind === "ok" &&
+				roleMutant.icon.variant !== "Color" &&
 				roleMutant.icon.geometry.shapes.some(
 					(shape) => shape.paint.fill !== "secondary",
 				)),

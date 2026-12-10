@@ -1,0 +1,27 @@
+// GENERADO POR `bun run icon:register`. No lo edites a mano.
+// Codio — adaptado de SVG Logos «codio» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos
+import { createColorIcon } from "../../native/factory";
+import type { ColorIconSource } from "../../geometry";
+const CodioColorSource: ColorIconSource = {
+  "geometry": {
+    "viewBox": "-20 0 296 296",
+    "shapes": [
+      {
+        "tag": "path",
+        "d": "M125.305643,214.373041 L126.239812,292.10423 L127.919749,295.563636 L255.598746,221.813166 L183.29279,180.002508 L127.919749,211.94232 L125.305643,214.373041 Z",
+        "fill": "#a3baf0"
+      },
+      {
+        "tag": "path",
+        "d": "M0.240752351,221.813166 L127.919749,295.563636 L127.919749,212.022571 L72.6269592,180.082759 L72.6269592,116.203135 L72.6269568,113.083071 L4.9545453,74.3924765 L0.240752351,74.3924765 L0.240752351,221.813166 Z",
+        "fill": "#4474e1"
+      },
+      {
+        "tag": "path",
+        "d": "M2.96584007,75.9665017 C13.2811402,81.9246739 50.3589941,103.34104 70.344363,114.884695 C71.1052284,115.324175 72.6269592,116.203135 72.6269592,116.203135 L127.919749,84.2633229 L183.29279,116.203135 L255.598746,74.3924765 L127.919749,0.64200627 L0.240752351,74.3924765 C0.240752351,74.3924765 1.21998708,74.9580877 2.96584007,75.9665017 Z",
+        "fill": "#c7d6f7"
+      }
+    ]
+  }
+};
+export const CodioColor = createColorIcon("CodioColor", CodioColorSource);

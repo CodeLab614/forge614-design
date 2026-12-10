@@ -1,0 +1,902 @@
+[
+	{
+		"name": "DanfoJs",
+		"slug": "danfo",
+		"simpleIcons": null,
+		"logos": "danfo"
+	},
+	{
+		"name": "Dart",
+		"slug": "dart",
+		"simpleIcons": "dart",
+		"logos": "dart"
+	},
+	{
+		"name": "Dashlane",
+		"slug": "dashlane",
+		"simpleIcons": "dashlane",
+		"logos": "dashlane"
+	},
+	{
+		"name": "DataStation",
+		"slug": "data-station",
+		"simpleIcons": null,
+		"logos": "data-station"
+	},
+	{
+		"name": "DatabaseLabs",
+		"slug": "database-labs",
+		"simpleIcons": null,
+		"logos": "database-labs"
+	},
+	{
+		"name": "Databricks",
+		"slug": "databricks",
+		"simpleIcons": "databricks",
+		"logos": "databricks"
+	},
+	{
+		"name": "Datadog",
+		"slug": "datadog",
+		"simpleIcons": "datadog",
+		"logos": "datadog"
+	},
+	{
+		"name": "DataGrip",
+		"slug": "datagrip",
+		"simpleIcons": "datagrip",
+		"logos": "datagrip"
+	},
+	{
+		"name": "Datasette",
+		"slug": "datasette",
+		"simpleIcons": null,
+		"logos": "datasette"
+	},
+	{
+		"name": "DataSpell",
+		"slug": "dataspell",
+		"simpleIcons": null,
+		"logos": "dataspell"
+	},
+	{
+		"name": "DatoCMS",
+		"slug": "datocms",
+		"simpleIcons": "datocms",
+		"logos": "datocms"
+	},
+	{
+		"name": "Dbt",
+		"slug": "dbt",
+		"simpleIcons": null,
+		"logos": "dbt"
+	},
+	{
+		"name": "Debian",
+		"slug": "debian",
+		"simpleIcons": "debian",
+		"logos": "debian"
+	},
+	{
+		"name": "Deepgram",
+		"slug": "deepgram",
+		"simpleIcons": "deepgram",
+		"logos": "deepgram"
+	},
+	{
+		"name": "DeepSeek",
+		"slug": "deepseek",
+		"simpleIcons": "deepseek",
+		"logos": "deepseek"
+	},
+	{
+		"name": "Dependabot",
+		"slug": "dependabot",
+		"simpleIcons": "dependabot",
+		"logos": "dependabot"
+	},
+	{
+		"name": "DeployHQ",
+		"slug": "deployhq",
+		"simpleIcons": null,
+		"logos": "deployhq"
+	},
+	{
+		"name": "Derby",
+		"slug": "derby",
+		"simpleIcons": null,
+		"logos": "derby"
+	},
+	{
+		"name": "Descript",
+		"slug": "descript",
+		"simpleIcons": null,
+		"logos": "descript"
+	},
+	{
+		"name": "DeviantArt",
+		"slug": "deviantart",
+		"simpleIcons": "deviantart",
+		"logos": "deviantart"
+	},
+	{
+		"name": "Dgraph",
+		"slug": "dgraph",
+		"simpleIcons": "dgraph",
+		"logos": "dgraph"
+	},
+	{
+		"name": "Dialogflow",
+		"slug": "dialogflow",
+		"simpleIcons": "dialogflow",
+		"logos": "dialogflow"
+	},
+	{
+		"name": "DigitalOcean",
+		"slug": "digitalocean",
+		"simpleIcons": "digitalocean",
+		"logos": "digitalocean"
+	},
+	{
+		"name": "DinersClub",
+		"slug": "dinersclub",
+		"simpleIcons": "dinersclub",
+		"logos": "dinersclub"
+	},
+	{
+		"name": "Discourse",
+		"slug": "discourse",
+		"simpleIcons": "discourse",
+		"logos": "discourse"
+	},
+	{
+		"name": "Discover",
+		"slug": "discover",
+		"simpleIcons": "discover",
+		"logos": "discover"
+	},
+	{
+		"name": "Disqus",
+		"slug": "disqus",
+		"simpleIcons": "disqus",
+		"logos": "disqus"
+	},
+	{
+		"name": "Django",
+		"slug": "django",
+		"simpleIcons": "django",
+		"logos": "django"
+	},
+	{
+		"name": "Dockbit",
+		"slug": "dockbit",
+		"simpleIcons": null,
+		"logos": "dockbit"
+	},
+	{
+		"name": "Doctrine",
+		"slug": "doctrine",
+		"simpleIcons": "doctrine",
+		"logos": "doctrine"
+	},
+	{
+		"name": "Docusaurus",
+		"slug": "docusaurus",
+		"simpleIcons": "docusaurus",
+		"logos": "docusaurus"
+	},
+	{
+		"name": "Dovetail",
+		"slug": "dovetail",
+		"simpleIcons": "dovetail",
+		"logos": "dovetail"
+	},
+	{
+		"name": "DreamHost",
+		"slug": "dreamhost",
+		"simpleIcons": null,
+		"logos": "dreamhost"
+	},
+	{
+		"name": "Dribbble",
+		"slug": "dribbble",
+		"simpleIcons": "dribbble",
+		"logos": "dribbble"
+	},
+	{
+		"name": "DriverJs",
+		"slug": "driverjs",
+		"simpleIcons": null,
+		"logos": "driverjs"
+	},
+	{
+		"name": "Drizzle",
+		"slug": "drizzle",
+		"simpleIcons": "drizzle",
+		"logos": "drizzle"
+	},
+	{
+		"name": "DrizzleORM",
+		"slug": "drizzle-orm",
+		"simpleIcons": null,
+		"logos": "drizzle-orm"
+	},
+	{
+		"name": "Drone",
+		"slug": "drone",
+		"simpleIcons": "drone",
+		"logos": "drone"
+	},
+	{
+		"name": "Drools",
+		"slug": "drools",
+		"simpleIcons": null,
+		"logos": "drools"
+	},
+	{
+		"name": "Dropbox",
+		"slug": "dropbox",
+		"simpleIcons": "dropbox",
+		"logos": "dropbox"
+	},
+	{
+		"name": "Dropzone",
+		"slug": "dropzone",
+		"simpleIcons": null,
+		"logos": "dropzone"
+	},
+	{
+		"name": "Drupal",
+		"slug": "drupal",
+		"simpleIcons": "drupal",
+		"logos": "drupal"
+	},
+	{
+		"name": "DSPy",
+		"slug": "dspy",
+		"simpleIcons": null,
+		"logos": "dspy"
+	},
+	{
+		"name": "DuckDB",
+		"slug": "duckdb",
+		"simpleIcons": "duckdb",
+		"logos": "duckdb"
+	},
+	{
+		"name": "DuckDuckGo",
+		"slug": "duckduckgo",
+		"simpleIcons": "duckduckgo",
+		"logos": "duckduckgo"
+	},
+	{
+		"name": "Dynatrace",
+		"slug": "dynatrace",
+		"simpleIcons": "dynatrace",
+		"logos": "dynatrace"
+	},
+	{
+		"name": "Eclipse",
+		"slug": "eclipse",
+		"simpleIcons": null,
+		"logos": "eclipse"
+	},
+	{
+		"name": "Edgio",
+		"slug": "edgio",
+		"simpleIcons": null,
+		"logos": "edgio"
+	},
+	{
+		"name": "EditorConfig",
+		"slug": "editorconfig",
+		"simpleIcons": "editorconfig",
+		"logos": "editorconfig"
+	},
+	{
+		"name": "Egghead",
+		"slug": "egghead",
+		"simpleIcons": "egghead",
+		"logos": "egghead"
+	},
+	{
+		"name": "ElasticPath",
+		"slug": "elasticpath",
+		"simpleIcons": null,
+		"logos": "elasticpath"
+	},
+	{
+		"name": "Elasticsearch",
+		"slug": "elasticsearch",
+		"simpleIcons": "elasticsearch",
+		"logos": "elasticsearch"
+	},
+	{
+		"name": "Electron",
+		"slug": "electron",
+		"simpleIcons": "electron",
+		"logos": "electron"
+	},
+	{
+		"name": "Element",
+		"slug": "element",
+		"simpleIcons": "element",
+		"logos": "element"
+	},
+	{
+		"name": "ElementalUI",
+		"slug": "elemental-ui",
+		"simpleIcons": null,
+		"logos": "elemental-ui"
+	},
+	{
+		"name": "ElevenLabs",
+		"slug": "elevenlabs",
+		"simpleIcons": "elevenlabs",
+		"logos": "elevenlabs"
+	},
+	{
+		"name": "Eleventy",
+		"slug": "eleventy",
+		"simpleIcons": "eleventy",
+		"logos": "eleventy"
+	},
+	{
+		"name": "Elixir",
+		"slug": "elixir",
+		"simpleIcons": "elixir",
+		"logos": "elixir"
+	},
+	{
+		"name": "Elm",
+		"slug": "elm",
+		"simpleIcons": "elm",
+		"logos": "elm"
+	},
+	{
+		"name": "Emacs",
+		"slug": "emacs",
+		"simpleIcons": null,
+		"logos": "emacs"
+	},
+	{
+		"name": "Embedly",
+		"slug": "embedly",
+		"simpleIcons": null,
+		"logos": "embedly"
+	},
+	{
+		"name": "Emmet",
+		"slug": "emmet",
+		"simpleIcons": null,
+		"logos": "emmet"
+	},
+	{
+		"name": "Enact",
+		"slug": "enact",
+		"simpleIcons": null,
+		"logos": "enact"
+	},
+	{
+		"name": "EngineYard",
+		"slug": "engine-yard",
+		"simpleIcons": null,
+		"logos": "engine-yard"
+	},
+	{
+		"name": "Envato",
+		"slug": "envato",
+		"simpleIcons": "envato",
+		"logos": "envato"
+	},
+	{
+		"name": "Envoy",
+		"slug": "envoy",
+		"simpleIcons": null,
+		"logos": "envoy"
+	},
+	{
+		"name": "Envoyer",
+		"slug": "envoyer",
+		"simpleIcons": null,
+		"logos": "envoyer"
+	},
+	{
+		"name": "Eraser",
+		"slug": "eraser",
+		"simpleIcons": "eraser",
+		"logos": "eraser"
+	},
+	{
+		"name": "Erlang",
+		"slug": "erlang",
+		"simpleIcons": "erlang",
+		"logos": "erlang"
+	},
+	{
+		"name": "Esbuild",
+		"slug": "esbuild",
+		"simpleIcons": "esbuild",
+		"logos": "esbuild"
+	},
+	{
+		"name": "ESDoc",
+		"slug": "esdoc",
+		"simpleIcons": null,
+		"logos": "esdoc"
+	},
+	{
+		"name": "ESLint",
+		"slug": "eslint",
+		"simpleIcons": "eslint",
+		"logos": "eslint"
+	},
+	{
+		"name": "Etcd",
+		"slug": "etcd",
+		"simpleIcons": "etcd",
+		"logos": "etcd"
+	},
+	{
+		"name": "Ethereum",
+		"slug": "ethereum",
+		"simpleIcons": "ethereum",
+		"logos": "ethereum"
+	},
+	{
+		"name": "Ethers",
+		"slug": "ethers",
+		"simpleIcons": "ethers",
+		"logos": "ethers"
+	},
+	{
+		"name": "Ethnio",
+		"slug": "ethnio",
+		"simpleIcons": null,
+		"logos": "ethnio"
+	},
+	{
+		"name": "Eventbrite",
+		"slug": "eventbrite",
+		"simpleIcons": null,
+		"logos": "eventbrite"
+	},
+	{
+		"name": "Exa",
+		"slug": "exa",
+		"simpleIcons": null,
+		"logos": "exa"
+	},
+	{
+		"name": "Expo",
+		"slug": "expo",
+		"simpleIcons": "expo",
+		"logos": "expo"
+	},
+	{
+		"name": "Express",
+		"slug": "express",
+		"simpleIcons": "express",
+		"logos": "express"
+	},
+	{
+		"name": "FSharp",
+		"slug": "fsharp",
+		"simpleIcons": "fsharp",
+		"logos": "fsharp"
+	},
+	{
+		"name": "Fabric",
+		"slug": "fabric",
+		"simpleIcons": null,
+		"logos": "fabric"
+	},
+	{
+		"name": "Facebook",
+		"slug": "facebook",
+		"simpleIcons": "facebook",
+		"logos": "facebook"
+	},
+	{
+		"name": "Faker",
+		"slug": "faker",
+		"simpleIcons": "faker",
+		"logos": "faker"
+	},
+	{
+		"name": "Falcor",
+		"slug": "falcor",
+		"simpleIcons": null,
+		"logos": "falcor"
+	},
+	{
+		"name": "FalkorDB",
+		"slug": "falkordb",
+		"simpleIcons": null,
+		"logos": "falkordb"
+	},
+	{
+		"name": "FastAPI",
+		"slug": "fastapi",
+		"simpleIcons": "fastapi",
+		"logos": "fastapi"
+	},
+	{
+		"name": "Fastify",
+		"slug": "fastify",
+		"simpleIcons": "fastify",
+		"logos": "fastify"
+	},
+	{
+		"name": "Fastlane",
+		"slug": "fastlane",
+		"simpleIcons": "fastlane",
+		"logos": "fastlane"
+	},
+	{
+		"name": "Fastly",
+		"slug": "fastly",
+		"simpleIcons": "fastly",
+		"logos": "fastly"
+	},
+	{
+		"name": "Fauna",
+		"slug": "fauna",
+		"simpleIcons": "fauna",
+		"logos": "fauna"
+	},
+	{
+		"name": "Fedora",
+		"slug": "fedora",
+		"simpleIcons": "fedora",
+		"logos": "fedora"
+	},
+	{
+		"name": "Fetch",
+		"slug": "fetch",
+		"simpleIcons": null,
+		"logos": "fetch"
+	},
+	{
+		"name": "FFmpeg",
+		"slug": "ffmpeg",
+		"simpleIcons": "ffmpeg",
+		"logos": "ffmpeg"
+	},
+	{
+		"name": "Firecrawl",
+		"slug": "firecrawl",
+		"simpleIcons": null,
+		"logos": "firecrawl"
+	},
+	{
+		"name": "Firefox",
+		"slug": "firefox",
+		"simpleIcons": "firefox",
+		"logos": "firefox"
+	},
+	{
+		"name": "Flannel",
+		"slug": "flannel",
+		"simpleIcons": null,
+		"logos": "flannel"
+	},
+	{
+		"name": "Flask",
+		"slug": "flask",
+		"simpleIcons": "flask",
+		"logos": "flask"
+	},
+	{
+		"name": "Flickr",
+		"slug": "flickr",
+		"simpleIcons": "flickr",
+		"logos": "flickr"
+	},
+	{
+		"name": "Flight",
+		"slug": "flight",
+		"simpleIcons": null,
+		"logos": "flight"
+	},
+	{
+		"name": "FloodIO",
+		"slug": "floodio",
+		"simpleIcons": null,
+		"logos": "floodio"
+	},
+	{
+		"name": "Flow",
+		"slug": "flow",
+		"simpleIcons": null,
+		"logos": "flow"
+	},
+	{
+		"name": "FlowXO",
+		"slug": "flowxo",
+		"simpleIcons": null,
+		"logos": "flowxo"
+	},
+	{
+		"name": "FloydHub",
+		"slug": "floydhub",
+		"simpleIcons": null,
+		"logos": "floydhub"
+	},
+	{
+		"name": "Flutter",
+		"slug": "flutter",
+		"simpleIcons": "flutter",
+		"logos": "flutter"
+	},
+	{
+		"name": "Fluxxor",
+		"slug": "fluxxor",
+		"simpleIcons": null,
+		"logos": "fluxxor"
+	},
+	{
+		"name": "FogBugz",
+		"slug": "fogbugz",
+		"simpleIcons": null,
+		"logos": "fogbugz"
+	},
+	{
+		"name": "Fomo",
+		"slug": "fomo",
+		"simpleIcons": null,
+		"logos": "fomo"
+	},
+	{
+		"name": "FontAwesome",
+		"slug": "font-awesome",
+		"simpleIcons": "fontawesome",
+		"logos": "font-awesome"
+	},
+	{
+		"name": "Forest",
+		"slug": "forest",
+		"simpleIcons": null,
+		"logos": "forest"
+	},
+	{
+		"name": "Fortran",
+		"slug": "fortran",
+		"simpleIcons": "fortran",
+		"logos": "fortran"
+	},
+	{
+		"name": "Foundation",
+		"slug": "foundation",
+		"simpleIcons": null,
+		"logos": "foundation"
+	},
+	{
+		"name": "FoundationDB",
+		"slug": "foundationdb",
+		"simpleIcons": null,
+		"logos": "foundationdb"
+	},
+	{
+		"name": "Framer",
+		"slug": "framer",
+		"simpleIcons": "framer",
+		"logos": "framer"
+	},
+	{
+		"name": "Framework7",
+		"slug": "framework7",
+		"simpleIcons": "framework7",
+		"logos": "framework7"
+	},
+	{
+		"name": "FreeBSD",
+		"slug": "freebsd",
+		"simpleIcons": "freebsd",
+		"logos": "freebsd"
+	},
+	{
+		"name": "Freedcamp",
+		"slug": "freedcamp",
+		"simpleIcons": null,
+		"logos": "freedcamp"
+	},
+	{
+		"name": "Fresh",
+		"slug": "fresh",
+		"simpleIcons": "fresh",
+		"logos": "fresh"
+	},
+	{
+		"name": "Fuchsia",
+		"slug": "fuchsia",
+		"simpleIcons": null,
+		"logos": "fuchsia"
+	},
+	{
+		"name": "GalliumOS",
+		"slug": "galliumos",
+		"simpleIcons": null,
+		"logos": "galliumos"
+	},
+	{
+		"name": "Ganache",
+		"slug": "ganache",
+		"simpleIcons": null,
+		"logos": "ganache"
+	},
+	{
+		"name": "Gatsby",
+		"slug": "gatsby",
+		"simpleIcons": "gatsby",
+		"logos": "gatsby"
+	},
+	{
+		"name": "GeeTest",
+		"slug": "geetest",
+		"simpleIcons": null,
+		"logos": "geetest"
+	},
+	{
+		"name": "GetYourGuide",
+		"slug": "getyourguide",
+		"simpleIcons": null,
+		"logos": "getyourguide"
+	},
+	{
+		"name": "Ghost",
+		"slug": "ghost",
+		"simpleIcons": "ghost",
+		"logos": "ghost"
+	},
+	{
+		"name": "GiantSwarm",
+		"slug": "giantswarm",
+		"simpleIcons": null,
+		"logos": "giantswarm"
+	},
+	{
+		"name": "Gin",
+		"slug": "gin",
+		"simpleIcons": "gin",
+		"logos": "gin"
+	},
+	{
+		"name": "Gitboard",
+		"slug": "gitboard",
+		"simpleIcons": null,
+		"logos": "gitboard"
+	},
+	{
+		"name": "GitHubActions",
+		"slug": "github-actions",
+		"simpleIcons": "githubactions",
+		"logos": "github-actions"
+	},
+	{
+		"name": "GitHubCopilot",
+		"slug": "github-copilot",
+		"simpleIcons": "githubcopilot",
+		"logos": "github-copilot"
+	},
+	{
+		"name": "GitKraken",
+		"slug": "gitkraken",
+		"simpleIcons": "gitkraken",
+		"logos": "gitkraken"
+	},
+	{
+		"name": "Gitter",
+		"slug": "gitter",
+		"simpleIcons": "gitter",
+		"logos": "gitter"
+	},
+	{
+		"name": "Glamorous",
+		"slug": "glamorous",
+		"simpleIcons": null,
+		"logos": "glamorous"
+	},
+	{
+		"name": "Gleam",
+		"slug": "gleam",
+		"simpleIcons": "gleam",
+		"logos": "gleam"
+	},
+	{
+		"name": "Glimmer",
+		"slug": "glimmerjs",
+		"simpleIcons": null,
+		"logos": "glimmerjs"
+	},
+	{
+		"name": "Glitch",
+		"slug": "glitch",
+		"simpleIcons": "glitch",
+		"logos": "glitch"
+	},
+	{
+		"name": "GNOME",
+		"slug": "gnome",
+		"simpleIcons": "gnome",
+		"logos": "gnome"
+	},
+	{
+		"name": "GnuPG",
+		"slug": "gnupg",
+		"simpleIcons": null,
+		"logos": "gnupg"
+	},
+	{
+		"name": "Go",
+		"slug": "go",
+		"simpleIcons": "go",
+		"logos": "go"
+	},
+	{
+		"name": "GoCD",
+		"slug": "gocd",
+		"simpleIcons": "gocd",
+		"logos": "gocd"
+	},
+	{
+		"name": "Godot",
+		"slug": "godot",
+		"simpleIcons": null,
+		"logos": "godot"
+	},
+	{
+		"name": "GoLand",
+		"slug": "goland",
+		"simpleIcons": "goland",
+		"logos": "goland"
+	},
+	{
+		"name": "GoogleAdMob",
+		"slug": "google-admob",
+		"simpleIcons": "googleadmob",
+		"logos": "google-admob"
+	},
+	{
+		"name": "GoogleAds",
+		"slug": "google-ads",
+		"simpleIcons": "googleads",
+		"logos": "google-ads"
+	},
+	{
+		"name": "GoogleAdSense",
+		"slug": "google-adsense",
+		"simpleIcons": "googleadsense",
+		"logos": "google-adsense"
+	},
+	{
+		"name": "GoogleAnalytics",
+		"slug": "google-analytics",
+		"simpleIcons": "googleanalytics",
+		"logos": "google-analytics"
+	},
+	{
+		"name": "GoogleBard",
+		"slug": "google-bard",
+		"simpleIcons": "googlegemini",
+		"logos": "google-bard"
+	},
+	{
+		"name": "GoogleCalendar",
+		"slug": "google-calendar",
+		"simpleIcons": "googlecalendar",
+		"logos": "google-calendar"
+	},
+	{
+		"name": "GoogleCloud",
+		"slug": "google-cloud",
+		"simpleIcons": "googlecloud",
+		"logos": "google-cloud"
+	},
+	{
+		"name": "GoogleCloudRun",
+		"slug": "google-cloud-run",
+		"simpleIcons": null,
+		"logos": "google-cloud-run"
+	}
+]

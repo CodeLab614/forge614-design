@@ -66,13 +66,29 @@ describe("tipos de los artefactos generados", () => {
 					svg: VALID_FILL,
 					category: "arrows",
 				},
+				{
+					name: "PostgreSQL",
+					slug: "postgresql",
+					variant: "Mono",
+					svg: VALID_FILL,
+					category: "brands",
+				},
+				{
+					name: "PostgreSQL",
+					slug: "postgresql",
+					variant: "Color",
+					svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#f00" d="M1 1h22v22H1z"/><path fill="#00f" d="M5 5h14v14H5z"/></svg>',
+					category: "brands",
+				},
 			] as const;
 			for (const [index, request] of requests.entries()) {
 				const planned = planRegistration(
 					{
 						...request,
 						...request,
-						...(index === 0 || index === 4 ? { attribution } : {}),
+						...(index === 0 || index === 4 || index === 5
+							? { attribution }
+							: {}),
 					},
 					temporaryPackage,
 				);
@@ -138,6 +154,10 @@ describe("tipos de los artefactos generados", () => {
 				});
 			}
 			writeFileSync(
+				join(sourceRoot, "generated/brand-props.typecheck.ts"),
+				`import { PostgreSQLColor as WebColor, PostgreSQLMono as WebMono } from "./web";\nimport { PostgreSQLColor as NativeColor, PostgreSQLMono as NativeMono } from "./native";\nconst webColor: Parameters<typeof WebColor>[0] = { size: 24, label: "Brand" };\nconst nativeColor: Parameters<typeof NativeColor>[0] = { size: 24, label: "Brand" };\nconst webMono: Parameters<typeof WebMono>[0] = { color: "red" };\nconst nativeMono: Parameters<typeof NativeMono>[0] = { color: "red" };\n// @ts-expect-error Color never accepts a variable color.\nconst rejectedWebColor: Parameters<typeof WebColor>[0] = { color: "red" };\n// @ts-expect-error Color never accepts a variable color.\nconst rejectedNativeColor: Parameters<typeof NativeColor>[0] = { color: "red" };\nvoid [webColor, nativeColor, webMono, nativeMono, rejectedWebColor, rejectedNativeColor];\n`,
+			);
+			writeFileSync(
 				join(temporaryPackage, "tsconfig.json"),
 				JSON.stringify(
 					{
@@ -150,11 +170,15 @@ describe("tipos de los artefactos generados", () => {
 				),
 			);
 			const tsconfig = join(temporaryPackage, "tsconfig.json");
-			execFileSync(
-				join(repositoryRoot, "node_modules/.bin/tsc"),
-				["--noEmit", "-p", tsconfig],
-				{ cwd: repositoryRoot, stdio: "pipe" },
-			);
+			try {
+				execFileSync(
+					join(repositoryRoot, "node_modules/.bin/tsc"),
+					["--noEmit", "-p", tsconfig],
+					{ cwd: repositoryRoot, stdio: "pipe" },
+				);
+			} catch (error) {
+				throw new Error(String((error as { stderr?: Buffer }).stderr ?? error));
+			}
 		} finally {
 			rmSync(temporaryPackage, { recursive: true, force: true });
 		}

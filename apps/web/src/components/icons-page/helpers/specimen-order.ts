@@ -13,7 +13,9 @@ export function specimenOrder(
 ): SpecimenEntry[] {
 	const pairs = catalog.filter(
 		(entry) =>
-			entry.variants.includes("Outline") && entry.variants.includes("DuoTone"),
+			entry.category !== "brands" &&
+			entry.variants.includes("Outline") &&
+			entry.variants.includes("DuoTone"),
 	);
 	if (pairs.length) {
 		return pairs.map((entry) => ({
@@ -25,6 +27,7 @@ export function specimenOrder(
 	}
 
 	const partial = catalog.flatMap((entry) => {
+		if (entry.category === "brands") return [];
 		const drawVariant = entry.variants.includes("Outline")
 			? ("Outline" as const)
 			: undefined;
@@ -37,7 +40,7 @@ export function specimenOrder(
 	});
 	if (partial.length) return partial;
 
-	const first = catalog[0];
+	const first = catalog.find((entry) => entry.category !== "brands");
 	if (!first) return [];
 	return [
 		{

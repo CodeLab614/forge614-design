@@ -1,0 +1,896 @@
+[
+	{
+		"name": "Salesforce",
+		"slug": "salesforce",
+		"simpleIcons": null,
+		"logos": "salesforce"
+	},
+	{
+		"name": "Sameroom",
+		"slug": "sameroom",
+		"simpleIcons": null,
+		"logos": "sameroom"
+	},
+	{
+		"name": "Samsung",
+		"slug": "samsung",
+		"simpleIcons": "samsung",
+		"logos": "samsung"
+	},
+	{
+		"name": "Sanity",
+		"slug": "sanity",
+		"simpleIcons": "sanity",
+		"logos": "sanity"
+	},
+	{
+		"name": "SAP",
+		"slug": "sap",
+		"simpleIcons": "sap",
+		"logos": "sap"
+	},
+	{
+		"name": "Sass",
+		"slug": "sass",
+		"simpleIcons": "sass",
+		"logos": "sass"
+	},
+	{
+		"name": "SassDoc",
+		"slug": "sass-doc",
+		"simpleIcons": null,
+		"logos": "sass-doc"
+	},
+	{
+		"name": "SauceLabs",
+		"slug": "saucelabs",
+		"simpleIcons": "saucelabs",
+		"logos": "saucelabs"
+	},
+	{
+		"name": "Scala",
+		"slug": "scala",
+		"simpleIcons": "scala",
+		"logos": "scala"
+	},
+	{
+		"name": "Scaledrone",
+		"slug": "scaledrone",
+		"simpleIcons": null,
+		"logos": "scaledrone"
+	},
+	{
+		"name": "Scribd",
+		"slug": "scribd",
+		"simpleIcons": null,
+		"logos": "scribd"
+	},
+	{
+		"name": "Segment",
+		"slug": "segment",
+		"simpleIcons": null,
+		"logos": "segment"
+	},
+	{
+		"name": "Selenium",
+		"slug": "selenium",
+		"simpleIcons": "selenium",
+		"logos": "selenium"
+	},
+	{
+		"name": "SemanticUI",
+		"slug": "semantic-ui",
+		"simpleIcons": "semanticui",
+		"logos": "semantic-ui"
+	},
+	{
+		"name": "SemanticWeb",
+		"slug": "semantic-web",
+		"simpleIcons": "semanticweb",
+		"logos": "semantic-web"
+	},
+	{
+		"name": "SemanticRelease",
+		"slug": "semantic-release",
+		"simpleIcons": "semanticrelease",
+		"logos": "semantic-release"
+	},
+	{
+		"name": "SenchaTouch",
+		"slug": "sencha",
+		"simpleIcons": null,
+		"logos": "sencha"
+	},
+	{
+		"name": "SendGrid",
+		"slug": "sendgrid",
+		"simpleIcons": null,
+		"logos": "sendgrid"
+	},
+	{
+		"name": "Sensu",
+		"slug": "sensu",
+		"simpleIcons": "sensu",
+		"logos": "sensu"
+	},
+	{
+		"name": "Sentry",
+		"slug": "sentry",
+		"simpleIcons": "sentry",
+		"logos": "sentry"
+	},
+	{
+		"name": "Sequelize",
+		"slug": "sequelize",
+		"simpleIcons": "sequelize",
+		"logos": "sequelize"
+	},
+	{
+		"name": "Serverless",
+		"slug": "serverless",
+		"simpleIcons": "serverless",
+		"logos": "serverless"
+	},
+	{
+		"name": "Sherlock",
+		"slug": "sherlock",
+		"simpleIcons": null,
+		"logos": "sherlock"
+	},
+	{
+		"name": "ShieldsIo",
+		"slug": "shields",
+		"simpleIcons": "shieldsdotio",
+		"logos": "shields"
+	},
+	{
+		"name": "Shipit",
+		"slug": "shipit",
+		"simpleIcons": null,
+		"logos": "shipit"
+	},
+	{
+		"name": "Shopify",
+		"slug": "shopify",
+		"simpleIcons": "shopify",
+		"logos": "shopify"
+	},
+	{
+		"name": "Shortcut",
+		"slug": "shorcut",
+		"simpleIcons": "shortcut",
+		"logos": "shorcut"
+	},
+	{
+		"name": "Sidekiq",
+		"slug": "sidekiq",
+		"simpleIcons": "sidekiq",
+		"logos": "sidekiq"
+	},
+	{
+		"name": "Signal",
+		"slug": "signal",
+		"simpleIcons": "signal",
+		"logos": "signal"
+	},
+	{
+		"name": "SigNoz",
+		"slug": "signoz",
+		"simpleIcons": null,
+		"logos": "signoz"
+	},
+	{
+		"name": "Sigstore",
+		"slug": "sigstore",
+		"simpleIcons": null,
+		"logos": "sigstore"
+	},
+	{
+		"name": "SingleStore",
+		"slug": "singlestore",
+		"simpleIcons": "singlestore",
+		"logos": "singlestore"
+	},
+	{
+		"name": "SitePoint",
+		"slug": "sitepoint",
+		"simpleIcons": "sitepoint",
+		"logos": "sitepoint"
+	},
+	{
+		"name": "SKHynix",
+		"slug": "sk-hynix",
+		"simpleIcons": null,
+		"logos": "sk-hynix"
+	},
+	{
+		"name": "Sketch",
+		"slug": "sketchapp",
+		"simpleIcons": "sketch",
+		"logos": "sketchapp"
+	},
+	{
+		"name": "Skylight",
+		"slug": "skylight",
+		"simpleIcons": null,
+		"logos": "skylight"
+	},
+	{
+		"name": "Slides",
+		"slug": "slides",
+		"simpleIcons": "slides",
+		"logos": "slides"
+	},
+	{
+		"name": "Slidev",
+		"slug": "slidev",
+		"simpleIcons": null,
+		"logos": "slidev"
+	},
+	{
+		"name": "Slim",
+		"slug": "slim",
+		"simpleIcons": null,
+		"logos": "slim"
+	},
+	{
+		"name": "Smartling",
+		"slug": "smartling",
+		"simpleIcons": null,
+		"logos": "smartling"
+	},
+	{
+		"name": "SmashingMagazine",
+		"slug": "smashingmagazine",
+		"simpleIcons": "smashingmagazine",
+		"logos": "smashingmagazine"
+	},
+	{
+		"name": "SnapSvg",
+		"slug": "snap-svg",
+		"simpleIcons": null,
+		"logos": "snap-svg"
+	},
+	{
+		"name": "Snaplet",
+		"slug": "snaplet",
+		"simpleIcons": null,
+		"logos": "snaplet"
+	},
+	{
+		"name": "Snowflake",
+		"slug": "snowflake",
+		"simpleIcons": "snowflake",
+		"logos": "snowflake"
+	},
+	{
+		"name": "Snowpack",
+		"slug": "snowpack",
+		"simpleIcons": "snowpack",
+		"logos": "snowpack"
+	},
+	{
+		"name": "Snyk",
+		"slug": "snyk",
+		"simpleIcons": "snyk",
+		"logos": "snyk"
+	},
+	{
+		"name": "Solid",
+		"slug": "solid",
+		"simpleIcons": "solid",
+		"logos": "solid"
+	},
+	{
+		"name": "Solidity",
+		"slug": "solidity",
+		"simpleIcons": "solidity",
+		"logos": "solidity"
+	},
+	{
+		"name": "Solr",
+		"slug": "solr",
+		"simpleIcons": null,
+		"logos": "solr"
+	},
+	{
+		"name": "SonarCloud",
+		"slug": "sonarcloud",
+		"simpleIcons": "sonarqubecloud",
+		"logos": "sonarcloud"
+	},
+	{
+		"name": "SonarLint",
+		"slug": "sonarlint",
+		"simpleIcons": "sonarqubeforide",
+		"logos": "sonarlint"
+	},
+	{
+		"name": "SonarQube",
+		"slug": "sonarqube",
+		"simpleIcons": "sonarqubeserver",
+		"logos": "sonarqube"
+	},
+	{
+		"name": "SoundCloud",
+		"slug": "soundcloud",
+		"simpleIcons": "soundcloud",
+		"logos": "soundcloud"
+	},
+	{
+		"name": "Sourcegraph",
+		"slug": "sourcegraph",
+		"simpleIcons": null,
+		"logos": "sourcegraph"
+	},
+	{
+		"name": "Sourcetree",
+		"slug": "sourcetree",
+		"simpleIcons": "sourcetree",
+		"logos": "sourcetree"
+	},
+	{
+		"name": "SparkJava",
+		"slug": "spark",
+		"simpleIcons": null,
+		"logos": "spark"
+	},
+	{
+		"name": "SparkPost",
+		"slug": "sparkpost",
+		"simpleIcons": "sparkpost",
+		"logos": "sparkpost"
+	},
+	{
+		"name": "SpeakerDeck",
+		"slug": "speakerdeck",
+		"simpleIcons": "speakerdeck",
+		"logos": "speakerdeck"
+	},
+	{
+		"name": "Speechmatics",
+		"slug": "speechmatics",
+		"simpleIcons": null,
+		"logos": "speechmatics"
+	},
+	{
+		"name": "SpeedCurve",
+		"slug": "speedcurve",
+		"simpleIcons": null,
+		"logos": "speedcurve"
+	},
+	{
+		"name": "Spinnaker",
+		"slug": "spinnaker",
+		"simpleIcons": "spinnaker",
+		"logos": "spinnaker"
+	},
+	{
+		"name": "Splunk",
+		"slug": "splunk",
+		"simpleIcons": "splunk",
+		"logos": "splunk"
+	},
+	{
+		"name": "Spotify",
+		"slug": "spotify",
+		"simpleIcons": "spotify",
+		"logos": "spotify"
+	},
+	{
+		"name": "Spring",
+		"slug": "spring",
+		"simpleIcons": "spring",
+		"logos": "spring"
+	},
+	{
+		"name": "SQLite",
+		"slug": "sqlite",
+		"simpleIcons": "sqlite",
+		"logos": "sqlite"
+	},
+	{
+		"name": "Square",
+		"slug": "square",
+		"simpleIcons": "square",
+		"logos": "square"
+	},
+	{
+		"name": "Squarespace",
+		"slug": "squarespace",
+		"simpleIcons": "squarespace",
+		"logos": "squarespace"
+	},
+	{
+		"name": "SST",
+		"slug": "sst",
+		"simpleIcons": "sst",
+		"logos": "sst"
+	},
+	{
+		"name": "StabilityAI",
+		"slug": "stability-ai",
+		"simpleIcons": null,
+		"logos": "stability-ai"
+	},
+	{
+		"name": "StackOverflow",
+		"slug": "stackoverflow",
+		"simpleIcons": "stackoverflow",
+		"logos": "stackoverflow"
+	},
+	{
+		"name": "Stackbit",
+		"slug": "stackbit",
+		"simpleIcons": "stackbit",
+		"logos": "stackbit"
+	},
+	{
+		"name": "StackBlitz",
+		"slug": "stackblitz",
+		"simpleIcons": "stackblitz",
+		"logos": "stackblitz"
+	},
+	{
+		"name": "StackShare",
+		"slug": "stackshare",
+		"simpleIcons": "stackshare",
+		"logos": "stackshare"
+	},
+	{
+		"name": "Statuspage",
+		"slug": "statuspage",
+		"simpleIcons": "statuspage",
+		"logos": "statuspage"
+	},
+	{
+		"name": "Stdlib",
+		"slug": "stdlib",
+		"simpleIcons": null,
+		"logos": "stdlib"
+	},
+	{
+		"name": "Steam",
+		"slug": "steam",
+		"simpleIcons": "steam",
+		"logos": "steam"
+	},
+	{
+		"name": "Stencil",
+		"slug": "stenciljs",
+		"simpleIcons": "stencil",
+		"logos": "stenciljs"
+	},
+	{
+		"name": "Stetho",
+		"slug": "stetho",
+		"simpleIcons": null,
+		"logos": "stetho"
+	},
+	{
+		"name": "Stickermule",
+		"slug": "stickermule",
+		"simpleIcons": null,
+		"logos": "stickermule"
+	},
+	{
+		"name": "Stimulus",
+		"slug": "stimulus",
+		"simpleIcons": "stimulus",
+		"logos": "stimulus"
+	},
+	{
+		"name": "Stitch",
+		"slug": "stitch",
+		"simpleIcons": null,
+		"logos": "stitch"
+	},
+	{
+		"name": "StopLight",
+		"slug": "stoplight",
+		"simpleIcons": null,
+		"logos": "stoplight"
+	},
+	{
+		"name": "Storyblocks",
+		"slug": "storyblocks",
+		"simpleIcons": null,
+		"logos": "storyblocks"
+	},
+	{
+		"name": "Storyblok",
+		"slug": "storyblok",
+		"simpleIcons": "storyblok",
+		"logos": "storyblok"
+	},
+	{
+		"name": "Storybook",
+		"slug": "storybook",
+		"simpleIcons": "storybook",
+		"logos": "storybook"
+	},
+	{
+		"name": "Strapi",
+		"slug": "strapi",
+		"simpleIcons": "strapi",
+		"logos": "strapi"
+	},
+	{
+		"name": "Streamlit",
+		"slug": "streamlit",
+		"simpleIcons": "streamlit",
+		"logos": "streamlit"
+	},
+	{
+		"name": "Strider",
+		"slug": "strider",
+		"simpleIcons": null,
+		"logos": "strider"
+	},
+	{
+		"name": "Struts",
+		"slug": "struts",
+		"simpleIcons": null,
+		"logos": "struts"
+	},
+	{
+		"name": "StyleCI",
+		"slug": "styleci",
+		"simpleIcons": null,
+		"logos": "styleci"
+	},
+	{
+		"name": "Stylefmt",
+		"slug": "stylefmt",
+		"simpleIcons": null,
+		"logos": "stylefmt"
+	},
+	{
+		"name": "Stylelint",
+		"slug": "stylelint",
+		"simpleIcons": "stylelint",
+		"logos": "stylelint"
+	},
+	{
+		"name": "StyleX",
+		"slug": "stylex",
+		"simpleIcons": null,
+		"logos": "stylex"
+	},
+	{
+		"name": "Stylus",
+		"slug": "stylus",
+		"simpleIcons": "stylus",
+		"logos": "stylus"
+	},
+	{
+		"name": "SublimeText",
+		"slug": "sublimetext",
+		"simpleIcons": "sublimetext",
+		"logos": "sublimetext"
+	},
+	{
+		"name": "Subversion",
+		"slug": "subversion",
+		"simpleIcons": "subversion",
+		"logos": "subversion"
+	},
+	{
+		"name": "Suno",
+		"slug": "suno",
+		"simpleIcons": "suno",
+		"logos": "suno"
+	},
+	{
+		"name": "Superset",
+		"slug": "apache-superset",
+		"simpleIcons": null,
+		"logos": "apache-superset"
+	},
+	{
+		"name": "SuperTokens",
+		"slug": "supertokens",
+		"simpleIcons": null,
+		"logos": "supertokens"
+	},
+	{
+		"name": "SurrealDB",
+		"slug": "surrealdb",
+		"simpleIcons": "surrealdb",
+		"logos": "surrealdb"
+	},
+	{
+		"name": "SUSE",
+		"slug": "suse",
+		"simpleIcons": "suse",
+		"logos": "suse"
+	},
+	{
+		"name": "Susy",
+		"slug": "susy",
+		"simpleIcons": null,
+		"logos": "susy"
+	},
+	{
+		"name": "SVG",
+		"slug": "svg",
+		"simpleIcons": "svg",
+		"logos": "svg"
+	},
+	{
+		"name": "Swagger",
+		"slug": "swagger",
+		"simpleIcons": "swagger",
+		"logos": "swagger"
+	},
+	{
+		"name": "SWC",
+		"slug": "swc",
+		"simpleIcons": "swc",
+		"logos": "swc"
+	},
+	{
+		"name": "Swift",
+		"slug": "swift",
+		"simpleIcons": "swift",
+		"logos": "swift"
+	},
+	{
+		"name": "Swiftype",
+		"slug": "swiftype",
+		"simpleIcons": null,
+		"logos": "swiftype"
+	},
+	{
+		"name": "SWR",
+		"slug": "swr",
+		"simpleIcons": "swr",
+		"logos": "swr"
+	},
+	{
+		"name": "Symfony",
+		"slug": "symfony",
+		"simpleIcons": "symfony",
+		"logos": "symfony"
+	},
+	{
+		"name": "Sysdig",
+		"slug": "sysdig",
+		"simpleIcons": null,
+		"logos": "sysdig"
+	},
+	{
+		"name": "T3",
+		"slug": "t3",
+		"simpleIcons": null,
+		"logos": "t3"
+	},
+	{
+		"name": "Tableau",
+		"slug": "tableau",
+		"simpleIcons": null,
+		"logos": "tableau"
+	},
+	{
+		"name": "Taiga",
+		"slug": "taiga",
+		"simpleIcons": null,
+		"logos": "taiga"
+	},
+	{
+		"name": "Tailscale",
+		"slug": "tailscale",
+		"simpleIcons": "tailscale",
+		"logos": "tailscale"
+	},
+	{
+		"name": "Taskade",
+		"slug": "taskade",
+		"simpleIcons": null,
+		"logos": "taskade"
+	},
+	{
+		"name": "Tauri",
+		"slug": "tauri",
+		"simpleIcons": "tauri",
+		"logos": "tauri"
+	},
+	{
+		"name": "Tealium",
+		"slug": "tealium",
+		"simpleIcons": null,
+		"logos": "tealium"
+	},
+	{
+		"name": "TeamCity",
+		"slug": "teamcity",
+		"simpleIcons": "teamcity",
+		"logos": "teamcity"
+	},
+	{
+		"name": "Teamgrid",
+		"slug": "teamgrid",
+		"simpleIcons": null,
+		"logos": "teamgrid"
+	},
+	{
+		"name": "Teamwork",
+		"slug": "teamwork",
+		"simpleIcons": null,
+		"logos": "teamwork"
+	},
+	{
+		"name": "Telegram",
+		"slug": "telegram",
+		"simpleIcons": "telegram",
+		"logos": "telegram"
+	},
+	{
+		"name": "Temporal",
+		"slug": "temporal",
+		"simpleIcons": "temporal",
+		"logos": "temporal"
+	},
+	{
+		"name": "TensorFlow",
+		"slug": "tensorflow",
+		"simpleIcons": "tensorflow",
+		"logos": "tensorflow"
+	},
+	{
+		"name": "Terraform",
+		"slug": "terraform",
+		"simpleIcons": "opentofu",
+		"logos": "terraform"
+	},
+	{
+		"name": "Terser",
+		"slug": "terser",
+		"simpleIcons": null,
+		"logos": "terser"
+	},
+	{
+		"name": "TestCafe",
+		"slug": "testcafe",
+		"simpleIcons": "testcafe",
+		"logos": "testcafe"
+	},
+	{
+		"name": "TestingLibrary",
+		"slug": "testing-library",
+		"simpleIcons": "testinglibrary",
+		"logos": "testing-library"
+	},
+	{
+		"name": "TestLodge",
+		"slug": "testlodge",
+		"simpleIcons": null,
+		"logos": "testlodge"
+	},
+	{
+		"name": "Threads",
+		"slug": "threads",
+		"simpleIcons": "threads",
+		"logos": "threads"
+	},
+	{
+		"name": "ThreeJs",
+		"slug": "threejs",
+		"simpleIcons": "threedotjs",
+		"logos": "threejs"
+	},
+	{
+		"name": "Thymeleaf",
+		"slug": "thymeleaf",
+		"simpleIcons": "thymeleaf",
+		"logos": "thymeleaf"
+	},
+	{
+		"name": "Tidal",
+		"slug": "tidal",
+		"simpleIcons": "tidal",
+		"logos": "tidal"
+	},
+	{
+		"name": "TigerGraph",
+		"slug": "tigergraph",
+		"simpleIcons": null,
+		"logos": "tigergraph"
+	},
+	{
+		"name": "TikTok",
+		"slug": "tiktok",
+		"simpleIcons": "tiktok",
+		"logos": "tiktok"
+	},
+	{
+		"name": "Todoist",
+		"slug": "todoist",
+		"simpleIcons": "todoist",
+		"logos": "todoist"
+	},
+	{
+		"name": "TodoMVC",
+		"slug": "todomvc",
+		"simpleIcons": null,
+		"logos": "todomvc"
+	},
+	{
+		"name": "TogetherAI",
+		"slug": "togetherai",
+		"simpleIcons": null,
+		"logos": "togetherai"
+	},
+	{
+		"name": "TOML",
+		"slug": "toml",
+		"simpleIcons": "toml",
+		"logos": "toml"
+	},
+	{
+		"name": "Tor",
+		"slug": "tor",
+		"simpleIcons": null,
+		"logos": "tor"
+	},
+	{
+		"name": "Trac",
+		"slug": "trac",
+		"simpleIcons": null,
+		"logos": "trac"
+	},
+	{
+		"name": "TraefikProxy",
+		"slug": "traefik-proxy",
+		"simpleIcons": "traefikproxy",
+		"logos": "traefik-proxy"
+	},
+	{
+		"name": "TravisCI",
+		"slug": "travis-ci",
+		"simpleIcons": "travisci",
+		"logos": "travis-ci"
+	},
+	{
+		"name": "TreasureData",
+		"slug": "treasuredata",
+		"simpleIcons": null,
+		"logos": "treasuredata"
+	},
+	{
+		"name": "Treehouse",
+		"slug": "treehouse",
+		"simpleIcons": "treehouse",
+		"logos": "treehouse"
+	},
+	{
+		"name": "Trello",
+		"slug": "trello",
+		"simpleIcons": "trello",
+		"logos": "trello"
+	},
+	{
+		"name": "TRPC",
+		"slug": "trpc",
+		"simpleIcons": "trpc",
+		"logos": "trpc"
+	},
+	{
+		"name": "Truffle",
+		"slug": "truffle",
+		"simpleIcons": null,
+		"logos": "truffle"
+	},
+	{
+		"name": "TsNode",
+		"slug": "tsnode",
+		"simpleIcons": "tsnode",
+		"logos": "tsnode"
+	},
+	{
+		"name": "Tsuru",
+		"slug": "tsuru",
+		"simpleIcons": null,
+		"logos": "tsuru"
+	}
+]

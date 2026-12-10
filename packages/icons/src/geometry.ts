@@ -158,6 +158,56 @@ export interface DuoToneIconSource {
 	readonly secondaryColor: string;
 }
 
+/** Forma de un logotipo de marca: su relleno hexadecimal es fijo. */
+export type ColorIconShape = IconShape extends infer Shape
+	? Shape extends { readonly paint: IconPaint }
+		? Omit<Shape, "paint"> & {
+				readonly fill: `#${string}` | { readonly gradient: string };
+				readonly opacity?: number;
+			}
+		: never
+	: never;
+
+export interface ColorGradientStop {
+	readonly offset: string;
+	readonly color: `#${string}`;
+	readonly opacity?: number;
+}
+
+export type ColorGradient =
+	| {
+			readonly id: string;
+			readonly type: "linear";
+			readonly units: "objectBoundingBox" | "userSpaceOnUse";
+			readonly x1?: string;
+			readonly y1?: string;
+			readonly x2?: string;
+			readonly y2?: string;
+			readonly transform?: string;
+			readonly stops: readonly ColorGradientStop[];
+	  }
+	| {
+			readonly id: string;
+			readonly type: "radial";
+			readonly units: "objectBoundingBox" | "userSpaceOnUse";
+			readonly cx?: string;
+			readonly cy?: string;
+			readonly r?: string;
+			readonly fx?: string;
+			readonly fy?: string;
+			readonly transform?: string;
+			readonly stops: readonly ColorGradientStop[];
+	  };
+
+/** Fuente de una variante de marca a color. */
+export interface ColorIconSource {
+	readonly geometry: {
+		readonly viewBox: string;
+		readonly shapes: readonly ColorIconShape[];
+		readonly gradients?: readonly ColorGradient[];
+	};
+}
+
 /*
  * `DuoToneOutline` no tiene fuente propia: usa `DuoToneIconSource`. Las dos variantes guardan lo
  * mismo —geometría y dos colores— y solo se diferencian en qué dibujo es.

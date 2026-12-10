@@ -13,13 +13,18 @@
  */
 
 export {
+	type AnyIconVariant,
 	type BaseIconProps,
+	BRAND_VARIANTS,
+	type BrandVariant,
+	type ColorIconProps,
 	DEFAULT_ICON_SIZE,
 	type DuoToneIconProps,
 	type ExpandedOutlineIconProps,
 	type FillIconProps,
 	ICON_VARIANTS,
 	type IconVariant,
+	isBrandVariant,
 	type OutlineIconProps,
 } from "../contract";
 export * from "../generated/native";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useI18n } from "@forge614-design/i18n/react";
-import type { IconVariant } from "@forge614-design/icons";
+import type { AnyIconVariant } from "@forge614-design/icons";
 import { CopyButton } from "../../copy";
 import { USAGE_IMPORT_BASE } from "./constants";
 import { variantSlug } from "./helpers/commands";
@@ -17,7 +17,7 @@ export function SheetUsage({
 }: {
 	readonly name: string;
 	readonly slug: string;
-	readonly variant: IconVariant;
+	readonly variant: AnyIconVariant;
 	readonly size: number;
 	readonly primary?: string;
 	readonly secondary?: string;
@@ -102,16 +102,34 @@ export function SheetUsage({
 					className="text-dim justify-self-end px-2 text-xs"
 				/>
 			</div>
-			{/* i18n-ignore: Prop names are code identifiers and remain untranslated. */}
-			<p className="text-dim text-[12px] leading-5">
-				{t("icons.usagePropsPrefix")} <code>size</code>, <code>color</code>,{" "}
-				{/* i18n-ignore: Prop name is a code identifier. */}
-				<code>secondaryColor</code> {t("icons.usagePropsMiddle")}{" "}
-				{/* i18n-ignore: Prop name is a code identifier. */}
-				<code>label</code> {t("icons.usagePropsSuffix")}{" "}
-				{/* i18n-ignore: Prop name is a code identifier. */}
-				<code>className</code> {t("icons.usagePropsWebOnly")}
-			</p>
+			{variant === "Color" || variant === "Mono" ? (
+				<p className="text-dim text-[12px] leading-5">
+					{/* i18n-ignore: Prop names are code identifiers and remain untranslated. */}
+					{t("icons.usagePropsPrefix")} <code>size</code>
+					{variant === "Mono" ? (
+						<>
+							{/* i18n-ignore: Prop name is a code identifier. */},{" "}
+							<code>color</code>
+						</>
+					) : null}{" "}
+					{/* i18n-ignore: Prop name is a code identifier. */}
+					{t("icons.usagePropsMiddle")} <code>label</code>{" "}
+					{t("icons.usagePropsSuffix")}{" "}
+					{/* i18n-ignore: Prop name is a code identifier. */}
+					<code>className</code> {t("icons.usagePropsWebOnly")}
+				</p>
+			) : (
+				<p className="text-dim text-[12px] leading-5">
+					{/* i18n-ignore: Prop names are code identifiers and remain untranslated. */}
+					{t("icons.usagePropsPrefix")} <code>size</code>, <code>color</code>,{" "}
+					{/* i18n-ignore: Prop name is a code identifier. */}
+					<code>secondaryColor</code> {t("icons.usagePropsMiddle")}{" "}
+					{/* i18n-ignore: Prop name is a code identifier. */}
+					<code>label</code> {t("icons.usagePropsSuffix")}{" "}
+					{/* i18n-ignore: Prop name is a code identifier. */}
+					<code>className</code> {t("icons.usagePropsWebOnly")}
+				</p>
+			)}
 		</section>
 	);
 }

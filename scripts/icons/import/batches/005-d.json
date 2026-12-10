@@ -1,0 +1,902 @@
+[
+	{
+		"name": "GoogleDataStudio",
+		"slug": "google-data-studio",
+		"simpleIcons": null,
+		"logos": "google-data-studio"
+	},
+	{
+		"name": "GoogleDomains",
+		"slug": "google-domains",
+		"simpleIcons": null,
+		"logos": "google-domains"
+	},
+	{
+		"name": "GoogleDrive",
+		"slug": "google-drive",
+		"simpleIcons": "googledrive",
+		"logos": "google-drive"
+	},
+	{
+		"name": "GoogleFit",
+		"slug": "google-fit",
+		"simpleIcons": null,
+		"logos": "google-fit"
+	},
+	{
+		"name": "GoogleFonts",
+		"slug": "google-fonts",
+		"simpleIcons": "googlefonts",
+		"logos": "google-fonts"
+	},
+	{
+		"name": "GoogleGemini",
+		"slug": "google-gemini",
+		"simpleIcons": "googlegemini",
+		"logos": "google-gemini"
+	},
+	{
+		"name": "GoogleHome",
+		"slug": "google-home",
+		"simpleIcons": "googlehome",
+		"logos": "google-home"
+	},
+	{
+		"name": "GoogleKeep",
+		"slug": "google-keep",
+		"simpleIcons": "googlekeep",
+		"logos": "google-keep"
+	},
+	{
+		"name": "GoogleMaps",
+		"slug": "google-maps",
+		"simpleIcons": "googlemaps",
+		"logos": "google-maps"
+	},
+	{
+		"name": "GoogleMarketingPlatform",
+		"slug": "google-marketing-platform",
+		"simpleIcons": "googlemarketingplatform",
+		"logos": "google-marketing-platform"
+	},
+	{
+		"name": "GoogleMeet",
+		"slug": "google-meet",
+		"simpleIcons": "googlemeet",
+		"logos": "google-meet"
+	},
+	{
+		"name": "GoogleOptimize",
+		"slug": "google-optimize",
+		"simpleIcons": null,
+		"logos": "google-optimize"
+	},
+	{
+		"name": "GooglePaLM",
+		"slug": "google-palm",
+		"simpleIcons": null,
+		"logos": "google-palm"
+	},
+	{
+		"name": "GooglePay",
+		"slug": "google-pay",
+		"simpleIcons": "googlepay",
+		"logos": "google-pay"
+	},
+	{
+		"name": "GooglePhotos",
+		"slug": "google-photos",
+		"simpleIcons": "googlephotos",
+		"logos": "google-photos"
+	},
+	{
+		"name": "GooglePlay",
+		"slug": "google-play",
+		"simpleIcons": "googleplay",
+		"logos": "google-play"
+	},
+	{
+		"name": "GooglePlayConsole",
+		"slug": "google-play-console",
+		"simpleIcons": null,
+		"logos": "google-play-console"
+	},
+	{
+		"name": "GoogleSearchConsole",
+		"slug": "google-search-console",
+		"simpleIcons": "googlesearchconsole",
+		"logos": "google-search-console"
+	},
+	{
+		"name": "GoogleTagManager",
+		"slug": "google-tag-manager",
+		"simpleIcons": "googletagmanager",
+		"logos": "google-tag-manager"
+	},
+	{
+		"name": "Gradio",
+		"slug": "gradio",
+		"simpleIcons": "gradio",
+		"logos": "gradio"
+	},
+	{
+		"name": "Gradle",
+		"slug": "gradle",
+		"simpleIcons": "gradle",
+		"logos": "gradle"
+	},
+	{
+		"name": "Grafana",
+		"slug": "grafana",
+		"simpleIcons": "grafana",
+		"logos": "grafana"
+	},
+	{
+		"name": "Grails",
+		"slug": "grails",
+		"simpleIcons": null,
+		"logos": "grails"
+	},
+	{
+		"name": "Grain",
+		"slug": "grain-lang",
+		"simpleIcons": null,
+		"logos": "grain-lang"
+	},
+	{
+		"name": "Grammarly",
+		"slug": "grammarly",
+		"simpleIcons": "grammarly",
+		"logos": "grammarly"
+	},
+	{
+		"name": "Graphene",
+		"slug": "graphene",
+		"simpleIcons": null,
+		"logos": "graphene"
+	},
+	{
+		"name": "GraphQL",
+		"slug": "graphql",
+		"simpleIcons": "graphql",
+		"logos": "graphql"
+	},
+	{
+		"name": "Grav",
+		"slug": "grav",
+		"simpleIcons": "grav",
+		"logos": "grav"
+	},
+	{
+		"name": "Gravatar",
+		"slug": "gravatar",
+		"simpleIcons": "gravatar",
+		"logos": "gravatar"
+	},
+	{
+		"name": "Graylog",
+		"slug": "graylog",
+		"simpleIcons": "graylog",
+		"logos": "graylog"
+	},
+	{
+		"name": "Gridsome",
+		"slug": "gridsome",
+		"simpleIcons": "gridsome",
+		"logos": "gridsome"
+	},
+	{
+		"name": "GrowthBook",
+		"slug": "growth-book",
+		"simpleIcons": null,
+		"logos": "growth-book"
+	},
+	{
+		"name": "Grunt",
+		"slug": "grunt",
+		"simpleIcons": "grunt",
+		"logos": "grunt"
+	},
+	{
+		"name": "GSAP",
+		"slug": "gsap",
+		"simpleIcons": "gsap",
+		"logos": "gsap"
+	},
+	{
+		"name": "Gulp",
+		"slug": "gulp",
+		"simpleIcons": "gulp",
+		"logos": "gulp"
+	},
+	{
+		"name": "Gunicorn",
+		"slug": "gunicorn",
+		"simpleIcons": "gunicorn",
+		"logos": "gunicorn"
+	},
+	{
+		"name": "Gusto",
+		"slug": "gusto",
+		"simpleIcons": "gusto",
+		"logos": "gusto"
+	},
+	{
+		"name": "GWT",
+		"slug": "gwt",
+		"simpleIcons": null,
+		"logos": "gwt"
+	},
+	{
+		"name": "Hack",
+		"slug": "hack",
+		"simpleIcons": null,
+		"logos": "hack"
+	},
+	{
+		"name": "HackerOne",
+		"slug": "hacker-one",
+		"simpleIcons": "hackerone",
+		"logos": "hacker-one"
+	},
+	{
+		"name": "Hadoop",
+		"slug": "hadoop",
+		"simpleIcons": null,
+		"logos": "hadoop"
+	},
+	{
+		"name": "Haiku",
+		"slug": "haiku",
+		"simpleIcons": null,
+		"logos": "haiku"
+	},
+	{
+		"name": "Haml",
+		"slug": "haml",
+		"simpleIcons": null,
+		"logos": "haml"
+	},
+	{
+		"name": "Hanami",
+		"slug": "hanami",
+		"simpleIcons": null,
+		"logos": "hanami"
+	},
+	{
+		"name": "Hapi",
+		"slug": "hapi",
+		"simpleIcons": null,
+		"logos": "hapi"
+	},
+	{
+		"name": "Hardhat",
+		"slug": "hardhat",
+		"simpleIcons": null,
+		"logos": "hardhat"
+	},
+	{
+		"name": "Harness",
+		"slug": "harness",
+		"simpleIcons": null,
+		"logos": "harness"
+	},
+	{
+		"name": "HashiCorp",
+		"slug": "hashicorp",
+		"simpleIcons": "hashicorp",
+		"logos": "hashicorp"
+	},
+	{
+		"name": "Hashnode",
+		"slug": "hashnode",
+		"simpleIcons": "hashnode",
+		"logos": "hashnode"
+	},
+	{
+		"name": "Haskell",
+		"slug": "haskell",
+		"simpleIcons": "haskell",
+		"logos": "haskell"
+	},
+	{
+		"name": "Hasura",
+		"slug": "hasura",
+		"simpleIcons": "hasura",
+		"logos": "hasura"
+	},
+	{
+		"name": "Haxe",
+		"slug": "haxe",
+		"simpleIcons": "haxe",
+		"logos": "haxe"
+	},
+	{
+		"name": "Haxl",
+		"slug": "haxl",
+		"simpleIcons": null,
+		"logos": "haxl"
+	},
+	{
+		"name": "HCaptcha",
+		"slug": "hcaptcha",
+		"simpleIcons": null,
+		"logos": "hcaptcha"
+	},
+	{
+		"name": "HeadlessUI",
+		"slug": "headlessui",
+		"simpleIcons": "headlessui",
+		"logos": "headlessui"
+	},
+	{
+		"name": "Heap",
+		"slug": "heap",
+		"simpleIcons": null,
+		"logos": "heap"
+	},
+	{
+		"name": "Helm",
+		"slug": "helm",
+		"simpleIcons": "helm",
+		"logos": "helm"
+	},
+	{
+		"name": "HelpScout",
+		"slug": "helpscout",
+		"simpleIcons": "helpscout",
+		"logos": "helpscout"
+	},
+	{
+		"name": "Herdr",
+		"slug": "herdr",
+		"simpleIcons": null,
+		"logos": "herdr"
+	},
+	{
+		"name": "Hermes",
+		"slug": "hermes",
+		"simpleIcons": "hermes",
+		"logos": "hermes"
+	},
+	{
+		"name": "Heroku",
+		"slug": "heroku",
+		"simpleIcons": null,
+		"logos": "heroku"
+	},
+	{
+		"name": "HerokuRedis",
+		"slug": "heroku-redis",
+		"simpleIcons": null,
+		"logos": "heroku-redis"
+	},
+	{
+		"name": "Hexo",
+		"slug": "hexo",
+		"simpleIcons": "hexo",
+		"logos": "hexo"
+	},
+	{
+		"name": "HHVM",
+		"slug": "hhvm",
+		"simpleIcons": null,
+		"logos": "hhvm"
+	},
+	{
+		"name": "Hibernate",
+		"slug": "hibernate",
+		"simpleIcons": "hibernate",
+		"logos": "hibernate"
+	},
+	{
+		"name": "Higgsfield",
+		"slug": "higgsfield",
+		"simpleIcons": null,
+		"logos": "higgsfield"
+	},
+	{
+		"name": "Highcharts",
+		"slug": "highcharts",
+		"simpleIcons": null,
+		"logos": "highcharts"
+	},
+	{
+		"name": "Homebrew",
+		"slug": "homebrew",
+		"simpleIcons": "homebrew",
+		"logos": "homebrew"
+	},
+	{
+		"name": "Hono",
+		"slug": "hono",
+		"simpleIcons": "hono",
+		"logos": "hono"
+	},
+	{
+		"name": "Hookstate",
+		"slug": "hookstate",
+		"simpleIcons": null,
+		"logos": "hookstate"
+	},
+	{
+		"name": "Hootsuite",
+		"slug": "hootsuite",
+		"simpleIcons": "hootsuite",
+		"logos": "hootsuite"
+	},
+	{
+		"name": "HostedGraphite",
+		"slug": "hosted-graphite",
+		"simpleIcons": null,
+		"logos": "hosted-graphite"
+	},
+	{
+		"name": "HostGator",
+		"slug": "hostgator",
+		"simpleIcons": null,
+		"logos": "hostgator"
+	},
+	{
+		"name": "Hotjar",
+		"slug": "hotjar",
+		"simpleIcons": "hotjar",
+		"logos": "hotjar"
+	},
+	{
+		"name": "Hound",
+		"slug": "houndci",
+		"simpleIcons": null,
+		"logos": "houndci"
+	},
+	{
+		"name": "HTML5",
+		"slug": "html-5",
+		"simpleIcons": "html5",
+		"logos": "html-5"
+	},
+	{
+		"name": "HTML5Boilerplate",
+		"slug": "html5-boilerplate",
+		"simpleIcons": null,
+		"logos": "html5-boilerplate"
+	},
+	{
+		"name": "Htmx",
+		"slug": "htmx",
+		"simpleIcons": "htmx",
+		"logos": "htmx"
+	},
+	{
+		"name": "HTTPie",
+		"slug": "httpie",
+		"simpleIcons": "httpie",
+		"logos": "httpie"
+	},
+	{
+		"name": "HubSpot",
+		"slug": "hubspot",
+		"simpleIcons": "hubspot",
+		"logos": "hubspot"
+	},
+	{
+		"name": "HuggingFace",
+		"slug": "hugging-face",
+		"simpleIcons": "huggingface",
+		"logos": "hugging-face"
+	},
+	{
+		"name": "Hugo",
+		"slug": "hugo",
+		"simpleIcons": "hugo",
+		"logos": "hugo"
+	},
+	{
+		"name": "Hyper",
+		"slug": "hyper",
+		"simpleIcons": "hyper",
+		"logos": "hyper"
+	},
+	{
+		"name": "IEEE",
+		"slug": "ieee",
+		"simpleIcons": "ieee",
+		"logos": "ieee"
+	},
+	{
+		"name": "IETF",
+		"slug": "ietf",
+		"simpleIcons": null,
+		"logos": "ietf"
+	},
+	{
+		"name": "IFTTT",
+		"slug": "ifttt",
+		"simpleIcons": "ifttt",
+		"logos": "ifttt"
+	},
+	{
+		"name": "Imba",
+		"slug": "imba",
+		"simpleIcons": null,
+		"logos": "imba"
+	},
+	{
+		"name": "Immer",
+		"slug": "immer",
+		"simpleIcons": "immer",
+		"logos": "immer"
+	},
+	{
+		"name": "ImportIo",
+		"slug": "importio",
+		"simpleIcons": null,
+		"logos": "importio"
+	},
+	{
+		"name": "Incident",
+		"slug": "incident",
+		"simpleIcons": null,
+		"logos": "incident"
+	},
+	{
+		"name": "Infer",
+		"slug": "infer",
+		"simpleIcons": null,
+		"logos": "infer"
+	},
+	{
+		"name": "Inferno",
+		"slug": "inferno",
+		"simpleIcons": null,
+		"logos": "inferno"
+	},
+	{
+		"name": "InfluxDB",
+		"slug": "influxdb",
+		"simpleIcons": "influxdb",
+		"logos": "influxdb"
+	},
+	{
+		"name": "Ink",
+		"slug": "ink",
+		"simpleIcons": null,
+		"logos": "ink"
+	},
+	{
+		"name": "Insomnia",
+		"slug": "insomnia",
+		"simpleIcons": "insomnia",
+		"logos": "insomnia"
+	},
+	{
+		"name": "Instagram",
+		"slug": "instagram",
+		"simpleIcons": "instagram",
+		"logos": "instagram"
+	},
+	{
+		"name": "Intel",
+		"slug": "intel",
+		"simpleIcons": "intel",
+		"logos": "intel"
+	},
+	{
+		"name": "IntelliJIDEA",
+		"slug": "intellij-idea",
+		"simpleIcons": "intellijidea",
+		"logos": "intellij-idea"
+	},
+	{
+		"name": "Intercom",
+		"slug": "intercom",
+		"simpleIcons": "intercom",
+		"logos": "intercom"
+	},
+	{
+		"name": "InternetComputer",
+		"slug": "internetcomputer",
+		"simpleIcons": "internetcomputer",
+		"logos": "internetcomputer"
+	},
+	{
+		"name": "InternetExplorer",
+		"slug": "internetexplorer",
+		"simpleIcons": null,
+		"logos": "internetexplorer"
+	},
+	{
+		"name": "Invision",
+		"slug": "invision",
+		"simpleIcons": null,
+		"logos": "invision"
+	},
+	{
+		"name": "Ionic",
+		"slug": "ionic",
+		"simpleIcons": "ionic",
+		"logos": "ionic"
+	},
+	{
+		"name": "IOS",
+		"slug": "ios",
+		"simpleIcons": "ios",
+		"logos": "ios"
+	},
+	{
+		"name": "Iron",
+		"slug": "iron",
+		"simpleIcons": null,
+		"logos": "iron"
+	},
+	{
+		"name": "ItsAlive",
+		"slug": "itsalive",
+		"simpleIcons": null,
+		"logos": "itsalive"
+	},
+	{
+		"name": "Jade",
+		"slug": "jade",
+		"simpleIcons": null,
+		"logos": "jade"
+	},
+	{
+		"name": "Jamstack",
+		"slug": "jamstack",
+		"simpleIcons": "jamstack",
+		"logos": "jamstack"
+	},
+	{
+		"name": "Jasmine",
+		"slug": "jasmine",
+		"simpleIcons": "jasmine",
+		"logos": "jasmine"
+	},
+	{
+		"name": "Java",
+		"slug": "java",
+		"simpleIcons": null,
+		"logos": "java"
+	},
+	{
+		"name": "JCB",
+		"slug": "jcb",
+		"simpleIcons": "jcb",
+		"logos": "jcb"
+	},
+	{
+		"name": "Jekyll",
+		"slug": "jekyll",
+		"simpleIcons": "jekyll",
+		"logos": "jekyll"
+	},
+	{
+		"name": "Jest",
+		"slug": "jest",
+		"simpleIcons": "jest",
+		"logos": "jest"
+	},
+	{
+		"name": "JetBrains",
+		"slug": "jetbrains",
+		"simpleIcons": "jetbrains",
+		"logos": "jetbrains"
+	},
+	{
+		"name": "JetBrainsSpace",
+		"slug": "jetbrains-space",
+		"simpleIcons": null,
+		"logos": "jetbrains-space"
+	},
+	{
+		"name": "JFrog",
+		"slug": "jfrog",
+		"simpleIcons": "jfrog",
+		"logos": "jfrog"
+	},
+	{
+		"name": "JHipster",
+		"slug": "jhipster",
+		"simpleIcons": "jhipster",
+		"logos": "jhipster"
+	},
+	{
+		"name": "Jira",
+		"slug": "jira",
+		"simpleIcons": "jira",
+		"logos": "jira"
+	},
+	{
+		"name": "Joomla",
+		"slug": "joomla",
+		"simpleIcons": "joomla",
+		"logos": "joomla"
+	},
+	{
+		"name": "JQuery",
+		"slug": "jquery",
+		"simpleIcons": "jquery",
+		"logos": "jquery"
+	},
+	{
+		"name": "JQueryMobile",
+		"slug": "jquery-mobile",
+		"simpleIcons": null,
+		"logos": "jquery-mobile"
+	},
+	{
+		"name": "JRuby",
+		"slug": "jruby",
+		"simpleIcons": null,
+		"logos": "jruby"
+	},
+	{
+		"name": "Jsbin",
+		"slug": "jsbin",
+		"simpleIcons": null,
+		"logos": "jsbin"
+	},
+	{
+		"name": "JsDelivr",
+		"slug": "jsdelivr",
+		"simpleIcons": "jsdelivr",
+		"logos": "jsdelivr"
+	},
+	{
+		"name": "Jsdom",
+		"slug": "jsdom",
+		"simpleIcons": null,
+		"logos": "jsdom"
+	},
+	{
+		"name": "JSFiddle",
+		"slug": "jsfiddle",
+		"simpleIcons": "jsfiddle",
+		"logos": "jsfiddle"
+	},
+	{
+		"name": "JSON",
+		"slug": "json",
+		"simpleIcons": "json",
+		"logos": "json"
+	},
+	{
+		"name": "JSONSchema",
+		"slug": "json-schema",
+		"simpleIcons": null,
+		"logos": "json-schema"
+	},
+	{
+		"name": "JSONLD",
+		"slug": "json-ld",
+		"simpleIcons": null,
+		"logos": "json-ld"
+	},
+	{
+		"name": "JSPM",
+		"slug": "jspm",
+		"simpleIcons": null,
+		"logos": "jspm"
+	},
+	{
+		"name": "JSS",
+		"slug": "jss",
+		"simpleIcons": "jss",
+		"logos": "jss"
+	},
+	{
+		"name": "Juju",
+		"slug": "juju",
+		"simpleIcons": null,
+		"logos": "juju"
+	},
+	{
+		"name": "Julia",
+		"slug": "julia",
+		"simpleIcons": "julia",
+		"logos": "julia"
+	},
+	{
+		"name": "Jupyter",
+		"slug": "jupyter",
+		"simpleIcons": "jupyter",
+		"logos": "jupyter"
+	},
+	{
+		"name": "JWT",
+		"slug": "jwt",
+		"simpleIcons": null,
+		"logos": "jwt"
+	},
+	{
+		"name": "KaiOS",
+		"slug": "kaios",
+		"simpleIcons": "kaios",
+		"logos": "kaios"
+	},
+	{
+		"name": "Karma",
+		"slug": "karma",
+		"simpleIcons": null,
+		"logos": "karma"
+	},
+	{
+		"name": "Katalon",
+		"slug": "katalon",
+		"simpleIcons": null,
+		"logos": "katalon"
+	},
+	{
+		"name": "KDE",
+		"slug": "kde",
+		"simpleIcons": "kde",
+		"logos": "kde"
+	},
+	{
+		"name": "Kemal",
+		"slug": "kemal",
+		"simpleIcons": null,
+		"logos": "kemal"
+	},
+	{
+		"name": "KeyCDN",
+		"slug": "keycdn",
+		"simpleIcons": "keycdn",
+		"logos": "keycdn"
+	},
+	{
+		"name": "KeyDB",
+		"slug": "keydb",
+		"simpleIcons": null,
+		"logos": "keydb"
+	},
+	{
+		"name": "KeystoneJS",
+		"slug": "keystonejs",
+		"simpleIcons": null,
+		"logos": "keystonejs"
+	},
+	{
+		"name": "Kibana",
+		"slug": "kibana",
+		"simpleIcons": "kibana",
+		"logos": "kibana"
+	},
+	{
+		"name": "Kickstarter",
+		"slug": "kickstarter",
+		"simpleIcons": "kickstarter",
+		"logos": "kickstarter"
+	},
+	{
+		"name": "Kimi",
+		"slug": "kimi",
+		"simpleIcons": "kimi",
+		"logos": "kimi"
+	},
+	{
+		"name": "Kinto",
+		"slug": "kinto",
+		"simpleIcons": null,
+		"logos": "kinto"
+	},
+	{
+		"name": "Kirby",
+		"slug": "kirby",
+		"simpleIcons": "kirby",
+		"logos": "kirby"
+	},
+	{
+		"name": "Kiro",
+		"slug": "kiro",
+		"simpleIcons": null,
+		"logos": "kiro"
+	},
+	{
+		"name": "KnexJs",
+		"slug": "knex",
+		"simpleIcons": "knexdotjs",
+		"logos": "knex"
+	}
+]

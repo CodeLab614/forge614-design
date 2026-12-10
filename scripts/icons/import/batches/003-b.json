@@ -1,0 +1,902 @@
+[
+	{
+		"name": "BakerStreet",
+		"slug": "baker-street",
+		"simpleIcons": null,
+		"logos": "baker-street"
+	},
+	{
+		"name": "Balena",
+		"slug": "balena",
+		"simpleIcons": null,
+		"logos": "balena"
+	},
+	{
+		"name": "Bamboo",
+		"slug": "bamboo",
+		"simpleIcons": "bamboo",
+		"logos": "bamboo"
+	},
+	{
+		"name": "Basecamp",
+		"slug": "basecamp",
+		"simpleIcons": "basecamp",
+		"logos": "basecamp"
+	},
+	{
+		"name": "BaseKit",
+		"slug": "basekit",
+		"simpleIcons": null,
+		"logos": "basekit"
+	},
+	{
+		"name": "Baseline",
+		"slug": "baseline",
+		"simpleIcons": null,
+		"logos": "baseline"
+	},
+	{
+		"name": "Bash",
+		"slug": "bash",
+		"simpleIcons": null,
+		"logos": "bash"
+	},
+	{
+		"name": "Bazel",
+		"slug": "bazel",
+		"simpleIcons": "bazel",
+		"logos": "bazel"
+	},
+	{
+		"name": "Beats",
+		"slug": "beats",
+		"simpleIcons": "beats",
+		"logos": "beats"
+	},
+	{
+		"name": "Behance",
+		"slug": "behance",
+		"simpleIcons": "behance",
+		"logos": "behance"
+	},
+	{
+		"name": "Bem",
+		"slug": "bem",
+		"simpleIcons": "bem",
+		"logos": "bem"
+	},
+	{
+		"name": "BigPanda",
+		"slug": "bigpanda",
+		"simpleIcons": null,
+		"logos": "bigpanda"
+	},
+	{
+		"name": "Biome",
+		"slug": "biomejs",
+		"simpleIcons": "biome",
+		"logos": "biomejs"
+	},
+	{
+		"name": "BitBar",
+		"slug": "bitbar",
+		"simpleIcons": null,
+		"logos": "bitbar"
+	},
+	{
+		"name": "Bitbucket",
+		"slug": "bitbucket",
+		"simpleIcons": "bitbucket",
+		"logos": "bitbucket"
+	},
+	{
+		"name": "Bitcoin",
+		"slug": "bitcoin",
+		"simpleIcons": "bitcoin",
+		"logos": "bitcoin"
+	},
+	{
+		"name": "Bitnami",
+		"slug": "bitnami",
+		"simpleIcons": null,
+		"logos": "bitnami"
+	},
+	{
+		"name": "Bitrise",
+		"slug": "bitrise",
+		"simpleIcons": "bitrise",
+		"logos": "bitrise"
+	},
+	{
+		"name": "Blender",
+		"slug": "blender",
+		"simpleIcons": "blender",
+		"logos": "blender"
+	},
+	{
+		"name": "Blocs",
+		"slug": "blocs",
+		"simpleIcons": null,
+		"logos": "blocs"
+	},
+	{
+		"name": "Blogger",
+		"slug": "blogger",
+		"simpleIcons": "blogger",
+		"logos": "blogger"
+	},
+	{
+		"name": "Blossom",
+		"slug": "blossom",
+		"simpleIcons": null,
+		"logos": "blossom"
+	},
+	{
+		"name": "Blueprint",
+		"slug": "blueprint",
+		"simpleIcons": "blueprint",
+		"logos": "blueprint"
+	},
+	{
+		"name": "Bluesky",
+		"slug": "bluesky",
+		"simpleIcons": "bluesky",
+		"logos": "bluesky"
+	},
+	{
+		"name": "Bluetooth",
+		"slug": "bluetooth",
+		"simpleIcons": "bluetooth",
+		"logos": "bluetooth"
+	},
+	{
+		"name": "Bootstrap",
+		"slug": "bootstrap",
+		"simpleIcons": "bootstrap",
+		"logos": "bootstrap"
+	},
+	{
+		"name": "Botanalytics",
+		"slug": "botanalytics",
+		"simpleIcons": null,
+		"logos": "botanalytics"
+	},
+	{
+		"name": "Bourbon",
+		"slug": "bourbon",
+		"simpleIcons": null,
+		"logos": "bourbon"
+	},
+	{
+		"name": "Bower",
+		"slug": "bower",
+		"simpleIcons": "bower",
+		"logos": "bower"
+	},
+	{
+		"name": "Box",
+		"slug": "box",
+		"simpleIcons": "box",
+		"logos": "box"
+	},
+	{
+		"name": "BrainJs",
+		"slug": "brainjs",
+		"simpleIcons": null,
+		"logos": "brainjs"
+	},
+	{
+		"name": "Branch",
+		"slug": "branch",
+		"simpleIcons": null,
+		"logos": "branch"
+	},
+	{
+		"name": "Brandfolder",
+		"slug": "brandfolder",
+		"simpleIcons": "brandfolder",
+		"logos": "brandfolder"
+	},
+	{
+		"name": "Brave",
+		"slug": "brave",
+		"simpleIcons": "brave",
+		"logos": "brave"
+	},
+	{
+		"name": "Broadcom",
+		"slug": "broadcom",
+		"simpleIcons": "broadcom",
+		"logos": "broadcom"
+	},
+	{
+		"name": "Broccoli",
+		"slug": "broccoli",
+		"simpleIcons": null,
+		"logos": "broccoli"
+	},
+	{
+		"name": "Brotli",
+		"slug": "brotli",
+		"simpleIcons": null,
+		"logos": "brotli"
+	},
+	{
+		"name": "Browserbase",
+		"slug": "browserbase",
+		"simpleIcons": null,
+		"logos": "browserbase"
+	},
+	{
+		"name": "Browserling",
+		"slug": "browserling",
+		"simpleIcons": null,
+		"logos": "browserling"
+	},
+	{
+		"name": "Browserslist",
+		"slug": "browserslist",
+		"simpleIcons": "browserslist",
+		"logos": "browserslist"
+	},
+	{
+		"name": "BrowserStack",
+		"slug": "browserstack",
+		"simpleIcons": null,
+		"logos": "browserstack"
+	},
+	{
+		"name": "Browsersync",
+		"slug": "browsersync",
+		"simpleIcons": null,
+		"logos": "browsersync"
+	},
+	{
+		"name": "Brunch",
+		"slug": "brunch",
+		"simpleIcons": null,
+		"logos": "brunch"
+	},
+	{
+		"name": "Bubble",
+		"slug": "bubble",
+		"simpleIcons": null,
+		"logos": "bubble"
+	},
+	{
+		"name": "Buck",
+		"slug": "buck",
+		"simpleIcons": null,
+		"logos": "buck"
+	},
+	{
+		"name": "Buddy",
+		"slug": "buddy",
+		"simpleIcons": "buddy",
+		"logos": "buddy"
+	},
+	{
+		"name": "Buffer",
+		"slug": "buffer",
+		"simpleIcons": "buffer",
+		"logos": "buffer"
+	},
+	{
+		"name": "BugHerd",
+		"slug": "bugherd",
+		"simpleIcons": null,
+		"logos": "bugherd"
+	},
+	{
+		"name": "Bugsee",
+		"slug": "bugsee",
+		"simpleIcons": null,
+		"logos": "bugsee"
+	},
+	{
+		"name": "Bugsnag",
+		"slug": "bugsnag",
+		"simpleIcons": null,
+		"logos": "bugsnag"
+	},
+	{
+		"name": "Builder",
+		"slug": "builder-io",
+		"simpleIcons": null,
+		"logos": "builder-io"
+	},
+	{
+		"name": "Buildkite",
+		"slug": "buildkite",
+		"simpleIcons": "buildkite",
+		"logos": "buildkite"
+	},
+	{
+		"name": "Bulma",
+		"slug": "bulma",
+		"simpleIcons": "bulma",
+		"logos": "bulma"
+	},
+	{
+		"name": "Bunny",
+		"slug": "bunny-net",
+		"simpleIcons": null,
+		"logos": "bunny-net"
+	},
+	{
+		"name": "C",
+		"slug": "c",
+		"simpleIcons": "c",
+		"logos": "c"
+	},
+	{
+		"name": "Cachet",
+		"slug": "cachet",
+		"simpleIcons": "cachet",
+		"logos": "cachet"
+	},
+	{
+		"name": "CakePHP",
+		"slug": "cakephp",
+		"simpleIcons": "cakephp",
+		"logos": "cakephp"
+	},
+	{
+		"name": "Calibre",
+		"slug": "calibre",
+		"simpleIcons": null,
+		"logos": "calibre"
+	},
+	{
+		"name": "CampaignMonitor",
+		"slug": "campaignmonitor",
+		"simpleIcons": "campaignmonitor",
+		"logos": "campaignmonitor"
+	},
+	{
+		"name": "Capacitor",
+		"slug": "capacitorjs",
+		"simpleIcons": "capacitor",
+		"logos": "capacitorjs"
+	},
+	{
+		"name": "Capistrano",
+		"slug": "capistrano",
+		"simpleIcons": null,
+		"logos": "capistrano"
+	},
+	{
+		"name": "Carbide",
+		"slug": "carbide",
+		"simpleIcons": null,
+		"logos": "carbide"
+	},
+	{
+		"name": "Cardano",
+		"slug": "cardano",
+		"simpleIcons": "cardano",
+		"logos": "cardano"
+	},
+	{
+		"name": "Cartesia",
+		"slug": "cartesia",
+		"simpleIcons": null,
+		"logos": "cartesia"
+	},
+	{
+		"name": "Cassandra",
+		"slug": "cassandra",
+		"simpleIcons": null,
+		"logos": "cassandra"
+	},
+	{
+		"name": "CentOS",
+		"slug": "centos",
+		"simpleIcons": "centos",
+		"logos": "centos"
+	},
+	{
+		"name": "Cerebras",
+		"slug": "cerebras",
+		"simpleIcons": null,
+		"logos": "cerebras"
+	},
+	{
+		"name": "Chai",
+		"slug": "chai",
+		"simpleIcons": "chai",
+		"logos": "chai"
+	},
+	{
+		"name": "Chargebee",
+		"slug": "chargebee",
+		"simpleIcons": null,
+		"logos": "chargebee"
+	},
+	{
+		"name": "ChartJs",
+		"slug": "chartjs",
+		"simpleIcons": "chartdotjs",
+		"logos": "chartjs"
+	},
+	{
+		"name": "Chef",
+		"slug": "chef",
+		"simpleIcons": "chef",
+		"logos": "chef"
+	},
+	{
+		"name": "Chroma",
+		"slug": "chroma",
+		"simpleIcons": null,
+		"logos": "chroma"
+	},
+	{
+		"name": "Chromatic",
+		"slug": "chromatic",
+		"simpleIcons": "chromatic",
+		"logos": "chromatic"
+	},
+	{
+		"name": "Chrome",
+		"slug": "chrome",
+		"simpleIcons": null,
+		"logos": "chrome"
+	},
+	{
+		"name": "ChromeWebStore",
+		"slug": "chrome-web-store",
+		"simpleIcons": "chromewebstore",
+		"logos": "chrome-web-store"
+	},
+	{
+		"name": "CircleCI",
+		"slug": "circleci",
+		"simpleIcons": "circleci",
+		"logos": "circleci"
+	},
+	{
+		"name": "Cirrus",
+		"slug": "cirrus",
+		"simpleIcons": null,
+		"logos": "cirrus"
+	},
+	{
+		"name": "Claude",
+		"slug": "claude",
+		"simpleIcons": "claude",
+		"logos": "claude"
+	},
+	{
+		"name": "ClaudeCode",
+		"slug": "claude-code",
+		"simpleIcons": "claudecode",
+		"logos": "claude-code"
+	},
+	{
+		"name": "Clerk",
+		"slug": "clerk",
+		"simpleIcons": "clerk",
+		"logos": "clerk"
+	},
+	{
+		"name": "ClickHouse",
+		"slug": "clickhouse",
+		"simpleIcons": "clickhouse",
+		"logos": "clickhouse"
+	},
+	{
+		"name": "ClickUp",
+		"slug": "clickup",
+		"simpleIcons": "clickup",
+		"logos": "clickup"
+	},
+	{
+		"name": "Cline",
+		"slug": "cline",
+		"simpleIcons": "cline",
+		"logos": "cline"
+	},
+	{
+		"name": "Clio",
+		"slug": "clio-lang",
+		"simpleIcons": null,
+		"logos": "clio-lang"
+	},
+	{
+		"name": "CLion",
+		"slug": "clion",
+		"simpleIcons": "clion",
+		"logos": "clion"
+	},
+	{
+		"name": "Clojure",
+		"slug": "clojure",
+		"simpleIcons": "clojure",
+		"logos": "clojure"
+	},
+	{
+		"name": "ClojureScript",
+		"slug": "cljs",
+		"simpleIcons": null,
+		"logos": "cljs"
+	},
+	{
+		"name": "Close",
+		"slug": "close",
+		"simpleIcons": null,
+		"logos": "close"
+	},
+	{
+		"name": "Cloud9",
+		"slug": "cloud9",
+		"simpleIcons": null,
+		"logos": "cloud9"
+	},
+	{
+		"name": "CloudAcademy",
+		"slug": "cloudacademy",
+		"simpleIcons": null,
+		"logos": "cloudacademy"
+	},
+	{
+		"name": "Cloudcraft",
+		"slug": "cloudcraft",
+		"simpleIcons": null,
+		"logos": "cloudcraft"
+	},
+	{
+		"name": "Cloudflare",
+		"slug": "cloudflare",
+		"simpleIcons": "cloudflare",
+		"logos": "cloudflare"
+	},
+	{
+		"name": "CloudflareWorkers",
+		"slug": "cloudflare-workers",
+		"simpleIcons": "cloudflareworkers",
+		"logos": "cloudflare-workers"
+	},
+	{
+		"name": "Cloudinary",
+		"slug": "cloudinary",
+		"simpleIcons": "cloudinary",
+		"logos": "cloudinary"
+	},
+	{
+		"name": "CloudLinux",
+		"slug": "cloudlinux",
+		"simpleIcons": null,
+		"logos": "cloudlinux"
+	},
+	{
+		"name": "Cobalt",
+		"slug": "cobalt",
+		"simpleIcons": "cobalt",
+		"logos": "cobalt"
+	},
+	{
+		"name": "Cockpit",
+		"slug": "cockpit",
+		"simpleIcons": "cockpit",
+		"logos": "cockpit"
+	},
+	{
+		"name": "CocoaPods",
+		"slug": "cocoapods",
+		"simpleIcons": "cocoapods",
+		"logos": "cocoapods"
+	},
+	{
+		"name": "Coda",
+		"slug": "coda",
+		"simpleIcons": "coda",
+		"logos": "coda"
+	},
+	{
+		"name": "Codacy",
+		"slug": "codacy",
+		"simpleIcons": "codacy",
+		"logos": "codacy"
+	},
+	{
+		"name": "CodeClimate",
+		"slug": "codeclimate",
+		"simpleIcons": "codeclimate",
+		"logos": "codeclimate"
+	},
+	{
+		"name": "CodeSandbox",
+		"slug": "codesandbox",
+		"simpleIcons": "codesandbox",
+		"logos": "codesandbox"
+	},
+	{
+		"name": "Codebeat",
+		"slug": "codebeat",
+		"simpleIcons": null,
+		"logos": "codebeat"
+	},
+	{
+		"name": "Codecademy",
+		"slug": "codecademy",
+		"simpleIcons": "codecademy",
+		"logos": "codecademy"
+	},
+	{
+		"name": "Codeception",
+		"slug": "codeception",
+		"simpleIcons": null,
+		"logos": "codeception"
+	},
+	{
+		"name": "Codecov",
+		"slug": "codecov",
+		"simpleIcons": "codecov",
+		"logos": "codecov"
+	},
+	{
+		"name": "CodeFactor",
+		"slug": "codefactor",
+		"simpleIcons": "codefactor",
+		"logos": "codefactor"
+	},
+	{
+		"name": "CodeIgniter",
+		"slug": "codeigniter",
+		"simpleIcons": "codeigniter",
+		"logos": "codeigniter"
+	},
+	{
+		"name": "CodeRabbit",
+		"slug": "coderabbit",
+		"simpleIcons": "coderabbit",
+		"logos": "coderabbit"
+	},
+	{
+		"name": "CodersRank",
+		"slug": "codersrank",
+		"simpleIcons": "codersrank",
+		"logos": "codersrank"
+	},
+	{
+		"name": "Coderwall",
+		"slug": "coderwall",
+		"simpleIcons": "coderwall",
+		"logos": "coderwall"
+	},
+	{
+		"name": "Codio",
+		"slug": "codio",
+		"simpleIcons": "codio",
+		"logos": "codio"
+	},
+	{
+		"name": "CoffeeScript",
+		"slug": "coffeescript",
+		"simpleIcons": "coffeescript",
+		"logos": "coffeescript"
+	},
+	{
+		"name": "Cohere",
+		"slug": "cohere",
+		"simpleIcons": null,
+		"logos": "cohere"
+	},
+	{
+		"name": "Commitizen",
+		"slug": "commitizen",
+		"simpleIcons": null,
+		"logos": "commitizen"
+	},
+	{
+		"name": "ComponentKit",
+		"slug": "componentkit",
+		"simpleIcons": null,
+		"logos": "componentkit"
+	},
+	{
+		"name": "Compose",
+		"slug": "compose",
+		"simpleIcons": null,
+		"logos": "compose"
+	},
+	{
+		"name": "ComposeMultiplatform",
+		"slug": "compose-multiplatform",
+		"simpleIcons": null,
+		"logos": "compose-multiplatform"
+	},
+	{
+		"name": "Composer",
+		"slug": "composer",
+		"simpleIcons": "composer",
+		"logos": "composer"
+	},
+	{
+		"name": "Conan",
+		"slug": "conan-io",
+		"simpleIcons": "conan",
+		"logos": "conan-io"
+	},
+	{
+		"name": "Concourse",
+		"slug": "concourse",
+		"simpleIcons": "concourse",
+		"logos": "concourse"
+	},
+	{
+		"name": "ConcreteCMS",
+		"slug": "concretecms",
+		"simpleIcons": null,
+		"logos": "concretecms"
+	},
+	{
+		"name": "Confluence",
+		"slug": "confluence",
+		"simpleIcons": "confluence",
+		"logos": "confluence"
+	},
+	{
+		"name": "Consul",
+		"slug": "consul",
+		"simpleIcons": "consul",
+		"logos": "consul"
+	},
+	{
+		"name": "Contentful",
+		"slug": "contentful",
+		"simpleIcons": "contentful",
+		"logos": "contentful"
+	},
+	{
+		"name": "Convox",
+		"slug": "convox",
+		"simpleIcons": null,
+		"logos": "convox"
+	},
+	{
+		"name": "CoreWeave",
+		"slug": "coreweave",
+		"simpleIcons": null,
+		"logos": "coreweave"
+	},
+	{
+		"name": "Couchbase",
+		"slug": "couchbase",
+		"simpleIcons": "couchbase",
+		"logos": "couchbase"
+	},
+	{
+		"name": "CouchDB",
+		"slug": "couchdb",
+		"simpleIcons": null,
+		"logos": "couchdb"
+	},
+	{
+		"name": "Coursera",
+		"slug": "coursera",
+		"simpleIcons": "coursera",
+		"logos": "coursera"
+	},
+	{
+		"name": "Coveralls",
+		"slug": "coveralls",
+		"simpleIcons": "coveralls",
+		"logos": "coveralls"
+	},
+	{
+		"name": "CPanel",
+		"slug": "cpanel",
+		"simpleIcons": "cpanel",
+		"logos": "cpanel"
+	},
+	{
+		"name": "Crashlytics",
+		"slug": "crashlytics",
+		"simpleIcons": null,
+		"logos": "crashlytics"
+	},
+	{
+		"name": "CrateIO",
+		"slug": "crateio",
+		"simpleIcons": null,
+		"logos": "crateio"
+	},
+	{
+		"name": "CreateReactApp",
+		"slug": "create-react-app",
+		"simpleIcons": "createreactapp",
+		"logos": "create-react-app"
+	},
+	{
+		"name": "CreateJS",
+		"slug": "createjs",
+		"simpleIcons": null,
+		"logos": "createjs"
+	},
+	{
+		"name": "CrewAI",
+		"slug": "crewai",
+		"simpleIcons": "crewai",
+		"logos": "crewai"
+	},
+	{
+		"name": "Crucible",
+		"slug": "crucible",
+		"simpleIcons": null,
+		"logos": "crucible"
+	},
+	{
+		"name": "Crystal",
+		"slug": "crystal",
+		"simpleIcons": "crystal",
+		"logos": "crystal"
+	},
+	{
+		"name": "CSS",
+		"slug": "css",
+		"simpleIcons": "css",
+		"logos": "css"
+	},
+	{
+		"name": "Cube",
+		"slug": "cube",
+		"simpleIcons": null,
+		"logos": "cube"
+	},
+	{
+		"name": "Cucumber",
+		"slug": "cucumber",
+		"simpleIcons": "cucumber",
+		"logos": "cucumber"
+	},
+	{
+		"name": "Curl",
+		"slug": "curl",
+		"simpleIcons": "curl",
+		"logos": "curl"
+	},
+	{
+		"name": "Cursor",
+		"slug": "cursor",
+		"simpleIcons": "cursor",
+		"logos": "cursor"
+	},
+	{
+		"name": "CustomerIo",
+		"slug": "customerio",
+		"simpleIcons": null,
+		"logos": "customerio"
+	},
+	{
+		"name": "CycleJs",
+		"slug": "cyclejs",
+		"simpleIcons": null,
+		"logos": "cyclejs"
+	},
+	{
+		"name": "Cypress",
+		"slug": "cypress",
+		"simpleIcons": "cypress",
+		"logos": "cypress"
+	},
+	{
+		"name": "D3",
+		"slug": "d3",
+		"simpleIcons": "d3",
+		"logos": "d3"
+	},
+	{
+		"name": "DailyDev",
+		"slug": "dailydev",
+		"simpleIcons": "dailydotdev",
+		"logos": "dailydev"
+	},
+	{
+		"name": "DaisyUI",
+		"slug": "daisyui",
+		"simpleIcons": "daisyui",
+		"logos": "daisyui"
+	}
+]

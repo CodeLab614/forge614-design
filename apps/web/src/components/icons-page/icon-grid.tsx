@@ -6,6 +6,7 @@ import type {
 	IconCatalogEntry,
 	IconCategory,
 } from "@forge614-design/icons/catalog-types";
+import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import type { CSSProperties, KeyboardEvent } from "react";
 import {
 	useCallback,
@@ -60,8 +61,11 @@ export function IconGrid({
 }) {
 	const { t } = useI18n();
 	const [width, setWidth] = useState(0);
+	const [scrollMargin, setScrollMargin] = useState(0);
 	const [focusSlug, setFocusSlug] = useState(catalog[0]?.slug);
+	const [pendingFocusSlug, setPendingFocusSlug] = useState<string>();
 	const gridRef = useRef<HTMLDivElement>(null);
+	const listRef = useRef<HTMLUListElement>(null);
 	const beginFlip = useGridMotion(
 		gridRef,
 		`${query}\u0000${variant}\u0000${category}`,
@@ -73,10 +77,19 @@ export function IconGrid({
 		[catalog, query, variant, category],
 	);
 	const columns = gridColumns(width, width < 640 ? 16 : 8);
+	const rowCount = Math.ceil(visible.length / columns.cols);
+	const virtualizer = useWindowVirtualizer({
+		count: rowCount,
+		estimateSize: () => 140,
+		overscan: 3,
+		scrollMargin,
+		initialRect: { width: 1280, height: 900 },
+		useFlushSync: false,
+	});
+	const virtualRows = virtualizer.getVirtualItems();
 	const rovingSlug = visible.some((entry) => entry.slug === focusSlug)
 		? focusSlug
 		: visible[0]?.slug;
-	const visibleSlugs = new Set(visible.map((entry) => entry.slug));
 	const colorStyle = {
 		...(primary ? { "--icon-primary": primary } : {}),
 		...(secondary ? { "--icon-secondary": secondary } : {}),
@@ -94,8 +107,38 @@ export function IconGrid({
 	}, []);
 
 	useEffect(() => {
+		const list = listRef.current;
+		if (!list) return;
+		const measure = () => {
+			const next = list.getBoundingClientRect().top + window.scrollY;
+			setScrollMargin((current) => (current === next ? current : next));
+		};
+		measure();
+		const observer = new ResizeObserver(measure);
+		for (let node: HTMLElement | null = list; node; node = node.parentElement)
+			observer.observe(node);
+		window.addEventListener("resize", measure);
+		return () => {
+			observer.disconnect();
+			window.removeEventListener("resize", measure);
+		};
+	}, []);
+
+	useEffect(() => {
 		if (width > 0) onContentWidthChange?.(columns.width);
 	}, [columns.width, onContentWidthChange, width]);
+
+	// biome-ignore lint/correctness/useExhaustiveDependencies: Focus after TanStack mounts the target row following a virtual scroll.
+	useEffect(() => {
+		if (!pendingFocusSlug) return;
+		const button = gridRef.current?.querySelector<HTMLButtonElement>(
+			`[data-tile-button][data-slug="${pendingFocusSlug}"]`,
+		);
+		if (button) {
+			button.focus();
+			setPendingFocusSlug(undefined);
+		}
+	}, [pendingFocusSlug, virtualRows]);
 
 	useEffect(() => {
 		onBeforeFilter((nextQuery, nextVariant, nextCategory) => {
@@ -139,18 +182,17 @@ export function IconGrid({
 				const next = visible[nextIndex];
 				if (next) {
 					setFocusSlug(next.slug);
-					gridRef.current
-						?.querySelector<HTMLButtonElement>(
-							`[data-tile-button][data-slug="${next.slug}"]`,
-						)
-						?.focus();
+					setPendingFocusSlug(next.slug);
+					virtualizer.scrollToIndex(Math.floor(nextIndex / columns.cols), {
+						align: "auto",
+					});
 				}
 			} else if (event.key === "Enter" || event.key === " ") {
 				event.preventDefault();
 				onOpen(slug);
 			}
 		},
-		[columns.cols, onOpen, visible],
+		[columns.cols, onOpen, visible, virtualizer],
 	);
 
 	return (
@@ -176,31 +218,52 @@ export function IconGrid({
 					// biome-ignore lint/a11y/noRedundantRoles: The accessible pattern explicitly requires a list role.
 					role="list"
 					hidden={visible.length === 0}
-					className="mx-auto grid w-full justify-center gap-2 p-0"
+					ref={listRef}
+					className="relative mx-auto w-full list-none p-0"
 					style={
 						{
-							gridTemplateColumns: `repeat(${columns.cols}, 136px)`,
+							height: virtualizer.getTotalSize(),
 							maxWidth: columns.width,
 						} as CSSProperties
 					}
 				>
-					{catalog.map((entry) => (
-						<IconTile
-							key={entry.slug}
-							entry={entry}
-							variant={variant}
-							size={size}
-							selected={openSlug === entry.slug}
-							hidden={!visibleSlugs.has(entry.slug)}
-							tabIndex={
-								visibleSlugs.has(entry.slug) && rovingSlug === entry.slug
-									? 0
-									: -1
-							}
-							resolveIcon={resolveIcon}
-							onOpen={() => onOpen(entry.slug)}
-							onKeyDown={(event) => keyDown(event, entry.slug)}
-						/>
+					{virtualRows.map((row) => (
+						<li
+							key={row.key}
+							role="presentation"
+							data-index={row.index}
+							className="absolute top-0 left-0 w-full"
+							style={{
+								transform: `translateY(${row.start - scrollMargin}px)`,
+							}}
+						>
+							<ul
+								className="mx-auto grid w-full justify-center gap-2 p-0"
+								style={{
+									gridTemplateColumns: `repeat(${columns.cols}, 136px)`,
+									maxWidth: columns.width,
+								}}
+							>
+								{visible
+									.slice(
+										row.index * columns.cols,
+										(row.index + 1) * columns.cols,
+									)
+									.map((entry) => (
+										<IconTile
+											key={entry.slug}
+											entry={entry}
+											variant={variant}
+											size={size}
+											selected={openSlug === entry.slug}
+											tabIndex={rovingSlug === entry.slug ? 0 : -1}
+											resolveIcon={resolveIcon}
+											onOpen={() => onOpen(entry.slug)}
+											onKeyDown={(event) => keyDown(event, entry.slug)}
+										/>
+									))}
+							</ul>
+						</li>
 					))}
 				</ul>
 			</div>

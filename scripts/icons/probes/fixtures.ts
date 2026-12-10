@@ -183,13 +183,17 @@ export const REJECTED_NAMES: readonly (readonly [string, string])[] = [
 	["   ", "vacío"],
 	["Users!", "no admitidos"],
 	["Arrow/Left", "no admitidos"],
-	["ArrowUPLeft", "ambiguo"],
-	["arrow UPleft", "ambiguo"],
 	["2Arrow", "letra"],
 	["UsersFill", "variante"],
 	["users-fill", "variante"],
 	["ArrowOutline", "variante"],
 	["BagDuoTone", "variante"],
+];
+
+/** Nombres con acrónimos conservados que requieren un slug explícito. */
+export const EXPLICIT_SLUG_NAMES: readonly (readonly [string, string])[] = [
+	["ArrowUPLeft", "ArrowUPLeft"],
+	["arrow UPleft", "ArrowUPleft"],
 ];
 
 /** Entradas equivalentes que tienen que normalizarse al mismo nombre y al mismo slug. */

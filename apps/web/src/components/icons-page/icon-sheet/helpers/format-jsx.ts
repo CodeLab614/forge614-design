@@ -1,4 +1,4 @@
-import type { IconVariant } from "@forge614-design/icons";
+import type { AnyIconVariant } from "@forge614-design/icons";
 
 export function formatJsx({
 	name,
@@ -8,13 +8,13 @@ export function formatJsx({
 	secondary,
 }: {
 	readonly name: string;
-	readonly variant: IconVariant;
+	readonly variant: AnyIconVariant;
 	readonly size: number;
 	readonly primary?: string;
 	readonly secondary?: string;
 }): string {
 	const props = [`size={${size}}`];
-	if (primary) props.push(`color="${primary}"`);
+	if (primary && variant !== "Color") props.push(`color="${primary}"`);
 	if (secondary && variant.startsWith("DuoTone")) {
 		props.push(`secondaryColor="${secondary}"`);
 	}

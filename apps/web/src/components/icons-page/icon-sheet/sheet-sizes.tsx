@@ -1,6 +1,6 @@
 "use client";
 
-import type { IconVariant } from "@forge614-design/icons";
+import type { AnyIconVariant } from "@forge614-design/icons";
 import type { IconResolver } from "../icon-tile";
 
 const SIZES = [16, 20, 24, 32, 48] as const;
@@ -11,7 +11,7 @@ export function SheetSizes({
 	resolveIcon,
 }: {
 	readonly name: string;
-	readonly variant: IconVariant;
+	readonly variant: AnyIconVariant;
 	readonly resolveIcon: IconResolver;
 }) {
 	const Icon = resolveIcon(name, variant);

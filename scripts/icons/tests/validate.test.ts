@@ -64,6 +64,30 @@ describe("icons:validate como proceso", () => {
 		}
 	});
 
+	it("acepta un icono con slug explícito distinto del nombre", () => {
+		const root = createRoot();
+		try {
+			const planned = planRegistration(
+				{
+					name: "GitHub",
+					slug: "github",
+					variant: "Mono",
+					svg: VALID_FILL,
+					attribution,
+					category: "brands",
+				},
+				root,
+			);
+			expect(planned.kind).toBe("ok");
+			if (planned.kind !== "ok") return;
+			expect(applyRegistration(planned.plan, root).kind).toBe("ok");
+			const result = validate(root);
+			expect(result.status, result.output).toBe(0);
+		} finally {
+			rmSync(root, { recursive: true, force: true });
+		}
+	});
+
 	it("rechaza --root sin valor", () => {
 		const result = spawnSync("bun", ["run", validateScript, "--root"], {
 			cwd: repositoryRoot,

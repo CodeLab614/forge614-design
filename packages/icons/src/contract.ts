@@ -62,6 +62,18 @@ export const ICON_VARIANTS = [
 
 export type IconVariant = (typeof ICON_VARIANTS)[number];
 
+/** Variantes de los logotipos de marca disponibles en este bloque. */
+export const BRAND_VARIANTS = ["Mono", "Color"] as const;
+export type BrandVariant = (typeof BRAND_VARIANTS)[number];
+export type AnyIconVariant = IconVariant | BrandVariant;
+
+export function isBrandVariant(value: string): value is BrandVariant {
+	return (BRAND_VARIANTS as readonly string[]).includes(value);
+}
+
+/** Una marca a color conserva sus colores originales y no admite una prop `color`. */
+export type ColorIconProps = BaseIconProps;
+
 /**
  * Lo que toda variante comparte.
  *
@@ -108,8 +120,7 @@ export type ExpandedOutlineIconProps = FillIconProps;
  * `DuoTone` — **dos colores reales**.
  *
  * Cuál es el primario y cuál el secundario lo decide una regla determinista del pipeline: el
- * primario es el color de la primera forma en orden de
- * documento que lleva color, y el secundario el de la primera forma cuyo color difiere del primario.
+ * primario es el tono más oscuro y el secundario el más claro, según su luminancia relativa.
  */
 export interface DuoToneIconProps extends BaseIconProps {
 	/** Color principal; por defecto, `currentColor` en web y el color del SVG en nativo. */

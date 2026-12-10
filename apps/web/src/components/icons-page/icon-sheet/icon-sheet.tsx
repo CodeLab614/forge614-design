@@ -2,7 +2,7 @@
 
 import { Dialog } from "@base-ui/react/dialog";
 import { useI18n } from "@forge614-design/i18n/react";
-import { ICON_VARIANTS, type IconVariant } from "@forge614-design/icons";
+import type { AnyIconVariant, IconVariant } from "@forge614-design/icons";
 import type {
 	IconCatalogEntry,
 	IconCategory,
@@ -15,11 +15,12 @@ import { useReducedMotion } from "../../../hooks/use-reduced-motion";
 import { CopyButton } from "../../copy";
 import { filterCatalog } from "../helpers/catalog-filter";
 import { nextVisibleSlug } from "../helpers/next-visible-slug";
+import { tileVariant } from "../helpers/tile-variant";
 import type { IconResolver } from "../icon-tile";
 import { SHEET_MOTION } from "./constants";
 import { variantSlug } from "./helpers/commands";
 import { formatJsx } from "./helpers/format-jsx";
-import { formatSvg } from "./helpers/format-svg";
+import { formatSvg, sheetSvgColors } from "./helpers/format-svg";
 import { sheetKeyAction } from "./helpers/sheet-key-action";
 import {
 	listenForSheetKeys,
@@ -81,31 +82,31 @@ export function IconSheet({
 		"web",
 		"react-native",
 	] as const);
-	const [sheetVariant, setSheetVariant] = useState<IconVariant>(variant);
+	const [sheetVariant, setSheetVariant] = useState<AnyIconVariant>(variant);
 	const lastSheetOpenRef = useRef(false);
 	const lastEntrySlugRef = useRef(entry.slug);
 	const lastArtworkRef = useRef(
-		`${entry.slug}:${entry.variants.includes(variant) ? variant : (entry.variants[0] ?? ICON_VARIANTS[0])}`,
+		`${entry.slug}:${entry.variants.some((item) => item === variant) ? variant : tileVariant(entry, variant)}`,
 	);
-	const initialSheetVariant = entry.variants.includes(variant)
+	const initialSheetVariant = entry.variants.some((item) => item === variant)
 		? variant
-		: (entry.variants[0] ?? variant);
+		: tileVariant(entry, variant);
 	const [panel, setPanel] = useState<HTMLDivElement | null>(null);
 	const [scrim, setScrim] = useState<HTMLDivElement | null>(null);
 	const [body, setBody] = useState<HTMLDivElement | null>(null);
 	const [stage, setStage] = useState<HTMLDivElement | null>(null);
-	const svgRef = useRef<SVGSVGElement | null>(null);
+	const [hasSvg, setHasSvg] = useState(false);
 	const setSvg = useCallback((node: SVGSVGElement | null) => {
-		svgRef.current = node;
+		setHasSvg(node !== null);
 	}, []);
 	const panelRef = useRef<HTMLDivElement | null>(null);
 	const setPanelRef = useCallback((node: HTMLDivElement | null) => {
 		panelRef.current = node;
 		setPanel(node);
 	}, []);
-	const availableVariant = entry.variants.includes(sheetVariant)
+	const availableVariant = entry.variants.some((item) => item === sheetVariant)
 		? sheetVariant
-		: (entry.variants[0] ?? ICON_VARIANTS[0]);
+		: tileVariant(entry, variant);
 	const jsx = formatJsx({
 		name: entry.name,
 		variant: availableVariant,
@@ -114,9 +115,14 @@ export function IconSheet({
 		secondary,
 	});
 	const copySvg = useCallback(() => {
-		const svg = svgRef.current;
-		return svg ? formatSvg(svg.outerHTML, { size, primary, secondary }) : "";
-	}, [primary, secondary, size]);
+		const svg = stage?.querySelector<SVGSVGElement>("[data-base-icon]");
+		return svg
+			? formatSvg(svg.outerHTML, {
+					size,
+					...sheetSvgColors(availableVariant, primary, secondary),
+				})
+			: "";
+	}, [availableVariant, primary, secondary, size, stage]);
 
 	useEffect(() => {
 		if (
@@ -137,7 +143,10 @@ export function IconSheet({
 		lastArtworkRef.current = artworkKey;
 		if (!open || !changed || reducedMotion || !stage) return;
 		const context = gsap.context(() => {
-			gsap.from(stage.querySelector("svg"), SHEET_MOTION.changeStage);
+			gsap.from(
+				stage.querySelector("[data-base-icon]"),
+				SHEET_MOTION.changeStage,
+			);
 		}, stage);
 		return () => context.revert();
 	}, [availableVariant, entry.slug, open, reducedMotion, stage]);
@@ -281,6 +290,7 @@ export function IconSheet({
 						<SheetAnatomy
 							name={entry.name}
 							variant={availableVariant}
+							brand={entry.category === "brands"}
 							resolveIcon={resolveIcon}
 							reducedMotion={reducedMotion}
 							onSvg={setSvg}
@@ -322,12 +332,13 @@ export function IconSheet({
 							<CopyButton
 								text=""
 								getText={copySvg}
+								disabled={!hasSvg}
 								label={t("icons.copySvg")}
 								idleText="icons.copySvg"
 								className="bg-soft text-fg h-10 rounded-xl text-[13px]"
 							/>
 						</div>
-						<SheetSource entry={entry} />
+						<SheetSource entry={entry} variant={availableVariant} />
 						<div className="text-quiet hidden items-center justify-center gap-1.5 font-mono text-[11px] [@media(hover:hover)]:flex">
 							<kbd className="bg-surface rounded-md px-1.5 py-0.5">←</kbd>
 							<kbd className="bg-surface rounded-md px-1.5 py-0.5">→</kbd>

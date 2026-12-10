@@ -19,27 +19,33 @@ docs/adr/         decisiones de arquitectura, en es/ y en/
 
 ## Comandos
 
-| Comando                                                       | Qué hace                                                       |
-| ------------------------------------------------------------- | -------------------------------------------------------------- |
-| `bun install`                                                 | Instala dependencias; siempre a versión exacta (`bunfig.toml`) |
-| `bun run dev:web`                                             | Levanta la web en `http://localhost:3001`                      |
-| `bun run lint`                                                | Biome sin escribir: formato y lint                             |
-| `bun run format:check`                                        | Biome: solo formato, sin escribir                              |
-| `bun run check`                                               | Biome corrigiendo lo que se pueda corregir solo                |
-| `bun run check-types`                                         | TypeScript en todos los workspaces y en `scripts/`             |
-| `bun run test`                                                | Vitest                                                         |
-| `bun run build`                                               | Build de todos los workspaces                                  |
-| `bun run adr:new --es "<título>" --en "<title>" --issue <N>`  | Crea un ADR en los dos idiomas                                 |
-| `bun run adr:index`                                           | Regenera los índices de ADRs (`--check` solo comprueba)        |
-| `bun run i18n:add --key <clave> --es "<texto>" --en "<text>"` | Añade una traducción a todos los idiomas                       |
-| `bun run i18n:validate`                                       | Comprueba catálogos y texto visible sin traducir               |
-| `bun run icon:register`                                       | Registra iconos; la primera variante requiere `--category`     |
-| `bun run icons:validate`                                      | Comprueba registro, atribución, sondas y artefactos de iconos  |
-| `bun run registry:release --version <X.Y.Z>`                  | Publica una versión congelada del registry de iconos           |
-| `bun run registry:validate`                                   | Comprueba las versiones publicadas del registry                |
-| `bun run deps:check`                                          | Comprueba que todas las dependencias van a versión exacta      |
+| Comando                                                       | Qué hace                                                                                           |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `bun install`                                                 | Instala dependencias; siempre a versión exacta (`bunfig.toml`)                                     |
+| `bun run dev:web`                                             | Levanta la web en `http://localhost:3001`                                                          |
+| `bun run lint`                                                | Biome sin escribir: formato y lint                                                                 |
+| `bun run format:check`                                        | Biome: solo formato, sin escribir                                                                  |
+| `bun run check`                                               | Biome corrigiendo lo que se pueda corregir solo                                                    |
+| `bun run check-types`                                         | TypeScript en todos los workspaces y en `scripts/`                                                 |
+| `bun run test`                                                | Vitest                                                                                             |
+| `bun run build`                                               | Build de todos los workspaces                                                                      |
+| `bun run adr:new --es "<título>" --en "<title>" --issue <N>`  | Crea un ADR en los dos idiomas                                                                     |
+| `bun run adr:index`                                           | Regenera los índices de ADRs (`--check` solo comprueba)                                            |
+| `bun run i18n:add --key <clave> --es "<texto>" --en "<text>"` | Añade una traducción a todos los idiomas                                                           |
+| `bun run i18n:validate`                                       | Comprueba catálogos y texto visible sin traducir                                                   |
+| `bun run icon:register`                                       | Registra iconos; la primera variante requiere `--category`                                         |
+| `bun run icons:import --batch <nombre>`                       | Prepara una tanda de marcas y genera un informe y una hoja de contactos; por defecto es simulación |
+| `bun run icons:import --suggest "<marca>, <marca>"`           | Sugiere los slugs de Simple Icons y gilbarbara/logos                                               |
+| `bun run icons:validate`                                      | Comprueba registro, atribución, sondas y artefactos de iconos                                      |
+| `bun run registry:release --version <X.Y.Z>`                  | Publica una versión congelada del registry de iconos                                               |
+| `bun run registry:validate`                                   | Comprueba las versiones publicadas del registry                                                    |
+| `bun run deps:check`                                          | Comprueba que todas las dependencias van a versión exacta                                          |
 
 Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos que la CI (`.github/workflows/ci.yml`): `deps:check`, `lint`, `format:check`, `adr:index --check`, `i18n:validate`, `icons:validate`, `registry:validate`, `check-types`, `test` y `build`.
+
+`icon:register` admite `fill`, `outline`, `duo-tone` y `duo-tone-outline` en categorías ordinarias, y `mono` y `color` solo en `brands`.
+
+`icon:register --slug <slug>` permite fijar un slug kebab-case en minúsculas distinto del derivado de `--name`. Las variantes siguientes deben reutilizar el mismo slug; el nombre del componente sigue procediendo de `--name`.
 
 ## Flujo de trabajo
 

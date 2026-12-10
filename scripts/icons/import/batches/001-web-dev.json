@@ -1,0 +1,157 @@
+[
+	{
+		"name": "GitHub",
+		"slug": "github",
+		"simpleIcons": "github",
+		"logos": "github"
+	},
+	{
+		"name": "GitLab",
+		"slug": "gitlab",
+		"simpleIcons": "gitlab",
+		"logos": "gitlab"
+	},
+	{ "name": "Git", "slug": "git", "simpleIcons": "git", "logos": "git" },
+	{ "name": "Npm", "slug": "npm", "simpleIcons": "npm", "logos": "npm" },
+	{
+		"name": "Vercel",
+		"slug": "vercel",
+		"simpleIcons": "vercel",
+		"logos": "vercel"
+	},
+	{
+		"name": "Netlify",
+		"slug": "netlify",
+		"simpleIcons": "netlify",
+		"logos": "netlify"
+	},
+	{
+		"name": "React",
+		"slug": "react",
+		"simpleIcons": "react",
+		"logos": "react"
+	},
+	{
+		"name": "NextJS",
+		"slug": "nextjs",
+		"simpleIcons": "nextdotjs",
+		"logos": "nextjs"
+	},
+	{
+		"name": "VueJS",
+		"slug": "vuejs",
+		"simpleIcons": "vuedotjs",
+		"logos": "vue"
+	},
+	{
+		"name": "Svelte",
+		"slug": "svelte",
+		"simpleIcons": "svelte",
+		"logos": "svelte"
+	},
+	{
+		"name": "Angular",
+		"slug": "angular",
+		"simpleIcons": "angular",
+		"logos": "angular"
+	},
+	{
+		"name": "NodeJS",
+		"slug": "nodejs",
+		"simpleIcons": "nodedotjs",
+		"logos": "nodejs"
+	},
+	{ "name": "Bun", "slug": "bun", "simpleIcons": "bun", "logos": "bun" },
+	{ "name": "Deno", "slug": "deno", "simpleIcons": "deno", "logos": "deno" },
+	{
+		"name": "TypeScript",
+		"slug": "typescript",
+		"simpleIcons": "typescript",
+		"logos": "typescript"
+	},
+	{
+		"name": "JavaScript",
+		"slug": "javascript",
+		"simpleIcons": "javascript",
+		"logos": "javascript"
+	},
+	{
+		"name": "TailwindCSS",
+		"slug": "tailwindcss",
+		"simpleIcons": "tailwindcss",
+		"logos": "tailwindcss"
+	},
+	{
+		"name": "Figma",
+		"slug": "figma",
+		"simpleIcons": "figma",
+		"logos": "figma"
+	},
+	{ "name": "Slack", "slug": "slack", "simpleIcons": null, "logos": "slack" },
+	{
+		"name": "Discord",
+		"slug": "discord",
+		"simpleIcons": "discord",
+		"logos": "discord"
+	},
+	{
+		"name": "Notion",
+		"slug": "notion",
+		"simpleIcons": "notion",
+		"logos": "notion"
+	},
+	{
+		"name": "Docker",
+		"slug": "docker",
+		"simpleIcons": "docker",
+		"logos": "docker"
+	},
+	{
+		"name": "Kubernetes",
+		"slug": "kubernetes",
+		"simpleIcons": "kubernetes",
+		"logos": "kubernetes"
+	},
+	{
+		"name": "PostgreSQL",
+		"slug": "postgresql",
+		"simpleIcons": "postgresql",
+		"logos": "postgresql"
+	},
+	{
+		"name": "MongoDB",
+		"slug": "mongodb",
+		"simpleIcons": "mongodb",
+		"logos": "mongodb"
+	},
+	{
+		"name": "Redis",
+		"slug": "redis",
+		"simpleIcons": "redis",
+		"logos": "redis"
+	},
+	{
+		"name": "Supabase",
+		"slug": "supabase",
+		"simpleIcons": "supabase",
+		"logos": "supabase"
+	},
+	{
+		"name": "Firebase",
+		"slug": "firebase",
+		"simpleIcons": "firebase",
+		"logos": "firebase"
+	},
+	{
+		"name": "Stripe",
+		"slug": "stripe",
+		"simpleIcons": "stripe",
+		"logos": "stripe"
+	},
+	{
+		"name": "YouTube",
+		"slug": "youtube",
+		"simpleIcons": "youtube",
+		"logos": "youtube"
+	}
+]

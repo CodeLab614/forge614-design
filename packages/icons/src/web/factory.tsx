@@ -18,19 +18,29 @@
  * `aria-label`. No hay estado intermedio, y ningún `<title>` del SVG fuente llega hasta aquí.
  */
 
-import type { AriaAttributes, ReactElement, SVGProps } from "react";
+import {
+	type AriaAttributes,
+	type ReactElement,
+	type SVGProps,
+	useId,
+} from "react";
 
-import type {
-	DuoToneIconProps,
-	ExpandedOutlineIconProps,
-	FillIconProps,
-	OutlineIconProps,
+import {
+	type ColorIconProps,
+	DEFAULT_ICON_SIZE,
+	type DuoToneIconProps,
+	type ExpandedOutlineIconProps,
+	type FillIconProps,
+	type OutlineIconProps,
 } from "../contract";
 import {
 	type IconComponent as CoreIconComponent,
 	createIconFactories,
 } from "../factory-core";
 import type {
+	ColorGradient,
+	ColorIconShape,
+	ColorIconSource,
 	DuoToneIconSource,
 	ExpandedOutlineIconSource,
 	FillIconSource,
@@ -42,6 +52,14 @@ import {
 	type ResolvedShape,
 	shapeKey,
 } from "../resolve";
+
+export type {
+	ColorIconSource,
+	DuoToneIconSource,
+	ExpandedOutlineIconSource,
+	FillIconSource,
+	StrokedOutlineIconSource,
+} from "../geometry";
 
 /** Un componente de icono, con nombre para las herramientas de desarrollo de React. */
 export type IconComponent<TProps> = CoreIconComponent<TProps, ReactElement>;
@@ -74,6 +92,7 @@ export type WebOutlineIconProps = OutlineIconProps & WebSvgProps;
 export type WebExpandedOutlineIconProps = ExpandedOutlineIconProps &
 	WebSvgProps;
 export type WebDuoToneIconProps = DuoToneIconProps & WebSvgProps;
+export type WebColorIconProps = ColorIconProps & WebSvgProps;
 
 /** Atributos accesibles del `<svg>` raíz, según participe o no en el árbol accesible. */
 interface AccessibilityAttributes {
@@ -218,4 +237,154 @@ export function createDuoToneIcon(
 		displayName,
 		source,
 	) as IconComponent<WebDuoToneIconProps>;
+}
+
+function renderColorShape(
+	shape: ColorIconShape,
+	index: number,
+	fill: string,
+): ReactElement {
+	const { fill: _sourceFill, tag, ...geometry } = shape;
+	void _sourceFill;
+	void tag;
+	const key = `${shape.tag}-${index}`;
+	const props = { ...geometry, fill, opacity: shape.opacity };
+	switch (shape.tag) {
+		case "path":
+			return <path key={key} {...props} d={shape.d} />;
+		case "circle":
+			return (
+				<circle key={key} {...props} cx={shape.cx} cy={shape.cy} r={shape.r} />
+			);
+		case "ellipse":
+			return (
+				<ellipse
+					key={key}
+					{...props}
+					cx={shape.cx}
+					cy={shape.cy}
+					rx={shape.rx}
+					ry={shape.ry}
+				/>
+			);
+		case "rect":
+			return (
+				<rect
+					key={key}
+					{...props}
+					x={shape.x}
+					y={shape.y}
+					width={shape.width}
+					height={shape.height}
+					rx={shape.rx}
+					ry={shape.ry}
+				/>
+			);
+		case "line":
+			return (
+				<line
+					key={key}
+					{...props}
+					x1={shape.x1}
+					y1={shape.y1}
+					x2={shape.x2}
+					y2={shape.y2}
+				/>
+			);
+		case "polyline":
+			return <polyline key={key} {...props} points={shape.points} />;
+		case "polygon":
+			return <polygon key={key} {...props} points={shape.points} />;
+		default:
+			return <path d="" />;
+	}
+}
+
+function renderColorGradient(
+	gradient: ColorGradient,
+	prefix: string,
+): ReactElement {
+	const id = `${prefix}-${gradient.id}`;
+	const stops = gradient.stops.map((stop) => (
+		<stop
+			key={`${gradient.id}-${stop.offset}-${stop.color}-${stop.opacity ?? 1}`}
+			offset={stop.offset}
+			stopColor={stop.color}
+			stopOpacity={stop.opacity}
+		/>
+	));
+	return gradient.type === "linear" ? (
+		<linearGradient
+			key={gradient.id}
+			id={id}
+			x1={gradient.x1}
+			y1={gradient.y1}
+			x2={gradient.x2}
+			y2={gradient.y2}
+			gradientUnits={gradient.units}
+			gradientTransform={gradient.transform}
+		>
+			{stops}
+		</linearGradient>
+	) : (
+		<radialGradient
+			key={gradient.id}
+			id={id}
+			cx={gradient.cx}
+			cy={gradient.cy}
+			r={gradient.r}
+			fx={gradient.fx}
+			fy={gradient.fy}
+			gradientUnits={gradient.units}
+			gradientTransform={gradient.transform}
+		>
+			{stops}
+		</radialGradient>
+	);
+}
+
+export function createColorIcon(
+	displayName: string,
+	source: ColorIconSource,
+): IconComponent<WebColorIconProps> {
+	const component = (props: WebColorIconProps): ReactElement => {
+		const idPrefix = useId();
+		const { size, label, ...svgProps } = props;
+		const resolvedSize =
+			typeof size === "number" && Number.isFinite(size) && size > 0
+				? size
+				: DEFAULT_ICON_SIZE;
+		const accessibility = label?.trim()
+			? { role: "img" as const, "aria-label": label, focusable: false as const }
+			: { "aria-hidden": true as const, focusable: false as const };
+		return (
+			// biome-ignore lint/a11y/noSvgWithoutTitle: the SVG receives role and aria-label through accessibility attributes.
+			<svg
+				{...svgProps}
+				viewBox={source.geometry.viewBox}
+				width={resolvedSize}
+				height={resolvedSize}
+				{...accessibility}
+			>
+				{source.geometry.gradients?.length ? (
+					<defs>
+						{source.geometry.gradients.map((gradient) =>
+							renderColorGradient(gradient, idPrefix),
+						)}
+					</defs>
+				) : null}
+				{source.geometry.shapes.map((shape, index) =>
+					renderColorShape(
+						shape,
+						index,
+						typeof shape.fill === "string"
+							? shape.fill
+							: `url(#${idPrefix}-${shape.fill.gradient})`,
+					),
+				)}
+			</svg>
+		);
+	};
+	component.displayName = displayName;
+	return component;
 }

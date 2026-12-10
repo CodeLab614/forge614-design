@@ -29,5 +29,6 @@ El índice lo genera `bun run adr:index`: no lo edites a mano.
 | 0001 | [Monorepo limpio y distribución por registry de shadcn en lugar de paquete npm](0001-clean-monorepo-distributed-through-a-shadcn-registry-instead-of-an-npm-package.md) | propuesta | 2026-12-02 | #2    |
 | 0002 | [Una sola web con servidor e idiomas por cookie](0002-a-single-web-app-on-a-server-with-cookie-based-locale.md)                                                         | propuesta | 2026-12-04 | #4    |
 | 0003 | [Iconos con un archivo generado por variante y atribución incluida](0003-icons-with-one-generated-file-per-variant-and-embedded-attribution.md)                         | propuesta | 2026-12-04 | #4    |
+| 0004 | [Variantes de marca con colores fijos y atribución por variante](0004-brand-variants-with-fixed-colors-and-per-variant-attribution.md)                                  | propuesta | 2026-12-09 | #5    |
 
 <!-- adr-index:end -->

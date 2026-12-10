@@ -81,10 +81,10 @@ export function useSheetMotion({
 						clearProps: "transform,opacity",
 					});
 				if (stage)
-					gsap.from(stage.querySelector("svg"), {
+					gsap.from(stage.querySelector("[data-base-icon]"), {
 						...SHEET_MOTION.stage,
 						delay: 0.18,
-						clearProps: "transform,opacity",
+						clearProps: "transform",
 					});
 			} else if (phase === "closing") {
 				gsap.to(panel, {

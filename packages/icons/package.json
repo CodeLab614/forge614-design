@@ -7,6 +7,7 @@
 	"exports": {
 		"./catalog": "./src/generated/catalog.ts",
 		"./catalog-types": "./src/catalog.ts",
+		"./web-factory": "./src/web/factory.tsx",
 		".": {
 			"react-native": "./src/native/index.ts",
 			"default": "./src/web/index.ts"

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+  <linearGradient id="linearGradient-1" gradientUnits="objectBoundingBox" x1="0.10326087%" y1="50%" x2="99.9786232%" y2="50%">
+    <stop offset="0" stop-color="#eea831"/>
+    <stop offset="1" stop-color="#ffc929"/>
+  </linearGradient>
+  <linearGradient id="linearGradient-2" gradientUnits="objectBoundingBox" x1="0%" y1="50%" x2="100%" y2="50%">
+    <stop offset="0" stop-color="#b32629"/>
+    <stop offset="0.5834" stop-color="#8c1e21"/>
+    <stop offset="1" stop-color="#7a1a1d"/>
+  </linearGradient>
+  <linearGradient id="linearGradient-3" gradientUnits="objectBoundingBox" x1="0%" y1="50%" x2="99.8967391%" y2="50%">
+    <stop offset="0" stop-color="#e8a333"/>
+    <stop offset="0.6121" stop-color="#c68931"/>
+    <stop offset="1" stop-color="#ab762f"/>
+  </linearGradient>
+  <linearGradient id="linearGradient-4" gradientUnits="objectBoundingBox" x1="0%" y1="50%" x2="100%" y2="50%">
+    <stop offset="0" stop-color="#b32629"/>
+    <stop offset="0.5834" stop-color="#8c1e21"/>
+    <stop offset="1" stop-color="#7a1a1d"/>
+  </linearGradient>
+  <linearGradient id="linearGradient-5" gradientUnits="objectBoundingBox" x1="0%" y1="50%" x2="100%" y2="50%">
+    <stop offset="0" stop-color="#ae2524"/>
+    <stop offset="0.5629" stop-color="#d01d19"/>
+    <stop offset="1" stop-color="#ed1913"/>
+  </linearGradient>
+  <linearGradient id="linearGradient-6" gradientUnits="objectBoundingBox" x1="0%" y1="50%" x2="100%" y2="50%">
+    <stop offset="0" stop-color="#ae2524"/>
+    <stop offset="0.5629" stop-color="#d01d19"/>
+    <stop offset="1" stop-color="#ed1913"/>
+  </linearGradient>
+  </defs>
+  <polygon points="128 71.240404 128 0 92.3151515 52.7515152" fill="url(#linearGradient-1)"/>
+  <polygon points="128 92.3151515 128 163.684848 128 163.684848 209.842424 121.018182 174.157576 68.2666667" fill="url(#linearGradient-2)"/>
+  <polygon points="128 71.240404 163.684848 52.7515152 128 0" fill="url(#linearGradient-3)"/>
+  <polygon points="220.315152 136.662626 128 184.759596 128 184.759596 128 256 256 189.414141" fill="url(#linearGradient-4)"/>
+  <polygon points="0 189.414141 128 256 128 184.759596 35.6848485 136.662626" fill="url(#linearGradient-5)"/>
+  <polygon points="81.8424242 68.2666667 46.1575758 121.018182 128 163.684848 128 92.3151515" fill="url(#linearGradient-6)"/>
+</svg>

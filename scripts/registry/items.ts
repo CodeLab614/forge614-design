@@ -2,7 +2,8 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import ts from "typescript";
 import type { IconCatalogEntry } from "../../packages/icons/src/catalog";
-import type { IconVariant } from "../../packages/icons/src/contract";
+import { effectiveAttribution } from "../../packages/icons/src/catalog";
+import type { AnyIconVariant } from "../../packages/icons/src/contract";
 
 export const REGISTRY_NAMESPACE = "@forge614-design";
 export const MIT_NOTICE =
@@ -78,11 +79,13 @@ export function moveLeadingComments(source: string, fileName: string): string {
 	return `${before}${newline}${newline}${commentBlock}${newline}${newline}${after}`;
 }
 
-export const VARIANT_SLUGS: Record<IconVariant, string> = {
+export const VARIANT_SLUGS: Record<AnyIconVariant, string> = {
 	Fill: "fill",
 	Outline: "outline",
 	DuoTone: "duo-tone",
 	DuoToneOutline: "duo-tone-outline",
+	Mono: "mono",
+	Color: "color",
 };
 
 type RegistryItemType = "registry:lib" | "registry:component";
@@ -161,9 +164,9 @@ export function rewriteIconImports(
 
 export function iconItemDescription(
 	entry: IconCatalogEntry,
-	variant: IconVariant,
+	variant: AnyIconVariant,
 ): string {
-	const attribution = entry.attribution;
+	const attribution = effectiveAttribution(entry, variant);
 	const original = attribution.original
 		? ` (original: ${attribution.original})`
 		: "";

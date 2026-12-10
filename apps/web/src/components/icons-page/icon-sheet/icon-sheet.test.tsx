@@ -1,8 +1,11 @@
 import { I18nProvider } from "@forge614-design/i18n/react";
+import type { IconVariant } from "@forge614-design/icons";
 import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { nextVisibleSlug } from "../helpers/next-visible-slug";
+import { tileVariant } from "../helpers/tile-variant";
 import type { IconResolver } from "../icon-tile";
 import { IconSheet } from "./icon-sheet";
 import { SheetInstall } from "./sheet-install";
@@ -50,8 +53,152 @@ const entry: IconCatalogEntry = {
 };
 
 const resolveIcon: IconResolver = () => TestIcon as never;
+const brandEntry: IconCatalogEntry = {
+	slug: "google",
+	name: "Google",
+	category: "brands",
+	variants: ["Mono", "Color"],
+	variantAttributions: {
+		Color: {
+			source: "gilbarbara/logos",
+			author: "Gil Barbara",
+			license: "CC0-1.0",
+			url: "https://example.com/logos",
+		},
+	},
+	attribution: {
+		source: "Simple Icons",
+		author: "Simple Icons",
+		license: "CC0-1.0",
+		url: "https://example.com/simple-icons",
+	},
+};
 
 describe("IconSheet", () => {
+	it("lists and selects the available brand variants", () => {
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<SheetVariants
+					entry={brandEntry}
+					variant="Color"
+					resolveIcon={resolveIcon}
+					onChange={() => {}}
+				/>
+			</I18nProvider>,
+		);
+		const buttons =
+			html.match(/<button\b[^>]*aria-pressed="(?:true|false)"[^>]*>/g) ?? [];
+		expect(buttons).toHaveLength(2);
+		expect(buttons[0]).toContain('aria-pressed="false"');
+		expect(buttons[1]).toContain('aria-pressed="true"');
+		expect(html).toContain("Variants");
+	});
+
+	it("lists brand variants and chooses Mono when the dock variant does not apply", () => {
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<IconSheet
+					entry={brandEntry}
+					variant="Outline"
+					size={28}
+					primary="#ff0000"
+					secondary="#00ff00"
+					open
+					catalog={[brandEntry]}
+					publishedItems={[]}
+					resolveIcon={resolveIcon}
+					dock={null}
+					returnFocusTarget={null}
+					onClose={() => {}}
+					onPrev={() => {}}
+					onNext={() => {}}
+				/>
+			</I18nProvider>,
+		);
+		expect(html).toContain(">Mono</span>");
+		expect(html).toContain(">Color</span>");
+		expect(html).toContain("Variants");
+		expect(html).toContain("icon/google-mono");
+		expect(html).toContain("@/components/icons/google-mono");
+	});
+
+	it("opens a brand with reversed variant order in Mono", () => {
+		const reversedBrand: IconCatalogEntry = {
+			...brandEntry,
+			variants: ["Color", "Mono"],
+		};
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<IconSheet
+					entry={reversedBrand}
+					variant="DuoTone"
+					size={28}
+					open
+					catalog={[reversedBrand]}
+					publishedItems={[]}
+					resolveIcon={resolveIcon}
+					dock={null}
+					returnFocusTarget={null}
+					onClose={() => {}}
+					onPrev={() => {}}
+					onNext={() => {}}
+				/>
+			</I18nProvider>,
+		);
+		expect(html).toContain("icon/google-mono");
+		expect(html).not.toContain("icon/google-color");
+	});
+
+	it("keeps a valid variant while arrow navigation crosses brand entries", () => {
+		const visible = [entry.slug, brandEntry.slug];
+		const brandSlug = nextVisibleSlug(visible, entry.slug, 1);
+		const brand = [entry, brandEntry].find(({ slug }) => slug === brandSlug);
+		const drawingSlug = nextVisibleSlug(visible, brandEntry.slug, 1);
+		const drawing = [entry, brandEntry].find(
+			({ slug }) => slug === drawingSlug,
+		);
+
+		expect(brand && tileVariant(brand, "DuoTone")).toBe("Mono");
+		expect(drawing && tileVariant(drawing, "DuoTone")).toBe("DuoTone");
+		expect(drawing?.variants).toContain("DuoTone");
+	});
+
+	it("renders Color usage, install command, and its variant-specific source", () => {
+		const html = renderToStaticMarkup(
+			<I18nProvider locale="en">
+				<IconSheet
+					entry={brandEntry}
+					variant={"Color" as IconVariant}
+					size={28}
+					primary="#ff0000"
+					secondary="#00ff00"
+					open
+					catalog={[brandEntry]}
+					publishedItems={["icon/google-color"]}
+					resolveIcon={resolveIcon}
+					dock={null}
+					returnFocusTarget={null}
+					onClose={() => {}}
+					onPrev={() => {}}
+					onNext={() => {}}
+				/>
+			</I18nProvider>,
+		);
+		expect(html).toContain("icon/google-color");
+		expect(html).toContain(
+			"bunx --bun shadcn@latest add @forge614-design/icon/google-color",
+		);
+		expect(html).toContain("GoogleColor");
+		expect(html).not.toContain("color=");
+		expect(html).not.toContain("secondaryColor=");
+		expect(html).toContain("Props:");
+		expect(html).toContain("size");
+		expect(html).toContain("label");
+		expect(html).toContain("gilbarbara/logos");
+		expect(html).not.toContain('fill="#ff0000"');
+		expect(html).not.toContain('fill="#00ff00"');
+	});
+
 	it("renders the platform selector with accessible labels before publication", () => {
 		const html = renderToStaticMarkup(
 			<I18nProvider locale="en">
