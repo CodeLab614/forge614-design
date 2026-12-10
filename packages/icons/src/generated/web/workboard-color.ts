@@ -1,0 +1,22 @@
+// GENERADO POR `bun run icon:register`. No lo edites a mano.
+// Workboard — adaptado de SVG Logos «workboard» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos
+import { createColorIcon } from "../../web/factory";
+import type { ColorIconSource } from "../../geometry";
+const WorkboardColorSource: ColorIconSource = {
+  "geometry": {
+    "viewBox": "0 0 256 256",
+    "shapes": [
+      {
+        "tag": "path",
+        "d": "M256,128 C256,198.692 198.692,256 128,256 C57.308,256 0,198.692 0,128 C0,57.308 57.308,0 128,0 C198.692,0 256,57.308 256,128",
+        "fill": "#51bbd6"
+      },
+      {
+        "tag": "path",
+        "d": "M101.9803,110.0758 L101.9803,75.4138 L157.7963,94.1468 L101.9803,110.0758 Z M157.7963,164.7908 L101.9803,181.7018 L101.9803,146.8228 L157.7963,164.7908 Z M194.7283,81.6958 L101.9803,48.6668 L101.9803,32.5948 L76.3803,32.5948 L76.3803,223.5458 L101.9803,223.5458 L101.9803,208.6848 L194.7283,180.3188 L194.7283,154.7188 L126.3213,129.1188 L194.7283,107.7158 L194.7283,81.6958 Z",
+        "fill": "#ffffff"
+      }
+    ]
+  }
+};
+export const WorkboardColor = createColorIcon("WorkboardColor", WorkboardColorSource);

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -23.5 256 256">
+  <defs>
+  <linearGradient id="linearGradient-1" gradientUnits="objectBoundingBox" x1="0%" y1="50%" x2="100%" y2="50%">
+    <stop offset="0" stop-color="#2a3b8f"/>
+    <stop offset="1" stop-color="#29abe2"/>
+  </linearGradient>
+  <linearGradient id="linearGradient-2" gradientUnits="objectBoundingBox" x1="0%" y1="50%" x2="100%" y2="50%">
+    <stop offset="0" stop-color="#2a3b8f"/>
+    <stop offset="1" stop-color="#29abe2"/>
+  </linearGradient>
+  <linearGradient id="linearGradient-3" gradientUnits="objectBoundingBox" x1="100%" y1="50%" x2="0%" y2="50%">
+    <stop offset="0" stop-color="#b4d44e"/>
+    <stop offset="1" stop-color="#e7f716"/>
+  </linearGradient>
+  <linearGradient id="linearGradient-4" gradientUnits="objectBoundingBox" x1="100%" y1="50%" x2="0%" y2="50%">
+    <stop offset="0" stop-color="#b4d44e"/>
+    <stop offset="1" stop-color="#e7f716"/>
+  </linearGradient>
+  </defs>
+  <polygon points="255.996595 104.028579 228.191722 150.849429 189.200979 103.389387 228.191722 57.2077286" fill="#166da5"/>
+  <polygon points="225.155557 158.839336 182.809054 108.18333 157.401153 150.689631 196.871289 208.376754" fill="#8fdb69"/>
+  <polygon points="224.676163 48.8982261 182.809054 99.7140297 157.401153 57.2077286 196.871289 0.159798124" fill="#166da5"/>
+  <polygon points="96.9974616 48.8982261 224.676163 48.8982261 196.551693 0.159798124 125.121931 0.159798124" fill="url(#linearGradient-1)" opacity="0.95"/>
+  <polyline points="182.809054 99.8738278 253.439825 99.8738278 228.031924 57.0479304 157.241354 57.0479304" fill="url(#linearGradient-2)" opacity="0.95"/>
+  <polygon points="225.155557 158.999134 96.8376634 158.999134 124.962133 207.737562 196.871289 207.737562" fill="url(#linearGradient-3)" opacity="0.95"/>
+  <polygon points="124.962133 207.737562 64.8780385 103.868781 125.761124 0 59.9242967 0 0 103.868781 59.9242967 207.737562" fill="#010101"/>
+  <polyline points="182.809054 108.023532 253.439825 108.023532 228.031924 150.849429 157.241354 150.849429" fill="url(#linearGradient-4)" opacity="0.95"/>
+</svg>

@@ -1,0 +1,734 @@
+[
+	{
+		"name": "Tumblr",
+		"slug": "tumblr",
+		"simpleIcons": "tumblr",
+		"logos": "tumblr"
+	},
+	{
+		"name": "Turbopack",
+		"slug": "turbopack",
+		"simpleIcons": null,
+		"logos": "turbopack"
+	},
+	{
+		"name": "Turbopuffer",
+		"slug": "turbopuffer",
+		"simpleIcons": null,
+		"logos": "turbopuffer"
+	},
+	{
+		"name": "Turborepo",
+		"slug": "turborepo",
+		"simpleIcons": "turborepo",
+		"logos": "turborepo"
+	},
+	{
+		"name": "Turret",
+		"slug": "turret",
+		"simpleIcons": null,
+		"logos": "turret"
+	},
+	{
+		"name": "Twilio",
+		"slug": "twilio",
+		"simpleIcons": null,
+		"logos": "twilio"
+	},
+	{
+		"name": "Twitch",
+		"slug": "twitch",
+		"simpleIcons": "twitch",
+		"logos": "twitch"
+	},
+	{
+		"name": "Twitter",
+		"slug": "twitter",
+		"simpleIcons": "x",
+		"logos": "twitter"
+	},
+	{
+		"name": "Typeform",
+		"slug": "typeform",
+		"simpleIcons": "typeform",
+		"logos": "typeform"
+	},
+	{
+		"name": "TypeORM",
+		"slug": "typeorm",
+		"simpleIcons": "typeorm",
+		"logos": "typeorm"
+	},
+	{
+		"name": "Typesense",
+		"slug": "typesense",
+		"simpleIcons": null,
+		"logos": "typesense"
+	},
+	{
+		"name": "TYPO3",
+		"slug": "typo3",
+		"simpleIcons": "typo3",
+		"logos": "typo3"
+	},
+	{
+		"name": "Ubuntu",
+		"slug": "ubuntu",
+		"simpleIcons": "ubuntu",
+		"logos": "ubuntu"
+	},
+	{
+		"name": "Udacity",
+		"slug": "udacity",
+		"simpleIcons": "udacity",
+		"logos": "udacity"
+	},
+	{
+		"name": "Udemy",
+		"slug": "udemy",
+		"simpleIcons": "udemy",
+		"logos": "udemy"
+	},
+	{
+		"name": "UIkit",
+		"slug": "uikit",
+		"simpleIcons": "uikit",
+		"logos": "uikit"
+	},
+	{
+		"name": "Umu",
+		"slug": "umu",
+		"simpleIcons": null,
+		"logos": "umu"
+	},
+	{
+		"name": "Undertow",
+		"slug": "undertow",
+		"simpleIcons": null,
+		"logos": "undertow"
+	},
+	{
+		"name": "UnionPay",
+		"slug": "unionpay",
+		"simpleIcons": null,
+		"logos": "unionpay"
+	},
+	{
+		"name": "Unito",
+		"slug": "unito",
+		"simpleIcons": null,
+		"logos": "unito"
+	},
+	{
+		"name": "Unity",
+		"slug": "unity",
+		"simpleIcons": "unity",
+		"logos": "unity"
+	},
+	{
+		"name": "UnJS",
+		"slug": "unjs",
+		"simpleIcons": "unjs",
+		"logos": "unjs"
+	},
+	{
+		"name": "UnoCSS",
+		"slug": "unocss",
+		"simpleIcons": "unocss",
+		"logos": "unocss"
+	},
+	{
+		"name": "UnrealEngine",
+		"slug": "unrealengine",
+		"simpleIcons": "unrealengine",
+		"logos": "unrealengine"
+	},
+	{
+		"name": "Upstash",
+		"slug": "upstash",
+		"simpleIcons": "upstash",
+		"logos": "upstash"
+	},
+	{
+		"name": "Upwork",
+		"slug": "upwork",
+		"simpleIcons": "upwork",
+		"logos": "upwork"
+	},
+	{
+		"name": "UserTesting",
+		"slug": "user-testing",
+		"simpleIcons": null,
+		"logos": "user-testing"
+	},
+	{
+		"name": "UserVoice",
+		"slug": "uservoice",
+		"simpleIcons": "uservoice",
+		"logos": "uservoice"
+	},
+	{
+		"name": "Uv",
+		"slug": "uv",
+		"simpleIcons": "uv",
+		"logos": "uv"
+	},
+	{
+		"name": "V",
+		"slug": "vlang",
+		"simpleIcons": "v",
+		"logos": "vlang"
+	},
+	{
+		"name": "V0",
+		"slug": "v0",
+		"simpleIcons": "v0",
+		"logos": "v0"
+	},
+	{
+		"name": "V8",
+		"slug": "v8",
+		"simpleIcons": "v8",
+		"logos": "v8"
+	},
+	{
+		"name": "Vaadin",
+		"slug": "vaadin",
+		"simpleIcons": "vaadin",
+		"logos": "vaadin"
+	},
+	{
+		"name": "VAddy",
+		"slug": "vaddy",
+		"simpleIcons": null,
+		"logos": "vaddy"
+	},
+	{
+		"name": "Vagrant",
+		"slug": "vagrant",
+		"simpleIcons": "vagrant",
+		"logos": "vagrant"
+	},
+	{
+		"name": "Valkey",
+		"slug": "valkey",
+		"simpleIcons": null,
+		"logos": "valkey"
+	},
+	{
+		"name": "Vault",
+		"slug": "vault",
+		"simpleIcons": "vault",
+		"logos": "vault"
+	},
+	{
+		"name": "Verdaccio",
+		"slug": "verdaccio",
+		"simpleIcons": "verdaccio",
+		"logos": "verdaccio"
+	},
+	{
+		"name": "VerneMQ",
+		"slug": "vernemq",
+		"simpleIcons": null,
+		"logos": "vernemq"
+	},
+	{
+		"name": "Vim",
+		"slug": "vim",
+		"simpleIcons": "vim",
+		"logos": "vim"
+	},
+	{
+		"name": "Vimeo",
+		"slug": "vimeo",
+		"simpleIcons": "vimeo",
+		"logos": "vimeo"
+	},
+	{
+		"name": "Visa",
+		"slug": "visa",
+		"simpleIcons": "visa",
+		"logos": "visa"
+	},
+	{
+		"name": "VisualStudio",
+		"slug": "visual-studio",
+		"simpleIcons": null,
+		"logos": "visual-studio"
+	},
+	{
+		"name": "Vite",
+		"slug": "vitejs",
+		"simpleIcons": "vite",
+		"logos": "vitejs"
+	},
+	{
+		"name": "Vitess",
+		"slug": "vitess",
+		"simpleIcons": "vitess",
+		"logos": "vitess"
+	},
+	{
+		"name": "Vitest",
+		"slug": "vitest",
+		"simpleIcons": "vitest",
+		"logos": "vitest"
+	},
+	{
+		"name": "Vivaldi",
+		"slug": "vivaldi",
+		"simpleIcons": "vivaldi",
+		"logos": "vivaldi"
+	},
+	{
+		"name": "VMware",
+		"slug": "vmware",
+		"simpleIcons": "vmware",
+		"logos": "vmware"
+	},
+	{
+		"name": "Void",
+		"slug": "void",
+		"simpleIcons": null,
+		"logos": "void"
+	},
+	{
+		"name": "VueJs",
+		"slug": "vue",
+		"simpleIcons": "vuedotjs",
+		"logos": "vue"
+	},
+	{
+		"name": "Vuetify",
+		"slug": "vuetifyjs",
+		"simpleIcons": "vuetify",
+		"logos": "vuetifyjs"
+	},
+	{
+		"name": "VueUse",
+		"slug": "vueuse",
+		"simpleIcons": "vueuse",
+		"logos": "vueuse"
+	},
+	{
+		"name": "Vulkan",
+		"slug": "vulkan",
+		"simpleIcons": "vulkan",
+		"logos": "vulkan"
+	},
+	{
+		"name": "Vultr",
+		"slug": "vultr",
+		"simpleIcons": "vultr",
+		"logos": "vultr"
+	},
+	{
+		"name": "W3C",
+		"slug": "w3c",
+		"simpleIcons": null,
+		"logos": "w3c"
+	},
+	{
+		"name": "Wagtail",
+		"slug": "wagtail",
+		"simpleIcons": "wagtail",
+		"logos": "wagtail"
+	},
+	{
+		"name": "WakaTime",
+		"slug": "wakatime",
+		"simpleIcons": "wakatime",
+		"logos": "wakatime"
+	},
+	{
+		"name": "Waypoint",
+		"slug": "waypoint",
+		"simpleIcons": null,
+		"logos": "waypoint"
+	},
+	{
+		"name": "WayScript",
+		"slug": "wayscript",
+		"simpleIcons": null,
+		"logos": "wayscript"
+	},
+	{
+		"name": "WearOS",
+		"slug": "wear-os",
+		"simpleIcons": "wearos",
+		"logos": "wear-os"
+	},
+	{
+		"name": "Weave",
+		"slug": "weave",
+		"simpleIcons": null,
+		"logos": "weave"
+	},
+	{
+		"name": "Weaviate",
+		"slug": "weaviate",
+		"simpleIcons": null,
+		"logos": "weaviate"
+	},
+	{
+		"name": "Web3Js",
+		"slug": "web3js",
+		"simpleIcons": "web3dotjs",
+		"logos": "web3js"
+	},
+	{
+		"name": "WebAssembly",
+		"slug": "webassembly",
+		"simpleIcons": "webassembly",
+		"logos": "webassembly"
+	},
+	{
+		"name": "WebComponents",
+		"slug": "webcomponents",
+		"simpleIcons": null,
+		"logos": "webcomponents"
+	},
+	{
+		"name": "WebdriverIO",
+		"slug": "webdriverio",
+		"simpleIcons": "webdriverio",
+		"logos": "webdriverio"
+	},
+	{
+		"name": "Webflow",
+		"slug": "webflow",
+		"simpleIcons": "webflow",
+		"logos": "webflow"
+	},
+	{
+		"name": "WebGPU",
+		"slug": "webgpu",
+		"simpleIcons": "webgpu",
+		"logos": "webgpu"
+	},
+	{
+		"name": "Webhint",
+		"slug": "webhint",
+		"simpleIcons": null,
+		"logos": "webhint"
+	},
+	{
+		"name": "Webhooks",
+		"slug": "webhooks",
+		"simpleIcons": null,
+		"logos": "webhooks"
+	},
+	{
+		"name": "WebKit",
+		"slug": "webkit",
+		"simpleIcons": null,
+		"logos": "webkit"
+	},
+	{
+		"name": "Webmin",
+		"slug": "webmin",
+		"simpleIcons": "webmin",
+		"logos": "webmin"
+	},
+	{
+		"name": "Webpack",
+		"slug": "webpack",
+		"simpleIcons": "webpack",
+		"logos": "webpack"
+	},
+	{
+		"name": "WebPlatform",
+		"slug": "webplatform",
+		"simpleIcons": null,
+		"logos": "webplatform"
+	},
+	{
+		"name": "WebRTC",
+		"slug": "webrtc",
+		"simpleIcons": "webrtc",
+		"logos": "webrtc"
+	},
+	{
+		"name": "WebStorm",
+		"slug": "webstorm",
+		"simpleIcons": "webstorm",
+		"logos": "webstorm"
+	},
+	{
+		"name": "WebTorrent",
+		"slug": "webtorrent",
+		"simpleIcons": null,
+		"logos": "webtorrent"
+	},
+	{
+		"name": "Weebly",
+		"slug": "weebly",
+		"simpleIcons": null,
+		"logos": "weebly"
+	},
+	{
+		"name": "WeightsAndBiases",
+		"slug": "wandb",
+		"simpleIcons": "weightsandbiases",
+		"logos": "wandb"
+	},
+	{
+		"name": "Whalar",
+		"slug": "whalar",
+		"simpleIcons": null,
+		"logos": "whalar"
+	},
+	{
+		"name": "WhatsApp",
+		"slug": "whatsapp",
+		"simpleIcons": "whatsapp",
+		"logos": "whatsapp"
+	},
+	{
+		"name": "WHATWG",
+		"slug": "whatwg",
+		"simpleIcons": null,
+		"logos": "whatwg"
+	},
+	{
+		"name": "Wicket",
+		"slug": "wicket",
+		"simpleIcons": null,
+		"logos": "wicket"
+	},
+	{
+		"name": "WindiCSS",
+		"slug": "windi-css",
+		"simpleIcons": null,
+		"logos": "windi-css"
+	},
+	{
+		"name": "Wing",
+		"slug": "winglang",
+		"simpleIcons": null,
+		"logos": "winglang"
+	},
+	{
+		"name": "Wire",
+		"slug": "wire",
+		"simpleIcons": "wire",
+		"logos": "wire"
+	},
+	{
+		"name": "Wix",
+		"slug": "wix",
+		"simpleIcons": "wix",
+		"logos": "wix"
+	},
+	{
+		"name": "WMR",
+		"slug": "wmr",
+		"simpleIcons": null,
+		"logos": "wmr"
+	},
+	{
+		"name": "WooCommerce",
+		"slug": "woocommerce",
+		"simpleIcons": "woocommerce",
+		"logos": "woocommerce"
+	},
+	{
+		"name": "WordPress",
+		"slug": "wordpress",
+		"simpleIcons": "wordpress",
+		"logos": "wordpress"
+	},
+	{
+		"name": "Workboard",
+		"slug": "workboard",
+		"simpleIcons": null,
+		"logos": "workboard"
+	},
+	{
+		"name": "WorkOS",
+		"slug": "workos",
+		"simpleIcons": null,
+		"logos": "workos"
+	},
+	{
+		"name": "Workplace",
+		"slug": "workplace",
+		"simpleIcons": "workplace",
+		"logos": "workplace"
+	},
+	{
+		"name": "WPEngine",
+		"slug": "wpengine",
+		"simpleIcons": "wpengine",
+		"logos": "wpengine"
+	},
+	{
+		"name": "X",
+		"slug": "x",
+		"simpleIcons": "x",
+		"logos": "x"
+	},
+	{
+		"name": "Xamarin",
+		"slug": "xamarin",
+		"simpleIcons": null,
+		"logos": "xamarin"
+	},
+	{
+		"name": "XAMPP",
+		"slug": "xampp",
+		"simpleIcons": "xampp",
+		"logos": "xampp"
+	},
+	{
+		"name": "Xata",
+		"slug": "xata",
+		"simpleIcons": null,
+		"logos": "xata"
+	},
+	{
+		"name": "Xcode",
+		"slug": "xcode",
+		"simpleIcons": "xcode",
+		"logos": "xcode"
+	},
+	{
+		"name": "Xero",
+		"slug": "xero",
+		"simpleIcons": "xero",
+		"logos": "xero"
+	},
+	{
+		"name": "XState",
+		"slug": "xstate",
+		"simpleIcons": "xstate",
+		"logos": "xstate"
+	},
+	{
+		"name": "XWiki",
+		"slug": "xwiki",
+		"simpleIcons": null,
+		"logos": "xwiki"
+	},
+	{
+		"name": "YAML",
+		"slug": "yaml",
+		"simpleIcons": "yaml",
+		"logos": "yaml"
+	},
+	{
+		"name": "Yammer",
+		"slug": "yammer",
+		"simpleIcons": null,
+		"logos": "yammer"
+	},
+	{
+		"name": "Yarn",
+		"slug": "yarn",
+		"simpleIcons": "yarn",
+		"logos": "yarn"
+	},
+	{
+		"name": "YCombinator",
+		"slug": "ycombinator",
+		"simpleIcons": "ycombinator",
+		"logos": "ycombinator"
+	},
+	{
+		"name": "Yii",
+		"slug": "yii",
+		"simpleIcons": "yii",
+		"logos": "yii"
+	},
+	{
+		"name": "YouTrack",
+		"slug": "youtrack",
+		"simpleIcons": null,
+		"logos": "youtrack"
+	},
+	{
+		"name": "YugabyteDB",
+		"slug": "yugabyte",
+		"simpleIcons": null,
+		"logos": "yugabyte"
+	},
+	{
+		"name": "ZAi",
+		"slug": "z-ai",
+		"simpleIcons": "zdotai",
+		"logos": "z-ai"
+	},
+	{
+		"name": "Zapier",
+		"slug": "zapier",
+		"simpleIcons": "zapier",
+		"logos": "zapier"
+	},
+	{
+		"name": "Zendesk",
+		"slug": "zendesk",
+		"simpleIcons": "zendesk",
+		"logos": "zendesk"
+	},
+	{
+		"name": "Zenhub",
+		"slug": "zenhub",
+		"simpleIcons": null,
+		"logos": "zenhub"
+	},
+	{
+		"name": "Zeplin",
+		"slug": "zeplin",
+		"simpleIcons": null,
+		"logos": "zeplin"
+	},
+	{
+		"name": "Zeroheight",
+		"slug": "zeroheight",
+		"simpleIcons": null,
+		"logos": "zeroheight"
+	},
+	{
+		"name": "Zod",
+		"slug": "zod",
+		"simpleIcons": "zod",
+		"logos": "zod"
+	},
+	{
+		"name": "Zoho",
+		"slug": "zoho",
+		"simpleIcons": "zoho",
+		"logos": "zoho"
+	},
+	{
+		"name": "Zoom",
+		"slug": "zoom",
+		"simpleIcons": "zoom",
+		"logos": "zoom"
+	},
+	{
+		"name": "ZorinOS",
+		"slug": "zorin-os",
+		"simpleIcons": null,
+		"logos": "zorin-os"
+	},
+	{
+		"name": "Zsh",
+		"slug": "zsh",
+		"simpleIcons": "zsh",
+		"logos": "zsh"
+	},
+	{
+		"name": "Zube",
+		"slug": "zube",
+		"simpleIcons": null,
+		"logos": "zube"
+	},
+	{
+		"name": "Zulip",
+		"slug": "zulip",
+		"simpleIcons": "zulip",
+		"logos": "zulip"
+	}
+]

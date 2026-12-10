@@ -1,0 +1,17 @@
+// GENERADO POR `bun run icon:register`. No lo edites a mano.
+// Zendesk — adaptado de SVG Logos «zendesk-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos
+import { createColorIcon } from "../../web/factory";
+import type { ColorIconSource } from "../../geometry";
+const ZendeskColorSource: ColorIconSource = {
+  "geometry": {
+    "viewBox": "0 -30.5 256 256",
+    "shapes": [
+      {
+        "tag": "path",
+        "d": "M118.249172,51.2326115 L118.249172,194.005605 L0,194.005605 L118.249172,51.2326115 Z M118.249172,2.84217094e-14 C118.249172,32.6440764 91.7686624,59.124586 59.124586,59.124586 C26.4805096,59.124586 0,32.6440764 0,2.84217094e-14 L118.249172,2.84217094e-14 Z M137.750828,194.005605 C137.750828,161.328917 164.198726,134.881019 196.875414,134.881019 C229.552102,134.881019 256,161.361529 256,194.005605 L137.750828,194.005605 Z M137.750828,142.740382 L137.750828,0 L256,0 L137.750828,142.740382 Z",
+        "fill": "#03363d"
+      }
+    ]
+  }
+};
+export const ZendeskColor = createColorIcon("ZendeskColor", ZendeskColorSource);

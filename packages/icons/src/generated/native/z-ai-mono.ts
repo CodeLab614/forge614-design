@@ -1,0 +1,21 @@
+// GENERADO POR `bun run icon:register`. No lo edites a mano.
+// ZAi — adaptado de Simple Icons «Z.ai» (Simple Icons contributors) · CC0-1.0 · https://github.com/simple-icons/simple-icons
+import { createFillIcon } from "../../native/factory";
+import type { FillIconSource } from "../../geometry";
+const ZAiMonoSource: FillIconSource = {
+  "geometry": {
+    "viewBox": "0 0 24 24",
+    "shapes": [
+      {
+        "tag": "path",
+        "d": "M12.606 1.806l-1.677 2.388c-0.258 0.374-0.697 0.606-1.161 0.606h-9.162V1.794C0.594 1.806 12.606 1.806 12.606 1.806zM24 1.806L9.6 22.206 0 22.206 14.4 1.806zM11.394 22.206l1.69-2.4c0.258-0.374 0.697-0.606 1.161-0.606h9.149v3.006H11.394z",
+        "paint": {
+          "fill": "primary",
+          "stroke": "none"
+        }
+      }
+    ]
+  },
+  "color": "#000000"
+};
+export const ZAiMono = createFillIcon("ZAiMono", ZAiMonoSource);
