@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/pi-code-color",
+	"title": "Pi Color",
+	"description": "Pi Color. Source: SVG Logos (original: pi-code). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/pi-code-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Pi — adaptado de SVG Logos «pi-code» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst PiColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"0 0 191.998637 0 191.998637 127.997273 127.997273 127.997273 127.997273 64.0013634 0 64.0013634\",\n        \"fill\": \"#f09082\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"0 64.0013634 64.0013634 64.0013634 64.0013634 127.997273 127.997273 127.997273 127.997273 191.998637 64.0013634 191.998637 64.0013634 256 0 256\",\n        \"fill\": \"#4d9abf\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"191.998637 127.997273 256 127.997273 256 256 191.998637 256\",\n        \"fill\": \"#f1be58\"\n      }\n    ]\n  }\n};\nexport const PiColor = createColorIcon(\"PiColor\", PiColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/pi-code-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/dovetail-mono",
+	"title": "Dovetail Mono",
+	"description": "Dovetail Mono. Source: Simple Icons (original: Dovetail). Author: Simple Icons contributors. License: CC0-1.0. Attribution: https://github.com/simple-icons/simple-icons.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/dovetail-mono.ts",
+			"content": "import { createFillIcon } from \"./core/web/factory\";\nimport type { FillIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Dovetail — adaptado de Simple Icons «Dovetail» (Simple Icons contributors) · CC0-1.0 · https://github.com/simple-icons/simple-icons\n\nconst DovetailMonoSource: FillIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M6.75 0 1.5 3l5.25 3v6L12 9V3Zm0 12L1.5 15l5.25 3v6L12 21v-6Zm10.5-6L12 8.966 17.25 12v6l5.25-3V9Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\"\n};\nexport const DovetailMono = createFillIcon(\"DovetailMono\", DovetailMonoSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/dovetail-mono.ts"
+		}
+	],
+	"type": "registry:component"
+}

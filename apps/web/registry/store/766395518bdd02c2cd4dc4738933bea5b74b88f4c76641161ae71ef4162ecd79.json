@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/semantic-web-mono",
+	"title": "SemanticWeb Mono",
+	"description": "SemanticWeb Mono. Source: Simple Icons (original: Semantic Web). Author: Simple Icons contributors. License: CC0-1.0. Attribution: https://github.com/simple-icons/simple-icons.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/semantic-web-mono.ts",
+			"content": "import { createFillIcon } from \"./core/web/factory\";\nimport type { FillIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// SemanticWeb — adaptado de Simple Icons «Semantic Web» (Simple Icons contributors) · CC0-1.0 · https://github.com/simple-icons/simple-icons\n\nconst SemanticWebMonoSource: FillIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 24 24\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M21.602 0s-1.524 5.809-8.516 2.658c-.776-.35-.954-.444-.982-.469L2.074 6.301l10.043 4.896s.776-.326 2.026-.933C20.273 7.287 21.602 0 21.602 0zM1.59 8.486v10.448L10.947 24V13.242L1.59 8.486zm20.82 0l-9.357 4.756V24l9.357-5.066V8.486Z\",\n        \"paint\": {\n          \"fill\": \"primary\",\n          \"stroke\": \"none\"\n        }\n      }\n    ]\n  },\n  \"color\": \"#000000\"\n};\nexport const SemanticWebMono = createFillIcon(\"SemanticWebMono\", SemanticWebMonoSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/semantic-web-mono.ts"
+		}
+	],
+	"type": "registry:component"
+}

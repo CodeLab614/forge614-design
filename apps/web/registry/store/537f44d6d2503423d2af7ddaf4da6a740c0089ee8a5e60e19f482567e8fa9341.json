@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/flickr-color",
+	"title": "Flickr Color",
+	"description": "Flickr Color. Source: SVG Logos (original: flickr-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/flickr-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Flickr — adaptado de SVG Logos «flickr-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst FlickrColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -71 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M199.111111,113.777778 C230.530844,113.777778 256,88.3086222 256,56.8888889 C256,25.4748444 230.530844,0 199.111111,0 C167.691378,0 142.222222,25.4748444 142.222222,56.8888889 C142.222222,88.3086222 167.691378,113.777778 199.111111,113.777778\",\n        \"fill\": \"#ff0084\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M56.8888889,113.777778 C88.3086222,113.777778 113.777778,88.3086222 113.777778,56.8888889 C113.777778,25.4748444 88.3086222,0 56.8888889,0 C25.4691556,0 0,25.4748444 0,56.8888889 C0,88.3086222 25.4691556,113.777778 56.8888889,113.777778\",\n        \"fill\": \"#0063dc\"\n      }\n    ]\n  }\n};\nexport const FlickrColor = createColorIcon(\"FlickrColor\", FlickrColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/flickr-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

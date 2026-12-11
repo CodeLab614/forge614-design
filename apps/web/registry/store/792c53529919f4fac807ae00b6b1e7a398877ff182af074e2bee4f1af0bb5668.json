@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/sendgrid-color",
+	"title": "SendGrid Color",
+	"description": "SendGrid Color. Source: SVG Logos (original: sendgrid-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/sendgrid-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// SendGrid — adaptado de SVG Logos «sendgrid-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst SendGridColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M256.000405,0 L256.000405,170.666936 L170.666936,170.666936 L170.666936,255.996382 L0.00201096905,255.996382 L0.002,170.666 L0,170.666936 L0,85.3314569 L85.3334681,85.3314569 L85.3334681,0 L256.000405,0 Z\",\n        \"fill\": \"#9dd6e3\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"0.00201096905 255.996382 85.3354791 255.996382 85.3354791 170.662915 0.00201096905 170.662915\",\n        \"fill\": \"#3f72ab\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"170.666936 170.666936 256.000405 170.666936 256.000405 85.3314569 170.666936 85.3314569\",\n        \"fill\": \"#00a9d1\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"85.3334681 85.3334679 170.666936 85.3334679 170.666936 0 85.3334681 0\",\n        \"fill\": \"#00a9d1\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"85.3334681 170.664925 170.666936 170.664925 170.666936 85.3314569 85.3334681 85.3314569\",\n        \"fill\": \"#2191c4\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"170.666936 85.3334679 256.000405 85.3334679 256.000405 0 170.666936 0\",\n        \"fill\": \"#3f72ab\"\n      }\n    ]\n  }\n};\nexport const SendGridColor = createColorIcon(\"SendGridColor\", SendGridColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/sendgrid-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

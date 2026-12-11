@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/udemy-color",
+	"title": "Udemy Color",
+	"description": "Udemy Color. Source: SVG Logos (original: udemy-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/udemy-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Udemy — adaptado de SVG Logos «udemy-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst UdemyColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-120.5 0 497 497\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"255.981781 147.795317 127.972671 73.8976585 0 147.795317 0 73.8976585 127.99089 0 256 73.8976585 256 147.795317\",\n        \"fill\": \"#a435f0\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M0,209.850402 L67.0471853,209.850402 L67.0471853,372.749555 C67.0471853,414.836239 98.4755533,435.351221 127.99089,435.351221 C157.761298,435.351221 188.952815,414.289659 188.952815,372.184756 L188.952815,209.850402 L256,209.850402 L256,376.630275 C256,415.401039 243.811259,445.317202 219.433777,465.832183 C195.038076,486.328945 164.575333,496.313145 127.426091,496.313145 C90.3132873,496.313145 59.8323251,486.347164 36.0196427,465.832183 C12.188741,445.335421 0,416.530638 0,378.288236 L0,209.850402 Z\",\n        \"fill\": \"#000000\"\n      }\n    ]\n  }\n};\nexport const UdemyColor = createColorIcon(\"UdemyColor\", UdemyColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/udemy-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

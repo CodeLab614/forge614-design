@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/beats-color",
+	"title": "Beats Color",
+	"description": "Beats Color. Source: SVG Logos (original: beats). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/beats-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Beats — adaptado de SVG Logos «beats» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst BeatsColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-36 0 328 328\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M208.26192,138.798398 C193.570759,177.355868 156.354365,204.802427 112.638908,204.802427 L112.638908,204.802427 L0.000606822007,204.802427 L0.000606822007,122.881456 L0.000606822007,0 L112.638908,0 C169.200787,0 215.040121,45.8514708 215.040121,102.401214 C215.040121,115.241567 212.576424,127.475099 208.26192,138.798398 Z\",\n        \"fill\": \"#0077cc\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M208.26192,138.798398 C192.436002,128.773698 173.727679,122.881456 153.599393,122.881456 L0.000606822007,122.881456 L0.000606822007,204.802427 L112.638908,204.802427 C156.354365,204.802427 193.570759,177.355868 208.26192,138.798398\",\n        \"fill\": \"#343741\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M232.315737,159.81143 C210.864579,204.340029 165.28011,235.148382 112.638301,235.148382 L0,235.148382 L0,327.688738 L153.598786,327.688738 C210.160666,327.688738 256,281.837267 256,225.287525 C256,200.377481 247.097921,177.560974 232.315737,159.81143\",\n        \"fill\": \"#00bfb3\"\n      }\n    ]\n  }\n};\nexport const BeatsColor = createColorIcon(\"BeatsColor\", BeatsColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/beats-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

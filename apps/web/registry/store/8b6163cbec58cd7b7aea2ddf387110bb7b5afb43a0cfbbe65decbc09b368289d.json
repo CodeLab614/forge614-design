@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/katalon-color",
+	"title": "Katalon Color",
+	"description": "Katalon Color. Source: SVG Logos (original: katalon-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/katalon-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Katalon — adaptado de SVG Logos «katalon-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst KatalonColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-68.5 0 393 393\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 261.406518 127.998039 261.406518 127.998039 392.131834 256 392.131834\",\n        \"fill\": \"#19d89f\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"128.00147 0 0 130.725316 0 261.450632 128.00147 261.450632 255.959153 130.725316 255.959153 0\",\n        \"fill\": \"#000000\"\n      }\n    ]\n  }\n};\nexport const KatalonColor = createColorIcon(\"KatalonColor\", KatalonColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/katalon-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

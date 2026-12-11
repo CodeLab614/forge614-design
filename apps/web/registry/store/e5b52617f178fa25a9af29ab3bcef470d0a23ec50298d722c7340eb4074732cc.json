@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/sails-color",
+	"title": "Sails Color",
+	"description": "Sails Color. Source: SVG Logos (original: sails). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/sails-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Sails — adaptado de SVG Logos «sails» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst SailsColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M24.3404299,255.334258 C24.3404299,255.334258 -73.0918953,100.291201 127.341014,0.456539689 L127.341014,255.334258 L24.3404299,255.334258\",\n        \"fill\": \"#28a3b2\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M158.372638,255.334258 L158.372638,97.3588866 C158.372638,97.3588866 190.363104,149.565235 255.376099,255.334258 L158.372638,255.334258\",\n        \"fill\": \"#28a3b2\"\n      }\n    ]\n  }\n};\nexport const SailsColor = createColorIcon(\"SailsColor\", SailsColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/sails-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

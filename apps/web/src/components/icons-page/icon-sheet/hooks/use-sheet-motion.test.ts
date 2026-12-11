@@ -151,7 +151,7 @@ describe("useSheetMotion", () => {
 		expect(onCloseComplete).toHaveBeenCalledOnce();
 	});
 
-	it("waits for the portal panel node when it appears after the first render", () => {
+	it("waits for the panel node when it appears after the first render", () => {
 		render("opening", false, null);
 		mocks.gsapTo.mockClear();
 		render("opening", false, panelNode());

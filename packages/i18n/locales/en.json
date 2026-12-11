@@ -95,7 +95,7 @@
 			"heading": "Install",
 			"upcoming": "Coming in the next release"
 		},
-		"lead": "{count, plural, one {# icon} other {# icons}} in four variants for web and React Native. The primary color follows the text and the secondary follows the theme.",
+		"lead": "{icons, plural, one {# icon} other {# icons}} and {brands, plural, one {# brand} other {# brands}} for web and React Native.",
 		"managerLabel": "Package manager",
 		"noResults": "No icons match “{query}”.",
 		"noResultsCategory": "No {category} icons with the {variant} variant.",

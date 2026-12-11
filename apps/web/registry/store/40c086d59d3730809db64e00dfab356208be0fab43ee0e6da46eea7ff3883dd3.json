@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/npm-color",
+	"title": "Npm Color",
+	"description": "Npm Color. Source: SVG Logos (original: npm-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/npm-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Npm — adaptado de SVG Logos «npm-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst NpmColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"0 256 0 0 256 0 256 256\",\n        \"fill\": \"#c12127\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"48 48 208 48 208 208 176 208 176 80 128 80 128 208 48 208\",\n        \"fill\": \"#ffffff\"\n      }\n    ]\n  }\n};\nexport const NpmColor = createColorIcon(\"NpmColor\", NpmColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/npm-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/fogbugz-color",
+	"title": "FogBugz Color",
+	"description": "FogBugz Color. Source: SVG Logos (original: fogbugz-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/fogbugz-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// FogBugz — adaptado de SVG Logos «fogbugz-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst FogBugzColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-25.5 0 307 307\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M89.9763671,306.862325 L256,161.802693 L90.2577631,161.802693 C90.2577631,161.802693 90.0115416,301.26958 89.9763671,306.862325 Z\",\n        \"fill\": {\n          \"gradient\": \"fogBugzLinearGradient-1\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M166.058807,0 L-1.99943875e-13,161.802693 L165.320143,161.802693 C165.320143,161.802693 166.023633,4.22093982 166.058807,0 Z\",\n        \"fill\": {\n          \"gradient\": \"fogBugzLinearGradient-2\"\n        }\n      }\n    ],\n    \"gradients\": [\n      {\n        \"id\": \"fogBugzLinearGradient-1\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0\",\n            \"color\": \"#ab68fc\"\n          },\n          {\n            \"offset\": \"0.86\",\n            \"color\": \"#5521b3\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"-24.5127119%\",\n        \"y1\": \"75.5639723%\",\n        \"x2\": \"130.063559%\",\n        \"y2\": \"-56.513466%\"\n      },\n      {\n        \"id\": \"fogBugzLinearGradient-2\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0.02\",\n            \"color\": \"#aa69ff\"\n          },\n          {\n            \"offset\": \"0.86\",\n            \"color\": \"#c6b1ff\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"104.596484%\",\n        \"y1\": \"100.586326%\",\n        \"x2\": \"48.2524889%\",\n        \"y2\": \"48.3901536%\"\n      }\n    ]\n  }\n};\nexport const FogBugzColor = createColorIcon(\"FogBugzColor\", FogBugzColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/fogbugz-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

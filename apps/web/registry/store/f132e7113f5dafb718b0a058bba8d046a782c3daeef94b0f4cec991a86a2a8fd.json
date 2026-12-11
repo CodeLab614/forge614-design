@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/importio-color",
+	"title": "ImportIo Color",
+	"description": "ImportIo Color. Source: SVG Logos (original: importio-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/importio-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// ImportIo — adaptado de SVG Logos «importio-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst ImportIoColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-45 0 346 346\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M82.2689796,182.196821 L164.553262,264.068859 L82.2689796,345.926981 L0,264.053396 L82.2689796,182.196821 Z M173.715099,91.1736151 L256,173.047354 L173.715099,254.903929 L91.4455072,173.030345 L173.715099,91.1736151 Z M82.2689796,0 L164.553262,81.8729194 L82.2689796,163.72934 L0,81.8569925 L82.2689796,0 Z\",\n        \"fill\": \"#772ce8\"\n      }\n    ]\n  }\n};\nexport const ImportIoColor = createColorIcon(\"ImportIoColor\", ImportIoColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/importio-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

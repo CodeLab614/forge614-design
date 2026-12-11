@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/kemal-color",
+	"title": "Kemal Color",
+	"description": "Kemal Color. Source: SVG Logos (original: kemal). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/kemal-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Kemal — adaptado de SVG Logos «kemal» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst KemalColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -41 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M128.5942,0 L129.9872,3.076 L130.1812,170.901 L128.5942,173.994 L0.0002,173.994 L20.9412,3.674 C21.1992,1.576 22.9812,0 25.0952,0 L128.5942,0 Z\",\n        \"fill\": \"#ff4f4f\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M128.5942,0 L128.5942,173.994 L256.0002,173.994 L235.0592,3.674 C234.8012,1.576 233.0192,0 230.9052,0 L128.5942,0 Z\",\n        \"fill\": \"#f92727\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"197.0511 105.538 191.4351 105.538 191.3461 0 196.0711 0\",\n        \"fill\": \"#000000\"\n      }\n    ]\n  }\n};\nexport const KemalColor = createColorIcon(\"KemalColor\", KemalColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/kemal-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

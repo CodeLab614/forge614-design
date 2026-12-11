@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/pandas-color",
+	"title": "Pandas Color",
+	"description": "Pandas Color. Source: SVG Logos (original: pandas-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/pandas-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Pandas — adaptado de SVG Logos «pandas-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst PandasColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-76 0 408 408\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M71.4775204,24.0721657 L115.982392,24.0721657 L115.982392,116.481201 L71.4775204,116.481201 L71.4775204,24.0721657 Z M71.4775204,213.896803 L115.982392,213.896803 L115.982392,306.305838 L71.4775204,306.305838 L71.4775204,213.896803 Z M0,100.057444 L44.5048712,100.057444 L44.5048712,407.23158 L0,407.23158 L0,100.057444 Z M141.495562,290.140723 L186.000433,290.140723 L186.000433,382.549758 L141.495562,382.549758 L141.495562,290.140723 Z M141.495562,100.16829 L186.000433,100.16829 L186.000433,192.577326 L141.495562,192.577326 L141.495562,100.16829 Z M211.495129,0 L256,0 L256,307.174136 L211.495129,307.174136 L211.495129,0 Z\",\n        \"fill\": \"#130754\"\n      },\n      {\n        \"tag\": \"rect\",\n        \"x\": \"71.4775204\",\n        \"y\": \"143.45385\",\n        \"width\": \"44.5048712\",\n        \"height\": \"43.5996247\",\n        \"fill\": \"#ffca00\"\n      },\n      {\n        \"tag\": \"rect\",\n        \"x\": \"141.495562\",\n        \"y\": \"219.549975\",\n        \"width\": \"44.5048712\",\n        \"height\": \"43.5996247\",\n        \"fill\": \"#e70488\"\n      }\n    ]\n  }\n};\nexport const PandasColor = createColorIcon(\"PandasColor\", PandasColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/pandas-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

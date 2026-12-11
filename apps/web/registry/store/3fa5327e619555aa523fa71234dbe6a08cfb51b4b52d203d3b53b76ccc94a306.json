@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/calibre-color",
+	"title": "Calibre Color",
+	"description": "Calibre Color. Source: SVG Logos (original: calibre-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/calibre-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Calibre — adaptado de SVG Logos «calibre-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst CalibreColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-13.5 0 283 283\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M28.4229773,222.249943 C76.4470616,252.109477 113.00237,214.038571 113.00237,214.038571 C99.938824,260.716714 69.9096333,269.222157 69.9096333,269.222157 L76.6845806,282.760742 L179.315419,282.760742 L186.101677,269.222157 C186.101677,269.222157 156.061176,260.716714 143.00894,214.02726 C143.00894,214.02726 179.552938,252.109477 227.577023,222.238632 C275.601107,192.390409 275.092138,76.4585045 128,2.84217094e-14 C-19.0921378,76.4358837 -19.6011071,192.379098 28.4229773,222.249943 Z\",\n        \"fill\": \"#3057f4\"\n      }\n    ]\n  }\n};\nexport const CalibreColor = createColorIcon(\"CalibreColor\", CalibreColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/calibre-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

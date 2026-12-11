@@ -56,5 +56,6 @@ packages/icons/.typecheck-*
 *.tgz
 .cache
 .registry-staging/
+apps/web/public/r/
 tmp
 temp

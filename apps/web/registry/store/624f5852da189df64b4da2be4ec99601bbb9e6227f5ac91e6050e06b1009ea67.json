@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/cartesia-color",
+	"title": "Cartesia Color",
+	"description": "Cartesia Color. Source: SVG Logos (original: cartesia-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/cartesia-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Cartesia — adaptado de SVG Logos «cartesia-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst CartesiaColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -11.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 81.0530233 256 145.073563 223.808 145.073563 219.584 139.311033 209.455628 125.496707 202.56 116.091386 190.770605 100.013693 194.336744 116.091386 199.488 139.311033 200.765023 145.073563 204.640744 162.530233 209.455628 184.250047 209.789023 185.750326 214.937302 208.965953 220.090047 232.186047 147.395274 232.186047 142.243274 208.965953 139.6352 197.204837 137.0944 185.750326 131.9424 162.530233 128.0704 145.073563 124.1984 162.530233 119.0464 185.750326 116.3648 197.840372 113.897526 208.965953 108.745526 232.186047 35.9104 232.186047 41.0624 208.965953 46.0704744 186.378419 46.0704744 186.375442 46.5439256 186.031628 46.9312 185.750326 69.8176 169.046326 78.7488744 162.530233 93.0912744 152.062512 102.6688 145.073563 0 145.073563 0 81.0530233 69.4336 81.0530233 69.8176 79.3290419 71.9647256 69.6555163 77.1136 46.4358698 82.2656 23.2163721 87.4144744 0 168.58493 0 173.734698 23.2163721 174.812279 28.0754605 162.908279 36.762493 149.651349 46.4358698 139.6352 53.7469023 117.8368 69.6555163 116.3648 70.728186 102.217674 81.0530233\",\n        \"fill\": \"#309d4b\"\n      }\n    ]\n  }\n};\nexport const CartesiaColor = createColorIcon(\"CartesiaColor\", CartesiaColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/cartesia-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

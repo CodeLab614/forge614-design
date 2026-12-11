@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/turret-color",
+	"title": "Turret Color",
+	"description": "Turret Color. Source: SVG Logos (original: turret). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/turret-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Turret — adaptado de SVG Logos «turret» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst TurretColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-64 0 384 384\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"208 288 192 160 224 160 240 144 240 0 192 0 192 48 160 48 160 0 96 0 96 48 64 48 64 0 16 0 16 144 32 160 64 160 48 288 16 288 0 304 0 384 256 384 256 304 240 288\",\n        \"fill\": \"#195de6\"\n      }\n    ]\n  }\n};\nexport const TurretColor = createColorIcon(\"TurretColor\", TurretColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/turret-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

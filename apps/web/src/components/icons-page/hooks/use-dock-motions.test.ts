@@ -93,6 +93,13 @@ describe("dock GSAP motion hooks", () => {
 		expect(dock.removeAttribute).toHaveBeenCalledWith("data-dock-enter");
 	});
 
+	it("skips the dock entrance when dock is the shared transition element", () => {
+		const dock = { removeAttribute: vi.fn() } as unknown as HTMLElement;
+		useDockEntranceMotion({ current: dock }, false, true);
+		expect(mocks.gsap.to).not.toHaveBeenCalled();
+		expect(dock.removeAttribute).toHaveBeenCalledWith("data-dock-enter");
+	});
+
 	it("expands and collapses desktop search with the approved tween", () => {
 		const label = {} as HTMLElement;
 		mocks.refCursor = 0;

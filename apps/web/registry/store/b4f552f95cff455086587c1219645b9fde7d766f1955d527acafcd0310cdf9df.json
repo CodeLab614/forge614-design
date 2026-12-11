@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/nomad-color",
+	"title": "Nomad Color",
+	"description": "Nomad Color. Source: SVG Logos (original: nomad-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/nomad-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Nomad — adaptado de SVG Logos «nomad-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst NomadColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-20 0 296 296\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M128.043941,2.84217094e-14 L0,73.8647442 L0,221.638174 L127.956059,295.502918 L256,221.638174 L256,73.8647442 L128.043941,2.84217094e-14 Z M185.167182,162.581531 L151.069001,182.267079 L109.852386,159.725369 L109.852386,206.830072 L71.1404051,231.393066 L71.1404051,132.965328 L101.899073,114.158599 L144.521799,136.612427 L144.521799,88.541023 L185.167182,64.1098524 L185.167182,162.581531 Z\",\n        \"fill\": \"#00ca8e\"\n      }\n    ]\n  }\n};\nexport const NomadColor = createColorIcon(\"NomadColor\", NomadColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/nomad-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

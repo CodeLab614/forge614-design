@@ -1,7 +1,14 @@
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import ts from "typescript";
+import {
+	listStoreFiles,
+	type RegistryManifest,
+	readRegistryManifest,
+	readRegistryVersions,
+} from "../../apps/web/src/lib/registry/storage";
 import { isRegistryVersion } from "../../apps/web/src/lib/registry/versions";
 import { MIT_NOTICE } from "./items";
 
@@ -38,6 +45,18 @@ function isRegistryItem(value: unknown): value is JsonObject & {
 	files: JsonObject[];
 	registryDependencies?: string[];
 } {
+	return hasRegistryItemShape(value, false);
+}
+
+function hasRegistryItemShape(
+	value: unknown,
+	requireFileContent: boolean,
+): value is JsonObject & {
+	name: string;
+	type: string;
+	files: JsonObject[];
+	registryDependencies?: string[];
+} {
 	if (!isObject(value)) return false;
 	return (
 		typeof value.name === "string" &&
@@ -54,7 +73,9 @@ function isRegistryItem(value: unknown): value is JsonObject & {
 				typeof file.path === "string" &&
 				typeof file.target === "string" &&
 				typeof file.type === "string" &&
-				typeof file.content === "string",
+				(requireFileContent
+					? typeof file.content === "string"
+					: file.content === undefined || typeof file.content === "string"),
 		) &&
 		(value.registryDependencies === undefined ||
 			(Array.isArray(value.registryDependencies) &&
@@ -62,32 +83,52 @@ function isRegistryItem(value: unknown): value is JsonObject & {
 	);
 }
 
-async function readJson(path: string): Promise<unknown> {
-	return JSON.parse(await readFile(path, "utf8")) as unknown;
-}
-
-export async function validateRegistry(publicRDir: string): Promise<string[]> {
-	if (!existsSync(publicRDir)) return [];
+export async function validateRegistry(
+	registryRoot: string,
+): Promise<string[]> {
 	const errors: string[] = [];
-	const directories = await readdir(publicRDir, { withFileTypes: true });
-	for (const entry of directories) {
-		if (!entry.isDirectory()) continue;
-		const versionName = entry.name;
-		const versionDir = join(publicRDir, versionName);
+	const versions = readRegistryVersions(registryRoot);
+	const referencedHashes = new Set<string>();
+	for (const versionName of versions) {
 		if (!isRegistryVersion(versionName)) {
 			errors.push(
 				`${versionName}: nombre de carpeta no es una versión semver válida.`,
 			);
 			continue;
 		}
-		const indexPath = join(versionDir, "registry.json");
-		if (!existsSync(indexPath)) {
+		let manifest: RegistryManifest;
+		try {
+			manifest = await readRegistryManifest(registryRoot, versionName);
+		} catch (error) {
+			errors.push(`${versionName}: ${String(error)}`);
+			continue;
+		}
+		const fileContents = new Map<string, Buffer>();
+		for (const [relativePath, hash] of Object.entries(manifest.files)) {
+			referencedHashes.add(hash);
+			const storePath = join(registryRoot, "store", `${hash}.json`);
+			if (!existsSync(storePath)) {
+				errors.push(`${versionName}/${relativePath}: falta la huella ${hash}.`);
+				continue;
+			}
+			const content = await readFile(storePath);
+			if (createHash("sha256").update(content).digest("hex") !== hash) {
+				errors.push(
+					`${versionName}/${relativePath}: el contenido no coincide con ${hash}.`,
+				);
+				continue;
+			}
+			fileContents.set(relativePath, content);
+		}
+		if (!manifest.files["registry.json"]) {
 			errors.push(`${versionName}: falta registry.json.`);
 			continue;
 		}
 		let registry: unknown;
 		try {
-			registry = await readJson(indexPath);
+			registry = JSON.parse(
+				fileContents.get("registry.json")?.toString("utf8") ?? "",
+			) as unknown;
 		} catch (error) {
 			errors.push(
 				`${versionName}/registry.json: JSON inválido (${String(error)}).`,
@@ -106,6 +147,10 @@ export async function validateRegistry(publicRDir: string): Promise<string[]> {
 			continue;
 		}
 		const itemNames = new Set<string>();
+		const pieceItems = new Map<
+			string,
+			JsonObject & { files: JsonObject[]; registryDependencies?: string[] }
+		>();
 		for (const candidate of registry.items) {
 			if (!isRegistryItem(candidate)) {
 				errors.push(
@@ -114,24 +159,48 @@ export async function validateRegistry(publicRDir: string): Promise<string[]> {
 				continue;
 			}
 			const item = candidate;
+			const indexIncludesContent = item.files.some(
+				(file) => file.content !== undefined,
+			);
+			if (
+				indexIncludesContent &&
+				item.files.some((file) => typeof file.content !== "string")
+			)
+				errors.push(
+					`${versionName}/${item.name}: el índice con content debe incluirlo en todos sus archivos.`,
+				);
 			itemNames.add(item.name);
-			const itemPath = join(versionDir, `${item.name}.json`);
-			if (item.name.includes("..") || !existsSync(itemPath)) {
+			const itemPath = `${item.name}.json`;
+			if (item.name.includes("..") || !manifest.files[itemPath]) {
 				errors.push(`${versionName}/${item.name}: falta el JSON de la pieza.`);
 				continue;
 			}
 			let itemJson: unknown;
 			try {
-				itemJson = await readJson(itemPath);
+				itemJson = JSON.parse(
+					fileContents.get(itemPath)?.toString("utf8") ?? "",
+				) as unknown;
 			} catch {
 				errors.push(`${versionName}/${item.name}.json: JSON inválido.`);
 				continue;
 			}
-			if (!isRegistryItem(itemJson) || itemJson.name !== item.name)
+			if (
+				!hasRegistryItemShape(itemJson, true) ||
+				itemJson.name !== item.name
+			) {
 				errors.push(
-					`${versionName}/${item.name}.json: pieza fuera del esquema de shadcn.`,
+					`${versionName}/${item.name}.json: pieza fuera del esquema de shadcn o sin contenido completo.`,
 				);
-			for (const file of item.files) {
+				continue;
+			}
+			pieceItems.set(item.name, itemJson);
+			const indexPaths = item.files.map((file) => String(file.path)).sort();
+			const piecePaths = itemJson.files.map((file) => String(file.path)).sort();
+			if (JSON.stringify(indexPaths) !== JSON.stringify(piecePaths))
+				errors.push(
+					`${versionName}/${item.name}: los files.path del índice no coinciden con el JSON de la pieza.`,
+				);
+			for (const file of itemJson.files) {
 				if (
 					file.type !== "registry:file" &&
 					(item.name === "icon-core" ||
@@ -151,7 +220,7 @@ export async function validateRegistry(publicRDir: string): Promise<string[]> {
 				}
 			}
 			if (item.name === "icon-core") {
-				const license = item.files.find(
+				const license = itemJson.files.find(
 					(file) =>
 						file.path === "core/LICENSE" && file.type === "registry:file",
 				);
@@ -168,7 +237,7 @@ export async function validateRegistry(publicRDir: string): Promise<string[]> {
 				item.name.startsWith("icon/") ||
 				item.name.startsWith("icon-native/")
 			) {
-				const attributionLicense = item.files
+				const attributionLicense = itemJson.files
 					.map(
 						(file) =>
 							String(file.content)
@@ -180,13 +249,13 @@ export async function validateRegistry(publicRDir: string): Promise<string[]> {
 				if (
 					!attributionLicense ||
 					!hasCommentAfterFirstInstruction(
-						String(item.files[0]?.content ?? ""),
-						String(item.files[0]?.content ?? "")
+						String(itemJson.files[0]?.content ?? ""),
+						String(itemJson.files[0]?.content ?? "")
 							.split("\n")
 							.find((line) => line.includes(`· ${attributionLicense} ·`)) ?? "",
-						String(item.files[0]?.target ?? "registry-file.ts"),
+						String(itemJson.files[0]?.target ?? "registry-file.ts"),
 					) ||
-					!String(item.description ?? "").includes(
+					!String(itemJson.description ?? "").includes(
 						`License: ${attributionLicense}.`,
 					)
 				)
@@ -197,7 +266,8 @@ export async function validateRegistry(publicRDir: string): Promise<string[]> {
 		}
 		for (const candidate of registry.items) {
 			if (!isRegistryItem(candidate)) continue;
-			for (const dependency of candidate.registryDependencies ?? []) {
+			const pieceItem = pieceItems.get(candidate.name);
+			for (const dependency of pieceItem?.registryDependencies ?? []) {
 				const dependencyName = dependency.startsWith("@forge614-design/")
 					? dependency.slice("@forge614-design/".length)
 					: dependency;
@@ -208,12 +278,24 @@ export async function validateRegistry(publicRDir: string): Promise<string[]> {
 			}
 		}
 	}
+	for (const fileName of await listStoreFiles(registryRoot)) {
+		const hash = fileName.endsWith(".json") ? fileName.slice(0, -5) : "";
+		if (!/^[a-f0-9]{64}$/.test(hash)) {
+			errors.push(`store/${fileName}: nombre de huella inválido.`);
+			continue;
+		}
+		const content = await readFile(join(registryRoot, "store", fileName));
+		if (createHash("sha256").update(content).digest("hex") !== hash)
+			errors.push(`store/${fileName}: el contenido no coincide con su nombre.`);
+		if (!referencedHashes.has(hash))
+			errors.push(`store/${fileName}: huella huérfana.`);
+	}
 	return errors;
 }
 
 async function main(): Promise<void> {
 	const errors = await validateRegistry(
-		join(process.cwd(), "apps/web/public/r"),
+		join(process.cwd(), "apps/web/registry"),
 	);
 	if (errors.length === 0) {
 		console.log("Registry válido.");

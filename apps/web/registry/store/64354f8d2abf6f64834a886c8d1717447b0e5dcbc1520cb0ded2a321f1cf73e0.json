@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/mixmax-color",
+	"title": "Mixmax Color",
+	"description": "Mixmax Color. Source: SVG Logos (original: mixmax). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/mixmax-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Mixmax — adaptado de SVG Logos «mixmax» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst MixmaxColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -26.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M0,202.999 L50.731,202.999 L50.731,0.007 L0,0.007 L0,202.999 Z\",\n        \"fill\": \"#e55cff\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M102.6333,0.0068 L0.0003,202.9988 L50.7313,202.9988 L153.3643,0.0068 L102.6333,0.0068 Z\",\n        \"fill\": \"#24235c\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M102.633,202.999 L153.364,202.999 L153.364,0.007 L102.633,0.007 L102.633,202.999 Z\",\n        \"fill\": \"#e55cff\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M205.2693,0.0077 L102.6363,202.9997 L153.3663,202.9997 L255.9993,0.0077 L205.2693,0.0077 Z\",\n        \"fill\": \"#24235c\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M204.982,202.999 L255.713,202.999 L255.713,0.007 L204.982,0.007 L204.982,202.999 Z\",\n        \"fill\": \"#e55cff\"\n      }\n    ]\n  }\n};\nexport const MixmaxColor = createColorIcon(\"MixmaxColor\", MixmaxColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/mixmax-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

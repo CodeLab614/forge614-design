@@ -17,7 +17,7 @@ describe("IconsEmpty", () => {
 		const html = render("es");
 
 		expect(html).toContain('role="status"');
-		expect(html).toContain("0 iconos en cuatro variantes");
+		expect(html).toContain("0 iconos y 0 marcas");
 		expect(html).toContain("<h1");
 		expect(html).toContain("Aún no hay iconos");
 		expect(html).toContain(
@@ -37,7 +37,7 @@ describe("IconsEmpty", () => {
 		const html = render("en");
 
 		expect(html).toContain("No icons yet");
-		expect(html).toContain("0 icons in four variants");
+		expect(html).toContain("0 icons and 0 brands");
 		expect(html).toContain(
 			"They are added one at a time and each one is reviewed before it is published. Check back soon.",
 		);

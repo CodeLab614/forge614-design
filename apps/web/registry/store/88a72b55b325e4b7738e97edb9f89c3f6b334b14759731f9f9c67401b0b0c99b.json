@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/ethnio-color",
+	"title": "Ethnio Color",
+	"description": "Ethnio Color. Source: SVG Logos (original: ethnio). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/ethnio-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Ethnio — adaptado de SVG Logos «ethnio» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst EthnioColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M128,0 C198.687347,0 256,57.3126531 256,128 C256,198.687347 198.687347,256 128,256 C57.3126531,256 0,198.687347 0,128 C0,57.3126531 57.3126531,0 128,0 Z\",\n        \"fill\": \"#24373e\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M128,46.9681633 C172.773878,46.9681633 208.979592,83.2783673 208.979592,127.947755 C208.979592,172.617143 172.669388,208.927347 128,208.927347 C83.3306122,208.927347 47.0204082,172.721633 47.0204082,127.947755 C47.0204082,83.2783673 83.2783673,46.9681633 128,46.9681633 Z\",\n        \"fill\": \"#f8f4ef\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M128,79.7779592 C154.592653,79.7779592 176.222041,101.355102 176.222041,128 C176.222041,154.644898 154.644898,176.222041 128,176.222041 C101.355102,176.222041 79.7779592,154.592653 79.7779592,127.947755 C79.7779592,101.302857 101.355102,79.7779592 128,79.7779592 Z\",\n        \"fill\": \"#8eb0bd\"\n      }\n    ]\n  }\n};\nexport const EthnioColor = createColorIcon(\"EthnioColor\", EthnioColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/ethnio-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

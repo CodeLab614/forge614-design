@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/aws-kinesis-color",
+	"title": "AWSKinesis Color",
+	"description": "AWSKinesis Color. Source: SVG Logos (original: aws-kinesis). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/aws-kinesis-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// AWSKinesis — adaptado de SVG Logos «aws-kinesis» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst AWSKinesisColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"rect\",\n        \"x\": \"0\",\n        \"y\": \"0\",\n        \"width\": \"256\",\n        \"height\": \"256\",\n        \"fill\": {\n          \"gradient\": \"linearGradient-1\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M60.8,198.4 L67.2,198.4 C67.2,171.5008 84.688,144 214.4,144 L214.4,137.6 C79.0496,137.6 60.8,168.3328 60.8,198.4 M80,217.6 L86.4,217.6 C86.4,193.3888 86.4,156.8 214.4,156.8 L214.4,150.4 C155.7216,150.4 117.5296,157.9488 97.632,173.4784 C80,187.2384 80,204.7872 80,217.6 M48,83.2 L41.6,83.2 C41.6,106.8672 73.7248,121.856 137.2576,128 C73.7248,134.144 41.6,149.1328 41.6,172.8 L48,172.8 C48,157.264 69.6192,131.2 214.4,131.2 L214.4,124.8 C69.6192,124.8 48,98.736 48,83.2 M67.2,57.6 L60.8,57.6 C60.8,87.6672 79.0496,118.4 214.4,118.4 L214.4,112 C84.688,112 67.2,84.4992 67.2,57.6 M214.4,99.2 L214.4,105.6 C155.7216,105.6 117.5296,98.0512 97.632,82.5216 C80,68.7616 80,51.2128 80,38.4 L86.4,38.4 C86.4,62.6112 86.4,99.2 214.4,99.2\",\n        \"fill\": \"#ffffff\"\n      }\n    ],\n    \"gradients\": [\n      {\n        \"id\": \"linearGradient-1\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0\",\n            \"color\": \"#4d27a8\"\n          },\n          {\n            \"offset\": \"1\",\n            \"color\": \"#a166ff\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"0%\",\n        \"y1\": \"100%\",\n        \"x2\": \"100%\",\n        \"y2\": \"0%\"\n      }\n    ]\n  }\n};\nexport const AWSKinesisColor = createColorIcon(\"AWSKinesisColor\", AWSKinesisColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/aws-kinesis-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

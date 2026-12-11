@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/hibernate-color",
+	"title": "Hibernate Color",
+	"description": "Hibernate Color. Source: SVG Logos (original: hibernate). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/hibernate-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Hibernate — adaptado de SVG Logos «hibernate» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst HibernateColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-5.5 0 267 267\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M153.6714,178.9332 L152.7394,181.6902 L201.8764,265.0322 L204.6574,267.0002 L255.9994,178.2202 L204.6574,89.0832 L153.6714,178.9332 Z\",\n        \"fill\": \"#59666c\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M50.2731,0.3039 L0.0001,89.0839 L52.2341,178.9329 L101.9721,89.0839 L101.8381,85.4529 L52.5651,2.1099 L50.2731,0.3039 Z\",\n        \"fill\": \"#59666c\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M50.2731,0.3039 L101.9721,89.0839 L204.6571,89.0839 L152.6011,0.3039 L50.2731,0.3039 Z\",\n        \"fill\": \"#bcae79\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M52.2342,178.9332 L102.8642,267.0002 L204.6572,267.0002 L153.6712,178.9332 L52.2342,178.9332 Z\",\n        \"fill\": \"#bcae79\"\n      }\n    ]\n  }\n};\nexport const HibernateColor = createColorIcon(\"HibernateColor\", HibernateColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/hibernate-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

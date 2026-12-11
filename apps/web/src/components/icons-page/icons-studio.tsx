@@ -72,6 +72,10 @@ export function IconsStudio({
 	const [contentWidth, setContentWidth] = useState<number>();
 	const [sheetEntry, setSheetEntry] = useState<IconCatalogEntry>();
 	const [dock, setDock] = useState<HTMLElement | null>(null);
+	const brandCount = catalog.filter(
+		(entry) => entry.category === "brands",
+	).length;
+	const iconCount = catalog.length - brandCount;
 	const openerRef = useRef<HTMLElement | null>(null);
 	const sheetOpenRef = useRef(false);
 	const beginFilterRef = useRef<
@@ -148,7 +152,8 @@ export function IconsStudio({
 	return (
 		<>
 			<IconsHero
-				count={catalog.length}
+				iconCount={iconCount}
+				brandCount={brandCount}
 				contentWidth={contentWidth}
 				specimen={
 					catalog.length ? (

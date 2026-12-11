@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/claude-code-color",
+	"title": "ClaudeCode Color",
+	"description": "ClaudeCode Color. Source: SVG Logos (original: claude-code). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/claude-code-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// ClaudeCode — adaptado de SVG Logos «claude-code» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst ClaudeCodeColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -47.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M223.978667,63.7893333 L256,63.7893333 L256,96.8773333 L224,96.8773333 L224,129.176 L208.138667,129.176 L208.138667,160.333333 L192,160.333333 L192,129.176 L176.138667,129.176 L176.138667,160.333333 L160,160.333333 L160,129.176 L96,129.176 L96,160.333333 L79.872,160.333333 L79.872,129.176 L64,129.176 L64,160.333333 L47.8613333,160.333333 L47.8613333,129.176 L32,129.176 L32,96.8666667 L0,96.8666667 L0,63.8 L32,63.8 L32,0.333333333 L223.978667,0.333333333 L223.978667,63.7893333 Z M64,63.7893333 L79.872,63.7893333 L79.872,33.4213333 L64,33.4213333 L64,63.7893333 Z M176.106667,63.7893333 L192,63.7893333 L192,33.4213333 L176.106667,33.4213333 L176.106667,63.7893333 L176.106667,63.7893333 Z\",\n        \"fill\": \"#d97757\"\n      }\n    ]\n  }\n};\nexport const ClaudeCodeColor = createColorIcon(\"ClaudeCodeColor\", ClaudeCodeColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/claude-code-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

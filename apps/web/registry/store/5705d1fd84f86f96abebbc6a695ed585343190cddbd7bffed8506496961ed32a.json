@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/risc-v-color",
+	"title": "Riscv Color",
+	"description": "Riscv Color. Source: SVG Logos (original: risc-v-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/risc-v-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Riscv — adaptado de SVG Logos «risc-v-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst RiscvColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -0.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M142.582278,79.7164557 C142.582278,116.820253 120.060759,150.359494 76.3139241,158.298734 L138.04557,231.210127 L143.55443,223.432911 L254.703797,66.2683544 L254.703797,0 L74.0455696,0 C120.060759,4.53670886 142.582278,42.6126582 142.582278,79.7164557 Z\",\n        \"fill\": \"#f5b21b\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M15.7164557,124.597468 L58.3291139,124.597468 C89.7620253,124.597468 105.478481,102.237975 105.478481,79.7164557 C105.478481,57.1949367 89.7620253,35.9696203 58.3291139,35.9696203 L0,35.9696203 L0,254.865823 L108.881013,254.865823 L15.7164557,142.582278 L15.7164557,124.597468 Z M174.01519,243.524051 L256,128.972152 L256,254.703797 L165.913924,254.703797 L174.01519,243.524051 Z\",\n        \"fill\": \"#283272\"\n      }\n    ]\n  }\n};\nexport const RiscvColor = createColorIcon(\"RiscvColor\", RiscvColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/risc-v-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

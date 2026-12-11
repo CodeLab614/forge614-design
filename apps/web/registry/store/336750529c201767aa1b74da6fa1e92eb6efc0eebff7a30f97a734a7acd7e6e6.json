@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/fsharp-color",
+	"title": "FSharp Color",
+	"description": "FSharp Color. Source: SVG Logos (original: fsharp). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/fsharp-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// FSharp — adaptado de SVG Logos «fsharp» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst FSharpColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -6.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M0,121.491525 L121.491525,0 L121.491525,60.7457627 L60.7457627,121.491525 L121.491525,182.237288 L121.491525,242.983051 L0,121.491525 L0,121.491525 Z\",\n        \"fill\": \"#378bba\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M78.1016949,121.491525 L121.491525,78.1016949 L121.491525,164.881356 L78.1016949,121.491525 L78.1016949,121.491525 Z\",\n        \"fill\": \"#378bba\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M256,121.491525 L130.169492,0 L130.169492,60.7457627 L190.915254,121.491525 L130.169492,182.237288 L130.169492,242.983051 L256,121.491525 L256,121.491525 Z\",\n        \"fill\": \"#30b9db\"\n      }\n    ]\n  }\n};\nexport const FSharpColor = createColorIcon(\"FSharpColor\", FSharpColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/fsharp-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

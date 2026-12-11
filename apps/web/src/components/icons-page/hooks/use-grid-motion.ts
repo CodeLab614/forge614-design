@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { Flip } from "gsap/Flip";
 import { useCallback, useLayoutEffect, useRef } from "react";
 import { useReducedMotion } from "../../../hooks/use-reduced-motion";
+import { isPageTransitionArrival } from "../../page-transitions";
 
 let flipRegistered = false;
 
@@ -46,8 +47,13 @@ export function useGridMotion(
 					{
 						y: 12,
 						opacity: 0,
-						duration: 0.35,
-						stagger: { amount: Math.min(0.5, tiles.length * 0.012) },
+						duration: isPageTransitionArrival() ? 0.3 : 0.35,
+						delay: isPageTransitionArrival() ? 0.15 : 0,
+						stagger: {
+							amount: isPageTransitionArrival()
+								? Math.min(0.18, tiles.length * 0.004)
+								: Math.min(0.5, tiles.length * 0.012),
+						},
 						ease: "power3.out",
 						clearProps: "transform,opacity",
 					},

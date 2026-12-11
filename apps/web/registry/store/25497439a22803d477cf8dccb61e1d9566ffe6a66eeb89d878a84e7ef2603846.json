@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/alpinejs-color",
+	"title": "AlpineJs Color",
+	"description": "AlpineJs Color. Source: SVG Logos (original: alpinejs-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/alpinejs-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// AlpineJs — adaptado de SVG Logos «alpinejs-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst AlpineJsColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -69 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"199.111112 0 256 56.6393762 199.111112 113.278752 142.222222 56.6393762\",\n        \"fill\": \"#77c1d2\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"56.8888888 0 174.826667 117.420507 61.0488889 117.420507 0 56.6393762\",\n        \"fill\": \"#2d3441\"\n      }\n    ]\n  }\n};\nexport const AlpineJsColor = createColorIcon(\"AlpineJsColor\", AlpineJsColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/alpinejs-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

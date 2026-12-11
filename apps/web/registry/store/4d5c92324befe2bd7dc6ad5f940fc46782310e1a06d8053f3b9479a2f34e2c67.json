@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/dropbox-color",
+	"title": "Dropbox Color",
+	"description": "Dropbox Color. Source: SVG Logos (original: dropbox). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/dropbox-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Dropbox — adaptado de SVG Logos «dropbox» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst DropboxColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -19 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"63.9945638 0 0 40.7712563 63.9945638 81.5425125 128 40.7712563\",\n        \"fill\": \"#0061ff\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"192.000442 0 128 40.7750015 192.000442 81.5500031 256.000885 40.7750015\",\n        \"fill\": \"#0061ff\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"0 122.321259 63.9945638 163.092516 128 122.321259 63.9945638 81.5500031\",\n        \"fill\": \"#0061ff\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"192 81.5500031 128 122.324723 192 163.099442 256 122.324723\",\n        \"fill\": \"#0061ff\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"64 176.771256 128.005436 217.542513 192 176.771256 128.005436 136\",\n        \"fill\": \"#0061ff\"\n      }\n    ]\n  }\n};\nexport const DropboxColor = createColorIcon(\"DropboxColor\", DropboxColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/dropbox-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

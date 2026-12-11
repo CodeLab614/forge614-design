@@ -14,10 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function IconsPage() {
-	const published = await readPublishedItems(join(process.cwd(), "public/r"));
+	const published = await readPublishedItems(join(process.cwd(), "registry"));
 	return (
 		<IconsPageFrame>
-			<SiteHeader variant="bare" active="icons" />
+			<SiteHeader active="icons" />
 			<main
 				className={`mx-auto w-full max-w-[1440px] px-[46px] pt-7 max-[639px]:px-4 ${ICON_CATALOG.length ? "pb-[160px] max-[639px]:pb-[220px]" : ""}`}
 			>

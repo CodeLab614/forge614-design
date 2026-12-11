@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/statuspage-color",
+	"title": "Statuspage Color",
+	"description": "Statuspage Color. Source: SVG Logos (original: statuspage). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/statuspage-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Statuspage — adaptado de SVG Logos «statuspage» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst StatuspageColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -33.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"circle\",\n        \"cx\": \"128\",\n        \"cy\": \"128.433426\",\n        \"r\": \"59.8647801\",\n        \"fill\": {\n          \"gradient\": \"linearGradient-1\"\n        }\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M1.61622537,59.2547248 L33.7997412,97.3740064 C34.9893298,98.7728467 36.6899306,99.6365583 38.5211977,99.7719689 C40.3524648,99.9073795 42.1616074,99.3031911 43.544004,98.0945328 C95.6620856,51.3632444 160.200671,51.3632444 212.455996,98.0945328 C213.838393,99.3031911 215.647535,99.9073795 217.478802,99.7719689 C219.310069,99.6365583 221.01067,98.7728467 222.200259,97.3740064 L254.383775,59.2547248 C256.815838,56.3704526 256.463336,52.0637955 253.594627,49.6133944 C178.110901,-16.5377981 78.0263424,-16.5377981 2.40537342,49.6133944 C-0.463335731,52.0637955 -0.815837919,56.3704526 1.61622537,59.2547248 Z\",\n        \"fill\": \"#2684ff\"\n      }\n    ],\n    \"gradients\": [\n      {\n        \"id\": \"linearGradient-1\",\n        \"units\": \"objectBoundingBox\",\n        \"stops\": [\n          {\n            \"offset\": \"0\",\n            \"color\": \"#2684ff\"\n          },\n          {\n            \"offset\": \"0.82\",\n            \"color\": \"#0052cc\"\n          }\n        ],\n        \"type\": \"linear\",\n        \"x1\": \"50%\",\n        \"y1\": \"82.7990841%\",\n        \"x2\": \"50%\",\n        \"y2\": \"-5.78133944%\"\n      }\n    ]\n  }\n};\nexport const StatuspageColor = createColorIcon(\"StatuspageColor\", StatuspageColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/statuspage-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

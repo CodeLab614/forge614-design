@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/chroma-color",
+	"title": "Chroma Color",
+	"description": "Chroma Color. Source: SVG Logos (original: chroma). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/chroma-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Chroma — adaptado de SVG Logos «chroma» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst ChromaColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -46 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"ellipse\",\n        \"cx\": \"170.666795\",\n        \"cy\": \"81.9198362\",\n        \"rx\": \"85.3332053\",\n        \"ry\": \"81.9198362\",\n        \"fill\": \"#ffde2d\"\n      },\n      {\n        \"tag\": \"ellipse\",\n        \"cx\": \"85.3332053\",\n        \"cy\": \"81.9198362\",\n        \"rx\": \"85.3332053\",\n        \"ry\": \"81.9198362\",\n        \"fill\": \"#327eff\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M170.666795,81.9199642 C170.666795,127.163394 132.461431,163.83916 85.3330773,163.83916 L85.3330773,81.9199642 L170.666795,81.9199642 Z M85.3332053,81.9198362 C85.3332053,36.6767906 123.538185,8.95998209e-05 170.666795,8.95998209e-05 L170.666795,81.9198362 L85.3332053,81.9198362 Z\",\n        \"fill\": \"#ff6446\"\n      }\n    ]\n  }\n};\nexport const ChromaColor = createColorIcon(\"ChromaColor\", ChromaColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/chroma-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

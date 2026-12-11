@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/mermaid-color",
+	"title": "Mermaid Color",
+	"description": "Mermaid Color. Source: SVG Logos (original: mermaid). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/mermaid-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Mermaid — adaptado de SVG Logos «mermaid» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst MermaidColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M256,44.1899788 C256,19.8006202 236.19938,0 211.810021,0 L44.1899788,0 C19.8006202,0 0,19.8006202 0,44.1899788 L0,211.810021 C0,236.19938 19.8006202,256 44.1899788,256 L211.810021,256 C236.19938,256 256,236.19938 256,211.810021 L256,44.1899788 Z\",\n        \"fill\": \"#ff3670\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M212.818019,58.0669169 C175.269855,56.4598662 140.792166,79.5628529 128,114.901257 C115.207834,79.5628529 80.7301453,56.4598662 43.1819814,58.0669169 C41.9311245,87.8623796 56.1851477,116.275894 80.8173658,133.086992 C93.4397911,141.756292 100.982536,156.135662 100.940754,171.448343 L100.940754,198.011425 L155.064469,198.011425 L155.064469,171.448343 C155.020597,156.136706 162.561776,141.756814 175.182634,133.086992 C199.821642,116.282161 214.077754,87.8644687 212.818019,58.0669169 Z\",\n        \"fill\": \"#ffffff\"\n      }\n    ]\n  }\n};\nexport const MermaidColor = createColorIcon(\"MermaidColor\", MermaidColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/mermaid-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

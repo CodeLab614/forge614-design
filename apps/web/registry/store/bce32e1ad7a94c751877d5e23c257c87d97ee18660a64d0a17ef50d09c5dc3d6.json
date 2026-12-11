@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/forest-color",
+	"title": "Forest Color",
+	"description": "Forest Color. Source: SVG Logos (original: forest-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/forest-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Forest — adaptado de SVG Logos «forest-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst ForestColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -0.5 257 257\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M0.16,0.002 L0.16,256.002 L115.759937,256.002 L115.759937,153.883407 L65.8863621,203.756774 L48.3614759,186.229136 L128.164019,106.41406 L207.974602,186.229136 L190.449716,203.756774 L140.576141,153.883407 L140.576141,256.002 L256.16,256.002 L256.16,0.002 L0.16,0.002 Z M190.41756,134.852251 L128.139903,72.5648141 L65.8622453,134.852251 L48.3373591,117.324613 L128.139903,37.5014975 L207.950485,117.324613 L190.41756,134.852251 Z\",\n        \"fill\": \"#3f5b1e\"\n      }\n    ]\n  }\n};\nexport const ForestColor = createColorIcon(\"ForestColor\", ForestColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/forest-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,5 +1,5 @@
-import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { readRegistryFile, readRegistryVersions } from "./storage";
 import { latestVersion } from "./versions";
 
 interface RegistryIndex {
@@ -12,37 +12,21 @@ export interface PublishedItems {
 }
 
 export async function readPublishedItems(
-	publicRDir: string,
+	registryRoot: string,
 ): Promise<PublishedItems> {
-	let entries: string[];
-	try {
-		entries = (await readdir(publicRDir, { withFileTypes: true }))
-			.filter((entry) => entry.isDirectory())
-			.map((entry) => entry.name);
-	} catch (error) {
-		if (
-			typeof error === "object" &&
-			error !== null &&
-			"code" in error &&
-			error.code === "ENOENT"
-		) {
-			return { version: null, items: [] };
-		}
-		throw error;
-	}
-
-	const version = latestVersion(entries);
+	const version = latestVersion(readRegistryVersions(registryRoot));
 	if (version === null) return { version: null, items: [] };
 
-	const registryPath = join(publicRDir, version, "registry.json");
 	let registry: RegistryIndex;
 	try {
 		registry = JSON.parse(
-			await readFile(registryPath, "utf8"),
+			(await readRegistryFile(registryRoot, version, "registry.json")).toString(
+				"utf8",
+			),
 		) as RegistryIndex;
 	} catch (error) {
 		console.error(
-			`Failed to read published registry file: ${registryPath}`,
+			`Failed to read published registry file: ${join(registryRoot, "versions", `${version}.json`)}`,
 			error,
 		);
 		return { version, items: [] };

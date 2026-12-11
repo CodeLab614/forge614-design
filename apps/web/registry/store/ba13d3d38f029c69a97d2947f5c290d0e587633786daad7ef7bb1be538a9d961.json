@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/z-ai-color",
+	"title": "ZAi Color",
+	"description": "ZAi Color. Source: SVG Logos (original: z-ai). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/z-ai-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// ZAi — adaptado de SVG Logos «z-ai» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst ZAiColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M256,39.9562269 L256,216.149645 C255.899981,238.155035 237.999743,256 215.965671,256 L39.9417823,256 C17.8745768,256 0,238.118959 0,216.043773 L0,39.9562269 C0,17.881041 17.8745768,0 39.9417823,0 L216.058218,0 C238.125423,0 256,17.881041 256,39.9562269 Z\",\n        \"fill\": \"#ffffff\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M215.965671,253.073089 L39.9417823,253.073089 C19.488954,253.073089 2.9230886,236.501345 2.9230886,216.04126 L2.9230886,39.9549169 C2.9230886,19.4948318 19.488954,2.9230886 39.9417823,2.9230886 L216.058218,2.9230886 C236.511046,2.9230886 253.076911,19.4948318 253.076911,39.9549169 L253.076911,216.13384 C252.984365,236.501345 236.418499,253.073089 215.965671,253.073089 Z\",\n        \"fill\": \"#2d2d2d\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M214.02219,54.8418065 L110.740034,201.158193 L41.8852637,201.158193 L145.167419,54.8418065 L214.02219,54.8418065 Z M209.672493,179.594804 L209.672493,201.158193 L123.60403,201.158193 L135.727652,183.944501 C137.578587,181.260646 140.725176,179.594804 144.056858,179.594804 L209.672493,179.594804 Z M46.2348858,76.3126489 L46.2348858,54.7492598 L46.6783522,54.7605787 C53.3192473,54.8418065 132.303423,54.8418065 132.303423,54.8418065 L120.272273,71.9629524 C118.421413,74.6468077 115.274824,76.3126489 111.943142,76.3126489 L46.2348858,76.3126489 Z\",\n        \"fill\": \"#ffffff\"\n      }\n    ]\n  }\n};\nexport const ZAiColor = createColorIcon(\"ZAiColor\", ZAiColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/z-ai-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

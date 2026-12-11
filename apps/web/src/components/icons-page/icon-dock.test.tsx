@@ -2,6 +2,7 @@ import { I18nProvider } from "@forge614-design/i18n/react";
 import type { IconCatalogEntry } from "@forge614-design/icons/catalog-types";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { TRANSITION_NAMES } from "../page-transitions";
 import { IconDock } from "./icon-dock";
 
 const entry: IconCatalogEntry = {
@@ -59,6 +60,7 @@ describe("IconDock", () => {
 		expect(html).toContain('aria-label="Category"');
 		expect(html).toContain(">Brands</span>");
 		expect(html).toContain('data-dock-enter=""');
+		expect(html).toContain(`data-transition-name="${TRANSITION_NAMES.dock}"`);
 		expect(html).toContain("[data-dock-enter] { transform: none !important; }");
 		expect(html).not.toContain("data-indicator-ready");
 		for (const variant of entry.variants)

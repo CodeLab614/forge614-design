@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/hack-color",
+	"title": "Hack Color",
+	"description": "Hack Color. Source: SVG Logos (original: hack). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/hack-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Hack — adaptado de SVG Logos «hack» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst HackColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-62.5 0 381 381\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M131.015,126.065 L248.103,126.068 L131.015,241.464 L131.015,126.065\",\n        \"fill\": \"#ffffff\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M0.002,256.489 L116.674,256.489 L0.002,374.955 L0.002,256.489\",\n        \"fill\": \"#868686\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M0.001,119.581 L121.948,0 L122.009,121.501 L0.001,243.185 L0.001,119.581\",\n        \"fill\": \"#868686\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M256.001,131.733 L256.001,256.121 L131.02,380.188 L131.02,255.832 L256.001,131.733 L256.001,131.733 Z\",\n        \"fill\": \"#868686\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M121.909,246.908 L8.396,246.905 L121.909,133.32 L121.909,246.908\",\n        \"fill\": \"#f7852f\"\n      }\n    ]\n  }\n};\nexport const HackColor = createColorIcon(\"HackColor\", HackColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/hack-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/disqus-color",
+	"title": "Disqus Color",
+	"description": "Disqus Color. Source: SVG Logos (original: disqus). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/disqus-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Disqus — adaptado de SVG Logos «disqus» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst DisqusColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -3.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M132.668777,248.633094 C102.247137,248.633094 74.4315396,237.516432 52.9256978,219.126791 L0,226.35741 L20.4468489,175.892259 C13.3230504,160.173122 9.3265036,142.722763 9.3265036,124.316547 C9.3265036,55.6625036 64.5488345,0 132.668777,0 C200.783194,0 256,55.6625036 256,124.316547 C256,192.983482 200.785036,248.633094 132.668777,248.633094 L132.668777,248.633094 Z M200.015194,123.961094 L200.015194,123.614849 C200.015194,87.7416978 174.717237,62.1619568 131.097784,62.1619568 L83.9864173,62.1619568 L83.9864173,186.478504 L130.39977,186.478504 C174.358101,186.480345 200.015194,159.832403 200.015194,123.961094 L200.015194,123.961094 L200.015194,123.961094 Z M131.617151,155.935309 L117.837353,155.935309 L117.837353,92.7143597 L131.617151,92.7143597 C151.855885,92.7143597 165.289439,104.252777 165.289439,124.152633 L165.289439,124.498878 C165.289439,144.566331 151.855885,155.935309 131.617151,155.935309 L131.617151,155.935309 Z\",\n        \"fill\": \"#2e9fff\"\n      }\n    ]\n  }\n};\nexport const DisqusColor = createColorIcon(\"DisqusColor\", DisqusColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/disqus-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

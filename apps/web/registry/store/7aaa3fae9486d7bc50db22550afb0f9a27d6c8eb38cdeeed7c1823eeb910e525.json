@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/microsoft-color",
+	"title": "Microsoft Color",
+	"description": "Microsoft Color. Source: SVG Logos (original: microsoft-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/microsoft-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Microsoft — adaptado de SVG Logos «microsoft-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst MicrosoftColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"121.666095 121.666095 0 121.666095 0 0 121.666095 0\",\n        \"fill\": \"#f1511b\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 121.666095 134.335356 121.666095 134.335356 0 256 0\",\n        \"fill\": \"#80cc28\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"121.663194 256.002188 0 256.002188 0 134.336095 121.663194 134.336095\",\n        \"fill\": \"#00adef\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"256 256.002188 134.335356 256.002188 134.335356 134.336095 256 134.336095\",\n        \"fill\": \"#fbbc09\"\n      }\n    ]\n  }\n};\nexport const MicrosoftColor = createColorIcon(\"MicrosoftColor\", MicrosoftColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/microsoft-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

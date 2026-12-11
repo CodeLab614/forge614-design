@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/haskell-color",
+	"title": "Haskell Color",
+	"description": "Haskell Color. Source: SVG Logos (original: haskell-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/haskell-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Haskell — adaptado de SVG Logos «haskell-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst HaskellColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -37.5 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"0 180.591468 60.2352941 90.2969514 0 0 45.1764706 0 105.411765 90.2969514 45.1764706 180.591468\",\n        \"fill\": \"#453a62\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"60.2352941 180.591468 120.470588 90.2969514 60.2352941 0 105.411765 0 225.877484 180.591468 180.705882 180.591468 143.061258 124.158612 105.40933 180.591468\",\n        \"fill\": \"#5e5086\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M205.803922,127.919667 L185.72549,97.8190601 L256,97.8190601 L256,127.922101 L205.803922,127.922101 L205.803922,127.919667 Z M175.686275,82.7748426 L155.607843,52.6742359 L256,52.6742359 L256,82.7748426 L175.686275,82.7748426 Z\",\n        \"fill\": \"#8f4e8b\"\n      }\n    ]\n  }\n};\nexport const HaskellColor = createColorIcon(\"HaskellColor\", HaskellColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/haskell-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

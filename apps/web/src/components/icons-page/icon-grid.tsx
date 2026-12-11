@@ -62,6 +62,7 @@ export function IconGrid({
 	const { t } = useI18n();
 	const [width, setWidth] = useState(0);
 	const [scrollMargin, setScrollMargin] = useState(0);
+	const [hasHydrated, setHasHydrated] = useState(false);
 	const [focusSlug, setFocusSlug] = useState(catalog[0]?.slug);
 	const [pendingFocusSlug, setPendingFocusSlug] = useState<string>();
 	const gridRef = useRef<HTMLDivElement>(null);
@@ -87,6 +88,8 @@ export function IconGrid({
 		useFlushSync: false,
 	});
 	const virtualRows = virtualizer.getVirtualItems();
+	const initialRows = virtualizer.measurementsCache.slice(0, 10);
+	const rows = hasHydrated ? virtualRows : initialRows;
 	const rovingSlug = visible.some((entry) => entry.slug === focusSlug)
 		? focusSlug
 		: visible[0]?.slug;
@@ -106,7 +109,7 @@ export function IconGrid({
 		return () => observer.disconnect();
 	}, []);
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const list = listRef.current;
 		if (!list) return;
 		const measure = () => {
@@ -122,6 +125,10 @@ export function IconGrid({
 			observer.disconnect();
 			window.removeEventListener("resize", measure);
 		};
+	}, []);
+
+	useLayoutEffect(() => {
+		setHasHydrated(true);
 	}, []);
 
 	useEffect(() => {
@@ -227,7 +234,7 @@ export function IconGrid({
 						} as CSSProperties
 					}
 				>
-					{virtualRows.map((row) => (
+					{rows.map((row) => (
 						<li
 							key={row.key}
 							role="presentation"

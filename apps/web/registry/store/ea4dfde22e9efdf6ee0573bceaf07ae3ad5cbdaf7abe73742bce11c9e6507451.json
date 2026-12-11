@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/wicket-color",
+	"title": "Wicket Color",
+	"description": "Wicket Color. Source: SVG Logos (original: wicket-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/wicket-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Wicket — adaptado de SVG Logos «wicket-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst WicketColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M127.99828,0 C198.693805,0 256,57.3061948 256,127.99828 C256,198.693805 198.693805,256.003439 127.99828,256.003439 C57.3061948,256.003439 0,198.693805 0,127.99828 C0,57.3061948 57.3061948,0 127.99828,0\",\n        \"fill\": \"#ff9925\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"79.9881805 79.9899002 79.9881805 176.013539 111.998354 176.013539 144.001646 176.013539 176.01182 176.013539 176.01182 79.9899002 144.001646 144.003366 127.99828 111.996633 111.998354 144.003366\",\n        \"fill\": \"#ffffff\"\n      }\n    ]\n  }\n};\nexport const WicketColor = createColorIcon(\"WicketColor\", WicketColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/wicket-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

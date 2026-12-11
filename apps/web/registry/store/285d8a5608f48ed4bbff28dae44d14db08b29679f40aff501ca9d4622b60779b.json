@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon-native/esbuild-color",
+	"title": "Esbuild Color",
+	"description": "Esbuild Color. Source: SVG Logos (original: esbuild). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-native-base"],
+	"files": [
+		{
+			"path": "icons/native/esbuild-color.ts",
+			"content": "import { createColorIcon } from \"./core/native/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Esbuild — adaptado de SVG Logos «esbuild» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst EsbuildColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"circle\",\n        \"cx\": \"128\",\n        \"cy\": \"128\",\n        \"r\": \"128\",\n        \"fill\": \"#ffcf00\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M69.2852814,58.7147186 L138.570563,128 L69.2852814,197.285281 L52.3147186,180.314719 L104.629,128 L52.3147186,75.6852814 L69.2852814,58.7147186 Z M146.085281,58.7147186 L215.370563,128 L146.085281,197.285281 L129.114719,180.314719 L181.429,128 L129.114719,75.6852814 L146.085281,58.7147186 Z\",\n        \"fill\": \"#191919\"\n      }\n    ]\n  }\n};\nexport const EsbuildColor = createColorIcon(\"EsbuildColor\", EsbuildColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/esbuild-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

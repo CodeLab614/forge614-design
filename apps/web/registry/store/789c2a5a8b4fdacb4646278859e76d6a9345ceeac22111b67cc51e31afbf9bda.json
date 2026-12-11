@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/mockflow-color",
+	"title": "Mockflow Color",
+	"description": "Mockflow Color. Source: SVG Logos (original: mockflow-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/mockflow-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Mockflow — adaptado de SVG Logos «mockflow-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst MockflowColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 -18 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"146.285714 152.380952 219.428571 100.977778 146.285714 100.977778\",\n        \"fill\": \"#7957ff\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"90.0063492 84.1142857 51.8095238 141.206349 48.7619048 146.08254 48.5587302 146.08254 0 219.428571 0 0\",\n        \"fill\": \"#1b7ce2\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"219.428571 48.7619048 146.285714 48.7619048 146.285714 -3.60910596e-15 256 -3.60910596e-15\",\n        \"fill\": \"#7957ff\"\n      },\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"146.285714 0 146.285714 219.428571 48.7619048 146.08254 51.8095238 141.206349 90.0063492 84.1142857\",\n        \"fill\": \"#f845c6\"\n      }\n    ]\n  }\n};\nexport const MockflowColor = createColorIcon(\"MockflowColor\", MockflowColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/mockflow-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

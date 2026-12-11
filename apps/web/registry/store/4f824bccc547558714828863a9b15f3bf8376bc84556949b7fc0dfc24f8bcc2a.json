@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/stackblitz-color",
+	"title": "StackBlitz Color",
+	"description": "StackBlitz Color. Source: SVG Logos (original: stackblitz-icon). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/stackblitz-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// StackBlitz — adaptado de SVG Logos «stackblitz-icon» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst StackBlitzColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"-56 0 368 368\",\n    \"shapes\": [\n      {\n        \"tag\": \"polygon\",\n        \"points\": \"109.586274 217.013141 0 217.013141 200.340162 2.84217094e-14 146.413726 150.233087 256 150.233087 55.6451483 367.246227 109.571584 217.013141\",\n        \"fill\": \"#49a2f8\"\n      }\n    ]\n  }\n};\nexport const StackBlitzColor = createColorIcon(\"StackBlitzColor\", StackBlitzColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/stackblitz-color.ts"
+		}
+	],
+	"type": "registry:component"
+}

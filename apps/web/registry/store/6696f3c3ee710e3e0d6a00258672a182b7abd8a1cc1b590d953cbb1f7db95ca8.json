@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "icon/gleam-color",
+	"title": "Gleam Color",
+	"description": "Gleam Color. Source: SVG Logos (original: gleam). Author: Gil Barbara. License: CC0-1.0. Attribution: https://github.com/gilbarbara/logos.",
+	"registryDependencies": ["@forge614-design/icon-base"],
+	"files": [
+		{
+			"path": "icons/web/gleam-color.ts",
+			"content": "import { createColorIcon } from \"./core/web/factory\";\nimport type { ColorIconSource } from \"./core/geometry\";\n\n// GENERADO POR `bun run icon:register`. No lo edites a mano.\n// Gleam — adaptado de SVG Logos «gleam» (Gil Barbara) · CC0-1.0 · https://github.com/gilbarbara/logos\n\nconst GleamColorSource: ColorIconSource = {\n  \"geometry\": {\n    \"viewBox\": \"0 0 256 256\",\n    \"shapes\": [\n      {\n        \"tag\": \"path\",\n        \"d\": \"M256,74.981 L256,181.019 L252.583,181.352 L129.216,129.53 L128,128 L256,74.981\",\n        \"fill\": \"#f36a22\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M256,181.019 L181.019,256 L179.874,255.119 L127.565,131.51 L128,128 L256,181.019\",\n        \"fill\": \"#f3852f\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M128,128 L125.172,129.943 L74.536,253.841 L74.981,256 L181.019,256 L128,128\",\n        \"fill\": \"#f2c32e\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M0,181.019 L3.174,178.551 L125.172,127.549 L128,128 L74.981,256 L0,181.019\",\n        \"fill\": \"#cbdc38\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M0,74.981 L3.174,74.766 L126.245,125.239 L128,128 L0,181.019 L0,74.981\",\n        \"fill\": \"#b5d66d\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M74.981,0 L0,74.981 L128,128 L128.225,124.744 L80.496,3.026 L74.981,0\",\n        \"fill\": \"#69c5e5\"\n      },\n      {\n        \"tag\": \"path\",\n        \"d\": \"M74.981,0 L181.019,0 L128,128 L74.981,0\",\n        \"fill\": \"#6d9fd5\"\n      }\n    ]\n  }\n};\nexport const GleamColor = createColorIcon(\"GleamColor\", GleamColorSource);\n",
+			"type": "registry:component",
+			"target": "@components/icons/gleam-color.ts"
+		}
+	],
+	"type": "registry:component"
+}
