@@ -31,5 +31,8 @@ El índice lo genera `bun run adr:index`: no lo edites a mano.
 | 0003 | [Iconos con un archivo generado por variante y atribución incluida](0003-icons-with-one-generated-file-per-variant-and-embedded-attribution.md)                           | propuesta | 2026-12-04 | #4    |
 | 0004 | [Variantes de marca con colores fijos y atribución por variante](0004-brand-variants-with-fixed-colors-and-per-variant-attribution.md)                                    | propuesta | 2026-12-09 | #5    |
 | 0005 | [Registry versionado con almacén único por huella y una lista por versión](0005-versioned-registry-with-a-single-content-addressed-store-and-one-manifest-per-version.md) | propuesta | 2026-12-10 | #10   |
+| 0006 | [Temas completos como unidad de instalación y contrato común de componentes](0006-complete-themes-as-the-unit-of-installation-with-a-shared-component-contract.md)        | propuesta | 2026-12-13 | #12   |
+| 0007 | [Herramienta propia forge614-design sobre el registry, con lock de huellas](0007-own-forge614-design-tool-on-top-of-the-registry-with-a-fingerprint-lock.md)              | propuesta | 2026-12-13 | #12   |
+| 0008 | [Cumplimiento por verificador y hooks de agente, no solo instrucciones](0008-enforcement-through-a-verifier-and-agent-hooks-not-instructions-alone.md)                    | propuesta | 2026-12-13 | #12   |
 
 <!-- adr-index:end -->
