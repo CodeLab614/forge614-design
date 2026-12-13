@@ -1,0 +1,120 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderDesignMd > renderDesignMd front matter lists every color token 1`] = `
+"---
+"name": "lienzo"
+"title": "Lienzo"
+"version": "1.0.0"
+"tokens":
+  "color":
+    "copy":
+      "light": "color-mix(in srgb, #6b6b71, #232325 30%)"
+      "dark": "color-mix(in srgb, #8b8c92, #f2f2f3 30%)"
+    "dim":
+      "light": "#9a9aa0"
+      "dark": "#5b5c62"
+    "fg":
+      "light": "#232325"
+      "dark": "#f2f2f3"
+    "glow":
+      "light": "hsla(243, 75%, 59%, 0.1)"
+      "dark": "hsla(246, 70%, 74%, 0.16)"
+    "indigo":
+      "light": "hsl(243 75.4% 58.6%)"
+      "dark": "hsl(246 70% 74%)"
+    "ink":
+      "light": "#ececec"
+      "dark": "#0d0d0e"
+    "on-fg":
+      "light": "#ffffff"
+      "dark": "#0d0d0e"
+    "panel":
+      "light": "#f6f6f6"
+      "dark": "#18191c"
+    "quiet":
+      "light": "#6b6b71"
+      "dark": "#8b8c92"
+    "raised":
+      "light": "#ffffff"
+      "dark": "#1d1e22"
+    "soft":
+      "light": "#e6e6e9"
+      "dark": "#26272c"
+    "surface":
+      "light": "#f6f6f6"
+      "dark": "#131316"
+    "transparent":
+      "light": "transparent"
+      "dark": "transparent"
+  "font":
+    "body": "Geist, ui-sans-serif, system-ui, sans-serif"
+    "weight-medium": "500"
+    "weight-semibold": "600"
+  "radius":
+    "card": "14px"
+    "control": "10px"
+    "dialog": "18px"
+    "indicator": "11px"
+    "segmented": "14px"
+  "shadow":
+  "spacing":
+    "compact": "0.5rem"
+    "content": "1rem"
+    "control": "0.75rem"
+    "control-lg": "2.75rem"
+    "control-sm": "2.25rem"
+    "control-xl": "3rem"
+    "dialog": "28rem"
+    "indicator-icon": "18px"
+    "page": "2rem"
+    "section": "1.5rem"
+    "segmented": "4px"
+    "segmented-gap": "7px"
+    "segmented-item": "2.5rem"
+    "zero": "0px"
+  "text":
+    "body": "1rem"
+    "caption": "0.75rem"
+    "segmented": "13px"
+    "small": "0.875rem"
+    "title": "1.5rem"
+---
+
+# Lienzo
+
+A quiet interface theme built around contrast, space, and an indigo accent.
+
+## Guide
+
+Build with contrast and space instead of borders or shadows. Use the semantic tokens and these components for every interface. The body font is Geist with system sans-serif fallbacks; this theme does not load the font in this project.
+
+## Rules
+
+- Forbidden utilities: border, shadow, ring, outline, divide.
+- Allowed forbidden utility variants: focus-visible.
+- Inline styles are allowed only for theme CSS variables.
+
+## Components
+
+### Button
+
+Use Button to trigger an action. Choose primary for the main action, secondary for a supporting action, and quiet for low emphasis.
+
+### Input
+
+Use Input for a single-line value such as an email address or password. Pair it with a visible label.
+
+### Card
+
+Use Card to group related content with a raised surface and comfortable internal space.
+
+### Segmented
+
+Use Segmented to choose one value from a small, fixed set of visible options. Keep labels short and provide an accessible name.
+
+### Dialog
+
+Use Dialog for a focused task that needs the user's attention. Include a title, clear content, and a close action.
+
+"
+`;

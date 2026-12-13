@@ -21,9 +21,15 @@ export type PropSpec = z.infer<typeof PropSpecSchema>;
 
 export const ThemeRulesSchema = z.object({
 	forbidUtilities: z.array(z.string()),
+	allowForbiddenUnder: z.array(z.string()).default([]),
 	allowInlineStyleVars: z.literal(true),
 });
 export type ThemeRules = z.infer<typeof ThemeRulesSchema>;
+
+export const ColorTokenSchema = z.object({
+	light: z.string(),
+	dark: z.string(),
+});
 
 export const ComponentContractSchema = z.object({
 	slug: z.string().min(1),
@@ -49,7 +55,15 @@ export const ThemeManifestSchema = z.object({
 	version: z.string().regex(semverPattern, "Expected a semantic version"),
 	title: z.string().min(1),
 	description: z.string(),
-	tokens: z.record(NamespaceSchema, z.record(z.string(), z.string())),
+	dependencies: z.record(z.string(), z.string()).default({}),
+	tokens: z.object({
+		color: z.record(z.string(), ColorTokenSchema),
+		radius: z.record(z.string(), z.string()),
+		spacing: z.record(z.string(), z.string()),
+		font: z.record(z.string(), z.string()),
+		shadow: z.record(z.string(), z.string()),
+		text: z.record(z.string(), z.string()),
+	}),
 	rules: ThemeRulesSchema,
 	components: z.array(ComponentContractSchema),
 	motion: MotionRulesSchema,

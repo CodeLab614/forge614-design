@@ -68,6 +68,22 @@
         "typescript": "catalog:",
       },
     },
+    "packages/cli/fixtures/themes/lienzo-alt": {
+      "name": "@forge614-design/theme-lienzo-alt-fixture",
+      "version": "0.0.0",
+      "dependencies": {
+        "@base-ui/react": "catalog:",
+        "class-variance-authority": "catalog:",
+        "cn": "catalog:",
+        "gsap": "catalog:",
+        "react": "catalog:",
+      },
+      "devDependencies": {
+        "@forge614-design/config": "workspace:*",
+        "@types/react": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "packages/config": {
       "name": "@forge614-design/config",
       "version": "0.0.0",
@@ -109,6 +125,22 @@
         "react-native-svg",
       ],
     },
+    "packages/themes/lienzo": {
+      "name": "@forge614-design/theme-lienzo",
+      "version": "0.0.0",
+      "dependencies": {
+        "@base-ui/react": "catalog:",
+        "class-variance-authority": "catalog:",
+        "cn": "catalog:",
+        "gsap": "catalog:",
+        "react": "catalog:",
+      },
+      "devDependencies": {
+        "@forge614-design/config": "workspace:*",
+        "@types/react": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "packages/ui": {
       "name": "@forge614-design/ui",
       "version": "0.0.0",
@@ -138,10 +170,13 @@
     "@next/env": "npm:@varlock/nextjs-integration@2.0.1",
   },
   "catalog": {
+    "@base-ui/react": "1.9.0",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "class-variance-authority": "0.7.1",
+    "cn": "0.5.2",
     "gsap": "3.15.1",
     "lucide-react": "1.86.0",
     "react": "19.3.1",
@@ -264,6 +299,10 @@
     "@forge614-design/i18n": ["@forge614-design/i18n@workspace:packages/i18n"],
 
     "@forge614-design/icons": ["@forge614-design/icons@workspace:packages/icons"],
+
+    "@forge614-design/theme-lienzo": ["@forge614-design/theme-lienzo@workspace:packages/themes/lienzo"],
+
+    "@forge614-design/theme-lienzo-alt-fixture": ["@forge614-design/theme-lienzo-alt-fixture@workspace:packages/cli/fixtures/themes/lienzo-alt"],
 
     "@forge614-design/ui": ["@forge614-design/ui@workspace:packages/ui"],
 

@@ -105,7 +105,9 @@ export function readManifests(root: string): Manifest[] {
 		: [];
 	const manifests = [rootManifest];
 	for (const pattern of patterns) {
-		const directory = /^([\w.-]+)\/\*$/.exec(String(pattern))?.[1];
+		const directory = /^([\w.-]+(?:\/[\w.-]+)*)\/\*$/.exec(
+			String(pattern),
+		)?.[1];
 		if (directory === undefined) {
 			throw new Error(`patrón de workspace no soportado: ${String(pattern)}`);
 		}

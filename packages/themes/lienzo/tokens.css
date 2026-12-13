@@ -1,0 +1,89 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+	color-scheme: light;
+	--ink: #ececec;
+	--surface: #f6f6f6;
+	--panel: #f6f6f6;
+	--raised: #ffffff;
+	--soft: #e6e6e9;
+	--fg: #232325;
+	--quiet: #6b6b71;
+	--dim: #9a9aa0;
+	--copy: color-mix(in srgb, #6b6b71, #232325 30%);
+	--indigo: hsl(243 75.4% 58.6%);
+	--glow: hsla(243, 75%, 59%, 0.1);
+	--on-fg: #ffffff;
+	--transparent: transparent;
+	--theme-radius-card: 14px;
+	--theme-radius-control: 10px;
+	--theme-radius-segmented: 14px;
+	--theme-radius-indicator: 11px;
+	--theme-radius-dialog: 18px;
+}
+
+.dark {
+	color-scheme: dark;
+	--ink: #0d0d0e;
+	--surface: #131316;
+	--panel: #18191c;
+	--raised: #1d1e22;
+	--soft: #26272c;
+	--fg: #f2f2f3;
+	--quiet: #8b8c92;
+	--dim: #5b5c62;
+	--copy: color-mix(in srgb, #8b8c92, #f2f2f3 30%);
+	--indigo: hsl(246 70% 74%);
+	--glow: hsla(246, 70%, 74%, 0.16);
+	--on-fg: #0d0d0e;
+	--transparent: transparent;
+}
+
+@theme inline {
+	--color-*: initial;
+	--shadow-*: initial;
+	--radius-*: initial;
+	--spacing-*: initial;
+	--font-*: initial;
+	--text-*: initial;
+	--color-ink: var(--ink);
+	--color-surface: var(--surface);
+	--color-panel: var(--panel);
+	--color-raised: var(--raised);
+	--color-soft: var(--soft);
+	--color-fg: var(--fg);
+	--color-quiet: var(--quiet);
+	--color-dim: var(--dim);
+	--color-copy: var(--copy);
+	--color-indigo: var(--indigo);
+	--color-glow: var(--glow);
+	--color-on-fg: var(--on-fg);
+	--color-transparent: var(--transparent);
+	--radius-card: var(--theme-radius-card);
+	--radius-control: var(--theme-radius-control);
+	--radius-segmented: var(--theme-radius-segmented);
+	--radius-indicator: var(--theme-radius-indicator);
+	--radius-dialog: var(--theme-radius-dialog);
+	--spacing-compact: 0.5rem;
+	--spacing-segmented: 4px;
+	--spacing-zero: 0px;
+	--spacing-control-sm: 2.25rem;
+	--spacing-control-lg: 2.75rem;
+	--spacing-control-xl: 3rem;
+	--spacing-indicator-icon: 18px;
+	--spacing-segmented-gap: 7px;
+	--spacing-segmented-item: 2.5rem;
+	--spacing-control: 0.75rem;
+	--spacing-content: 1rem;
+	--spacing-section: 1.5rem;
+	--spacing-page: 2rem;
+	--spacing-dialog: 28rem;
+	--font-body: Geist, ui-sans-serif, system-ui, sans-serif;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--text-caption: 0.75rem;
+	--text-segmented: 13px;
+	--text-small: 0.875rem;
+	--text-body: 1rem;
+	--text-title: 1.5rem;
+}

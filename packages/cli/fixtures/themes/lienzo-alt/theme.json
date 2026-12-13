@@ -1,0 +1,198 @@
+{
+	"name": "lienzo-alt",
+	"version": "1.0.0",
+	"title": "Lienzo Alt",
+	"description": "A quiet interface theme built around contrast, space, and an indigo accent.",
+	"dependencies": {
+		"@base-ui/react": "1.9.0",
+		"class-variance-authority": "0.7.1",
+		"cn": "0.5.2",
+		"gsap": "3.15.1"
+	},
+	"tokens": {
+		"color": {
+			"ink": { "light": "#ececec", "dark": "#0d0d0e" },
+			"surface": { "light": "#f6f6f6", "dark": "#131316" },
+			"panel": { "light": "#f6f6f6", "dark": "#18191c" },
+			"raised": { "light": "#ffffff", "dark": "#1d1e22" },
+			"soft": { "light": "#e6e6e9", "dark": "#26272c" },
+			"fg": { "light": "#232325", "dark": "#f2f2f3" },
+			"quiet": { "light": "#6b6b71", "dark": "#8b8c92" },
+			"dim": { "light": "#9a9aa0", "dark": "#5b5c62" },
+			"copy": {
+				"light": "color-mix(in srgb, #6b6b71, #232325 30%)",
+				"dark": "color-mix(in srgb, #8b8c92, #f2f2f3 30%)"
+			},
+			"indigo": { "light": "hsl(142 55% 42%)", "dark": "hsl(142 48% 62%)" },
+			"glow": {
+				"light": "hsla(142, 55%, 42%, 0.1)",
+				"dark": "hsla(142, 48%, 62%, 0.16)"
+			},
+			"on-fg": { "light": "#ffffff", "dark": "#0d0d0e" },
+			"transparent": { "light": "transparent", "dark": "transparent" }
+		},
+		"radius": {
+			"card": "6px",
+			"control": "6px",
+			"segmented": "6px",
+			"indicator": "6px",
+			"dialog": "6px"
+		},
+		"spacing": {
+			"compact": "0.5rem",
+			"segmented": "4px",
+			"zero": "0px",
+			"control-sm": "2.25rem",
+			"control-lg": "2.75rem",
+			"control-xl": "3rem",
+			"indicator-icon": "18px",
+			"segmented-gap": "7px",
+			"segmented-item": "2.5rem",
+			"control": "0.75rem",
+			"content": "1rem",
+			"section": "1.5rem",
+			"page": "2rem",
+			"dialog": "28rem"
+		},
+		"font": {
+			"body": "Geist, ui-sans-serif, system-ui, sans-serif",
+			"weight-medium": "500",
+			"weight-semibold": "600"
+		},
+		"shadow": {},
+		"text": {
+			"segmented": "13px",
+			"caption": "0.75rem",
+			"small": "0.875rem",
+			"body": "1rem",
+			"title": "1.5rem"
+		}
+	},
+	"rules": {
+		"forbidUtilities": ["border", "shadow", "ring", "outline", "divide"],
+		"allowForbiddenUnder": ["focus-visible"],
+		"allowInlineStyleVars": true
+	},
+	"components": [
+		{
+			"slug": "button",
+			"name": "Button",
+			"props": {
+				"variant": {
+					"type": "'primary' | 'secondary' | 'quiet'",
+					"required": false
+				},
+				"size": { "type": "'small' | 'medium' | 'large'", "required": false },
+				"disabled": { "type": "boolean", "required": false },
+				"type": { "type": "'button' | 'submit' | 'reset'", "required": false }
+			},
+			"variants": {
+				"variant": ["primary", "secondary", "quiet"],
+				"size": ["small", "medium", "large"]
+			},
+			"replaces": ["button"],
+			"intent": "Use Button to trigger an action. Choose primary for the main action, secondary for a supporting action, and quiet for low emphasis.",
+			"files": ["components/button.tsx", "lib/utils.ts"],
+			"example": "<Button variant=\"primary\" type=\"submit\">Sign in</Button>"
+		},
+		{
+			"slug": "input",
+			"name": "Input",
+			"props": {
+				"type": { "type": "string", "required": false },
+				"disabled": { "type": "boolean", "required": false },
+				"placeholder": { "type": "string", "required": false },
+				"className": { "type": "string", "required": false }
+			},
+			"variants": {},
+			"replaces": ["input", "textarea"],
+			"intent": "Use Input for a single-line value such as an email address or password. Pair it with a visible label.",
+			"files": ["components/input.tsx", "lib/utils.ts"],
+			"example": "<Input id=\"email\" type=\"email\" autoComplete=\"email\" />"
+		},
+		{
+			"slug": "card",
+			"name": "Card",
+			"props": {
+				"className": { "type": "string", "required": false },
+				"children": { "type": "ReactNode", "required": true }
+			},
+			"variants": {},
+			"replaces": [],
+			"intent": "Use Card to group related content with a raised surface and comfortable internal space.",
+			"files": ["components/card.tsx", "lib/utils.ts"],
+			"example": "<Card><h2>Account</h2><p>Manage your profile.</p></Card>"
+		},
+		{
+			"slug": "segmented",
+			"name": "Segmented",
+			"props": {
+				"children": { "type": "ReactNode", "required": true },
+				"SegmentedItem.value": { "type": "string", "required": true },
+				"SegmentedItem.children": { "type": "ReactNode", "required": true },
+				"SegmentedItem.startIcon": { "type": "ReactNode", "required": false },
+				"value": { "type": "string", "required": false },
+				"defaultValue": { "type": "string", "required": false },
+				"onValueChange": {
+					"type": "(value: string) => void",
+					"required": false
+				},
+				"aria-label": { "type": "string", "required": true },
+				"display": { "type": "'reveal' | 'full'", "required": false }
+			},
+			"variants": { "display": ["full", "reveal"] },
+			"replaces": ["select"],
+			"intent": "Use Segmented to choose one value from a small, fixed set of visible options. Keep labels short and provide an accessible name.",
+			"files": [
+				"components/segmented.tsx",
+				"components/segmented-motion.ts",
+				"components/get-indicator-rect.ts",
+				"components/get-reveal-widths.ts",
+				"lib/utils.ts"
+			],
+			"example": "<Segmented aria-label=\"Billing cycle\" defaultValue=\"monthly\"><SegmentedItem value=\"monthly\">Monthly</SegmentedItem><SegmentedItem value=\"annual\">Annual</SegmentedItem></Segmented>"
+		},
+		{
+			"slug": "dialog",
+			"name": "Dialog",
+			"props": {
+				"open": { "type": "boolean", "required": false },
+				"defaultOpen": { "type": "boolean", "required": false },
+				"onOpenChange": {
+					"type": "(open: boolean) => void",
+					"required": false
+				},
+				"DialogTrigger": {
+					"type": "ComponentProps<typeof BaseDialog.Trigger>",
+					"required": false
+				},
+				"DialogContent": {
+					"type": "ComponentProps<typeof BaseDialog.Popup>",
+					"required": false
+				},
+				"DialogTitle": {
+					"type": "ComponentProps<typeof BaseDialog.Title>",
+					"required": false
+				},
+				"DialogClose": {
+					"type": "ComponentProps<typeof BaseDialog.Close>",
+					"required": false
+				},
+				"DialogDescription": {
+					"type": "ComponentProps<typeof BaseDialog.Description>",
+					"required": false
+				}
+			},
+			"files": ["components/dialog.tsx", "lib/utils.ts"],
+			"replaces": ["dialog"],
+			"intent": "Use Dialog for a focused task that needs the user's attention. Include a title, clear content, and a close action.",
+			"example": "<Dialog><DialogTrigger>Open settings</DialogTrigger><DialogContent><DialogTitle>Settings</DialogTitle></DialogContent></Dialog>"
+		}
+	],
+	"motion": {
+		"durations": [120, 200, 350, 450],
+		"curves": ["power2.out", "power3.out", "back.out(2)"],
+		"respectReducedMotion": true
+	},
+	"guide": "Build with contrast and space instead of borders or shadows. Use the semantic tokens and these components for every interface. The body font is Geist with system sans-serif fallbacks; this theme does not load the font in this project."
+}
