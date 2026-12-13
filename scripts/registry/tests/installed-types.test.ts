@@ -19,10 +19,12 @@ describe("installed registry item types", () => {
 		});
 
 		for (const platform of ["web", "native"] as const) {
-			const tempDir = join(
-				repositoryRoot,
-				"packages/icons",
-				`.typecheck-registry-${platform}`,
+			const tempDir = mkdtempSync(
+				join(
+					repositoryRoot,
+					"packages/icons",
+					`.typecheck-registry-${platform}-`,
+				),
 			);
 			try {
 				const selectedItems = registry.items.filter((item) =>
