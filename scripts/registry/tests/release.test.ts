@@ -11,7 +11,7 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, resolve, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 import { materializeRegistry } from "../../../apps/web/src/lib/registry/storage";
 import { releaseRegistry } from "../release";
@@ -22,9 +22,15 @@ const repositoryRoot = resolve(import.meta.dirname, "../../../");
 function createRoot(): string {
 	const root = mkdtempSync(join(tmpdir(), "forge614-registry-release-"));
 	const iconsSource = join(root, "packages/icons/src");
+	const themesSource = join(root, "packages/themes");
 	mkdirSync(iconsSource, { recursive: true });
+	mkdirSync(themesSource, { recursive: true });
 	cpSync(join(repositoryRoot, "packages/icons/src"), iconsSource, {
 		recursive: true,
+	});
+	cpSync(join(repositoryRoot, "packages/themes"), themesSource, {
+		recursive: true,
+		filter: (source) => !source.split(sep).includes("node_modules"),
 	});
 
 	return root;
@@ -191,9 +197,15 @@ describe("registry:release", () => {
 			mkdirSync(stagingRoot, { recursive: true });
 			root = mkdtempSync(join(stagingRoot, "biome-format-test-"));
 			const iconsSource = join(root, "packages/icons/src");
+			const themesSource = join(root, "packages/themes");
 			mkdirSync(iconsSource, { recursive: true });
+			mkdirSync(themesSource, { recursive: true });
 			cpSync(join(repositoryRoot, "packages/icons/src"), iconsSource, {
 				recursive: true,
+			});
+			cpSync(join(repositoryRoot, "packages/themes"), themesSource, {
+				recursive: true,
+				filter: (source) => !source.split(sep).includes("node_modules"),
 			});
 			symlinkSync(
 				join(repositoryRoot, "node_modules"),
@@ -285,8 +297,16 @@ describe("registry:release", () => {
 			const outputDir = join(await materialize(root), "0.1.0");
 			const registry = JSON.parse(
 				readFileSync(join(outputDir, "registry.json"), "utf8"),
-			) as { items: { files: { content?: string }[] }[] };
+			) as {
+				items: { name: string; files: { content?: string }[] }[];
+			};
 			expect(registry.items.length).toBeGreaterThan(3);
+			expect(registry.items.some((item) => item.name === "theme/lienzo")).toBe(
+				true,
+			);
+			expect(
+				registry.items.some((item) => item.name.includes("lienzo-alt")),
+			).toBe(false);
 			expect(
 				registry.items.every((item) =>
 					item.files.every((file) => file.content === undefined),

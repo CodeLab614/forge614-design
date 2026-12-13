@@ -88,8 +88,13 @@ export const VARIANT_SLUGS: Record<AnyIconVariant, string> = {
 	Color: "color",
 };
 
-type RegistryItemType = "registry:lib" | "registry:component";
-type RegistryFileType = RegistryItemType | "registry:file";
+export type RegistryItemType =
+	| "registry:lib"
+	| "registry:component"
+	| "registry:ui"
+	| "registry:style"
+	| "registry:file";
+export type RegistryFileType = RegistryItemType;
 
 export interface RegistryFile {
 	path: string;
@@ -106,6 +111,7 @@ export interface RegistryItem {
 	files: RegistryFile[];
 	registryDependencies?: string[];
 	dependencies?: string[];
+	extends?: "none";
 }
 
 export interface RegistryJson {
@@ -185,6 +191,7 @@ function registryFile(
 export async function buildRegistry(options: {
 	catalog: readonly IconCatalogEntry[];
 	iconsSrcDir: string;
+	themesDir?: string;
 }): Promise<{ registry: RegistryJson; files: ReadonlyMap<string, string> }> {
 	const files = new Map<string, string>();
 	const readSource = (sourcePath: string) =>
@@ -299,6 +306,12 @@ export async function buildRegistry(options: {
 				});
 			}
 		}
+	}
+	if (options.themesDir) {
+		const { buildThemeItems } = await import("./themes");
+		const themes = await buildThemeItems(options.themesDir);
+		items.push(...themes.items);
+		for (const [path, content] of themes.files) files.set(path, content);
 	}
 
 	return {

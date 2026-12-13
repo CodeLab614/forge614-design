@@ -9,6 +9,9 @@
 		"cn": "0.5.2",
 		"gsap": "3.15.1"
 	},
+	"peerDependencies": {
+		"react": ">=19"
+	},
 	"tokens": {
 		"color": {
 			"ink": { "light": "#ececec", "dark": "#0d0d0e" },

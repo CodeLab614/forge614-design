@@ -102,6 +102,7 @@ export async function releaseRegistry(
 		const built = await buildRegistry({
 			catalog: ICON_CATALOG,
 			iconsSrcDir: join(repoRoot, "packages/icons/src"),
+			themesDir: join(repoRoot, "packages/themes"),
 		});
 		const registryJsonPath = await writeStaging(stagingDir, built);
 		await (

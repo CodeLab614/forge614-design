@@ -56,6 +56,7 @@ export const ThemeManifestSchema = z.object({
 	title: z.string().min(1),
 	description: z.string(),
 	dependencies: z.record(z.string(), z.string()).default({}),
+	peerDependencies: z.record(z.string(), z.string()).optional(),
 	tokens: z.object({
 		color: z.record(z.string(), ColorTokenSchema),
 		radius: z.record(z.string(), z.string()),

@@ -55,6 +55,17 @@ describe("ThemeManifestSchema", () => {
 		expect(ThemeManifestSchema.parse(lienzoManifest)).toEqual(lienzoManifest);
 	});
 
+	it("accepts optional React peer requirements", () => {
+		const manifest = {
+			...lienzoManifest,
+			peerDependencies: { react: ">=19" },
+		};
+
+		expect(ThemeManifestSchema.parse(manifest).peerDependencies).toEqual({
+			react: ">=19",
+		});
+	});
+
 	it("rejects a component without replaces array", () => {
 		const manifest = structuredClone(lienzoManifest);
 		const component = manifest.components[0];

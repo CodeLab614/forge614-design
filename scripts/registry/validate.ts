@@ -64,6 +64,8 @@ function hasRegistryItemShape(
 			"registry:lib",
 			"registry:component",
 			"registry:ui",
+			"registry:style",
+			"registry:file",
 			"registry:item",
 		].includes(String(value.type)) &&
 		Array.isArray(value.files) &&
@@ -72,7 +74,14 @@ function hasRegistryItemShape(
 				isObject(file) &&
 				typeof file.path === "string" &&
 				typeof file.target === "string" &&
-				typeof file.type === "string" &&
+				[
+					"registry:lib",
+					"registry:component",
+					"registry:ui",
+					"registry:style",
+					"registry:file",
+					"registry:item",
+				].includes(String(file.type)) &&
 				(requireFileContent
 					? typeof file.content === "string"
 					: file.content === undefined || typeof file.content === "string"),
@@ -274,6 +283,28 @@ export async function validateRegistry(
 				if (!itemNames.has(dependencyName))
 					errors.push(
 						`${versionName}/${candidate.name}: falta registryDependency ${dependency}.`,
+					);
+				else if (!dependency.startsWith("@forge614-design/"))
+					errors.push(
+						`${versionName}/${candidate.name}: dependencia interna sin espacio de nombres ${dependency}.`,
+					);
+			}
+		}
+		for (const [itemName, item] of pieceItems) {
+			const match = /^theme\/([^/]+)$/.exec(itemName);
+			if (!match) continue;
+			const themeName = match[1];
+			const dependencies = new Set(item.registryDependencies ?? []);
+			const requiredItems = [
+				`theme/${themeName}/manifest`,
+				...[...pieceItems.keys()].filter((name) =>
+					name.startsWith(`component/${themeName}/`),
+				),
+			];
+			for (const requiredItem of requiredItems) {
+				if (!dependencies.has(`@forge614-design/${requiredItem}`))
+					errors.push(
+						`${versionName}/${itemName}: falta dependencia requerida @forge614-design/${requiredItem}.`,
 					);
 			}
 		}
