@@ -7,6 +7,7 @@ export function renderManagedBlock(theme: string, version: string): string {
 		`Use the ${theme} theme, version ${version}.`,
 		"Use only this theme's tokens and components. Do not use arbitrary values, literal colors, or standalone styles.",
 		"Before creating interface, check the component catalog. If a component is missing, say so instead of inventing one.",
+		"If forge614-design MCP tools are available, use `find_component` before creating interface.",
 		"`forge614-design check` blocks violations.",
 		"Read `.agents/forge614-design/DESIGN.md`, `.agents/forge614-design/rules.md`, `.agents/forge614-design/catalog.json`, and `.agents/forge614-design/theme.json`.",
 		END_MARKER,

@@ -5,6 +5,7 @@ import { hookEntriesFingerprint } from "./hooks/fingerprint";
 import { managedBlockContent } from "./install/agents-md";
 import { safeProjectPath } from "./install/safe-project-path";
 import { readLock } from "./lock";
+import { mcpEntryMatches } from "./mcp/project-config";
 
 export async function doctor(cwd: string): Promise<{
 	ok: boolean;
@@ -12,6 +13,7 @@ export async function doctor(cwd: string): Promise<{
 		id: string;
 		level: string;
 		installed: boolean;
+		mcpInstalled: boolean;
 		trusted?: boolean;
 	}[];
 	issues: string[];
@@ -60,12 +62,14 @@ export async function doctor(cwd: string): Promise<{
 		id: string;
 		level: string;
 		installed: boolean;
+		mcpInstalled: boolean;
 		trusted?: boolean;
 	}[] = [];
 	for (const id of lock?.agents ?? []) {
 		const adapter = adapters[id];
 		const configPath = adapter.configPath;
 		let installed = false;
+		let mcpInstalled = false;
 		try {
 			const content = await readFile(
 				await safeProjectPath(cwd, configPath),
@@ -87,10 +91,29 @@ export async function doctor(cwd: string): Promise<{
 		} catch {
 			issues.push(`${configPath} is missing.`);
 		}
+		const mcpPath = adapter.mcpConfigPath;
+		try {
+			const content = await readFile(
+				await safeProjectPath(cwd, mcpPath),
+				"utf8",
+			);
+			mcpInstalled = mcpEntryMatches(
+				mcpPath,
+				content,
+				lock?.hookCommand ?? "forge614-design",
+			);
+			if (!mcpInstalled)
+				issues.push(
+					`${mcpPath} is missing or its forge614-design MCP entry was modified.`,
+				);
+		} catch {
+			issues.push(`${mcpPath} is missing or invalid.`);
+		}
 		agents.push({
 			id,
 			level: adapter.level,
 			installed,
+			mcpInstalled,
 			...(id === "codex" ? { trusted: undefined } : {}),
 		});
 	}

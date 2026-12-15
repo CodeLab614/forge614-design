@@ -13,6 +13,7 @@
 		"@modelcontextprotocol/sdk": "catalog:",
 		"@clack/prompts": "catalog:",
 		"postcss": "catalog:",
+		"smol-toml": "catalog:",
 		"tailwindcss": "catalog:",
 		"typescript": "catalog:",
 		"zod": "catalog:"

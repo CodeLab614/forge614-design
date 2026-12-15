@@ -11,6 +11,11 @@ import { fingerprint } from "../fingerprint";
 import { adapters } from "../hooks/adapters";
 import { readLock } from "../lock";
 import {
+	mcpConfigFingerprint,
+	removeCodexMcpToml,
+	removeMcpJson,
+} from "../mcp/project-config";
+import {
 	hasClaudeImport,
 	managedBlockContent,
 	removeClaudeImport,
@@ -58,6 +63,15 @@ export async function removeTheme(
 	let claudeNext: string | null = null;
 	const stylesheetNext = new Map<string, string>();
 	const hookRestores = new Map<string, string | null>();
+	const mcpRestores = new Map<
+		string,
+		{
+			original: string | null;
+			hash: string;
+			format: "json" | "toml";
+			directoryCreated: boolean;
+		}
+	>();
 	if (!changes)
 		warnings.push(
 			"AGENTS.md, CLAUDE.md and stylesheet changes cannot be restored because this lock predates change tracking.",
@@ -66,6 +80,19 @@ export async function removeTheme(
 		for (const [path, entry] of Object.entries(changes.hookConfigs ?? {})) {
 			await safeProjectPath(cwd, path);
 			hookRestores.set(path, entry.original);
+		}
+		for (const [path, entry] of Object.entries(changes.mcpConfigs ?? {})) {
+			await safeProjectPath(cwd, path);
+			const agent = lock.agents.find(
+				(id) => adapters[id].mcpConfigPath === path,
+			);
+			if (agent)
+				mcpRestores.set(path, {
+					original: entry.original,
+					hash: entry.installedHash,
+					format: adapters[agent].mcpConfigFormat,
+					directoryCreated: Boolean(entry.directoryCreated),
+				});
 		}
 		try {
 			const path = await safeProjectPath(cwd, "AGENTS.md");
@@ -136,6 +163,7 @@ export async function removeTheme(
 	// All paths and markers are checked before the first destructive operation.
 	for (const path of deletions) await safeProjectPath(cwd, path);
 	for (const path of stylesheetNext.keys()) await safeProjectPath(cwd, path);
+	for (const path of mcpRestores.keys()) await safeProjectPath(cwd, path);
 	if (agentsText !== null) await safeProjectPath(cwd, "AGENTS.md");
 	if (claudeText !== null) await safeProjectPath(cwd, "CLAUDE.md");
 	for (const path of deletions) {
@@ -160,6 +188,25 @@ export async function removeTheme(
 				await removeEmptyDirectories(dirname(absolute), cwd);
 		} catch (error) {
 			warnings.push(`${path} was preserved: ${errorMessage(error)}`);
+		}
+	}
+	for (const [path, entry] of mcpRestores) {
+		try {
+			const absolute = await safeProjectPath(cwd, path);
+			const current = await readFile(absolute, "utf8");
+			const next =
+				mcpConfigFingerprint(current) === entry.hash
+					? entry.original
+					: entry.format === "json"
+						? removeMcpJson(path, current, entry.original)
+						: removeCodexMcpToml(path, current, entry.original);
+			if (next === null) await rm(absolute);
+			else await writeFile(absolute, next, "utf8");
+			if (entry.directoryCreated)
+				await removeEmptyDirectories(dirname(absolute), cwd);
+		} catch (error) {
+			if (!isMissing(error))
+				warnings.push(`${path} was preserved: ${errorMessage(error)}`);
 		}
 	}
 	if (changes) {

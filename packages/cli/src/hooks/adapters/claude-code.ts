@@ -9,6 +9,8 @@ import { hooksAdapter } from "./shared";
 export const claudeCodeAdapter: AgentAdapter = hooksAdapter({
 	id: "claude-code",
 	configPath: ".claude/settings.json",
+	mcpConfigPath: ".mcp.json",
+	mcpConfigFormat: "json",
 	level: "before",
 	events: {
 		"pre-edit": ["PreToolUse", "Write|Edit|MultiEdit"],

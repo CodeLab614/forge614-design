@@ -1,4 +1,4 @@
-import { access, readFile } from "node:fs/promises";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fingerprint } from "../fingerprint";
 import { adapters } from "../hooks/adapters";
@@ -6,6 +6,11 @@ import { hookEntriesFingerprint } from "../hooks/fingerprint";
 import { mergeHooksJson } from "../hooks/merge-json";
 import type { AgentId } from "../lock";
 import { readLock, writeLock } from "../lock";
+import {
+	mcpConfigFingerprint,
+	mergeCodexMcpToml,
+	mergeMcpJson,
+} from "../mcp/project-config";
 import { createRegistryClient } from "../registry/client";
 import { ThemeManifestSchema } from "../theme/manifest";
 import { managedBlockContent } from "./agents-md";
@@ -28,6 +33,11 @@ export async function initTheme(options: {
 	await validateHookConfigs(options.cwd, [
 		...new Set([...(existing?.agents ?? []), ...options.agents]),
 	]);
+	await validateMcpConfigs(
+		options.cwd,
+		[...new Set([...(existing?.agents ?? []), ...options.agents])],
+		existing?.initChanges?.mcpConfigs ?? {},
+	);
 	if (existing?.theme === options.theme) {
 		await warnAboutEditedManagedBlock(options.cwd, existing);
 		const client = createRegistryClient(options.registry);
@@ -62,6 +72,34 @@ export async function initTheme(options: {
 	return configureHooks(options.cwd, lock, options.agents, options.hookCommand);
 }
 
+async function validateMcpConfigs(
+	cwd: string,
+	agents: AgentId[],
+	tracked: NonNullable<
+		NonNullable<Awaited<ReturnType<typeof readLock>>>["initChanges"]
+	>["mcpConfigs"] = {},
+): Promise<void> {
+	for (const id of agents) {
+		const adapter = adapters[id];
+		const path = adapter.mcpConfigPath;
+		let content: string | null = null;
+		try {
+			content = await readFile(await safeProjectPath(cwd, path), "utf8");
+		} catch (error) {
+			if (!isMissing(error)) throw error;
+		}
+		if (adapter.mcpConfigFormat === "json")
+			mergeMcpJson(path, content, "forge614-design", Boolean(tracked?.[path]));
+		else
+			mergeCodexMcpToml(
+				path,
+				content,
+				"forge614-design",
+				Boolean(tracked?.[path]),
+			);
+	}
+}
+
 async function validateHookConfigs(
 	cwd: string,
 	agents: AgentId[],
@@ -94,6 +132,7 @@ async function configureHooks(
 			stylesheetImports: {},
 		}),
 		hookConfigs: { ...(lock.initChanges?.hookConfigs ?? {}) },
+		mcpConfigs: { ...(lock.initChanges?.mcpConfigs ?? {}) },
 	};
 	const next = {
 		...lock,
@@ -126,6 +165,40 @@ async function configureHooks(
 			original: prior ? prior.original : original,
 			installedHash: hookEntriesFingerprint(installed, id, command),
 			directoryCreated: prior?.directoryCreated ?? !directoryExisted,
+		};
+	}
+	for (const id of new Set([...lock.agents, ...chosen])) {
+		const adapter = adapters[id];
+		const path = adapter.mcpConfigPath;
+		const absolute = await safeProjectPath(cwd, path);
+		let original: string | null = null;
+		try {
+			original = await readFile(absolute, "utf8");
+		} catch (error) {
+			if (!isMissing(error)) throw error;
+		}
+		const prior = initChanges.mcpConfigs?.[path];
+		const directory = dirname(absolute);
+		let directoryExisted = false;
+		try {
+			await access(directory);
+			directoryExisted = true;
+		} catch {}
+		const installed =
+			adapter.mcpConfigFormat === "json"
+				? mergeMcpJson(path, original, command, Boolean(prior))
+				: mergeCodexMcpToml(path, original, command, Boolean(prior));
+		await mkdir(directory, { recursive: true });
+		await writeFile(absolute, installed, "utf8");
+		initChanges.mcpConfigs[path] = {
+			original: prior ? prior.original : original,
+			installedHash: mcpConfigFingerprint(installed),
+			directoryCreated:
+				prior?.directoryCreated ??
+				(!directoryExisted ||
+					Boolean(
+						initChanges.hookConfigs[adapter.configPath]?.directoryCreated,
+					)),
 		};
 	}
 	await writeLock(cwd, next);

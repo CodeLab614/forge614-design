@@ -32,6 +32,8 @@ export type HookResult =
 export interface AgentAdapter {
 	id: AgentId;
 	configPath: string;
+	mcpConfigPath: string;
+	mcpConfigFormat: "json" | "toml";
 	level: "before" | "after" | "stop";
 	detect(cwd: string, home: string): Promise<boolean>;
 	install(cwd: string, hookCommand: string): Promise<void>;

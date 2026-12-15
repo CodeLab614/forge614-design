@@ -11,8 +11,10 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { runCli } from "../bin";
 import { initTheme } from "../install/init";
 import { makeTestRegistry } from "../install/test-registry";
 import { readLock, writeLock } from "../lock";
@@ -118,6 +120,58 @@ afterAll(async () => {
 });
 
 describe("forge614-design MCP server", () => {
+	it("starts from the registered Claude command over stdio and lists all tools", async () => {
+		const cwd = makeProject();
+		const bin = resolve(repositoryRoot, "packages/cli/src/bin.ts");
+		const code = await runCli(
+			[
+				"init",
+				"lienzo",
+				"--cwd",
+				cwd,
+				"--registry",
+				registry.root,
+				"--agent",
+				"claude-code",
+				"--bin",
+				`bun ${bin}`,
+			],
+			{ installPackages: () => async () => {} },
+		);
+		expect(code).toBe(0);
+		const config = JSON.parse(readFileSync(join(cwd, ".mcp.json"), "utf8"));
+		const entry = config.mcpServers["forge614-design"];
+		const transport = new StdioClientTransport({
+			command: entry.command,
+			args: entry.args,
+			cwd,
+			env: Object.fromEntries(
+				Object.entries(process.env).filter(
+					(entry): entry is [string, string] => typeof entry[1] === "string",
+				),
+			),
+		});
+		const client = new Client({
+			name: "forge614-stdio-test",
+			version: "1.0.0",
+		});
+		try {
+			await client.connect(transport);
+			const result = await client.listTools();
+			expect(result.tools.map((tool) => tool.name).sort()).toEqual([
+				"add",
+				"check_file",
+				"find_component",
+				"get_component",
+				"get_rules",
+				"list_components",
+			]);
+		} finally {
+			await client.close();
+			await transport.close();
+		}
+	}, 30_000);
+
 	it('find_component("date picker") returns no match and the explicit message', async () => {
 		const cwd = makeProject();
 		await installTheme(cwd);

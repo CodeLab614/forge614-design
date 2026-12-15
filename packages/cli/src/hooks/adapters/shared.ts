@@ -12,6 +12,8 @@ import type {
 export function hooksAdapter(options: {
 	id: AgentAdapter["id"];
 	configPath: string;
+	mcpConfigPath: string;
+	mcpConfigFormat: AgentAdapter["mcpConfigFormat"];
 	level: AgentAdapter["level"];
 	events: Partial<Record<HookEvent, [string, string]>>;
 	parse(event: HookEvent, value: unknown): HookRequest;

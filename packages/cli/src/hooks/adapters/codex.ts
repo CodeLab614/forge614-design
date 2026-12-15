@@ -9,6 +9,8 @@ import { hooksAdapter } from "./shared";
 export const codexAdapter: AgentAdapter = hooksAdapter({
 	id: "codex",
 	configPath: ".codex/hooks.json",
+	mcpConfigPath: ".codex/config.toml",
+	mcpConfigFormat: "toml",
 	level: "before",
 	events: {
 		"pre-edit": ["PreToolUse", "^(apply_patch|Edit|Write)$"],

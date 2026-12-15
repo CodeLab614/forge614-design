@@ -38,6 +38,16 @@ const InitChangesSchema = z.object({
 			}),
 		)
 		.optional(),
+	mcpConfigs: z
+		.record(
+			z.string(),
+			z.object({
+				original: z.string().nullable(),
+				installedHash: z.string().regex(/^[a-f0-9]{64}$/),
+				directoryCreated: z.boolean().optional(),
+			}),
+		)
+		.optional(),
 	managedBlockHash: z
 		.string()
 		.regex(/^[a-f0-9]{64}$/)

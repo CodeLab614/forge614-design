@@ -9,6 +9,8 @@ import { hooksAdapter } from "./shared";
 export const cursorAdapter: AgentAdapter = hooksAdapter({
 	id: "cursor",
 	configPath: ".cursor/hooks.json",
+	mcpConfigPath: ".cursor/mcp.json",
+	mcpConfigFormat: "json",
 	level: "before",
 	events: {
 		"pre-edit": ["preToolUse", "Write|Delete"],

@@ -100,7 +100,7 @@ export async function runCli(
 			else {
 				for (const agent of result.agents)
 					console.log(
-						`${agent.id}: ${agent.level} (${agent.installed ? "installed" : "missing or modified"}${agent.trusted === undefined ? "" : agent.trusted ? ", trusted" : ", needs /hooks approval"})`,
+						`${agent.id}: hooks ${agent.installed ? "installed" : "missing or modified"}, MCP ${agent.mcpInstalled ? "registered" : "missing or modified"}${agent.trusted === undefined ? "" : agent.trusted ? ", trusted" : ", needs /hooks approval"}`,
 					);
 				for (const issue of result.issues) console.error(issue);
 				if (result.ok) console.log("forge614-design is healthy.");
@@ -153,6 +153,14 @@ export async function runCli(
 					dependencies.installPackages?.(cwd) ?? installPackagesInProject(cwd),
 			});
 			console.log(`Installed ${lock.theme} ${lock.themeVersion}.`);
+			if (lock.agents.includes("claude-code"))
+				console.log(
+					"Claude Code: review and approve the forge614-design project MCP server when prompted.",
+				);
+			if (lock.agents.includes("codex"))
+				console.log(
+					"Codex: trust this project for its project-scoped MCP configuration to load.",
+				);
 			if (lock.agents.includes("codex"))
 				console.log(
 					"Codex hooks require review and trust in the Codex CLI with /hooks before they run.",

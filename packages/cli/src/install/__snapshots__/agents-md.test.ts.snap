@@ -5,6 +5,7 @@ exports[`managed agent instructions > renders the managed instruction block snap
 Use the lienzo theme, version 1.2.3.
 Use only this theme's tokens and components. Do not use arbitrary values, literal colors, or standalone styles.
 Before creating interface, check the component catalog. If a component is missing, say so instead of inventing one.
+If forge614-design MCP tools are available, use \`find_component\` before creating interface.
 \`forge614-design check\` blocks violations.
 Read \`.agents/forge614-design/DESIGN.md\`, \`.agents/forge614-design/rules.md\`, \`.agents/forge614-design/catalog.json\`, and \`.agents/forge614-design/theme.json\`.
 <!-- forge614-design:end -->"
