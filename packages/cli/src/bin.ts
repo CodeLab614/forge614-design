@@ -1,6 +1,5 @@
 #!/usr/bin/env bun
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import * as p from "@clack/prompts";
@@ -14,9 +13,11 @@ import { removeTheme } from "./install/remove";
 import { projectStatus } from "./install/status";
 import { updateTheme } from "./install/update";
 import type { AgentId } from "./lock";
+import { startMcpServer } from "./mcp/server";
+import { packageManagerCommand } from "./package-manager";
 
 const availableCommands =
-	"Available commands: init, add, check, status, update, remove, hook, doctor.";
+	"Available commands: init, add, check, status, update, remove, mcp, hook, doctor.";
 const registryDefault = "http://localhost:3001/r";
 
 export async function runCli(
@@ -35,6 +36,7 @@ export async function runCli(
 			"status",
 			"update",
 			"remove",
+			"mcp",
 			"hook",
 			"doctor",
 		].includes(command)
@@ -73,6 +75,10 @@ export async function runCli(
 		? (values.registry as string)
 		: registryDefault;
 	try {
+		if (command === "mcp") {
+			await startMcpServer(cwd);
+			return 0;
+		}
 		if (command === "hook") {
 			const agent = positionals[0] as AgentId;
 			const event = positionals[1] as "pre-edit" | "post-edit" | "stop";
@@ -267,26 +273,7 @@ function installPackagesInProject(cwd: string) {
 	};
 }
 
-export function packageManagerCommand(
-	cwd: string,
-	packages: string[],
-): [string, string[]] {
-	const commands: [string, string, string[]][] = [
-		["bun.lock", "bun", ["add", ...packages]],
-		["bun.lockb", "bun", ["add", ...packages]],
-		["pnpm-lock.yaml", "pnpm", ["add", ...packages]],
-		["yarn.lock", "yarn", ["add", ...packages]],
-		["package-lock.json", "npm", ["install", ...packages]],
-	];
-	const selected = commands.find(([lockfile]) =>
-		existsSync(resolve(cwd, lockfile)),
-	);
-	if (!selected)
-		throw new Error(
-			"Cannot detect the project package manager; create its lockfile and retry.",
-		);
-	return [selected[1], selected[2]];
-}
+export { packageManagerCommand };
 
 async function readStdin(): Promise<string> {
 	const chunks: Buffer[] = [];

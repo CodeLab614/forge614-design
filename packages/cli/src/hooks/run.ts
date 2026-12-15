@@ -601,7 +601,7 @@ async function eventWorkingDirectory(
 		return fallback;
 	}
 }
-async function findProjectRoot(cwd: string): Promise<string | null> {
+export async function findProjectRoot(cwd: string): Promise<string | null> {
 	let current: string;
 	try {
 		current = await import("node:fs/promises").then(({ realpath }) =>

@@ -10,6 +10,7 @@
 		"check-types": "tsc --noEmit"
 	},
 	"dependencies": {
+		"@modelcontextprotocol/sdk": "catalog:",
 		"@clack/prompts": "catalog:",
 		"postcss": "catalog:",
 		"tailwindcss": "catalog:",
