@@ -1,10 +1,38 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
 import { z } from "zod";
+import { safeProjectPath } from "./install/safe-project-path";
 import { semverPattern } from "./semver";
 
 export const AgentIdSchema = z.enum(["claude-code", "codex", "cursor"]);
 export type AgentId = z.infer<typeof AgentIdSchema>;
+
+const relativeKey = z
+	.string()
+	.min(1)
+	.refine(
+		(value) =>
+			!value.startsWith("/") &&
+			!value.includes("\\") &&
+			!value.split("/").includes("..") &&
+			!value.split("/").includes(""),
+		"Expected a safe project-relative path.",
+	);
+
+const InitChangesSchema = z.object({
+	agentsMdCreated: z.boolean(),
+	agentsMdSeparatorAdded: z.boolean(),
+	claudeImportAdded: z.boolean(),
+	claudeImportSeparatorAdded: z.boolean(),
+	packages: z.array(z.string()),
+	stylesheetImports: z.record(
+		relativeKey,
+		z.object({ importPath: z.string(), separatorAdded: z.boolean() }),
+	),
+	managedBlockHash: z
+		.string()
+		.regex(/^[a-f0-9]{64}$/)
+		.optional(),
+});
 
 export const LockSchema = z.object({
 	theme: z.string().min(1),
@@ -13,7 +41,11 @@ export const LockSchema = z.object({
 	registryUrl: z.string().url(),
 	agents: z.array(AgentIdSchema),
 	hookCommand: z.string().min(1),
-	files: z.record(z.string(), z.string().regex(/^[a-f0-9]{64}$/)),
+	files: z.record(relativeKey, z.string().regex(/^[a-f0-9]{64}$/)),
+	retained: z
+		.record(relativeKey, z.string().regex(/^[a-f0-9]{64}$/))
+		.optional(),
+	initChanges: InitChangesSchema.optional(),
 });
 export type Lock = z.infer<typeof LockSchema>;
 
@@ -22,7 +54,7 @@ const lockFileName = "forge614-design.lock";
 export async function readLock(cwd: string): Promise<Lock | null> {
 	let contents: string;
 	try {
-		contents = await readFile(join(cwd, lockFileName), "utf8");
+		contents = await readFile(await safeProjectPath(cwd, lockFileName), "utf8");
 	} catch (error) {
 		if (
 			typeof error === "object" &&
@@ -69,5 +101,5 @@ function sortKeysRecursively(value: unknown): unknown {
 export async function writeLock(cwd: string, lock: Lock): Promise<void> {
 	const parsedLock = LockSchema.parse(lock);
 	const serialized = `${JSON.stringify(sortKeysRecursively(parsedLock), null, "\t")}\n`;
-	await writeFile(join(cwd, lockFileName), serialized, "utf8");
+	await writeFile(await safeProjectPath(cwd, lockFileName), serialized, "utf8");
 }

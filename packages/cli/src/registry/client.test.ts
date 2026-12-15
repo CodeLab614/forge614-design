@@ -1,15 +1,15 @@
+import { createHash } from "node:crypto";
 import { readdirSync } from "node:fs";
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { registryRewrites } from "../../../../apps/web/src/lib/registry/rewrites";
 import { materializeRegistry } from "../../../../apps/web/src/lib/registry/storage";
 import { createRegistryClient } from "./client";
 
 const temporaryDirs: string[] = [];
-const repositoryRoot = resolve(import.meta.dirname, "../../../..");
 let materializedRoot = "";
 
 function rewriteByWebRules(path: string): string {
@@ -84,9 +84,33 @@ const materializationReady = (async () => {
 	temporaryDirs.push(root);
 	const store = join(root, "registry");
 	materializedRoot = join(root, "public/r");
-	await cp(join(repositoryRoot, "apps/web/registry"), store, {
-		recursive: true,
-	});
+	const entries = {
+		"icon/history-fill.json": {
+			name: "icon/history-fill",
+			type: "registry:component",
+			files: [],
+		},
+		"icon/clock-fill.json": {
+			name: "icon/clock-fill",
+			type: "registry:component",
+			files: [],
+		},
+	};
+	await mkdir(join(store, "store"), { recursive: true });
+	await mkdir(join(store, "versions"), { recursive: true });
+	for (const version of ["0.1.0", "0.2.0"]) {
+		const files: Record<string, string> = {};
+		for (const [path, item] of Object.entries(entries)) {
+			const content = Buffer.from(JSON.stringify(item));
+			const hash = createHash("sha256").update(content).digest("hex");
+			files[path] = hash;
+			await writeFile(join(store, "store", `${hash}.json`), content);
+		}
+		await writeFile(
+			join(store, "versions", `${version}.json`),
+			JSON.stringify({ version, files }),
+		);
+	}
 	await materializeRegistry(store, materializedRoot);
 })();
 

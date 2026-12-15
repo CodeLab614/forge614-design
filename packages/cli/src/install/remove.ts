@@ -1,0 +1,199 @@
+import { readdir, readFile, rm, rmdir, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fingerprint } from "../fingerprint";
+import { readLock } from "../lock";
+import {
+	hasClaudeImport,
+	managedBlockContent,
+	removeClaudeImport,
+	removeManagedBlock,
+} from "./agents-md";
+import { safeProjectPath } from "./safe-project-path";
+
+export async function removeTheme(
+	cwd: string,
+	options: {
+		resolve?: (file: string, diff: string) => Promise<boolean>;
+		yes?: boolean;
+	} = {},
+): Promise<void> {
+	const lock = await readLock(cwd);
+	if (!lock) throw new Error("No theme is installed.");
+	const warnings: string[] = [];
+	const preserved: string[] = [];
+	const fileHashes = { ...lock.files, ...lock.retained };
+	const deletions: string[] = [];
+	for (const [path, expected] of Object.entries(fileHashes)) {
+		try {
+			const absolute = await safeProjectPath(cwd, path);
+			const current = await readFile(absolute);
+			if (fingerprint(current) !== expected) {
+				const take =
+					options.resolve && !options.yes
+						? await options.resolve(path, `Customized file: ${path}`)
+						: false;
+				if (!take) {
+					preserved.push(path);
+					continue;
+				}
+			}
+			deletions.push(path);
+		} catch (error) {
+			if (isMissing(error)) continue;
+			warnings.push(`${path} was preserved: ${errorMessage(error)}`);
+		}
+	}
+	const changes = lock.initChanges;
+	let agentsText: string | null = null;
+	let agentsNext: string | null = null;
+	let claudeText: string | null = null;
+	let claudeNext: string | null = null;
+	const stylesheetNext = new Map<string, string>();
+	if (!changes)
+		warnings.push(
+			"AGENTS.md, CLAUDE.md and stylesheet changes cannot be restored because this lock predates change tracking.",
+		);
+	if (changes) {
+		try {
+			const path = await safeProjectPath(cwd, "AGENTS.md");
+			agentsText = await readFile(path, "utf8");
+			const block = managedBlockContent(agentsText);
+			if (
+				changes.managedBlockHash &&
+				block &&
+				fingerprint(block) !== changes.managedBlockHash
+			)
+				console.warn(
+					"The managed AGENTS.md block has edits that will be removed.",
+				);
+			agentsNext = removeManagedBlock(agentsText) ?? "";
+			if (changes.agentsMdSeparatorAdded) {
+				const eol = agentsNext.includes("\r\n") ? "\r\n" : "\n";
+				if (agentsNext.endsWith(eol))
+					agentsNext = agentsNext.slice(0, -eol.length);
+			}
+		} catch (error) {
+			if (
+				error instanceof Error &&
+				/AGENTS\.md has .*forge614-design managed/.test(error.message)
+			)
+				throw error;
+			if (!isMissing(error))
+				warnings.push(`AGENTS.md was preserved: ${errorMessage(error)}`);
+		}
+		if (changes.claudeImportAdded) {
+			try {
+				await safeProjectPath(cwd, "CLAUDE.md");
+				claudeText = await readFile(join(cwd, "CLAUDE.md"), "utf8");
+				if (hasClaudeImport(claudeText))
+					claudeNext = removeClaudeImport(claudeText);
+				if (claudeNext !== null && changes.claudeImportSeparatorAdded) {
+					const eol = claudeNext.includes("\r\n") ? "\r\n" : "\n";
+					if (claudeNext.endsWith(eol))
+						claudeNext = claudeNext.slice(0, -eol.length);
+				}
+			} catch (error) {
+				if (!isMissing(error))
+					warnings.push(`CLAUDE.md was preserved: ${errorMessage(error)}`);
+			}
+		}
+		for (const [path, entry] of Object.entries(changes.stylesheetImports)) {
+			try {
+				const absolute = await safeProjectPath(cwd, path);
+				const source = await readFile(absolute, "utf8");
+				const line = `@import "${entry.importPath}";`;
+				const occurrences = source.split(line).length - 1;
+				if (occurrences !== 1) {
+					warnings.push(
+						`${path} was preserved because its managed import is ${occurrences ? "duplicated" : "missing"}.`,
+					);
+					continue;
+				}
+				const eol = source.includes("\r\n") ? "\r\n" : "\n";
+				let next = source.replace(`${line}${eol}`, "").replace(line, "");
+				if (entry.separatorAdded && next.endsWith(eol))
+					next = next.slice(0, -eol.length);
+				stylesheetNext.set(path, next);
+			} catch (error) {
+				if (!isMissing(error))
+					warnings.push(`${path} was preserved: ${errorMessage(error)}`);
+			}
+		}
+	}
+	// All paths and markers are checked before the first destructive operation.
+	for (const path of deletions) await safeProjectPath(cwd, path);
+	for (const path of stylesheetNext.keys()) await safeProjectPath(cwd, path);
+	if (agentsText !== null) await safeProjectPath(cwd, "AGENTS.md");
+	if (claudeText !== null) await safeProjectPath(cwd, "CLAUDE.md");
+	for (const path of deletions) {
+		try {
+			const absolute = await safeProjectPath(cwd, path);
+			await rm(absolute);
+			await removeEmptyDirectories(dirname(absolute), cwd);
+		} catch (error) {
+			warnings.push(`${path} was preserved: ${errorMessage(error)}`);
+		}
+	}
+	if (changes) {
+		if (agentsNext !== null)
+			try {
+				const path = await safeProjectPath(cwd, "AGENTS.md");
+				if (changes.agentsMdCreated && agentsNext.trim() === "") await rm(path);
+				else await writeFile(path, agentsNext);
+			} catch (error) {
+				warnings.push(`AGENTS.md was preserved: ${errorMessage(error)}`);
+			}
+		if (claudeNext !== null)
+			try {
+				await writeFile(await safeProjectPath(cwd, "CLAUDE.md"), claudeNext);
+			} catch (error) {
+				warnings.push(`CLAUDE.md was preserved: ${errorMessage(error)}`);
+			}
+		for (const [path, content] of stylesheetNext)
+			try {
+				await writeFile(await safeProjectPath(cwd, path), content);
+			} catch (error) {
+				warnings.push(`${path} was preserved: ${errorMessage(error)}`);
+			}
+	}
+	await rm(await safeProjectPath(cwd, "forge614-design.lock"));
+	await removeEmptyDirectories(
+		await safeProjectPath(cwd, ".agents/forge614-design"),
+		cwd,
+	);
+	if (preserved.length)
+		console.warn(`Preserved customized files: ${preserved.join(", ")}`);
+	for (const warning of warnings) console.warn(warning);
+	if (changes?.packages.length)
+		console.log(
+			`Theme packages were not uninstalled: ${changes.packages.join(", ")}`,
+		);
+}
+
+async function removeEmptyDirectories(
+	path: string,
+	root: string,
+): Promise<void> {
+	let current = path;
+	while (current !== root && current.startsWith(`${root}/`)) {
+		try {
+			if ((await readdir(current)).length) return;
+			await rmdir(current);
+		} catch (error) {
+			if (!isMissing(error)) return;
+		}
+		current = dirname(current);
+	}
+}
+
+function isMissing(error: unknown): boolean {
+	return (
+		typeof error === "object" &&
+		error !== null &&
+		"code" in error &&
+		error.code === "ENOENT"
+	);
+}
+function errorMessage(error: unknown): string {
+	return error instanceof Error ? error.message : String(error);
+}

@@ -1,4 +1,14 @@
-import { lstat, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import {
+	access,
+	mkdir,
+	readFile,
+	realpath,
+	rename,
+	rm,
+	stat,
+	unlink,
+	writeFile,
+} from "node:fs/promises";
 import {
 	dirname,
 	isAbsolute,
@@ -20,6 +30,14 @@ import {
 } from "../registry/client";
 import { semverPattern } from "../semver";
 import { ThemeManifestSchema } from "../theme/manifest";
+import {
+	ensureClaudeImport,
+	hasClaudeImport,
+	managedBlockContent,
+	renderManagedBlock,
+	upsertManagedBlock,
+} from "./agents-md";
+import { safeProjectPath } from "./safe-project-path";
 
 type ConflictChoice = "overwrite" | "abort";
 type InstallOptions = {
@@ -30,6 +48,8 @@ type InstallOptions = {
 	hookCommand: string;
 	resolveConflict?: (file: string) => ConflictChoice | Promise<ConflictChoice>;
 	installPackages?: (packages: string[]) => void | Promise<void>;
+	resolve?: (file: string, diff: string) => Promise<"keep" | "take">;
+	writeFileAtomically?: (path: string, content: string) => Promise<void>;
 };
 
 type PendingFile = {
@@ -41,10 +61,7 @@ type PendingFile = {
 
 export async function installTheme(options: InstallOptions): Promise<Lock> {
 	const cwd = await realpath(resolve(options.cwd));
-	if (await readLock(cwd))
-		throw new Error(
-			"A theme is already installed. Theme changes are supported by a later command.",
-		);
+	const existingLock = await readLock(cwd);
 	const client = createRegistryClient(options.registry);
 	const registryVersion = await client.registryVersion();
 	const root = await client.getItem(`theme/${options.theme}`);
@@ -69,31 +86,183 @@ export async function installTheme(options: InstallOptions): Promise<Lock> {
 			});
 		}
 	}
+	const manifestFile = pending.get(".agents/forge614-design/theme.json");
+	if (!manifestFile) throw new Error("Registry theme manifest is missing.");
+	const manifest = ThemeManifestSchema.parse(JSON.parse(manifestFile.content));
 	const tokenFile = [...pending.values()].find((file) =>
 		file.target.endsWith("/tokens.css"),
 	);
 	const stylesheet = await updateGlobalStylesheet(cwd, tokenFile, targets);
+	const initChanges = existingLock?.initChanges ?? {
+		agentsMdCreated: false,
+		agentsMdSeparatorAdded: false,
+		claudeImportAdded: false,
+		claudeImportSeparatorAdded: false,
+		packages: [],
+		stylesheetImports: {},
+	};
 	if (stylesheet) {
+		const styleRelative = relative(cwd, stylesheet.path).replaceAll("\\", "/");
+		let styleContent = stylesheet.content;
+		const previousImport = initChanges.stylesheetImports[styleRelative];
+		if (
+			existingLock?.theme !== manifest.name &&
+			existingLock?.initChanges &&
+			previousImport
+		) {
+			styleContent = removeCssImport(styleContent, previousImport.importPath);
+			delete initChanges.stylesheetImports[styleRelative];
+		}
+		try {
+			const original = await readFile(
+				await safeProjectPath(
+					cwd,
+					relative(cwd, stylesheet.path).replaceAll("\\", "/"),
+				),
+				"utf8",
+			);
+			const importPath = stylesheetImportPath(styleContent, original);
+			if (importPath)
+				initChanges.stylesheetImports[styleRelative] = {
+					importPath,
+					separatorAdded:
+						previousImport?.separatorAdded ??
+						!(original.endsWith("\n") || original.endsWith("\r")),
+				};
+		} catch {}
 		const relativePath = relative(cwd, stylesheet.path).replaceAll("\\", "/");
 		pending.set(relativePath, {
 			path: stylesheet.path,
 			target: relativePath,
-			content: stylesheet.content,
-			hash: fingerprint(stylesheet.content),
+			content: styleContent,
+			hash: fingerprint(styleContent),
 		});
 		mergedStylesheets.add(relativePath);
+	}
+	const agentsPath = await safeProjectPath(cwd, "AGENTS.md");
+	let agentsText: string | null = null;
+	try {
+		agentsText = await readFile(agentsPath, "utf8");
+	} catch (error) {
+		if (!isMissing(error)) throw error;
+	}
+	if (!existingLock?.initChanges)
+		initChanges.agentsMdCreated = agentsText === null;
+	if (agentsText !== null && !existingLock?.initChanges)
+		initChanges.agentsMdSeparatorAdded =
+			agentsText.length > 0 &&
+			!agentsText.endsWith("\n") &&
+			!agentsText.endsWith("\r");
+	if (agentsText !== null && existingLock?.initChanges?.managedBlockHash) {
+		const currentBlock = managedBlockContent(agentsText);
+		if (
+			currentBlock &&
+			fingerprint(currentBlock) !== existingLock.initChanges.managedBlockHash
+		)
+			console.warn(
+				"The managed AGENTS.md block has edits that will be replaced.",
+			);
+	}
+	const managedAgents = upsertManagedBlock(
+		agentsText,
+		renderManagedBlock(manifest.name, manifest.version),
+	);
+	const managedContent = managedBlockContent(managedAgents);
+	if (!managedContent) throw new Error("Managed AGENTS.md block is missing.");
+	initChanges.managedBlockHash = fingerprint(managedContent);
+	pending.set("AGENTS.md", {
+		path: agentsPath,
+		target: "~/AGENTS.md",
+		content: managedAgents,
+		hash: fingerprint(managedAgents),
+	});
+	const claudePath = await safeProjectPath(cwd, "CLAUDE.md");
+	try {
+		const claudeText = await readFile(claudePath, "utf8");
+		if (!existingLock?.initChanges) {
+			const hadImport = hasClaudeImport(claudeText);
+			initChanges.claudeImportAdded =
+				!hadImport && ensureClaudeImport(claudeText) !== claudeText;
+			initChanges.claudeImportSeparatorAdded =
+				initChanges.claudeImportAdded &&
+				claudeText.length > 0 &&
+				!claudeText.endsWith("\n") &&
+				!claudeText.endsWith("\r");
+		}
+		const updated = ensureClaudeImport(claudeText);
+		if (updated !== claudeText)
+			pending.set("CLAUDE.md", {
+				path: claudePath,
+				target: "~/CLAUDE.md",
+				content: updated,
+				hash: fingerprint(updated),
+			});
+	} catch (error) {
+		if (!isMissing(error)) throw error;
 	}
 
 	const conflicts: PendingFile[] = [];
 	const adopted = new Set<string>();
+	const keepCustomized = new Set<string>();
+	const switchRemovals = new Set<string>();
+	if (existingLock && existingLock.theme !== manifest.name) {
+		for (const [oldPath, expected] of Object.entries(existingLock.files)) {
+			const oldComponent = componentPath(oldPath, existingLock.theme);
+			if (!oldComponent) continue;
+			const newPath = [...pending.keys()].find((path) => {
+				const nextComponent = componentPath(path, manifest.name);
+				return nextComponent?.slug === oldComponent.slug;
+			});
+			if (!newPath) continue;
+			const current = await readFile(
+				await safeProjectPath(cwd, oldPath),
+				"utf8",
+			).catch((error) => {
+				if (isMissing(error)) return null;
+				throw error;
+			});
+			if (current === null) continue;
+			if (fingerprint(current) !== expected) {
+				const choice = options.resolve
+					? await options.resolve(
+							oldPath,
+							createDiff(pending.get(newPath)?.content ?? "", current),
+						)
+					: "keep";
+				if (choice === "keep") continue;
+			}
+			switchRemovals.add(oldPath);
+		}
+	}
 	for (const file of pending.values()) {
 		try {
+			const relativePath = relative(cwd, file.path).replaceAll("\\", "/");
 			if (mergedStylesheets.has(relative(cwd, file.path).replaceAll("\\", "/")))
 				continue;
-			const existing = await readFile(file.path, "utf8");
+			const existing = await readFile(
+				await safeProjectPath(cwd, relativePath),
+				"utf8",
+			);
+			if (relativePath === "AGENTS.md" || relativePath === "CLAUDE.md")
+				continue;
 			if (fingerprint(existing) === file.hash)
 				adopted.add(relative(cwd, file.path).replaceAll("\\", "/"));
-			else conflicts.push(file);
+			else if (
+				existingLock?.files[relativePath] &&
+				relativePath.startsWith(".agents/forge614-design/")
+			) {
+				adopted.delete(relativePath);
+			} else if (existingLock?.files[relativePath] && options.resolve) {
+				const priorHash = existingLock.files[relativePath];
+				if (fingerprint(existing) !== priorHash) {
+					const choice = await options.resolve(
+						relativePath,
+						createDiff(file.content, existing),
+					);
+					if (choice === "keep") keepCustomized.add(relativePath);
+				} else adopted.delete(relativePath);
+				if (!keepCustomized.has(relativePath)) adopted.delete(relativePath);
+			} else conflicts.push(file);
 		} catch (error) {
 			if (!isMissing(error)) throw error;
 		}
@@ -116,9 +285,6 @@ export async function installTheme(options: InstallOptions): Promise<Lock> {
 		);
 	}
 
-	const manifestFile = pending.get(".agents/forge614-design/theme.json");
-	if (!manifestFile) throw new Error("Registry theme manifest is missing.");
-	const manifest = ThemeManifestSchema.parse(JSON.parse(manifestFile.content));
 	const dependencies = [
 		...new Set(
 			collected
@@ -138,7 +304,40 @@ export async function installTheme(options: InstallOptions): Promise<Lock> {
 			"Theme peer dependency react must be installed in your project.",
 		);
 	validatePackageSpecs(dependencies);
+	initChanges.packages = [
+		...new Set([...initChanges.packages, ...dependencies]),
+	];
+	if (existingLock) {
+		const obsolete = Object.keys(existingLock.files).filter(
+			(path) =>
+				!pending.has(path) &&
+				!switchRemovals.has(path) &&
+				!(
+					existingLock.theme !== manifest.name &&
+					componentPath(path, existingLock.theme)?.slug &&
+					[...pending.keys()].some(
+						(next) =>
+							componentPath(next, manifest.name)?.slug ===
+							componentPath(path, existingLock.theme)?.slug,
+					)
+				),
+		);
+		if (obsolete.length)
+			console.warn(
+				`Files from the previous theme are not included and were kept: ${obsolete.join(", ")}`,
+			);
+	}
 	const registryUrl = new URL(client.registryUrl);
+	const retained: Record<string, string> = {
+		...(existingLock?.retained ?? {}),
+	};
+	if (existingLock && existingLock.theme !== manifest.name) {
+		for (const [path, hash] of Object.entries(existingLock.files)) {
+			if (!pending.has(path) && !switchRemovals.has(path))
+				retained[path] = hash;
+		}
+	}
+	for (const path of pending.keys()) delete retained[path];
 	const lock: Lock = {
 		theme: manifest.name,
 		themeVersion: manifest.version,
@@ -149,18 +348,68 @@ export async function installTheme(options: InstallOptions): Promise<Lock> {
 		files: Object.fromEntries(
 			[...pending]
 				.filter(
-					([path]) => !skippedUtils.has(path) && !mergedStylesheets.has(path),
+					([path]) =>
+						!skippedUtils.has(path) &&
+						!mergedStylesheets.has(path) &&
+						path !== "AGENTS.md" &&
+						path !== "CLAUDE.md",
 				)
 				.map(([path, file]) => [path, file.hash]),
 		),
+		...(Object.keys(retained).length ? { retained } : {}),
+		initChanges,
 	};
-	for (const file of pending.values()) {
+	const writes = [...pending.values()].filter((file) => {
 		const relativePath = relative(cwd, file.path).replaceAll("\\", "/");
-		if (skippedUtils.has(relativePath) || adopted.has(relativePath)) continue;
-		await mkdir(dirname(file.path), { recursive: true });
-		await writeFile(file.path, file.content, "utf8");
+		return (
+			!skippedUtils.has(relativePath) &&
+			!adopted.has(relativePath) &&
+			!keepCustomized.has(relativePath)
+		);
+	});
+	for (const file of writes) await assertWritable(file.path);
+	for (const oldPath of switchRemovals) await safeProjectPath(cwd, oldPath);
+	try {
+		for (const file of writes)
+			await (options.writeFileAtomically ?? atomicWrite)(
+				file.path,
+				file.content,
+			);
+		for (const oldPath of switchRemovals)
+			await rm(await safeProjectPath(cwd, oldPath), { force: true });
+		await writeLock(cwd, lock);
+	} catch (error) {
+		const actual: Record<string, string> = {};
+		for (const path of new Set([
+			...Object.keys(existingLock?.files ?? {}),
+			...Object.keys(lock.files),
+		])) {
+			try {
+				actual[path] = fingerprint(
+					await readFile(await safeProjectPath(cwd, path)),
+				);
+			} catch (readError) {
+				if (!isMissing(readError)) throw readError;
+			}
+		}
+		const partialLock: Lock = {
+			...lock,
+			theme: existingLock?.theme ?? lock.theme,
+			themeVersion: existingLock?.themeVersion ?? lock.themeVersion,
+			registryVersion: existingLock?.registryVersion ?? lock.registryVersion,
+			registryUrl: existingLock?.registryUrl ?? lock.registryUrl,
+			files: actual,
+		};
+		await writeLock(cwd, partialLock);
+		throw new Error(
+			`Theme installation stopped partway through. The lock records the files that remain; fix the destination and run ${existingLock ? "update" : "init"} again. ${errorMessage(error)}`,
+			{ cause: error },
+		);
 	}
-	await writeLock(cwd, lock);
+	if (keepCustomized.size)
+		console.log(
+			`Preserved customized files: ${[...keepCustomized].join(", ")}`,
+		);
 	if (dependencies.length) {
 		try {
 			await options.installPackages?.(dependencies);
@@ -176,6 +425,43 @@ export async function installTheme(options: InstallOptions): Promise<Lock> {
 			"Reused existing @/lib/utils.ts because its cn export calls clsx and tailwind-merge.",
 		);
 	return lock;
+}
+
+function componentPath(path: string, theme: string): { slug: string } | null {
+	const match = new RegExp(
+		`^(?:.*\\/)?components/${escapeRegExp(theme)}/([A-Za-z0-9][A-Za-z0-9._-]*)\\.tsx$`,
+	).exec(path);
+	return match?.[1] ? { slug: match[1] } : null;
+}
+
+function createDiff(upstream: string, current: string): string {
+	const oldLines = current.split(/\r?\n/);
+	const newLines = upstream.split(/\r?\n/);
+	return `--- installed\n+++ theme\n-${oldLines.join("\n-")}\n+${newLines.join("\n+")}`;
+}
+
+function stylesheetImportPath(
+	updated: string,
+	original: string,
+): string | null {
+	const imports = (source: string) =>
+		[...source.matchAll(/@import\s+["']([^"']+)["'];/g)].map(
+			(match) => match[1],
+		);
+	const previous = new Set(imports(original));
+	return imports(updated).find((path) => path && !previous.has(path)) ?? null;
+}
+
+function removeCssImport(content: string, importPath: string): string {
+	const line = new RegExp(
+		`^([\\t ]*@import\\s+["']${escapeRegExp(importPath)}["'];)(?:\\r?\\n)?`,
+		"m",
+	);
+	return content.replace(line, "");
+}
+
+function escapeRegExp(value: string): string {
+	return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 export async function installRegistryItem(options: {
@@ -246,7 +532,10 @@ export async function applyFiles(
 	const adopted = new Set<string>();
 	for (const [relativePath, file] of pending) {
 		try {
-			const existing = await readFile(file.path, "utf8");
+			const existing = await readFile(
+				await safeProjectPath(cwd, relativePath),
+				"utf8",
+			);
 			if (fingerprint(existing) === file.hash) adopted.add(relativePath);
 			else conflicts.push(file);
 		} catch (error) {
@@ -267,7 +556,11 @@ export async function applyFiles(
 	for (const [relativePath, file] of pending) {
 		if (!adopted.has(relativePath)) {
 			await mkdir(dirname(file.path), { recursive: true });
-			await writeFile(file.path, file.content, "utf8");
+			await writeFile(
+				await safeProjectPath(cwd, relativePath),
+				file.content,
+				"utf8",
+			);
 		}
 		lock.files[relativePath] = file.hash;
 	}
@@ -307,7 +600,7 @@ async function resolveTargets(cwd: string): Promise<TargetResolver> {
 	let hasComponentsConfig = false;
 	try {
 		const components = JSON.parse(
-			await readFile(join(cwd, "components.json"), "utf8"),
+			await readFile(await safeProjectPath(cwd, "components.json"), "utf8"),
 		) as { aliases?: Record<string, unknown>; tailwind?: { css?: unknown } };
 		hasComponentsConfig = true;
 		aliases = Object.fromEntries(
@@ -358,44 +651,13 @@ async function resolveTarget(
 		throw new Error(
 			`Registry target "${target}" resolves outside the project.`,
 		);
-	await rejectOutsideSymlink(cwd, absolute);
-	return absolute;
-}
-
-async function rejectOutsideSymlink(
-	cwd: string,
-	target: string,
-): Promise<void> {
-	let current = target;
-	while (current === cwd || current.startsWith(`${cwd}${sep}`)) {
-		try {
-			const info = await lstat(current);
-			if (info.isSymbolicLink())
-				throw new Error(
-					`Registry target contains a symbolic link: "${current}".`,
-				);
-			const real = await realpath(current);
-			const rel = relative(cwd, real);
-			if (rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel))
-				throw new Error(
-					`Registry target resolves outside the project: "${current}".`,
-				);
-			return;
-		} catch (error) {
-			if (!isMissing(error)) throw error;
-		}
-		if (current === cwd) break;
-		current = dirname(current);
-	}
-	throw new Error(
-		`Registry target has no existing project ancestor: "${target}".`,
-	);
+	return safeProjectPath(cwd, relativePath.replaceAll("\\", "/"));
 }
 
 async function aliasRootFromTsconfig(cwd: string): Promise<string | null> {
 	const configPath = join(cwd, "tsconfig.json");
 	try {
-		await readFile(configPath, "utf8");
+		await readFile(await safeProjectPath(cwd, "tsconfig.json"), "utf8");
 	} catch (error) {
 		if (isMissing(error)) return null;
 		throw error;
@@ -457,7 +719,10 @@ async function updateGlobalStylesheet(
 	);
 	const importPath = `./${tokenPath.replace(/^\.\//, "")}`;
 	try {
-		const content = await readFile(cssPath, "utf8");
+		const content = await readFile(
+			await safeProjectPath(cwd, relative(cwd, cssPath).replaceAll("\\", "/")),
+			"utf8",
+		);
 		const updated = insertTokensImport(content, importPath);
 		return { path: cssPath, content: updated };
 	} catch (error) {
@@ -495,8 +760,44 @@ async function resolveStylesheetTarget(
 		throw new Error(
 			`Registry target "<global stylesheet>" resolves outside the project.`,
 		);
-	await rejectOutsideSymlink(cwd, absolute);
-	return absolute;
+	return safeProjectPath(cwd, target.replaceAll("\\", "/"));
+}
+
+async function assertWritable(path: string): Promise<void> {
+	try {
+		const info = await stat(path);
+		if ((info.mode & 0o222) === 0)
+			throw new Error(`Destination is read-only: ${path}`);
+		await access(path, 2);
+	} catch (error) {
+		if (isMissing(error)) {
+			const parent = dirname(path);
+			try {
+				const info = await stat(parent);
+				if ((info.mode & 0o222) === 0)
+					throw new Error(`Destination directory is read-only: ${parent}`);
+				await access(parent, 2);
+			} catch (parentError) {
+				if (!isMissing(parentError)) throw parentError;
+				await assertWritable(dirname(parent));
+			}
+		} else throw error;
+	}
+}
+
+async function atomicWrite(path: string, content: string): Promise<void> {
+	await mkdir(dirname(path), { recursive: true });
+	const temporary = join(
+		dirname(path),
+		`.forge614-${process.pid}-${Math.random().toString(16).slice(2)}.tmp`,
+	);
+	try {
+		await writeFile(temporary, content, "utf8");
+		await rename(temporary, path);
+	} catch (error) {
+		await unlink(temporary).catch(() => {});
+		throw error;
+	}
 }
 
 export function insertTokensImport(
@@ -804,7 +1105,7 @@ async function hasProjectDependency(
 ): Promise<boolean> {
 	try {
 		const packageJson = JSON.parse(
-			await readFile(join(cwd, "package.json"), "utf8"),
+			await readFile(await safeProjectPath(cwd, "package.json"), "utf8"),
 		) as {
 			dependencies?: Record<string, string>;
 			devDependencies?: Record<string, string>;

@@ -12,6 +12,7 @@ import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ICON_CATALOG } from "../../../packages/icons/src/generated/catalog";
 import { buildRegistry, writeStaging } from "../../../scripts/registry/items";
+import { runCli } from "./bin";
 import { installTheme } from "./install/install";
 
 const repositoryRoot = resolve(import.meta.dirname, "../../..");
@@ -83,6 +84,24 @@ beforeAll(async () => {
 	registryRoot = join(registryTempRoot, "registry/0.1.0");
 	mkdirSync(registryRoot, { recursive: true });
 	cpSync(output, registryRoot, { recursive: true });
+	const latest = join(registryTempRoot, "registry/0.2.0");
+	cpSync(registryRoot, latest, { recursive: true });
+	const manifestItemPath = join(latest, "theme/lienzo/manifest.json");
+	const manifestItem = JSON.parse(readFileSync(manifestItemPath, "utf8"));
+	for (const file of manifestItem.files as Array<{
+		target: string;
+		content: string;
+	}>)
+		if (file.target.endsWith("/theme.json")) {
+			const manifest = JSON.parse(file.content);
+			manifest.version = "1.1.0";
+			file.content = JSON.stringify(manifest, null, 2);
+		}
+	writeFileSync(manifestItemPath, JSON.stringify(manifestItem));
+	writeFileSync(
+		join(registryTempRoot, "registry/version.json"),
+		JSON.stringify({ version: "0.2.0" }),
+	);
 }, 120_000);
 
 afterAll(() => {
@@ -99,6 +118,65 @@ function run(cwd: string, ...args: string[]) {
 }
 
 describe("CLI argument handling", () => {
+	it.each([{ args: ["--yes"] }, { args: [] }])(
+		"update preserves custom files and reports them",
+		async ({ args }) => {
+			const cwd = project();
+			await installTheme({
+				cwd,
+				theme: "lienzo",
+				registry: registryRoot,
+				agents: [],
+				hookCommand: "forge614-design",
+			});
+			const button = join(cwd, "src/components/lienzo/button.tsx");
+			writeFileSync(button, `${readFileSync(button, "utf8")}\n// custom\n`);
+			const messages: string[] = [];
+			const log = console.log;
+			console.log = (message?: unknown) => messages.push(String(message));
+			try {
+				expect(
+					await runCli(["update", "--cwd", cwd, ...args], {
+						installPackages: () => async () => {},
+					}),
+				).toBe(0);
+			} finally {
+				console.log = log;
+			}
+			expect(messages.join(" ")).toContain("Preserved customized files");
+			expect(readFileSync(button, "utf8")).toContain("// custom");
+		},
+	);
+
+	it.each([{ args: ["--yes"] }, { args: [] }])(
+		"remove preserves custom files and reports them",
+		async ({ args }) => {
+			const cwd = project();
+			await installTheme({
+				cwd,
+				theme: "lienzo",
+				registry: registryRoot,
+				agents: [],
+				hookCommand: "forge614-design",
+			});
+			const button = join(cwd, "src/components/lienzo/button.tsx");
+			writeFileSync(button, `${readFileSync(button, "utf8")}\n// custom\n`);
+			const messages: string[] = [];
+			const log = console.log;
+			const warn = console.warn;
+			console.log = (message?: unknown) => messages.push(String(message));
+			console.warn = (message?: unknown) => messages.push(String(message));
+			try {
+				expect(await runCli(["remove", "--cwd", cwd, ...args])).toBe(0);
+			} finally {
+				console.log = log;
+				console.warn = warn;
+			}
+			expect(messages.join(" ")).toContain("Preserved customized files");
+			expect(readFileSync(button, "utf8")).toContain("// custom");
+		},
+	);
+
 	it("rejects unknown options with their name", () => {
 		const cwd = project();
 		const result = run(cwd, "status", "--unknown-option");

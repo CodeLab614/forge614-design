@@ -7,15 +7,26 @@ import * as p from "@clack/prompts";
 import { checkProject, loadCheckContext } from "./check";
 import { addComponent } from "./install/add";
 import { initTheme } from "./install/init";
+import { removeTheme } from "./install/remove";
 import { projectStatus } from "./install/status";
+import { updateTheme } from "./install/update";
 import type { AgentId } from "./lock";
 
-const availableCommands = "Available commands: init, add, check, status.";
+const availableCommands =
+	"Available commands: init, add, check, status, update, remove.";
 const registryDefault = "http://localhost:3001/r";
 
-export async function runCli(args = process.argv.slice(2)): Promise<number> {
+export async function runCli(
+	args = process.argv.slice(2),
+	dependencies: {
+		installPackages?: (cwd: string) => (packages: string[]) => Promise<void>;
+	} = {},
+): Promise<number> {
 	const [command, ...input] = args;
-	if (!command || !["init", "add", "check", "status"].includes(command)) {
+	if (
+		!command ||
+		!["init", "add", "check", "status", "update", "remove"].includes(command)
+	) {
 		console.error(
 			`${command ? `Unknown command "${command}". ` : ""}${availableCommands}`,
 		);
@@ -67,7 +78,9 @@ export async function runCli(args = process.argv.slice(2)): Promise<number> {
 				hookCommand:
 					typeof values.bin === "string" ? values.bin : "npx forge614-design",
 				resolveConflict: conflictResolver(Boolean(values.yes)),
-				installPackages: installPackagesInProject(cwd),
+				resolve: customizedResolver(Boolean(values.yes)),
+				installPackages:
+					dependencies.installPackages?.(cwd) ?? installPackagesInProject(cwd),
 			});
 			console.log(`Installed ${lock.theme} ${lock.themeVersion}.`);
 			return 0;
@@ -78,7 +91,8 @@ export async function runCli(args = process.argv.slice(2)): Promise<number> {
 			await addComponent(cwd, slug, {
 				...(registryWasProvided ? { registry } : {}),
 				resolveConflict: conflictResolver(Boolean(values.yes)),
-				installPackages: installPackagesInProject(cwd),
+				installPackages:
+					dependencies.installPackages?.(cwd) ?? installPackagesInProject(cwd),
 			});
 			console.log(`Added ${slug}.`);
 			return 0;
@@ -93,6 +107,32 @@ export async function runCli(args = process.argv.slice(2)): Promise<number> {
 				if (status.missing.length)
 					console.log(`Missing: ${status.missing.join(", ")}`);
 			}
+			return 0;
+		}
+		if (command === "update") {
+			const lock = await updateTheme(cwd, {
+				...(registryWasProvided ? { registry } : {}),
+				resolve: customizedResolver(Boolean(values.yes)),
+				resolveConflict: conflictResolver(Boolean(values.yes)),
+				installPackages:
+					dependencies.installPackages?.(cwd) ?? installPackagesInProject(cwd),
+			});
+			console.log(`Updated ${lock.theme} ${lock.themeVersion}.`);
+			return 0;
+		}
+		if (command === "remove") {
+			await removeTheme(cwd, {
+				yes: Boolean(values.yes),
+				resolve: async (file, diff) => {
+					if (values.yes || !process.stdin.isTTY) return false;
+					const answer = await p.confirm({
+						message: `Delete customized file ${file}?\n${diff}`,
+						initialValue: false,
+					});
+					return !p.isCancel(answer) && answer;
+				},
+			});
+			console.log("Removed theme-managed files.");
 			return 0;
 		}
 		const context = await loadCheckContext(cwd);
@@ -116,6 +156,17 @@ export async function runCli(args = process.argv.slice(2)): Promise<number> {
 		console.error(error instanceof Error ? error.message : String(error));
 		return 1;
 	}
+}
+
+function customizedResolver(yes: boolean) {
+	return async (file: string, diff: string): Promise<"keep" | "take"> => {
+		if (yes || !process.stdin.isTTY) return "keep";
+		const answer = await p.confirm({
+			message: `Keep customized ${file}? Choose No to take the theme version.\n${diff}`,
+			initialValue: true,
+		});
+		return p.isCancel(answer) || answer ? "keep" : "take";
+	};
 }
 
 function conflictResolver(yes: boolean) {

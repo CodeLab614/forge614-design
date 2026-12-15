@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { fingerprint } from "./fingerprint";
-import { type Lock, readLock, writeLock } from "./lock";
+import { type Lock, LockSchema, readLock, writeLock } from "./lock";
 
 const directories: string[] = [];
 
@@ -52,6 +52,47 @@ describe("fingerprint", () => {
 });
 
 describe("readLock and writeLock", () => {
+	it.each(["../victim.txt", "/tmp/victim.txt", "", "src\\victim.txt"])(
+		"rejects unsafe file key %s",
+		(path) => {
+			expect(
+				LockSchema.safeParse({
+					theme: "lienzo",
+					themeVersion: "1.0.0",
+					registryVersion: "1.2.3",
+					registryUrl: "https://example.com/r",
+					agents: [],
+					hookCommand: "forge614-design",
+					files: { [path]: "a".repeat(64) },
+				}).success,
+			).toBe(false);
+		},
+	);
+
+	it("rejects unsafe paths in every initChanges stylesheet map", () => {
+		expect(
+			LockSchema.safeParse({
+				theme: "lienzo",
+				themeVersion: "1.0.0",
+				registryVersion: "1.2.3",
+				registryUrl: "https://example.com/r",
+				agents: [],
+				hookCommand: "forge614-design",
+				files: {},
+				initChanges: {
+					agentsMdCreated: false,
+					agentsMdSeparatorAdded: false,
+					claudeImportAdded: false,
+					claudeImportSeparatorAdded: false,
+					packages: [],
+					stylesheetImports: {
+						"../x.css": { importPath: "./x", separatorAdded: false },
+					},
+				},
+			}).success,
+		).toBe(false);
+	});
+
 	it("writeLock then readLock round-trips", async () => {
 		const cwd = await temporaryDirectory();
 		const lock: Lock = {
