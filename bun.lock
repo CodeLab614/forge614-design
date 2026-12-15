@@ -59,7 +59,11 @@
     "packages/cli": {
       "name": "forge614-design",
       "version": "0.0.0",
+      "bin": {
+        "forge614-design": "./src/bin.ts",
+      },
       "dependencies": {
+        "@clack/prompts": "catalog:",
         "postcss": "catalog:",
         "tailwindcss": "catalog:",
         "typescript": "catalog:",
@@ -173,6 +177,7 @@
   },
   "catalog": {
     "@base-ui/react": "1.9.0",
+    "@clack/prompts": "1.7.0",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",

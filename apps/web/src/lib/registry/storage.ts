@@ -105,6 +105,12 @@ export async function materializeRegistry(
 	await rm(publicRoot, { recursive: true, force: true });
 	await mkdir(publicRoot, { recursive: true });
 	for (const manifest of manifests) {
+		const versionDir = resolve(publicRoot, manifest.version);
+		await mkdir(versionDir, { recursive: true });
+		await writeFile(
+			join(versionDir, "version.json"),
+			`${JSON.stringify({ version: manifest.version })}\n`,
+		);
 		for (const relativePath of Object.keys(manifest.files)) {
 			const outputPath = resolve(publicRoot, manifest.version, relativePath);
 			if (!outputPath.startsWith(`${publicRoot}${sep}`))

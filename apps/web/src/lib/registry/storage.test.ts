@@ -58,6 +58,7 @@ describe("registry content store", () => {
 		const registryRoot = join(root, "registry");
 		const publicRDir = join(root, "public", "r");
 		const content = '{"items":[]}\n';
+		await writeStoredFile(registryRoot, "0.1.0", "registry.json", content);
 		await writeStoredFile(registryRoot, "0.2.0", "registry.json", content);
 		await mkdir(join(publicRDir, "stale"), { recursive: true });
 		await writeFile(join(publicRDir, "stale", "old.json"), "old");
@@ -65,6 +66,16 @@ describe("registry content store", () => {
 		await materializeRegistry(registryRoot, publicRDir);
 		const output = join(publicRDir, "0.2.0", "registry.json");
 		expect(await readFile(output, "utf8")).toBe(content);
+		expect(
+			JSON.parse(
+				await readFile(join(publicRDir, "0.2.0", "version.json"), "utf8"),
+			),
+		).toEqual({ version: "0.2.0" });
+		expect(
+			JSON.parse(
+				await readFile(join(publicRDir, "0.1.0", "version.json"), "utf8"),
+			),
+		).toEqual({ version: "0.1.0" });
 		expect(
 			await readRegistryFile(registryRoot, "0.2.0", "registry.json"),
 		).toEqual(Buffer.from(content));

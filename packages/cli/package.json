@@ -3,10 +3,14 @@
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
+	"bin": {
+		"forge614-design": "./src/bin.ts"
+	},
 	"scripts": {
 		"check-types": "tsc --noEmit"
 	},
 	"dependencies": {
+		"@clack/prompts": "catalog:",
 		"postcss": "catalog:",
 		"tailwindcss": "catalog:",
 		"typescript": "catalog:",
