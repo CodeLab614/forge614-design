@@ -4,13 +4,12 @@ import {
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
-	rmSync,
 	writeFileSync,
 } from "node:fs";
+import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { ICON_CATALOG } from "../../../packages/icons/src/generated/catalog";
 import { buildRegistry, writeStaging } from "../../../scripts/registry/items";
 import { runCli } from "./bin";
 import { installTheme } from "./install/install";
@@ -55,9 +54,20 @@ beforeAll(async () => {
 	const themesDir = join(registryTempRoot, "packages/themes");
 	mkdirSync(iconsSrcDir, { recursive: true });
 	mkdirSync(themesDir, { recursive: true });
-	cpSync(join(repositoryRoot, "packages/icons/src"), iconsSrcDir, {
-		recursive: true,
-	});
+	for (const path of [
+		"contract.ts",
+		"geometry.ts",
+		"factory-core.ts",
+		"resolve.ts",
+		"resolve/types.ts",
+		"web/factory.tsx",
+		"native/factory.tsx",
+	])
+		cpSync(
+			join(repositoryRoot, "packages/icons/src", path),
+			join(iconsSrcDir, path),
+			{ recursive: true },
+		);
 	cpSync(
 		join(repositoryRoot, "packages/themes/lienzo"),
 		join(themesDir, "lienzo"),
@@ -69,7 +79,7 @@ beforeAll(async () => {
 		{ recursive: true },
 	);
 	const result = await buildRegistry({
-		catalog: ICON_CATALOG,
+		catalog: [],
 		iconsSrcDir,
 		themesDir,
 	});
@@ -104,10 +114,12 @@ beforeAll(async () => {
 	);
 }, 120_000);
 
-afterAll(() => {
+afterAll(async () => {
 	if (registryTempRoot)
-		rmSync(registryTempRoot, { recursive: true, force: true });
-	for (const cwd of projects) rmSync(cwd, { recursive: true, force: true });
+		await rm(registryTempRoot, { recursive: true, force: true });
+	await Promise.all(
+		projects.map((cwd) => rm(cwd, { recursive: true, force: true })),
+	);
 });
 
 function run(cwd: string, ...args: string[]) {

@@ -6,13 +6,12 @@ import {
 	mkdtempSync,
 	readdirSync,
 	readFileSync,
-	rmSync,
 	writeFileSync,
 } from "node:fs";
+import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { materializeRegistry } from "../../../../apps/web/src/lib/registry/storage";
-import { ICON_CATALOG } from "../../../../packages/icons/src/generated/catalog";
 import {
 	buildRegistry,
 	writeStaging,
@@ -31,9 +30,22 @@ export async function makeTestRegistry(): Promise<{
 	const themes = join(base, "packages/themes");
 	mkdirSync(icons, { recursive: true });
 	mkdirSync(themes, { recursive: true });
-	cpSync(join(repositoryRoot, "packages/icons/src"), icons, {
-		recursive: true,
-	});
+	for (const path of [
+		"contract.ts",
+		"geometry.ts",
+		"factory-core.ts",
+		"resolve.ts",
+		"resolve/types.ts",
+		"web/factory.tsx",
+		"native/factory.tsx",
+	])
+		cpSync(
+			join(repositoryRoot, "packages/icons/src", path),
+			join(icons, path),
+			{
+				recursive: true,
+			},
+		);
 	for (const theme of ["lienzo", "lienzo-alt"])
 		cpSync(
 			join(
@@ -46,7 +58,7 @@ export async function makeTestRegistry(): Promise<{
 			{ recursive: true },
 		);
 	const built = await buildRegistry({
-		catalog: ICON_CATALOG,
+		catalog: [],
 		iconsSrcDir: icons,
 		themesDir: themes,
 	});
@@ -116,6 +128,6 @@ export async function makeTestRegistry(): Promise<{
 	return {
 		root: join(materialized, "0.1.0"),
 		base,
-		cleanup: () => rmSync(base, { recursive: true, force: true }),
+		cleanup: () => rm(base, { recursive: true, force: true }),
 	};
 }

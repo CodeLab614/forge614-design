@@ -1,7 +1,11 @@
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
+import { dirname } from "node:path";
 import { fingerprint } from "../fingerprint";
+import { adapters } from "../hooks/adapters";
+import { hookEntriesFingerprint } from "../hooks/fingerprint";
+import { mergeHooksJson } from "../hooks/merge-json";
 import type { AgentId } from "../lock";
-import { readLock } from "../lock";
+import { readLock, writeLock } from "../lock";
 import { createRegistryClient } from "../registry/client";
 import { ThemeManifestSchema } from "../theme/manifest";
 import { managedBlockContent } from "./agents-md";
@@ -21,6 +25,9 @@ export async function initTheme(options: {
 	resolve?: (file: string, diff: string) => Promise<"keep" | "take">;
 }) {
 	const existing = await readLock(options.cwd);
+	await validateHookConfigs(options.cwd, [
+		...new Set([...(existing?.agents ?? []), ...options.agents]),
+	]);
 	if (existing?.theme === options.theme) {
 		await warnAboutEditedManagedBlock(options.cwd, existing);
 		const client = createRegistryClient(options.registry);
@@ -34,13 +41,95 @@ export async function initTheme(options: {
 		const manifest = ThemeManifestSchema.parse(
 			JSON.parse(manifestFile.content),
 		);
-		if (manifest.version === existing.themeVersion) return existing;
+		if (manifest.version === existing.themeVersion)
+			return configureHooks(
+				options.cwd,
+				existing,
+				options.agents,
+				options.hookCommand,
+			);
 		console.log(
 			`A newer ${options.theme} version is available (${manifest.version}). Run forge614-design update.`,
 		);
-		return existing;
+		return configureHooks(
+			options.cwd,
+			existing,
+			options.agents,
+			options.hookCommand,
+		);
 	}
-	return installTheme(options);
+	const lock = await installTheme(options);
+	return configureHooks(options.cwd, lock, options.agents, options.hookCommand);
+}
+
+async function validateHookConfigs(
+	cwd: string,
+	agents: AgentId[],
+): Promise<void> {
+	for (const id of agents) {
+		const path = adapters[id].configPath;
+		let content: string | null = null;
+		try {
+			content = await readFile(await safeProjectPath(cwd, path), "utf8");
+		} catch (error) {
+			if (!isMissing(error)) throw error;
+		}
+		mergeHooksJson(content, { hooks: { [id]: [{ command: "validation" }] } });
+	}
+}
+
+async function configureHooks(
+	cwd: string,
+	lock: NonNullable<Awaited<ReturnType<typeof readLock>>>,
+	chosen: AgentId[],
+	command: string,
+) {
+	const initChanges = {
+		...(lock.initChanges ?? {
+			agentsMdCreated: false,
+			agentsMdSeparatorAdded: false,
+			claudeImportAdded: false,
+			claudeImportSeparatorAdded: false,
+			packages: [],
+			stylesheetImports: {},
+		}),
+		hookConfigs: { ...(lock.initChanges?.hookConfigs ?? {}) },
+	};
+	const next = {
+		...lock,
+		agents: [...new Set([...lock.agents, ...chosen])],
+		hookCommand: command,
+		initChanges,
+	};
+	for (const id of new Set([...lock.agents, ...chosen])) {
+		const adapter = adapters[id];
+		const path = adapter.configPath;
+		const absolute = await safeProjectPath(cwd, path);
+		let original: string | null = null;
+		try {
+			original = await readFile(absolute, "utf8");
+		} catch (error) {
+			if (!isMissing(error)) throw error;
+		}
+		const prior = initChanges.hookConfigs[path];
+		const directory = dirname(absolute);
+		let directoryExisted = false;
+		try {
+			await access(directory);
+			directoryExisted = true;
+		} catch {}
+		if (prior && lock.hookCommand !== command)
+			await adapter.uninstall(cwd, lock.hookCommand, prior.original);
+		await adapter.install(cwd, command);
+		const installed = await readFile(absolute, "utf8");
+		initChanges.hookConfigs[path] = {
+			original: prior ? prior.original : original,
+			installedHash: hookEntriesFingerprint(installed, id, command),
+			directoryCreated: prior?.directoryCreated ?? !directoryExisted,
+		};
+	}
+	await writeLock(cwd, next);
+	return next;
 }
 
 async function warnAboutEditedManagedBlock(

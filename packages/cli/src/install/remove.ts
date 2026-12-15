@@ -1,6 +1,14 @@
-import { readdir, readFile, rm, rmdir, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import {
+	readdir,
+	readFile,
+	realpath,
+	rm,
+	rmdir,
+	writeFile,
+} from "node:fs/promises";
+import { dirname, isAbsolute, join, relative, sep } from "node:path";
 import { fingerprint } from "../fingerprint";
+import { adapters } from "../hooks/adapters";
 import { readLock } from "../lock";
 import {
 	hasClaudeImport,
@@ -49,11 +57,16 @@ export async function removeTheme(
 	let claudeText: string | null = null;
 	let claudeNext: string | null = null;
 	const stylesheetNext = new Map<string, string>();
+	const hookRestores = new Map<string, string | null>();
 	if (!changes)
 		warnings.push(
 			"AGENTS.md, CLAUDE.md and stylesheet changes cannot be restored because this lock predates change tracking.",
 		);
 	if (changes) {
+		for (const [path, entry] of Object.entries(changes.hookConfigs ?? {})) {
+			await safeProjectPath(cwd, path);
+			hookRestores.set(path, entry.original);
+		}
 		try {
 			const path = await safeProjectPath(cwd, "AGENTS.md");
 			agentsText = await readFile(path, "utf8");
@@ -129,7 +142,22 @@ export async function removeTheme(
 		try {
 			const absolute = await safeProjectPath(cwd, path);
 			await rm(absolute);
-			await removeEmptyDirectories(dirname(absolute), cwd);
+			if (lock.initChanges?.hookConfigs?.[path]?.directoryCreated)
+				await removeEmptyDirectories(dirname(absolute), cwd);
+		} catch (error) {
+			warnings.push(`${path} was preserved: ${errorMessage(error)}`);
+		}
+	}
+	for (const [path, original] of hookRestores) {
+		try {
+			const id = lock.agents.find(
+				(agent) => adapters[agent].configPath === path,
+			);
+			if (!id) continue;
+			await adapters[id].uninstall(cwd, lock.hookCommand, original);
+			const absolute = await safeProjectPath(cwd, path);
+			if (lock.initChanges?.hookConfigs?.[path]?.directoryCreated)
+				await removeEmptyDirectories(dirname(absolute), cwd);
 		} catch (error) {
 			warnings.push(`${path} was preserved: ${errorMessage(error)}`);
 		}
@@ -174,8 +202,22 @@ async function removeEmptyDirectories(
 	path: string,
 	root: string,
 ): Promise<void> {
-	let current = path;
-	while (current !== root && current.startsWith(`${root}/`)) {
+	const canonicalRoot = await realpath(root);
+	let current: string;
+	try {
+		current = await realpath(path);
+	} catch {
+		return;
+	}
+	while (current !== canonicalRoot) {
+		const relativePath = relative(canonicalRoot, current);
+		if (
+			!relativePath ||
+			relativePath === ".." ||
+			relativePath.startsWith(`..${sep}`) ||
+			isAbsolute(relativePath)
+		)
+			return;
 		try {
 			if ((await readdir(current)).length) return;
 			await rmdir(current);

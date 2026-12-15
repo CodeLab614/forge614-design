@@ -5,6 +5,9 @@ import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import * as p from "@clack/prompts";
 import { checkProject, loadCheckContext } from "./check";
+import { doctor } from "./doctor";
+import { detectAgents } from "./hooks/detect";
+import { runHook } from "./hooks/run";
 import { addComponent } from "./install/add";
 import { initTheme } from "./install/init";
 import { removeTheme } from "./install/remove";
@@ -13,7 +16,7 @@ import { updateTheme } from "./install/update";
 import type { AgentId } from "./lock";
 
 const availableCommands =
-	"Available commands: init, add, check, status, update, remove.";
+	"Available commands: init, add, check, status, update, remove, hook, doctor.";
 const registryDefault = "http://localhost:3001/r";
 
 export async function runCli(
@@ -25,7 +28,16 @@ export async function runCli(
 	const [command, ...input] = args;
 	if (
 		!command ||
-		!["init", "add", "check", "status", "update", "remove"].includes(command)
+		![
+			"init",
+			"add",
+			"check",
+			"status",
+			"update",
+			"remove",
+			"hook",
+			"doctor",
+		].includes(command)
 	) {
 		console.error(
 			`${command ? `Unknown command "${command}". ` : ""}${availableCommands}`,
@@ -61,12 +73,64 @@ export async function runCli(
 		? (values.registry as string)
 		: registryDefault;
 	try {
+		if (command === "hook") {
+			const agent = positionals[0] as AgentId;
+			const event = positionals[1] as "pre-edit" | "post-edit" | "stop";
+			if (
+				!["claude-code", "codex", "cursor"].includes(agent) ||
+				!["pre-edit", "post-edit", "stop"].includes(event)
+			)
+				throw new Error(
+					"Usage: forge614-design hook <claude-code|codex|cursor> <pre-edit|post-edit|stop>.",
+				);
+			const result = await runHook(agent, event, await readStdin(), cwd);
+			if (result.stderr) process.stderr.write(result.stderr);
+			if (result.stdout) process.stdout.write(`${result.stdout}\n`);
+			return result.exitCode;
+		}
+		if (command === "doctor") {
+			const result = await doctor(cwd);
+			if (values.json) console.log(JSON.stringify(result, null, 2));
+			else {
+				for (const agent of result.agents)
+					console.log(
+						`${agent.id}: ${agent.level} (${agent.installed ? "installed" : "missing or modified"}${agent.trusted === undefined ? "" : agent.trusted ? ", trusted" : ", needs /hooks approval"})`,
+					);
+				for (const issue of result.issues) console.error(issue);
+				if (result.ok) console.log("forge614-design is healthy.");
+			}
+			return result.ok ? 0 : 1;
+		}
 		if (command === "init") {
 			const theme = positionals[0];
 			if (!theme) throw new Error("Usage: forge614-design init <theme>.");
-			const agents = values.all
+			let agents = values.all
 				? ["claude-code", "codex", "cursor"]
 				: ((values.agent ?? []) as string[]);
+			if (!values.all && !values.agent) {
+				const detected = await detectAgents(cwd, process.env.HOME ?? cwd);
+				if (process.stdin.isTTY && !values.yes) {
+					const chosen = await p.multiselect({
+						message: "Select agents to configure",
+						options: ["claude-code", "codex", "cursor"].map((value) => ({
+							value,
+							label: value,
+							hint: detected.includes(value as AgentId)
+								? "detected"
+								: undefined,
+						})),
+						initialValues: detected,
+					});
+					if (p.isCancel(chosen)) throw new Error("Agent selection cancelled.");
+					agents = chosen as string[];
+				} else {
+					agents = detected;
+					if (!agents.length)
+						throw new Error(
+							"No supported agents were detected. Choose one with --agent <claude-code|codex|cursor> or use --all.",
+						);
+				}
+			}
 			for (const agent of agents)
 				if (!["claude-code", "codex", "cursor"].includes(agent))
 					throw new Error(`Unknown agent "${agent}".`);
@@ -83,6 +147,13 @@ export async function runCli(
 					dependencies.installPackages?.(cwd) ?? installPackagesInProject(cwd),
 			});
 			console.log(`Installed ${lock.theme} ${lock.themeVersion}.`);
+			if (lock.agents.includes("codex"))
+				console.log(
+					"Codex hooks require review and trust in the Codex CLI with /hooks before they run.",
+				);
+			console.log(
+				"Add `forge614-design check` to your CI or pre-commit hook to enforce the theme outside agent sessions.",
+			);
 			return 0;
 		}
 		if (command === "add") {
@@ -215,6 +286,13 @@ export function packageManagerCommand(
 			"Cannot detect the project package manager; create its lockfile and retry.",
 		);
 	return [selected[1], selected[2]];
+}
+
+async function readStdin(): Promise<string> {
+	const chunks: Buffer[] = [];
+	for await (const chunk of process.stdin)
+		chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+	return Buffer.concat(chunks).toString("utf8");
 }
 
 if (import.meta.main)
