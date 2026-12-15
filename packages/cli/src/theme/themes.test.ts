@@ -124,6 +124,69 @@ function missingUtilities(candidates: Iterable<string>, css: string): string[] {
 	});
 }
 
+function typeCheckExamples(themePath: string, examples: string[]): string[] {
+	const imports = [
+		`import { Button } from ${JSON.stringify(join(themePath, "components/button"))};`,
+		`import { Input } from ${JSON.stringify(join(themePath, "components/input"))};`,
+		`import { Card } from ${JSON.stringify(join(themePath, "components/card"))};`,
+		`import { Segmented, SegmentedItem } from ${JSON.stringify(join(themePath, "components/segmented"))};`,
+		`import { Dialog, DialogTrigger, DialogContent, DialogTitle } from ${JSON.stringify(join(themePath, "components/dialog"))};`,
+	].join("\n");
+	const source = `${imports}\nexport const examples = [${examples.join(",\n")}];`;
+	const file = join(themePath, "__contract_examples__.tsx");
+	const config = ts.readConfigFile(
+		join(themePath, "tsconfig.json"),
+		ts.sys.readFile,
+	);
+	const parsed = ts.parseJsonConfigFileContent(
+		config.config,
+		ts.sys,
+		themePath,
+	);
+	const options = {
+		...parsed.options,
+		noEmit: true,
+		skipLibCheck: true,
+	};
+	const host = ts.createCompilerHost(options);
+	const fileExists = host.fileExists.bind(host);
+	const readFile = host.readFile.bind(host);
+	const getSourceFile = host.getSourceFile.bind(host);
+	const isVirtualFile = (fileName: string) => resolve(fileName) === file;
+
+	host.fileExists = (fileName) =>
+		isVirtualFile(fileName) || fileExists(fileName);
+	host.readFile = (fileName) =>
+		isVirtualFile(fileName) ? source : readFile(fileName);
+	host.getSourceFile = (
+		fileName,
+		languageVersion,
+		onError,
+		shouldCreateNewSourceFile,
+	) =>
+		isVirtualFile(fileName)
+			? ts.createSourceFile(
+					fileName,
+					source,
+					languageVersion,
+					true,
+					ts.ScriptKind.TSX,
+				)
+			: getSourceFile(
+					fileName,
+					languageVersion,
+					onError,
+					shouldCreateNewSourceFile,
+				);
+
+	const program = ts.createProgram([file], options, host);
+	return ts
+		.getPreEmitDiagnostics(program)
+		.map((diagnostic) =>
+			ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"),
+		);
+}
+
 afterEach(async () => {
 	await Promise.all(
 		temporaryDirectories
@@ -287,42 +350,21 @@ describe("theme fixtures", () => {
 		for (const directory of [lienzoDir, lienzoAltDir]) {
 			const themePath = directory.pathname;
 			const manifest = await loadTheme(themePath);
-			const imports = [
-				`import { Button } from ${JSON.stringify(join(themePath, "components/button"))};`,
-				`import { Input } from ${JSON.stringify(join(themePath, "components/input"))};`,
-				`import { Card } from ${JSON.stringify(join(themePath, "components/card"))};`,
-				`import { Segmented, SegmentedItem } from ${JSON.stringify(join(themePath, "components/segmented"))};`,
-				`import { Dialog, DialogTrigger, DialogContent, DialogTitle } from ${JSON.stringify(join(themePath, "components/dialog"))};`,
-			].join("\n");
-			const source = `${imports}\nexport const examples = [${manifest.components.map((component) => component.example).join(",\n")}];`;
-			const file = join(themePath, "__contract_examples__.tsx");
-			await writeFile(file, source);
-			try {
-				const config = ts.readConfigFile(
-					join(themePath, "tsconfig.json"),
-					ts.sys.readFile,
-				);
-				const parsed = ts.parseJsonConfigFileContent(
-					config.config,
-					ts.sys,
-					themePath,
-				);
-				const program = ts.createProgram([file], {
-					...parsed.options,
-					noEmit: true,
-					skipLibCheck: true,
-				});
-				const diagnostics = ts.getPreEmitDiagnostics(program);
-				expect(
-					diagnostics.map((diagnostic) =>
-						ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"),
-					),
-					themePath,
-				).toEqual([]);
-			} finally {
-				await rm(file, { force: true });
-			}
+			const diagnostics = typeCheckExamples(
+				themePath,
+				manifest.components.map((component) => component.example),
+			);
+			expect(diagnostics, themePath).toEqual([]);
 		}
+	});
+
+	it("rejects a noncompiling in-memory contract example", async () => {
+		const themePath = lienzoDir.pathname;
+		const manifest = await loadTheme(themePath);
+		const examples = manifest.components.map((component) => component.example);
+		examples[0] = "contractExampleMustNotCompile";
+
+		expect(typeCheckExamples(themePath, examples)).not.toEqual([]);
 	});
 
 	it("all used theme utilities generate Tailwind CSS", async () => {
