@@ -1,0 +1,17 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "component/lienzo/button",
+	"title": "Button",
+	"description": "Use Button to trigger an action. Choose primary for the main action, secondary for a supporting action, and quiet for low emphasis.",
+	"dependencies": ["class-variance-authority@0.7.1"],
+	"registryDependencies": ["@forge614-design/component/lienzo/cn"],
+	"files": [
+		{
+			"path": "themes/lienzo/components/button.tsx",
+			"content": "import { cva, type VariantProps } from \"class-variance-authority\";\nimport * as React from \"react\";\nimport { cn } from \"./cn\";\n\n// Copyright (c) 2026 CodeLab614 · MIT · https://github.com/CodeLab614/forge614-design\nconst buttonStyles = cva(\n\t\"gap-compact rounded-control focus-visible:outline-indigo inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50\",\n\t{\n\t\tvariants: {\n\t\t\tvariant: {\n\t\t\t\tprimary: \"bg-indigo text-on-fg hover:opacity-90\",\n\t\t\t\tsecondary: \"bg-soft text-fg hover:bg-raised\",\n\t\t\t\tquiet: \"text-quiet hover:bg-soft hover:text-fg bg-transparent\",\n\t\t\t},\n\t\t\tsize: {\n\t\t\t\tsmall: \"px-control text-small min-h-control-sm\",\n\t\t\t\tmedium: \"px-content text-body min-h-control-lg\",\n\t\t\t\tlarge: \"px-section text-body min-h-control-xl\",\n\t\t\t},\n\t\t},\n\t\tdefaultVariants: { variant: \"primary\", size: \"medium\" },\n\t},\n);\n\nexport interface ButtonProps\n\textends React.ButtonHTMLAttributes<HTMLButtonElement>,\n\t\tVariantProps<typeof buttonStyles> {}\n\nexport const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(\n\t({ className, variant, size, ...props }, ref) => (\n\t\t<button\n\t\t\tref={ref}\n\t\t\tclassName={cn(buttonStyles({ variant, size }), className)}\n\t\t\t{...props}\n\t\t/>\n\t),\n);\nButton.displayName = \"Button\";\n",
+			"type": "registry:ui",
+			"target": "@/components/lienzo/button.tsx"
+		}
+	],
+	"type": "registry:ui"
+}
