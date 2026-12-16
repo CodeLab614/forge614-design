@@ -6,6 +6,10 @@ node_modules
 # Build outputs
 dist
 build
+packages/cli/fixtures/*-app/.next/
+packages/cli/fixtures/*-app/next-env.d.ts
+packages/cli/fixtures/*-app/node_modules/
+packages/cli/fixtures/*-app/dist/
 *.tsbuildinfo
 
 # Generated files

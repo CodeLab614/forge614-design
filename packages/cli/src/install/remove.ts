@@ -160,6 +160,8 @@ export async function removeTheme(
 			}
 		}
 	}
+	for (const directory of changes?.createdDirectories ?? [])
+		await safeProjectPath(cwd, directory);
 	// All paths and markers are checked before the first destructive operation.
 	for (const path of deletions) await safeProjectPath(cwd, path);
 	for (const path of stylesheetNext.keys()) await safeProjectPath(cwd, path);
@@ -232,10 +234,10 @@ export async function removeTheme(
 			}
 	}
 	await rm(await safeProjectPath(cwd, "forge614-design.lock"));
-	await removeEmptyDirectories(
-		await safeProjectPath(cwd, ".agents/forge614-design"),
-		cwd,
-	);
+	for (const directory of [...(changes?.createdDirectories ?? [])].sort(
+		(left, right) => right.length - left.length,
+	))
+		await removeEmptyDirectory(await safeProjectPath(cwd, directory));
 	if (preserved.length)
 		console.warn(`Preserved customized files: ${preserved.join(", ")}`);
 	for (const warning of warnings) console.warn(warning);
@@ -243,6 +245,23 @@ export async function removeTheme(
 		console.log(
 			`Theme packages were not uninstalled: ${changes.packages.join(", ")}`,
 		);
+}
+
+async function removeEmptyDirectory(path: string): Promise<void> {
+	try {
+		if ((await readdir(path)).length === 0) await rmdir(path);
+	} catch (error) {
+		if (
+			!isMissing(error) &&
+			!(
+				error &&
+				typeof error === "object" &&
+				"code" in error &&
+				error.code === "ENOTEMPTY"
+			)
+		)
+			throw error;
+	}
 }
 
 async function removeEmptyDirectories(

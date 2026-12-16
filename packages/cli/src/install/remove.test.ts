@@ -197,6 +197,66 @@ describe("theme removal", () => {
 		expect(readFileSync(customized, "utf8")).toContain("keep me");
 	});
 
+	it("remove deletes only empty directories created by init and theme changes", async () => {
+		const cwd = mkdtempSync(
+			join(tmpdir(), "forge614-task6-remove-directories-"),
+		);
+		projects.push(cwd);
+		mkdirSync(join(cwd, "src/styles/lienzo"), { recursive: true });
+		mkdirSync(join(cwd, "src/components"), { recursive: true });
+		mkdirSync(join(cwd, "src/lib"), { recursive: true });
+		mkdirSync(join(cwd, ".agents"));
+		writeFileSync(
+			join(cwd, "src/styles/tailwind.css"),
+			'@import "tailwindcss";\n',
+		);
+		writeFileSync(
+			join(cwd, "components.json"),
+			JSON.stringify({
+				tailwind: { css: "src/styles/tailwind.css" },
+				aliases: { components: "@/components", utils: "@/lib/utils" },
+			}),
+		);
+		writeFileSync(
+			join(cwd, "tsconfig.json"),
+			JSON.stringify({
+				compilerOptions: { baseUrl: ".", paths: { "@/*": ["src/*"] } },
+			}),
+		);
+		const existingEmptyDirectories = [
+			"src/styles/lienzo",
+			"src/lib",
+			".agents",
+		];
+		await initTheme({
+			cwd,
+			theme: "lienzo",
+			registry: registry.root,
+			agents: [],
+			hookCommand: "forge614-design",
+		});
+		await initTheme({
+			cwd,
+			theme: "lienzo-alt",
+			registry: registry.root,
+			agents: [],
+			hookCommand: "forge614-design",
+		});
+		expect((await readLock(cwd))?.initChanges?.createdDirectories).toContain(
+			"src/components/lienzo-alt",
+		);
+		await removeTheme(cwd, { yes: true });
+		expect(
+			existingEmptyDirectories.map((path) => readdirSync(join(cwd, path))),
+		).toEqual([[], [], []]);
+		for (const path of [
+			"src/styles/lienzo-alt",
+			"src/components/lienzo",
+			"src/components/lienzo-alt",
+		])
+			expect(() => readdirSync(join(cwd, path))).toThrow();
+	});
+
 	it("remove with a Block E lock remains compatible", async () => {
 		const cwd = mkdtempSync(join(tmpdir(), "forge614-task6-old-lock-"));
 		projects.push(cwd);

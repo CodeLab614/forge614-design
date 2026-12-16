@@ -1,5 +1,6 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import {
+	chmodSync,
 	cpSync,
 	mkdirSync,
 	mkdtempSync,
@@ -130,6 +131,56 @@ function run(cwd: string, ...args: string[]) {
 }
 
 describe("CLI argument handling", () => {
+	it("skips package installation only when the test-only switch is set", async () => {
+		const skippedCwd = project();
+		const installedCwd = project();
+		writeFileSync(join(skippedCwd, "bun.lock"), "{}\n");
+		writeFileSync(join(installedCwd, "bun.lock"), "{}\n");
+		const fakeBin = mkdtempSync(join(tmpdir(), "forge614-fake-pm-"));
+		projects.push(fakeBin);
+		const marker = join(fakeBin, "called");
+		const executable = join(fakeBin, "bun");
+		writeFileSync(executable, `#!/bin/sh\nprintf called > "${marker}"\n`);
+		chmodSync(executable, 0o755);
+		const previousPath = process.env.PATH;
+		const previousSwitch = process.env.FORGE614_DESIGN_SKIP_PACKAGE_INSTALL;
+		process.env.PATH = `${fakeBin}:${previousPath ?? ""}`;
+		try {
+			process.env.FORGE614_DESIGN_SKIP_PACKAGE_INSTALL = "1";
+			expect(
+				await runCli([
+					"init",
+					"lienzo",
+					"-y",
+					"--cwd",
+					skippedCwd,
+					"--registry",
+					registryRoot,
+				]),
+			).toBe(0);
+			expect(() => readFileSync(marker)).toThrow();
+			process.env.FORGE614_DESIGN_SKIP_PACKAGE_INSTALL = "0";
+			expect(
+				await runCli([
+					"init",
+					"lienzo",
+					"-y",
+					"--cwd",
+					installedCwd,
+					"--registry",
+					registryRoot,
+				]),
+			).toBe(0);
+			expect(readFileSync(marker, "utf8")).toBe("called");
+		} finally {
+			if (previousPath === undefined) delete process.env.PATH;
+			else process.env.PATH = previousPath;
+			if (previousSwitch === undefined)
+				delete process.env.FORGE614_DESIGN_SKIP_PACKAGE_INSTALL;
+			else process.env.FORGE614_DESIGN_SKIP_PACKAGE_INSTALL = previousSwitch;
+		}
+	});
+
 	it.each([{ args: ["--yes"] }, { args: [] }])(
 		"update preserves custom files and reports them",
 		async ({ args }) => {

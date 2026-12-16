@@ -367,6 +367,15 @@ export async function installTheme(options: InstallOptions): Promise<Lock> {
 			!keepCustomized.has(relativePath)
 		);
 	});
+	initChanges.createdDirectories = [
+		...new Set([
+			...(initChanges.createdDirectories ?? []),
+			...(await directoriesMissingBeforeWrite(
+				cwd,
+				writes.map((file) => file.path),
+			)),
+		]),
+	];
 	for (const file of writes) await assertWritable(file.path);
 	for (const oldPath of switchRemovals) await safeProjectPath(cwd, oldPath);
 	try {
@@ -564,7 +573,45 @@ export async function applyFiles(
 		}
 		lock.files[relativePath] = file.hash;
 	}
+	lock.initChanges ??= {
+		agentsMdCreated: false,
+		agentsMdSeparatorAdded: false,
+		claudeImportAdded: false,
+		claudeImportSeparatorAdded: false,
+		packages: [],
+		stylesheetImports: {},
+	};
+	lock.initChanges.createdDirectories = [
+		...new Set([
+			...(lock.initChanges.createdDirectories ?? []),
+			...(await directoriesMissingBeforeWrite(
+				cwd,
+				[...pending.values()].map((file) => file.path),
+			)),
+		]),
+	];
 	await writeLock(cwd, lock);
+}
+
+async function directoriesMissingBeforeWrite(
+	cwd: string,
+	files: string[],
+): Promise<string[]> {
+	const missing = new Set<string>();
+	for (const file of files) {
+		let directory = dirname(file);
+		while (directory !== cwd && directory.startsWith(`${cwd}/`)) {
+			try {
+				await access(directory);
+				break;
+			} catch (error) {
+				if (!isMissing(error)) throw error;
+				missing.add(relative(cwd, directory).replaceAll("\\", "/"));
+				directory = dirname(directory);
+			}
+		}
+	}
+	return [...missing];
 }
 
 async function collectItems(

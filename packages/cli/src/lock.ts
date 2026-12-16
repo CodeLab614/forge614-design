@@ -24,6 +24,7 @@ const InitChangesSchema = z.object({
 	claudeImportAdded: z.boolean(),
 	claudeImportSeparatorAdded: z.boolean(),
 	packages: z.array(z.string()),
+	createdDirectories: z.array(relativeKey).optional(),
 	stylesheetImports: z.record(
 		relativeKey,
 		z.object({ importPath: z.string(), separatorAdded: z.boolean() }),

@@ -271,6 +271,8 @@ function conflictResolver(yes: boolean) {
 
 function installPackagesInProject(cwd: string) {
 	return async (packages: string[]) => {
+		// Test-only escape hatch for offline CLI integration tests.
+		if (process.env.FORGE614_DESIGN_SKIP_PACKAGE_INSTALL === "1") return;
 		const [executable, commandArgs] = packageManagerCommand(cwd, packages);
 		const result = spawnSync(executable, commandArgs, {
 			cwd,
