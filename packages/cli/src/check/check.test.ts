@@ -150,6 +150,39 @@ describe("checkSource rules", () => {
 		).not.toContain("forbidden-utilities");
 	});
 
+	it.each(["border-2", "border-red-500", "shadow-md", "ring-2", "divide-y"])(
+		"forbidden %s has one finding with useful theme separation tokens",
+		async (utility) => {
+			const context = await makeContext();
+			const findings = checkSource(
+				"src/app.tsx",
+				`<div className="${utility}" />`,
+				context,
+			);
+			expect(findings.map(({ rule }) => rule)).toEqual(["forbidden-utilities"]);
+			expect(findings[0]?.suggestion).toContain("bg-soft");
+			expect(findings[0]?.suggestion).toContain("bg-raised");
+			expect(findings[0]?.suggestion).toContain("gap-content");
+			expect(findings[0]?.suggestion).toContain("p-section");
+			expect(findings[0]?.suggestion).not.toMatch(/border-(?:body|dim)/);
+		},
+	);
+
+	it("uses generic surface guidance when the guide is unrelated and tokens are absent", async () => {
+		const context = await makeContext();
+		context.manifest.guide = "The body font is Geist.";
+		context.manifest.tokens.color = {};
+		context.manifest.tokens.spacing = {};
+		const finding = checkSource(
+			"src/app.tsx",
+			'<div className="border-2" />',
+			context,
+		).find(({ rule }) => rule === "forbidden-utilities");
+		expect(finding?.suggestion).toBe(
+			"Separate surfaces with background contrast and spacing. Use the theme's surface and spacing tokens.",
+		);
+	});
+
 	it("unknown-token", async () => {
 		const context = await makeContext();
 		const source = '<div className="bg-not-a-token" />';
@@ -350,7 +383,7 @@ describe("source extraction and project checks", () => {
 		["w-1/5", false],
 		["rounded-lg", true],
 		["text-sm", true],
-		["shadow-sm", true],
+		["shadow-sm", false],
 		["bg-red-500", true],
 		["p-4", true],
 		["p-0", true],

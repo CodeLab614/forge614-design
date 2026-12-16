@@ -120,6 +120,37 @@ afterAll(async () => {
 });
 
 describe("forge614-design MCP server", () => {
+	it("advertises approval annotations for every tool", async () => {
+		const cwd = makeProject();
+		const { client, server } = await connectMemoryClient(cwd);
+		try {
+			const tools = await client.listTools();
+			const byName = Object.fromEntries(
+				tools.tools.map((tool) => [tool.name, tool.annotations]),
+			);
+			for (const name of [
+				"list_components",
+				"get_component",
+				"find_component",
+				"get_rules",
+				"check_file",
+			])
+				expect(byName[name]).toMatchObject({
+					readOnlyHint: true,
+					destructiveHint: false,
+					openWorldHint: false,
+				});
+			expect(byName.add).toMatchObject({
+				readOnlyHint: false,
+				destructiveHint: false,
+				idempotentHint: true,
+			});
+		} finally {
+			await client.close();
+			await server.close();
+		}
+	});
+
 	it("starts from the registered Claude command over stdio and lists all tools", async () => {
 		const cwd = makeProject();
 		const bin = resolve(repositoryRoot, "packages/cli/src/bin.ts");

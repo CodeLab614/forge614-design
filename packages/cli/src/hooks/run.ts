@@ -473,8 +473,9 @@ function asRecord(value: unknown): Record<string, unknown> {
 		: {};
 }
 function stateDirectory(cwd: string): string {
+	// Override the state root for isolated test runs; project hashes remain scoped below it.
 	return join(
-		tmpdir(),
+		process.env.FORGE614_DESIGN_STATE_DIR || tmpdir(),
 		"forge614-design",
 		createHash("sha256").update(resolve(cwd)).digest("hex"),
 	);

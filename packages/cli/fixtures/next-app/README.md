@@ -6,3 +6,5 @@ To try it manually, copy this directory, configure the local registry, then run
 
 `FORGE614_DESIGN_SKIP_PACKAGE_INSTALL=1` is a test-only switch used by the
 end-to-end tests to prevent the CLI from invoking a package manager.
+`FORGE614_DESIGN_STATE_DIR` can point hook state at an isolated temporary root
+when testing; hook state is stored below it by project hash.

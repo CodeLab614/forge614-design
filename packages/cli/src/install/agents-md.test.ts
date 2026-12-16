@@ -20,7 +20,14 @@ describe("managed agent instructions", () => {
 	});
 
 	it("renders the managed instruction block snapshot", () => {
-		expect(renderManagedBlock("lienzo", "1.2.3")).toMatchSnapshot();
+		const block = renderManagedBlock("lienzo", "1.2.3");
+		expect(block).toContain(
+			'If no theme component covers the request, tell the user and ask before using a substitute, including native controls such as `type="date"` or `<select>`.',
+		);
+		expect(block).toContain(
+			"Before creating interface, check the component catalog and use a matching theme component.",
+		);
+		expect(block).toMatchSnapshot();
 	});
 
 	it("CLAUDE.md gets @AGENTS.md once", () => {

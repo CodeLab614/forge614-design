@@ -155,7 +155,7 @@ describe.each([
 		const badCheck = run(cwd, fakeHome, ["check"]);
 		expect(badCheck.status).toBe(1);
 		expect(badCheck.stderr).toContain("forbidden-utilities");
-		expect(badCheck.stderr).toContain("unknown-token");
+		expect(badCheck.stderr).not.toContain("unknown-token");
 
 		for (const agent of agents) {
 			const hook = run(
@@ -265,6 +265,7 @@ function run(cwd: string, fakeHome: string, args: string[], stdin?: unknown) {
 			...process.env,
 			HOME: fakeHome,
 			FORGE614_DESIGN_SKIP_PACKAGE_INSTALL: "1",
+			FORGE614_DESIGN_STATE_DIR: join(fakeHome, "forge614-test-state"),
 		},
 	});
 }

@@ -4,6 +4,13 @@ import { fingerprint } from "../fingerprint";
 const serverName = "forge614-design";
 const startMarker = "# forge614-design:start";
 const endMarker = "# forge614-design:end";
+export const readOnlyMcpTools = [
+	"list_components",
+	"get_component",
+	"find_component",
+	"get_rules",
+	"check_file",
+] as const;
 
 export class McpConfigError extends Error {
 	constructor(path: string, message: string) {
@@ -145,6 +152,10 @@ export function mergeCodexMcpToml(
 		`[mcp_servers.${JSON.stringify(serverName)}]`,
 		`command = ${JSON.stringify(command)}`,
 		`args = [${args.map((arg) => JSON.stringify(arg)).join(", ")}]`,
+		...readOnlyMcpTools.flatMap((tool) => [
+			`[mcp_servers.${JSON.stringify(serverName)}.tools.${tool}]`,
+			'approval_mode = "approve"',
+		]),
 		endMarker,
 	].join(eol);
 	const result = marker
@@ -214,7 +225,8 @@ export function mcpEntryMatches(
 		if (!isRecord(servers) || !isRecord(servers[serverName])) return false;
 		return (
 			servers[serverName].command === command &&
-			JSON.stringify(servers[serverName].args) === JSON.stringify(args)
+			JSON.stringify(servers[serverName].args) === JSON.stringify(args) &&
+			codexReadOnlyToolsMatch(servers[serverName])
 		);
 	}
 	const current = parseMcpJson(path, text);
@@ -228,6 +240,41 @@ export function mcpEntryMatches(
 				: mcpCommand(hookCommand),
 		)
 	);
+}
+
+export function claudeReadOnlyToolsMatch(text: string): boolean {
+	try {
+		const parsed: unknown = JSON.parse(text);
+		if (!isRecord(parsed) || !isRecord(parsed.permissions)) return false;
+		const allow = parsed.permissions.allow;
+		return (
+			Array.isArray(allow) &&
+			readOnlyMcpTools.every((tool) =>
+				allow.includes(`mcp__forge614-design__${tool}`),
+			)
+		);
+	} catch {
+		return false;
+	}
+}
+
+export function codexReadOnlyToolsMatch(server: unknown): boolean {
+	if (!isRecord(server) || !isRecord(server.tools)) return false;
+	const tools = server.tools;
+	return readOnlyMcpTools.every((tool) => {
+		const settings = tools[tool];
+		return isRecord(settings) && settings.approval_mode === "approve";
+	});
+}
+
+export function codexReadOnlyToolsMatchConfig(text: string): boolean {
+	try {
+		const { tree } = readCodexToml(".codex/config.toml", text);
+		const servers = tree.mcp_servers;
+		return isRecord(servers) && codexReadOnlyToolsMatch(servers[serverName]);
+	} catch {
+		return false;
+	}
 }
 
 function readCodexToml(

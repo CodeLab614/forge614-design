@@ -22,6 +22,13 @@ export function hooksAdapter(options: {
 		result: HookResult,
 	): { stdout: string; exitCode: number };
 }): AgentAdapter {
+	const claudeReadOnlyMcpTools = [
+		"list_components",
+		"get_component",
+		"find_component",
+		"get_rules",
+		"check_file",
+	].map((tool) => `mcp__forge614-design__${tool}`);
 	return {
 		...options,
 		async detect(cwd, home) {
@@ -42,6 +49,9 @@ export function hooksAdapter(options: {
 			const ours: Record<string, unknown> = {
 				...(options.id === "cursor" ? { version: 1 } : {}),
 				hooks: {},
+				...(options.id === "claude-code"
+					? { permissions: { allow: claudeReadOnlyMcpTools } }
+					: {}),
 			};
 			for (const [event, [name, matcher]] of Object.entries(options.events)) {
 				const command = `${hookCommand} hook ${options.id} ${event}`;
@@ -75,6 +85,19 @@ export function hooksAdapter(options: {
 				let next = removeHooksJsonCommand(
 					current,
 					`${hookCommand} hook ${options.id} `,
+					options.id === "claude-code" ? claudeReadOnlyMcpTools : [],
+					options.id === "claude-code" && original !== null
+						? claudeReadOnlyMcpTools.filter((rule) => {
+								const value = JSON.parse(original) as Record<string, unknown>;
+								const permissions = value.permissions as
+									| Record<string, unknown>
+									| undefined;
+								return (
+									Array.isArray(permissions?.allow) &&
+									permissions.allow.includes(rule)
+								);
+							})
+						: [],
 				);
 				if (next !== null && original !== null && options.id === "cursor") {
 					const before = JSON.parse(original) as Record<string, unknown>;

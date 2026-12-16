@@ -197,5 +197,9 @@
 		"curves": ["power2.out", "power3.out", "back.out(2)"],
 		"respectReducedMotion": true
 	},
-	"guide": "Build with contrast and space instead of borders or shadows. Use the semantic tokens and these components for every interface. The body font is Geist with system sans-serif fallbacks; this theme does not load the font in this project."
+	"guide": "Build with contrast and space instead of borders or shadows. Use the semantic tokens and these components for every interface. The body font is Geist with system sans-serif fallbacks; this theme does not load the font in this project.",
+	"separationTokens": {
+		"surfaces": ["soft", "raised"],
+		"spacing": ["content", "section"]
+	}
 }

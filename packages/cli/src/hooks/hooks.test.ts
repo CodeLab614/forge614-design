@@ -2,6 +2,7 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
+	readdirSync,
 	readFileSync,
 	rmSync,
 	writeFileSync,
@@ -18,6 +19,9 @@ import { runHook } from "./run";
 
 let registry: Awaited<ReturnType<typeof makeTestRegistry>>;
 const roots: string[] = [];
+const stateRoot = mkdtempSync(join(tmpdir(), "forge614-hooks-state-"));
+const originalStateDirectory = process.env.FORGE614_DESIGN_STATE_DIR;
+process.env.FORGE614_DESIGN_STATE_DIR = stateRoot;
 beforeAll(async () => {
 	registry = await makeTestRegistry();
 }, 120_000);
@@ -26,6 +30,10 @@ afterAll(async () => {
 	await Promise.all(
 		roots.map((path) => rm(path, { recursive: true, force: true })),
 	);
+	if (originalStateDirectory === undefined)
+		delete process.env.FORGE614_DESIGN_STATE_DIR;
+	else process.env.FORGE614_DESIGN_STATE_DIR = originalStateDirectory;
+	await rm(stateRoot, { recursive: true, force: true });
 });
 async function project() {
 	const cwd = mkdtempSync(join(tmpdir(), "forge614-hooks-"));
@@ -59,6 +67,20 @@ async function project() {
 }
 
 describe("hook adapters", () => {
+	it("stores hook state under FORGE614_DESIGN_STATE_DIR", async () => {
+		const cwd = await project();
+		await runHook(
+			"claude-code",
+			"pre-edit",
+			JSON.stringify({
+				session_id: "state-dir-test",
+				tool_name: "Write",
+				tool_input: { file_path: "src/page.tsx", content: "<div />" },
+			}),
+			cwd,
+		);
+		expect(readdirSync(stateRoot).length).toBeGreaterThan(0);
+	});
 	it("claude pre-edit denies a Write with border-2 and lists the suggestion", async () => {
 		const cwd = await project();
 		const r = await runHook(
@@ -297,6 +319,26 @@ describe("hook adapters", () => {
 			),
 		);
 		expect(JSON.stringify(r)).toContain("mine");
+	});
+	it("mergeHooksJson preserves deny rules and deduplicates our MCP permissions", () => {
+		const ours = [
+			"mcp__forge614-design__list_components",
+			"mcp__forge614-design__get_component",
+		];
+		const merged = JSON.parse(
+			mergeHooksJson(
+				JSON.stringify({ permissions: { allow: [ours[0]], deny: ["Bash"] } }),
+				{ permissions: { allow: ours } },
+			),
+		);
+		expect(merged.permissions).toEqual({ allow: ours, deny: ["Bash"] });
+	});
+	it("mergeHooksJson refuses a non-array user permissions.allow", () => {
+		expect(() =>
+			mergeHooksJson('{"permissions":{"allow":"Bash"}}', {
+				permissions: { allow: ["mcp__forge614-design__list_components"] },
+			}),
+		).toThrow(/permissions\.allow must be an array/i);
 	});
 	it("init aborts without writing anything when .claude/settings.json is invalid JSON", async () => {
 		const cwd = await project();
@@ -794,7 +836,7 @@ describe("hook adapters", () => {
 			realpath(cwd),
 		);
 		const key = join(
-			tmpdir(),
+			stateRoot,
 			"forge614-design",
 			createHash("sha256").update(root).digest("hex"),
 			`${createHash("sha256").update(id).digest("hex")}.json.lock`,
@@ -827,7 +869,7 @@ describe("hook adapters", () => {
 			realpath(cwd),
 		);
 		const key = join(
-			tmpdir(),
+			stateRoot,
 			"forge614-design",
 			createHash("sha256").update(root).digest("hex"),
 			`${createHash("sha256").update(id).digest("hex")}.json.lock`,
@@ -1400,14 +1442,13 @@ describe("hook adapters", () => {
 	});
 	it("state directory has private permissions and prunes sessions older than seven days", async () => {
 		const { createHash } = await import("node:crypto");
-		const { tmpdir } = await import("node:os");
 		const { stat } = await import("node:fs/promises");
 		const cwd = await project();
 		const root = await import("node:fs/promises").then(({ realpath }) =>
 			realpath(cwd),
 		);
 		const dir = join(
-			tmpdir(),
+			stateRoot,
 			"forge614-design",
 			createHash("sha256").update(root).digest("hex"),
 		);

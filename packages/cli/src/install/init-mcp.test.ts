@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { doctor } from "../doctor";
-import { splitCommand } from "../mcp/project-config";
+import { codexReadOnlyToolsMatch, splitCommand } from "../mcp/project-config";
 import { initTheme } from "./init";
 import { removeTheme } from "./remove";
 import { makeTestRegistry } from "./test-registry";
@@ -69,6 +69,22 @@ afterAll(async () => {
 });
 
 describe("project MCP configuration", () => {
+	it("Codex doctor matching requires explicit approve mode for read-only tools", () => {
+		const tools = Object.fromEntries(
+			[
+				"list_components",
+				"get_component",
+				"find_component",
+				"get_rules",
+				"check_file",
+			].map((tool) => [tool, { approval_mode: "auto" }]),
+		);
+		expect(codexReadOnlyToolsMatch({ tools })).toBe(false);
+		for (const settings of Object.values(tools))
+			settings.approval_mode = "approve";
+		expect(codexReadOnlyToolsMatch({ tools })).toBe(true);
+	});
+
 	it("registers Claude Code and preserves its existing servers", async () => {
 		const cwd = makeProject();
 		const file = join(cwd, ".mcp.json");
@@ -83,6 +99,19 @@ describe("project MCP configuration", () => {
 			args: ["forge614-design", "mcp"],
 		});
 		expect(parsed.custom).toBe(true);
+		const settings = JSON.parse(
+			readFileSync(join(cwd, ".claude/settings.json"), "utf8"),
+		);
+		expect(settings.permissions.allow).toEqual([
+			"mcp__forge614-design__list_components",
+			"mcp__forge614-design__get_component",
+			"mcp__forge614-design__find_component",
+			"mcp__forge614-design__get_rules",
+			"mcp__forge614-design__check_file",
+		]);
+		expect(settings.permissions.allow).not.toContain(
+			"mcp__forge614-design__add",
+		);
 	});
 
 	it("registers Cursor and preserves its existing servers", async () => {
@@ -144,6 +173,34 @@ describe("project MCP configuration", () => {
 		expect(installed.match(/# forge614-design:start/g)).toHaveLength(1);
 		expect(installed).toContain('command = "/path with spaces/bin"\r\n');
 		expect(installed).toContain('args = ["--next", "mcp"]\r\n');
+		for (const tool of [
+			"list_components",
+			"get_component",
+			"find_component",
+			"get_rules",
+			"check_file",
+		])
+			expect(installed).toContain(
+				`[mcp_servers."forge614-design".tools.${tool}]\r\napproval_mode = "approve"`,
+			);
+		expect(installed).not.toContain("tools.add]");
+	});
+
+	it("preserves Codex tool tables for other MCP servers", async () => {
+		const cwd = makeProject();
+		mkdirSync(join(cwd, ".codex"));
+		const file = join(cwd, ".codex/config.toml");
+		const prior =
+			'[mcp_servers.other]\ncommand = "other"\n[mcp_servers.other.tools.search]\napproval_mode = "prompt"\n';
+		writeFileSync(file, prior);
+		await init(cwd, ["codex"]);
+		const installed = readFileSync(file, "utf8");
+		expect(installed).toContain(
+			'[mcp_servers.other.tools.search]\napproval_mode = "prompt"',
+		);
+		expect(installed).toContain(
+			'[mcp_servers."forge614-design".tools.find_component]\napproval_mode = "approve"',
+		);
 	});
 
 	it.each([
@@ -199,6 +256,20 @@ describe("project MCP configuration", () => {
 		expect(existsSync(join(cwd, ".claude/settings.json"))).toBe(false);
 	});
 
+	it("rejects a non-array user permissions.allow before writing project files", async () => {
+		const cwd = makeProject();
+		mkdirSync(join(cwd, ".claude"));
+		const settings = join(cwd, ".claude/settings.json");
+		const prior = '{"permissions":{"allow":"Bash"}}\n';
+		writeFileSync(settings, prior);
+		await expect(init(cwd, ["claude-code"])).rejects.toThrow(
+			/permissions\.allow must be an array/i,
+		);
+		expect(readFileSync(settings, "utf8")).toBe(prior);
+		expect(existsSync(join(cwd, "AGENTS.md"))).toBe(false);
+		expect(existsSync(join(cwd, "forge614-design.lock"))).toBe(false);
+	});
+
 	it("is idempotent and tokenizes a quoted executable path", async () => {
 		const cwd = makeProject();
 		await init(cwd, ["claude-code"], '"/path with spaces/forge bin" --flag');
@@ -214,6 +285,30 @@ describe("project MCP configuration", () => {
 		expect(JSON.parse(first).mcpServers["forge614-design"]).toEqual(
 			parsed.mcpServers["forge614-design"],
 		);
+	});
+
+	it("doctor verifies MCP approvals, update keeps them, and remove restores original config bytes", async () => {
+		const cwd = makeProject();
+		mkdirSync(join(cwd, ".claude"));
+		mkdirSync(join(cwd, ".codex"));
+		const claudePath = join(cwd, ".claude/settings.json");
+		const codexPath = join(cwd, ".codex/config.toml");
+		const claudeOriginal =
+			'{\n  "permissions": { "allow": ["Bash"] },\n  "custom": true\n}\n';
+		const codexOriginal = '# keep this byte for byte\r\nmodel = "gpt"\r\n';
+		writeFileSync(claudePath, claudeOriginal);
+		writeFileSync(codexPath, codexOriginal);
+		await init(cwd, ["claude-code", "codex"]);
+		expect((await doctor(cwd)).ok).toBe(true);
+		await updateTheme(cwd, {
+			registry: registry.root,
+			resolve: async () => "keep",
+			installPackages: async () => {},
+		});
+		expect((await doctor(cwd)).ok).toBe(true);
+		await removeTheme(cwd, { yes: true });
+		expect(readFileSync(claudePath, "utf8")).toBe(claudeOriginal);
+		expect(readFileSync(codexPath, "utf8")).toBe(codexOriginal);
 	});
 
 	it("keeps Windows backslashes when tokenizing an unquoted executable path", () => {

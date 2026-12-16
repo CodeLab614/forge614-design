@@ -93,7 +93,7 @@ describe("registry theme items", () => {
 		expect(
 			manifest?.files.find((file) => file.path.endsWith("rules.md"))?.content,
 		).toBe(
-			"Before changing the interface, read `.agents/forge614-design/DESIGN.md` and `.agents/forge614-design/catalog.json`. Use a catalog component and verify the code with `forge614-design check`. Do not use ad hoc styles. When combining classes with theme tokens, import `cn` from `@/components/lienzo/cn`.\n",
+			'Before changing the interface, read `.agents/forge614-design/DESIGN.md` and `.agents/forge614-design/catalog.json`. Use a matching catalog component and verify the code with `forge614-design check`. If no component covers the request, tell the user and ask before using a substitute, including native controls such as `type="date"` or `<select>`. Do not use ad hoc styles. When combining classes with theme tokens, import `cn` from `@/components/lienzo/cn`.\n',
 		);
 		for (const component of sourceManifest.components) {
 			const item = built.registry.items.find(

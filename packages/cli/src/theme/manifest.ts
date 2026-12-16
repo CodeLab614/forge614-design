@@ -26,6 +26,11 @@ export const ThemeRulesSchema = z.object({
 });
 export type ThemeRules = z.infer<typeof ThemeRulesSchema>;
 
+export const SeparationTokensSchema = z.object({
+	surfaces: z.array(z.string()).default([]),
+	spacing: z.array(z.string()).default([]),
+});
+
 export const ColorTokenSchema = z.object({
 	light: z.string(),
 	dark: z.string(),
@@ -69,6 +74,7 @@ export const ThemeManifestSchema = z.object({
 	components: z.array(ComponentContractSchema),
 	motion: MotionRulesSchema,
 	guide: z.string(),
+	separationTokens: SeparationTokensSchema.optional(),
 });
 export type ThemeManifest = z.infer<typeof ThemeManifestSchema>;
 

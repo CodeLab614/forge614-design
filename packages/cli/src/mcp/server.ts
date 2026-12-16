@@ -227,6 +227,11 @@ export async function createMcpServer(
 			description:
 				"Before choosing a component, list this theme's available components.",
 			inputSchema: noArgs,
+			annotations: {
+				readOnlyHint: true,
+				destructiveHint: false,
+				openWorldHint: false,
+			},
 		},
 		() =>
 			guarded(async () => {
@@ -252,6 +257,11 @@ export async function createMcpServer(
 			description:
 				"Before using a component, read its complete contract and example.",
 			inputSchema: slugInput,
+			annotations: {
+				readOnlyHint: true,
+				destructiveHint: false,
+				openWorldHint: false,
+			},
 		},
 		({ slug }) =>
 			guarded(async () => {
@@ -284,6 +294,11 @@ export async function createMcpServer(
 			description:
 				"Before creating any interface, find a component that covers the need.",
 			inputSchema: intentInput,
+			annotations: {
+				readOnlyHint: true,
+				destructiveHint: false,
+				openWorldHint: false,
+			},
 		},
 		({ intent }) =>
 			guarded(async () => {
@@ -332,6 +347,11 @@ export async function createMcpServer(
 			description:
 				"Before styling an interface, read the installed theme rules and tokens.",
 			inputSchema: noArgs,
+			annotations: {
+				readOnlyHint: true,
+				destructiveHint: false,
+				openWorldHint: false,
+			},
 		},
 		() =>
 			guarded(async () => {
@@ -364,6 +384,11 @@ export async function createMcpServer(
 			description:
 				"Before accepting a source edit, check that file against the installed theme.",
 			inputSchema: pathInput,
+			annotations: {
+				readOnlyHint: true,
+				destructiveHint: false,
+				openWorldHint: false,
+			},
 		},
 		({ path }) =>
 			guarded(async () => {
@@ -407,6 +432,11 @@ export async function createMcpServer(
 			description:
 				"When a needed theme component is missing from the project, install it without overwriting files.",
 			inputSchema: slugInput,
+			annotations: {
+				readOnlyHint: false,
+				destructiveHint: false,
+				idempotentHint: true,
+			},
 		},
 		({ slug }) =>
 			guarded(async () => {

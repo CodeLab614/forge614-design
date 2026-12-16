@@ -5,7 +5,11 @@ import { hookEntriesFingerprint } from "./hooks/fingerprint";
 import { managedBlockContent } from "./install/agents-md";
 import { safeProjectPath } from "./install/safe-project-path";
 import { readLock } from "./lock";
-import { mcpEntryMatches } from "./mcp/project-config";
+import {
+	claudeReadOnlyToolsMatch,
+	codexReadOnlyToolsMatchConfig,
+	mcpEntryMatches,
+} from "./mcp/project-config";
 
 export async function doctor(cwd: string): Promise<{
 	ok: boolean;
@@ -106,6 +110,21 @@ export async function doctor(cwd: string): Promise<{
 				issues.push(
 					`${mcpPath} is missing or its forge614-design MCP entry was modified.`,
 				);
+			if (id === "claude-code" || id === "codex") {
+				const approvalPath = id === "claude-code" ? configPath : mcpPath;
+				const content = await readFile(
+					await safeProjectPath(cwd, approvalPath),
+					"utf8",
+				).catch(() => "");
+				const approvalsMatch =
+					id === "claude-code"
+						? claudeReadOnlyToolsMatch(content)
+						: codexReadOnlyToolsMatchConfig(content);
+				if (!approvalsMatch)
+					issues.push(
+						`${approvalPath} is missing read-only forge614-design MCP tool approvals.`,
+					);
+			}
 		} catch {
 			issues.push(`${mcpPath} is missing or invalid.`);
 		}

@@ -2,6 +2,7 @@ import { isProjectClass } from "../project-css";
 import { locateClasses, splitVariants } from "../tailwind";
 import type { CheckContext } from "../types";
 import { type FindingInput, isExcepted } from "./common";
+import { isForbiddenUtility } from "./forbidden-utilities";
 
 type Namespace = keyof CheckContext["manifest"]["tokens"];
 
@@ -15,6 +16,7 @@ export function checkUnknownTokens(
 	const findings: FindingInput[] = [];
 	for (const occurrence of classes) {
 		for (const { value: className, offset } of locateClasses(occurrence)) {
+			if (isForbiddenUtility(className, context)) continue;
 			const { utility } = splitVariants(className);
 			if (isProjectClass(utility, projectClasses)) continue;
 			if (utility.startsWith("--")) continue;

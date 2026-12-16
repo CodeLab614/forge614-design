@@ -26,6 +26,14 @@ export function mergeHooksJson(existing: string | null, ours: object): string {
 	}
 	const incoming = ours as Record<string, unknown>;
 	const merged = structuredClone(current);
+	if (
+		isRecord(merged.permissions) &&
+		"allow" in merged.permissions &&
+		!Array.isArray(merged.permissions.allow)
+	)
+		throw new Error(
+			"Cannot install hooks because permissions.allow must be an array. Repair the existing settings file first; no project files were changed.",
+		);
 	const oldHooks = isRecord(merged.hooks) ? merged.hooks : {};
 	const ourHooks = isRecord(incoming.hooks) ? incoming.hooks : {};
 	const hooks = { ...oldHooks };
@@ -46,7 +54,24 @@ export function mergeHooksJson(existing: string | null, ours: object): string {
 	}
 	merged.hooks = hooks;
 	for (const [key, value] of Object.entries(incoming))
-		if (key !== "hooks" && !(key in merged)) merged[key] = value;
+		if (key === "permissions" && isRecord(value)) {
+			const oldPermissions = isRecord(merged.permissions)
+				? merged.permissions
+				: {};
+			const newPermissions = { ...oldPermissions };
+			for (const [permissionKey, permissionValue] of Object.entries(value)) {
+				if (permissionKey === "allow" && Array.isArray(permissionValue)) {
+					const oldAllow = Array.isArray(newPermissions.allow)
+						? newPermissions.allow
+						: [];
+					newPermissions.allow = [
+						...new Set([...oldAllow, ...permissionValue]),
+					];
+				} else if (!(permissionKey in newPermissions))
+					newPermissions[permissionKey] = permissionValue;
+			}
+			merged.permissions = newPermissions;
+		} else if (key !== "hooks" && !(key in merged)) merged[key] = value;
 	const serialized =
 		"version" in incoming
 			? {
@@ -65,6 +90,8 @@ export function mergeHooksJson(existing: string | null, ours: object): string {
 export function removeHooksJsonCommand(
 	current: string,
 	prefix: string,
+	removeAllow: string[] = [],
+	preserveAllow: string[] = [],
 ): string | null {
 	const parsed = JSON.parse(current) as Record<string, unknown>;
 	const hooks = isRecord(parsed.hooks) ? parsed.hooks : {};
@@ -78,6 +105,21 @@ export function removeHooksJsonCommand(
 	}
 	if (Object.keys(hooks).length) parsed.hooks = hooks;
 	else delete parsed.hooks;
+	if (removeAllow.length && isRecord(parsed.permissions)) {
+		const permissions = parsed.permissions;
+		if (Array.isArray(permissions.allow)) {
+			const preserve = new Set(preserveAllow);
+			const kept = permissions.allow.filter(
+				(rule) =>
+					typeof rule !== "string" ||
+					!removeAllow.includes(rule) ||
+					preserve.has(rule),
+			);
+			if (kept.length) permissions.allow = kept;
+			else delete permissions.allow;
+		}
+		if (!Object.keys(permissions).length) delete parsed.permissions;
+	}
 	const keys = Object.keys(parsed);
 	if (
 		keys.every((key) => key === "version" || key === "hooks") &&
