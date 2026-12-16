@@ -68,15 +68,10 @@ export async function installTheme(options: InstallOptions): Promise<Lock> {
 	const collected = await collectItems(root, client.getItem);
 	const targets = await resolveTargets(cwd);
 	const pending = new Map<string, PendingFile>();
-	const skippedUtils = new Set<string>();
 	const mergedStylesheets = new Set<string>();
 	for (const item of collected) {
 		for (const file of item.files) {
 			const path = await resolveTarget(cwd, file.target, targets);
-			if (path.endsWith("/lib/utils.ts") && (await hasCompatibleCn(path))) {
-				skippedUtils.add(relative(cwd, path).replaceAll("\\", "/"));
-				continue;
-			}
 			const relativePath = relative(cwd, path).replaceAll("\\", "/");
 			pending.set(relativePath, {
 				path,
@@ -286,17 +281,7 @@ export async function installTheme(options: InstallOptions): Promise<Lock> {
 	}
 
 	const dependencies = [
-		...new Set(
-			collected
-				.filter(
-					(item) =>
-						!(
-							skippedUtils.size &&
-							item.name === `component/${manifest.name}/utils`
-						),
-				)
-				.flatMap((item) => item.dependencies ?? []),
-		),
+		...new Set(collected.flatMap((item) => item.dependencies ?? [])),
 	];
 	const peers = Object.keys(manifest.peerDependencies ?? {});
 	if (peers.includes("react") && !(await hasProjectDependency(cwd, "react")))
@@ -349,7 +334,6 @@ export async function installTheme(options: InstallOptions): Promise<Lock> {
 			[...pending]
 				.filter(
 					([path]) =>
-						!skippedUtils.has(path) &&
 						!mergedStylesheets.has(path) &&
 						path !== "AGENTS.md" &&
 						path !== "CLAUDE.md",
@@ -361,11 +345,7 @@ export async function installTheme(options: InstallOptions): Promise<Lock> {
 	};
 	const writes = [...pending.values()].filter((file) => {
 		const relativePath = relative(cwd, file.path).replaceAll("\\", "/");
-		return (
-			!skippedUtils.has(relativePath) &&
-			!adopted.has(relativePath) &&
-			!keepCustomized.has(relativePath)
-		);
+		return !adopted.has(relativePath) && !keepCustomized.has(relativePath);
 	});
 	initChanges.createdDirectories = [
 		...new Set([
@@ -429,10 +409,6 @@ export async function installTheme(options: InstallOptions): Promise<Lock> {
 			);
 		}
 	}
-	if (skippedUtils.size)
-		console.log(
-			"Reused existing @/lib/utils.ts because its cn export calls clsx and tailwind-merge.",
-		);
 	return lock;
 }
 
@@ -490,18 +466,10 @@ export async function installRegistryItem(options: {
 	const items = await collectItems(item, client.getItem);
 	const targets = await resolveTargets(cwd);
 	const files = new Map<string, PendingFile>();
-	let skippedUtils = false;
 	for (const registryItem of items)
 		for (const file of registryItem.files) {
 			const path = await resolveTarget(cwd, file.target, targets);
 			const relativePath = relative(cwd, path).replaceAll("\\", "/");
-			if (
-				relativePath.endsWith("/lib/utils.ts") &&
-				(await hasCompatibleCn(path))
-			) {
-				skippedUtils = true;
-				continue;
-			}
 			files.set(relativePath, {
 				path,
 				target: file.target,
@@ -509,13 +477,7 @@ export async function installRegistryItem(options: {
 				hash: fingerprint(file.content),
 			});
 		}
-	const deps = [
-		...new Set(
-			items
-				.filter((entry) => !(skippedUtils && entry.name.endsWith("/utils")))
-				.flatMap((entry) => entry.dependencies ?? []),
-		),
-	];
+	const deps = [...new Set(items.flatMap((entry) => entry.dependencies ?? []))];
 	validatePackageSpecs(deps);
 	await applyFiles(cwd, files, lock, options.resolveConflict);
 	if (deps.length) {
@@ -915,206 +877,6 @@ function isTailwindImport(node: postcss.AtRule): boolean {
 	return /^(["'])tailwindcss(?:\/[^"']*)?\1(?:\s+source\([^)]*\))?$/.test(
 		node.params.trim(),
 	);
-}
-
-export function isCompatibleCn(source: string): boolean {
-	const parsed = ts.createSourceFile(
-		"utils.ts",
-		source,
-		ts.ScriptTarget.Latest,
-		true,
-		ts.ScriptKind.TS,
-	);
-	if (
-		parsed.statements.some(
-			(statement) =>
-				ts.isExportAssignment(statement) && !statement.isExportEquals,
-		)
-	)
-		return false;
-	let clsxImported = false;
-	let twMergeImported = false;
-	for (const statement of parsed.statements) {
-		if (
-			!ts.isImportDeclaration(statement) ||
-			!ts.isStringLiteral(statement.moduleSpecifier)
-		)
-			continue;
-		const moduleName = statement.moduleSpecifier.text;
-		if (
-			moduleName === "clsx" &&
-			!statement.importClause?.isTypeOnly &&
-			statement.importClause?.namedBindings &&
-			ts.isNamedImports(statement.importClause.namedBindings) &&
-			statement.importClause.namedBindings.elements.some(
-				(item) =>
-					!item.isTypeOnly &&
-					item.name.text === "clsx" &&
-					(!item.propertyName || item.propertyName.text === "clsx"),
-			)
-		)
-			clsxImported = true;
-		if (
-			moduleName === "tailwind-merge" &&
-			!statement.importClause?.isTypeOnly &&
-			statement.importClause?.namedBindings &&
-			ts.isNamedImports(statement.importClause.namedBindings) &&
-			statement.importClause.namedBindings.elements.some(
-				(item) =>
-					!item.isTypeOnly &&
-					item.name.text === "twMerge" &&
-					(!item.propertyName || item.propertyName.text === "twMerge"),
-			)
-		)
-			twMergeImported = true;
-	}
-	if (!clsxImported || !twMergeImported) return false;
-	for (const statement of parsed.statements) {
-		if (
-			ts.isFunctionDeclaration(statement) &&
-			statement.name?.text === "cn" &&
-			hasExport(statement) &&
-			!hasDefaultExport(statement) &&
-			isSynchronousFunction(statement.modifiers, statement.asteriskToken) &&
-			statement.body &&
-			isExactCnFunction(statement.parameters, statement.body)
-		)
-			return true;
-		if (ts.isVariableStatement(statement)) {
-			for (const declaration of statement.declarationList.declarations) {
-				if (
-					!ts.isIdentifier(declaration.name) ||
-					declaration.name.text !== "cn" ||
-					!declaration.initializer
-				)
-					continue;
-				const exported =
-					(hasExport(statement) && !hasDefaultExport(statement)) ||
-					parsed.statements.some(
-						(entry) =>
-							ts.isExportDeclaration(entry) &&
-							!entry.isTypeOnly &&
-							entry.exportClause &&
-							ts.isNamedExports(entry.exportClause) &&
-							entry.exportClause.elements.some(
-								(item) => !item.isTypeOnly && item.name.text === "cn",
-							),
-					);
-				const initializer = declaration.initializer;
-				if (
-					!exported ||
-					!(
-						ts.isArrowFunction(initializer) ||
-						ts.isFunctionExpression(initializer)
-					) ||
-					!isSynchronousFunction(
-						initializer.modifiers,
-						ts.isFunctionExpression(initializer)
-							? initializer.asteriskToken
-							: undefined,
-					) ||
-					!isExactCnFunction(initializer.parameters, initializer.body)
-				)
-					continue;
-				return true;
-			}
-		}
-	}
-	return false;
-}
-
-function isSynchronousFunction(
-	modifiers: ts.NodeArray<ts.ModifierLike> | undefined,
-	asteriskToken: ts.AsteriskToken | undefined,
-): boolean {
-	return (
-		!asteriskToken &&
-		!modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.AsyncKeyword)
-	);
-}
-
-function hasExport(statement: ts.Statement): boolean {
-	return (
-		ts.canHaveModifiers(statement) &&
-		Boolean(
-			ts
-				.getModifiers(statement)
-				?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword),
-		)
-	);
-}
-
-function hasDefaultExport(statement: ts.Statement): boolean {
-	return (
-		ts.canHaveModifiers(statement) &&
-		Boolean(
-			ts
-				.getModifiers(statement)
-				?.some((modifier) => modifier.kind === ts.SyntaxKind.DefaultKeyword),
-		)
-	);
-}
-
-function isExactCnFunction(
-	parameters: readonly ts.ParameterDeclaration[],
-	body: ts.ConciseBody,
-): boolean {
-	const parameter = parameters[0];
-	if (
-		parameters.length !== 1 ||
-		!parameter?.dotDotDotToken ||
-		!ts.isIdentifier(parameter.name)
-	)
-		return false;
-	let outer: ts.Expression | undefined;
-	if (ts.isBlock(body)) {
-		const statements = body.statements;
-		const statement = statements[0];
-		if (
-			statements.length !== 1 ||
-			!statement ||
-			!ts.isReturnStatement(statement)
-		)
-			return false;
-		outer = statement.expression;
-	} else outer = body;
-	if (!outer) return false;
-	if (
-		!ts.isCallExpression(outer) ||
-		!ts.isIdentifier(outer.expression) ||
-		outer.expression.text !== "twMerge" ||
-		outer.arguments.length !== 1
-	)
-		return false;
-	const inner = outer.arguments[0];
-	if (
-		!inner ||
-		!ts.isCallExpression(inner) ||
-		!ts.isIdentifier(inner.expression) ||
-		inner.expression.text !== "clsx" ||
-		inner.arguments.length !== 1
-	)
-		return false;
-	const argument = inner.arguments[0];
-	return Boolean(
-		argument &&
-			ts.isIdentifier(argument) &&
-			argument.text === parameter.name.text,
-	);
-}
-
-function hasCompatibleCnFromPath(source: string): boolean {
-	return isCompatibleCn(source);
-}
-
-async function hasCompatibleCn(path: string): Promise<boolean> {
-	try {
-		const source = await readFile(path, "utf8");
-		return hasCompatibleCnFromPath(source);
-	} catch (error) {
-		if (isMissing(error)) return false;
-		throw error;
-	}
 }
 
 export function validatePackageSpecs(packages: string[]): void {

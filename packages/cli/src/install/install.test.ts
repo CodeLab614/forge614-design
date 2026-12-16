@@ -466,12 +466,12 @@ describe("theme installation", () => {
 		expect(await readLock(actual)).not.toBeNull();
 	});
 
-	it("does not overwrite an existing compatible cn utility", async () => {
+	it("installs the theme cn beside an incompatible project utility without collision", async () => {
 		const cwd = project();
 		mkdirSync(join(cwd, "src/lib"), { recursive: true });
 		writeFileSync(
 			join(cwd, "src/lib/utils.ts"),
-			'import { clsx } from "clsx";\nimport { twMerge } from "tailwind-merge";\nexport function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)); }\n',
+			'export const cn = (...inputs: string[]) => inputs.join(" ");\n',
 		);
 		let installedPackages: string[] = [];
 		await installTheme({
@@ -485,10 +485,13 @@ describe("theme installation", () => {
 			},
 		});
 		expect(readFileSync(join(cwd, "src/lib/utils.ts"), "utf8")).toContain(
-			"twMerge(clsx(inputs))",
+			"inputs.join",
 		);
+		expect(
+			readFileSync(join(cwd, "src/components/lienzo/cn.ts"), "utf8"),
+		).toContain('from "cn/config"');
 		expect((await readLock(cwd))?.files["src/lib/utils.ts"]).toBeUndefined();
-		expect(installedPackages).not.toContain("cn@0.5.2");
+		expect(installedPackages).toContain("cn@0.5.2");
 	});
 
 	it("adopts a file with identical normalized content", async () => {
@@ -834,38 +837,6 @@ describe("theme installation", () => {
 		);
 	});
 
-	it("shares compatible cn detection between init and add", async () => {
-		const cwd = project();
-		mkdirSync(join(cwd, "src/lib"), { recursive: true });
-		writeFileSync(
-			join(cwd, "src/lib/utils.ts"),
-			'import { clsx } from "clsx";\nimport { twMerge } from "tailwind-merge";\nexport function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)); }\n',
-		);
-		await installTheme({
-			cwd,
-			theme: "lienzo",
-			registry: registryRoot,
-			agents: [],
-			hookCommand: "npx forge614-design",
-			installPackages: async () => {},
-		});
-		const lock = await readLock(cwd);
-		if (lock) {
-			delete lock.files["src/components/lienzo/button.tsx"];
-			await (await import("../lock")).writeLock(cwd, lock);
-		}
-		await import("node:fs/promises").then(({ rm }) =>
-			rm(join(cwd, "src/components/lienzo/button.tsx")),
-		);
-		await expect(
-			addComponent(cwd, "button", {
-				registry: registryRoot,
-				installPackages: async () => {},
-			}),
-		).resolves.toBeUndefined();
-		expect((await readLock(cwd))?.files["src/lib/utils.ts"]).toBeUndefined();
-	});
-
 	it("does not write files when validation fails before installation", async () => {
 		const cwd = project();
 		await expect(
@@ -902,26 +873,6 @@ describe("theme installation", () => {
 		).rejects.toThrow(/run .* install/i);
 		expect(sawLock).toBe(true);
 		expect(await readLock(cwd)).not.toBeNull();
-	});
-
-	it("rejects a utility whose imports or function shape do not match cn", async () => {
-		const { isCompatibleCn } = await import("./install");
-		for (const source of [
-			'import { clsx } from "clsx"; import { twMerge } from "tailwind-merge"; export default function cn(...x: unknown[]) { return twMerge(clsx(x)); }',
-			'import { clsx } from "other"; import { twMerge } from "tailwind-merge"; export const cn = (...x: unknown[]) => twMerge(clsx(x));',
-			'import { clsx } from "clsx"; import { twMerge } from "other"; export const cn = (...x: unknown[]) => twMerge(clsx(x));',
-			'import { clsx } from "clsx"; import { twMerge } from "tailwind-merge"; export const cn = (x: unknown) => twMerge(clsx(x));',
-			'import { clsx } from "clsx"; import { twMerge } from "tailwind-merge"; export const cn = (...x: unknown[]) => clsx(twMerge(x));',
-			'import { clsx } from "clsx"; import { twMerge } from "tailwind-merge"; export async function cn(...x: unknown[]) { return twMerge(clsx(x)); }',
-			'import { clsx } from "clsx"; import { twMerge } from "tailwind-merge"; export function* cn(...x: unknown[]) { return twMerge(clsx(x)); }',
-			'import { clsx } from "clsx"; import { twMerge } from "tailwind-merge"; function cn(...x: unknown[]) { return twMerge(clsx(x)); } export type { cn };',
-		])
-			expect(isCompatibleCn(source)).toBe(false);
-		expect(
-			isCompatibleCn(
-				'import { clsx } from "clsx"; import { twMerge } from "tailwind-merge"; const cn = (...x: unknown[]) => twMerge(clsx(x)); export { cn };',
-			),
-		).toBe(true);
 	});
 
 	it("rejects invalid npm package specs", async () => {

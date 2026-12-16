@@ -3,7 +3,7 @@
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import * as React from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "./cn";
 import { useSegmentedMotion } from "./segmented-motion";
 
 interface SegmentedContextValue {

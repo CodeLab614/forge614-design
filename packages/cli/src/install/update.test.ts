@@ -10,10 +10,10 @@ import {
 import { writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { loadCheckContext } from "../check";
 import { fingerprint } from "../fingerprint";
-import { readLock } from "../lock";
+import { readLock, writeLock } from "../lock";
 import { initTheme } from "./init";
 import { makeTestRegistry } from "./test-registry";
 import { updateTheme } from "./update";
@@ -52,6 +52,58 @@ afterAll(() => {
 });
 
 describe("theme updates", () => {
+	it("init installs the theme cn and leaves a project lib/utils.ts alone", async () => {
+		const cwd = project();
+		mkdirSync(join(cwd, "src/lib"), { recursive: true });
+		writeFileSync(
+			join(cwd, "src/lib/utils.ts"),
+			'export const cn = (...classes: string[]) => classes.join(" ");\n',
+		);
+		await initTheme({
+			cwd,
+			theme: "lienzo",
+			registry: registry.root,
+			agents: [],
+			hookCommand: "forge614-design",
+		});
+		expect(
+			readFileSync(join(cwd, "src/components/lienzo/cn.ts"), "utf8"),
+		).toContain('from "cn/config"');
+		expect(readFileSync(join(cwd, "src/lib/utils.ts"), "utf8")).toContain(
+			"classes.join",
+		);
+	});
+
+	it("update reports an obsolete legacy theme lib/utils.ts and preserves it", async () => {
+		const cwd = project();
+		await initTheme({
+			cwd,
+			theme: "lienzo",
+			registry: registry.root,
+			agents: [],
+			hookCommand: "forge614-design",
+		});
+		const legacyPath = join(cwd, "src/lib/utils.ts");
+		mkdirSync(join(cwd, "src/lib"), { recursive: true });
+		writeFileSync(legacyPath, "export const oldThemeCn = true;\n");
+		const lock = await readLock(cwd);
+		if (!lock) throw new Error("Expected init to write a lock.");
+		lock.files["src/lib/utils.ts"] = fingerprint(
+			"export const oldThemeCn = true;\n",
+		);
+		await writeLock(cwd, lock);
+		const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+		try {
+			await updateTheme(cwd, { resolve: async () => "take" });
+			expect(warning).toHaveBeenCalledWith(
+				expect.stringContaining("src/lib/utils.ts"),
+			);
+			expect(readFileSync(legacyPath, "utf8")).toContain("oldThemeCn");
+		} finally {
+			warning.mockRestore();
+		}
+	});
+
 	it("update replaces untouched files and asks for customized ones", async () => {
 		const cwd = project();
 		await initTheme({

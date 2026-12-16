@@ -9,6 +9,57 @@ import { MIT_NOTICE, moveLeadingComments } from "./items";
 
 const REGISTRY_NAMESPACE = "@forge614-design";
 
+function renderThemeCn(
+	manifest: Awaited<ReturnType<typeof loadTheme>>,
+): string {
+	const spacing = Object.keys(manifest.tokens.spacing);
+	const classGroups: (readonly [string, string, readonly string[]])[] = [
+		["font-size", "text", Object.keys(manifest.tokens.text)],
+		["rounded", "rounded", Object.keys(manifest.tokens.radius)],
+		...["gap", "gap-x", "gap-y"].map(
+			(group) => [group, group, spacing] as const,
+		),
+		...["p", "px", "py", "ps", "pe", "pbs", "pbe", "pt", "pr", "pb", "pl"].map(
+			(group) => [group, group, spacing] as const,
+		),
+		...["m", "mx", "my", "ms", "me", "mbs", "mbe", "mt", "mr", "mb", "ml"].map(
+			(group) => [group, group, spacing] as const,
+		),
+		...[
+			"space-x",
+			"space-y",
+			"size",
+			"w",
+			"min-w",
+			"max-w",
+			"h",
+			"min-h",
+			"max-h",
+		].map((group) => [group, group, spacing] as const),
+	];
+	const groups = classGroups
+		.map(([group, utility, tokens]) => {
+			const groupKey =
+				/^[a-z][a-z0-9-]*$/.test(group) && !group.includes("-")
+					? group
+					: JSON.stringify(group);
+			const utilityKey = utility.includes("-")
+				? JSON.stringify(utility)
+				: utility;
+			const arrayContent = tokens.map((token) => JSON.stringify(token));
+			const isLong = arrayContent.join(", ").length + utility.length + 20 > 80;
+			if (!isLong)
+				return `\t\t\t${groupKey}: [\n\t\t\t\t{ ${utilityKey}: [${arrayContent.join(", ")}] },\n\t\t\t],`;
+			return `\t\t\t${groupKey}: [\n\t\t\t\t{\n\t\t\t\t\t${utilityKey}: [\n${arrayContent
+				.map((token) => `\t\t\t\t\t\t${token},`)
+				.join("\n")}\n\t\t\t\t\t],\n\t\t\t\t},\n\t\t\t],`;
+		})
+		.join("\n");
+	return `import { createCn } from "cn/config";\n\nexport const cn = createCn({\n\textend: {\n\t\tclassGroups: {\n${groups}\n\t\t},\n\t},\n});\n`;
+}
+
+export { renderThemeCn, withMitNotice };
+
 function withMitNotice(source: string, fileName: string): string {
 	const content = moveLeadingComments(source, fileName);
 	if (content.includes(MIT_NOTICE)) return content;
@@ -36,7 +87,7 @@ function componentFiles(
 	files: Map<string, string>,
 ): RegistryFile[] {
 	return component.files
-		.filter((sourcePath) => sourcePath !== "lib/utils.ts")
+		.filter((sourcePath) => sourcePath !== "components/cn.ts")
 		.map((sourcePath) => {
 			const content = files.get(sourcePath);
 			if (content === undefined)
@@ -150,34 +201,29 @@ export async function buildThemeItems(
 				sourceFiles.set(sourcePath, withMitNotice(rawContent, sourcePath));
 			}
 		}
-		const utilsPath = "lib/utils.ts";
-		const usesUtils = manifest.components.some((component) =>
-			component.files.includes(utilsPath),
-		);
-		if (usesUtils && !sourceFiles.has(utilsPath)) {
+		if (sourceFiles.has("components/cn.ts"))
 			sourceFiles.set(
-				utilsPath,
-				withMitNotice(
-					await readFile(join(themeDir, utilsPath), "utf8"),
-					utilsPath,
-				),
+				"components/cn.ts",
+				withMitNotice(renderThemeCn(manifest), "components/cn.ts"),
 			);
-		}
-
-		const utilsItemName = `component/${name}/utils`;
-		if (usesUtils) {
-			const path = `themes/${name}/${utilsPath}`;
-			const content = sourceFiles.get(utilsPath);
+		const cnPath = "components/cn.ts";
+		const usesCn = manifest.components.some((component) =>
+			component.files.includes(cnPath),
+		);
+		const cnItemName = `component/${name}/cn`;
+		if (usesCn) {
+			const path = `themes/${name}/${cnPath}`;
+			const content = sourceFiles.get(cnPath);
 			if (content === undefined)
-				throw new Error(`Theme file was not loaded: ${utilsPath}`);
+				throw new Error(`Theme file was not loaded: ${cnPath}`);
 			outputFiles.set(path, content);
 			items.push({
-				name: utilsItemName,
+				name: cnItemName,
 				type: "registry:lib",
-				title: `${manifest.title} Utilities`,
-				description: `Shared utilities used by ${manifest.title} components.`,
+				title: `${manifest.title} Class Merger`,
+				description: `Theme-configured class merger used by ${manifest.title} components.`,
 				dependencies: itemDependencies(
-					[utilsPath],
+					[cnPath],
 					sourceFiles,
 					manifest.dependencies,
 					name,
@@ -185,7 +231,7 @@ export async function buildThemeItems(
 				files: [
 					{
 						path,
-						target: "@/lib/utils.ts",
+						target: `@/components/${name}/cn.ts`,
 						type: "registry:lib",
 						content,
 					},
@@ -205,11 +251,11 @@ export async function buildThemeItems(
 				type: "registry:ui",
 				title: component.name,
 				description: component.intent,
-				...(usesUtils && component.files.includes(utilsPath)
-					? { registryDependencies: [`${REGISTRY_NAMESPACE}/${utilsItemName}`] }
+				...(usesCn && component.files.includes(cnPath)
+					? { registryDependencies: [`${REGISTRY_NAMESPACE}/${cnItemName}`] }
 					: {}),
 				dependencies: itemDependencies(
-					component.files.filter((sourcePath) => sourcePath !== utilsPath),
+					component.files.filter((sourcePath) => sourcePath !== cnPath),
 					sourceFiles,
 					manifest.dependencies,
 					name,
@@ -233,7 +279,9 @@ export async function buildThemeItems(
 			[
 				"rules.md",
 				"~/.agents/forge614-design/rules.md",
-				"Before changing the interface, read `.agents/forge614-design/DESIGN.md` and `.agents/forge614-design/catalog.json`. Use a catalog component and verify the code with `forge614-design check`. Do not use ad hoc styles.\n",
+				"Before changing the interface, read `.agents/forge614-design/DESIGN.md` and `.agents/forge614-design/catalog.json`. Use a catalog component and verify the code with `forge614-design check`. Do not use ad hoc styles. When combining classes with theme tokens, import `cn` from `@/components/" +
+					name +
+					"/cn`.\n",
 			],
 			[
 				"catalog.json",
@@ -290,7 +338,7 @@ export async function buildThemeItems(
 				...componentNames.map(
 					(itemName) => `${REGISTRY_NAMESPACE}/${itemName}`,
 				),
-				...(usesUtils ? [`${REGISTRY_NAMESPACE}/${utilsItemName}`] : []),
+				...(usesCn ? [`${REGISTRY_NAMESPACE}/${cnItemName}`] : []),
 			],
 			files: [],
 		});

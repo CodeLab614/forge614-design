@@ -13,7 +13,7 @@ import { describe, expect, it } from "vitest";
 import { loadTheme } from "../../../packages/cli/src/theme/load";
 import { ICON_CATALOG } from "../../../packages/icons/src/generated/catalog";
 import { buildRegistry, MIT_NOTICE, moveLeadingComments } from "../items";
-import { buildThemeItems } from "../themes";
+import { buildThemeItems, renderThemeCn, withMitNotice } from "../themes";
 import { validateRegistry } from "../validate";
 
 const repositoryRoot = resolve(import.meta.dirname, "../../../");
@@ -93,7 +93,7 @@ describe("registry theme items", () => {
 		expect(
 			manifest?.files.find((file) => file.path.endsWith("rules.md"))?.content,
 		).toBe(
-			"Before changing the interface, read `.agents/forge614-design/DESIGN.md` and `.agents/forge614-design/catalog.json`. Use a catalog component and verify the code with `forge614-design check`. Do not use ad hoc styles.\n",
+			"Before changing the interface, read `.agents/forge614-design/DESIGN.md` and `.agents/forge614-design/catalog.json`. Use a catalog component and verify the code with `forge614-design check`. Do not use ad hoc styles. When combining classes with theme tokens, import `cn` from `@/components/lienzo/cn`.\n",
 		);
 		for (const component of sourceManifest.components) {
 			const item = built.registry.items.find(
@@ -121,7 +121,7 @@ describe("registry theme items", () => {
 			"component/lienzo/card": [],
 			"component/lienzo/segmented": ["@base-ui/react@1.9.0", "gsap@3.15.1"],
 			"component/lienzo/dialog": ["@base-ui/react@1.9.0"],
-			"component/lienzo/utils": ["cn@0.5.2"],
+			"component/lienzo/cn": ["cn@0.5.2"],
 		});
 		expect(
 			built.registry.items.flatMap((item) => item.dependencies ?? []),
@@ -266,30 +266,54 @@ describe("registry theme items", () => {
 		expect(file?.content?.replace(`\n\n${MIT_NOTICE}\n`, "\n\n")).toBe(
 			moveLeadingComments(original, "components/button.tsx"),
 		);
-		expect(file?.content).toContain('from "@/lib/utils"');
+		expect(file?.content).toContain('from "./cn"');
 		expect(file?.content).toContain(MIT_NOTICE);
 		expect(file?.content?.startsWith("import ")).toBe(true);
 	});
 
-	it("every component item depends on the theme utils when it imports @/lib/utils", async () => {
+	it("every component item depends on the theme cn helper", async () => {
 		const built = await buildRegistry({
 			catalog: ICON_CATALOG,
 			iconsSrcDir,
 			themesDir,
 		});
-		const utilsName = "@forge614-design/component/lienzo/utils";
-		const usingUtils = built.registry.items.filter(
+		const cnName = "@forge614-design/component/lienzo/cn";
+		const usingCn = built.registry.items.filter(
 			(item) =>
 				item.name.startsWith("component/lienzo/") &&
-				item.files.some((file) => file.content.includes('from "@/lib/utils"')),
+				item.files.some((file) => file.content.includes('from "./cn"')),
 		);
 		expect(
-			built.registry.items.find(
-				(item) => item.name === "component/lienzo/utils",
-			)?.type,
+			built.registry.items.find((item) => item.name === "component/lienzo/cn")
+				?.type,
 		).toBe("registry:lib");
-		expect(usingUtils.length).toBeGreaterThan(0);
-		for (const item of usingUtils)
-			expect(item.registryDependencies).toContain(utilsName);
+		expect(usingCn.length).toBeGreaterThan(0);
+		for (const item of usingCn)
+			expect(item.registryDependencies).toContain(cnName);
+	});
+
+	it("generates each theme cn from its manifest and publishes the MIT notice", async () => {
+		for (const [name, directory] of [
+			["lienzo", join(themesDir, "lienzo")],
+			[
+				"lienzo-alt",
+				join(repositoryRoot, "packages/cli/fixtures/themes/lienzo-alt"),
+			],
+		] as const) {
+			const manifest = await loadTheme(directory);
+			const source = readFileSync(join(directory, "components/cn.ts"), "utf8");
+			expect(source).toBe(renderThemeCn(manifest));
+			if (name === "lienzo") {
+				const { items } = await buildThemeItems(themesDir);
+				const cnItem = items.find(
+					(item) => item.name === "component/lienzo/cn",
+				);
+				const published = cnItem?.files[0]?.content;
+				expect(published).toBe(
+					withMitNotice(renderThemeCn(manifest), "components/cn.ts"),
+				);
+				expect(published).toContain(MIT_NOTICE);
+			}
+		}
 	});
 });

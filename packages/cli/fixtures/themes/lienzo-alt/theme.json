@@ -95,7 +95,7 @@
 			},
 			"replaces": ["button"],
 			"intent": "Use Button to trigger an action. Choose primary for the main action, secondary for a supporting action, and quiet for low emphasis.",
-			"files": ["components/button.tsx", "lib/utils.ts"],
+			"files": ["components/button.tsx", "components/cn.ts"],
 			"example": "<Button variant=\"primary\" type=\"submit\">Sign in</Button>"
 		},
 		{
@@ -110,7 +110,7 @@
 			"variants": {},
 			"replaces": ["input", "textarea"],
 			"intent": "Use Input for a single-line value such as an email address or password. Pair it with a visible label.",
-			"files": ["components/input.tsx", "lib/utils.ts"],
+			"files": ["components/input.tsx", "components/cn.ts"],
 			"example": "<Input id=\"email\" type=\"email\" autoComplete=\"email\" />"
 		},
 		{
@@ -123,7 +123,7 @@
 			"variants": {},
 			"replaces": [],
 			"intent": "Use Card to group related content with a raised surface and comfortable internal space.",
-			"files": ["components/card.tsx", "lib/utils.ts"],
+			"files": ["components/card.tsx", "components/cn.ts"],
 			"example": "<Card><h2>Account</h2><p>Manage your profile.</p></Card>"
 		},
 		{
@@ -151,7 +151,7 @@
 				"components/segmented-motion.ts",
 				"components/get-indicator-rect.ts",
 				"components/get-reveal-widths.ts",
-				"lib/utils.ts"
+				"components/cn.ts"
 			],
 			"example": "<Segmented aria-label=\"Billing cycle\" defaultValue=\"monthly\"><SegmentedItem value=\"monthly\">Monthly</SegmentedItem><SegmentedItem value=\"annual\">Annual</SegmentedItem></Segmented>"
 		},
@@ -186,7 +186,7 @@
 					"required": false
 				}
 			},
-			"files": ["components/dialog.tsx", "lib/utils.ts"],
+			"files": ["components/dialog.tsx", "components/cn.ts"],
 			"replaces": ["dialog"],
 			"intent": "Use Dialog for a focused task that needs the user's attention. Include a title, clear content, and a close action.",
 			"example": "<Dialog><DialogTrigger>Open settings</DialogTrigger><DialogContent><DialogTitle>Settings</DialogTitle></DialogContent></Dialog>"
