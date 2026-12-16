@@ -151,6 +151,8 @@ describe("CLI argument handling", () => {
 				await runCli([
 					"init",
 					"lienzo",
+					"--agent",
+					"claude-code",
 					"-y",
 					"--cwd",
 					skippedCwd,
@@ -164,6 +166,8 @@ describe("CLI argument handling", () => {
 				await runCli([
 					"init",
 					"lienzo",
+					"--agent",
+					"claude-code",
 					"-y",
 					"--cwd",
 					installedCwd,
@@ -253,7 +257,18 @@ describe("CLI argument handling", () => {
 		writeFileSync(join(cwd, "src/components/lienzo/button.tsx"), "custom\n");
 		const result = spawnSync(
 			"bun",
-			[cli, "init", "lienzo", "--registry", registryRoot, "--cwd", cwd, "-y"],
+			[
+				cli,
+				"init",
+				"lienzo",
+				"--agent",
+				"claude-code",
+				"--registry",
+				registryRoot,
+				"--cwd",
+				cwd,
+				"-y",
+			],
 			{ cwd, encoding: "utf8" },
 		);
 		expect(result.status).toBe(1);
