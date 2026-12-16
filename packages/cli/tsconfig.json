@@ -1,0 +1,5 @@
+{
+	"extends": "@forge614-design/config/tsconfig.base.json",
+	"include": ["src/**/*.ts"],
+	"exclude": ["node_modules"]
+}

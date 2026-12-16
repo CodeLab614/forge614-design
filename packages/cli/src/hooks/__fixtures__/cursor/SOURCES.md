@@ -1,0 +1,11 @@
+The requested https://cursor.com/docs/hooks redirects (308) to the current official Agents Window hooks reference: https://docs.grok.com/build/agents-window/hooks (accessed 2026-12-15).
+
+- `.cursor/hooks.json` uses `version: 1` and event arrays of command hooks.
+- `preToolUse` accepts a matcher and can return `permission: "deny"` with `user_message` and `agent_message`.
+- `preToolUse` matchers list both `Write` and `Delete`; the hook uses `Write|Delete` so deletion of protected configuration is denied.
+- `postToolUse` accepts `additional_context`, which is injected into the conversation.
+- `stop` receives `conversation_id`, `status`, and `loop_count`; its supported feedback field is `followup_message`.
+- A non-empty `followup_message` is submitted as the next user message. Stop returns `{}` after release so the normal stop completes; a warning goes to stderr, not to the continuation field.
+- Generic tool events document `tool_name` and `tool_input` as tool-specific JSON, but do not define the fields for the `Write` tool's `tool_input`. The adapter reads the path from `file_path`, `path` or `target_file` and the content from `content`, `contents` or `file_text`. Protection is checked from the path even when the content is missing, and every other string in `tool_input` that looks like a path is also checked against the protected paths. When no path is recognized, the edit is allowed with a stderr warning and `stop` checks the whole project. The generic request and response envelope fixtures intentionally leave `tool_input` empty.
+- Permission hooks block on invalid JSON or an invalid response: “For permission hooks (`beforeShellExecution`, `beforeMCPExecution`, `beforeReadFile`, `beforeTabFileRead`, `subagentStart`, `preToolUse`), invalid JSON or a response that doesn't match the hook's schema blocks the action.” The allow response is `{ "permission": "ask" }`: the docs say `ask` is accepted by the schema but is not enforced for `preToolUse` today, so it does not grant permission and leaves normal Cursor permission handling in place. This response has not yet been verified in a real Cursor session.
+- `afterFileEdit` documents a file path and edit list but has no output field to return violations to the model. `postToolUse` is used instead because its `additional_context` output is documented.

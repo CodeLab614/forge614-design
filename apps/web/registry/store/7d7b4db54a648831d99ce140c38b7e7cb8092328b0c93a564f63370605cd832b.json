@@ -1,0 +1,17 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "component/lienzo/input",
+	"title": "Input",
+	"description": "Use Input for a single-line value such as an email address or password. Pair it with a visible label.",
+	"dependencies": [],
+	"registryDependencies": ["@forge614-design/component/lienzo/cn"],
+	"files": [
+		{
+			"path": "themes/lienzo/components/input.tsx",
+			"content": "import * as React from \"react\";\nimport { cn } from \"./cn\";\n\n// Copyright (c) 2026 CodeLab614 · MIT · https://github.com/CodeLab614/forge614-design\nexport interface InputProps\n\textends React.InputHTMLAttributes<HTMLInputElement> {}\n\nexport const Input = React.forwardRef<HTMLInputElement, InputProps>(\n\t({ className, ...props }, ref) => (\n\t\t<input\n\t\t\tref={ref}\n\t\t\tclassName={cn(\n\t\t\t\t\"rounded-control bg-soft px-control text-body text-fg placeholder:text-quiet focus-visible:outline-indigo min-h-control-lg w-full focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50\",\n\t\t\t\tclassName,\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t),\n);\nInput.displayName = \"Input\";\n",
+			"type": "registry:ui",
+			"target": "@/components/lienzo/input.tsx"
+		}
+	],
+	"type": "registry:ui"
+}

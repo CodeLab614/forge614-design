@@ -1,0 +1,21 @@
+{
+	"name": "@forge614-design/theme-lienzo-alt-fixture",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"check-types": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@base-ui/react": "catalog:",
+		"class-variance-authority": "catalog:",
+		"cn": "catalog:",
+		"gsap": "catalog:",
+		"react": "catalog:"
+	},
+	"devDependencies": {
+		"@forge614-design/config": "workspace:*",
+		"@types/react": "catalog:",
+		"typescript": "catalog:"
+	}
+}

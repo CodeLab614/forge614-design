@@ -1,0 +1,17 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "component/lienzo/card",
+	"title": "Card",
+	"description": "Use Card to group related content with a raised surface and comfortable internal space.",
+	"dependencies": [],
+	"registryDependencies": ["@forge614-design/component/lienzo/cn"],
+	"files": [
+		{
+			"path": "themes/lienzo/components/card.tsx",
+			"content": "import * as React from \"react\";\nimport { cn } from \"./cn\";\n\n// Copyright (c) 2026 CodeLab614 · MIT · https://github.com/CodeLab614/forge614-design\nexport interface CardProps extends React.HTMLAttributes<HTMLDivElement> {}\n\nexport const Card = React.forwardRef<HTMLDivElement, CardProps>(\n\t({ className, ...props }, ref) => (\n\t\t<div\n\t\t\tref={ref}\n\t\t\tclassName={cn(\"rounded-card bg-panel p-section text-fg\", className)}\n\t\t\t{...props}\n\t\t/>\n\t),\n);\nCard.displayName = \"Card\";\n",
+			"type": "registry:ui",
+			"target": "@/components/lienzo/card.tsx"
+		}
+	],
+	"type": "registry:ui"
+}

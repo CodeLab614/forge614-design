@@ -1,0 +1,25 @@
+{
+	"name": "forge614-design",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"bin": {
+		"forge614-design": "./src/bin.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "catalog:",
+		"@clack/prompts": "catalog:",
+		"postcss": "catalog:",
+		"smol-toml": "catalog:",
+		"tailwindcss": "catalog:",
+		"typescript": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@forge614-design/config": "workspace:*",
+		"@types/node": "catalog:"
+	}
+}

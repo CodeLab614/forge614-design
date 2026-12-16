@@ -1,0 +1,10 @@
+{
+	"session_id": "session-claude-1",
+	"cwd": "/tmp/project",
+	"hook_event_name": "PreToolUse",
+	"tool_name": "Write",
+	"tool_input": {
+		"file_path": "/tmp/project/src/page.tsx",
+		"content": "<div className=\"border-2\" />"
+	}
+}

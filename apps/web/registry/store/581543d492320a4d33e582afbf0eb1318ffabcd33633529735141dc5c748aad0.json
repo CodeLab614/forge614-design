@@ -1,0 +1,17 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "component/lienzo/dialog",
+	"title": "Dialog",
+	"description": "Use Dialog for a focused task that needs the user's attention. Include a title, clear content, and a close action.",
+	"dependencies": ["@base-ui/react@1.9.0"],
+	"registryDependencies": ["@forge614-design/component/lienzo/cn"],
+	"files": [
+		{
+			"path": "themes/lienzo/components/dialog.tsx",
+			"content": "import { Dialog as BaseDialog } from \"@base-ui/react/dialog\";\nimport * as React from \"react\";\nimport { cn } from \"./cn\";\n\n// Copyright (c) 2026 CodeLab614 · MIT · https://github.com/CodeLab614/forge614-design\nexport const Dialog = BaseDialog.Root;\n\nfunction DialogContent({\n\tclassName,\n\tchildren,\n\t...props\n}: React.ComponentProps<typeof BaseDialog.Popup>) {\n\treturn (\n\t\t<BaseDialog.Portal>\n\t\t\t<BaseDialog.Backdrop className=\"bg-ink/80 inset-zero fixed\" />\n\t\t\t<BaseDialog.Popup\n\t\t\t\tclassName={cn(\n\t\t\t\t\t\"inset-x-content w-dialog rounded-dialog bg-raised p-section text-fg fixed top-1/2 mx-auto max-w-full -translate-y-1/2\",\n\t\t\t\t\tclassName,\n\t\t\t\t)}\n\t\t\t\t{...props}\n\t\t\t>\n\t\t\t\t{children}\n\t\t\t</BaseDialog.Popup>\n\t\t</BaseDialog.Portal>\n\t);\n}\n\nexport const DialogTrigger = BaseDialog.Trigger;\nexport const DialogClose = BaseDialog.Close;\nexport const DialogTitle = React.forwardRef<\n\tHTMLHeadingElement,\n\tReact.ComponentProps<typeof BaseDialog.Title>\n>(({ className, ...props }, ref) => (\n\t<BaseDialog.Title\n\t\tref={ref}\n\t\tclassName={cn(\"text-title text-fg font-semibold\", className)}\n\t\t{...props}\n\t/>\n));\nDialogTitle.displayName = \"DialogTitle\";\nexport const DialogDescription = BaseDialog.Description;\nexport { DialogContent };\n",
+			"type": "registry:ui",
+			"target": "@/components/lienzo/dialog.tsx"
+		}
+	],
+	"type": "registry:ui"
+}

@@ -1,0 +1,8 @@
+{
+	"tool_name": "Write",
+	"tool_input": {},
+	"tool_use_id": "abc123",
+	"tool_output": "{}",
+	"cwd": "/tmp/project",
+	"conversation_id": "conversation-1"
+}

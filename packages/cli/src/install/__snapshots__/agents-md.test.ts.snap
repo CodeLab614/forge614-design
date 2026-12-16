@@ -1,0 +1,13 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`managed agent instructions > renders the managed instruction block snapshot 1`] = `
+"<!-- forge614-design:start -->
+Use the lienzo theme, version 1.2.3.
+Use only this theme's tokens and components. Do not use arbitrary values, literal colors, or standalone styles.
+Before creating interface, check the component catalog and use a matching theme component.
+If no theme component covers the request, tell the user and ask before using a substitute, including native controls such as \`type="date"\` or \`<select>\`.
+If forge614-design MCP tools are available, use \`find_component\` before creating interface.
+\`forge614-design check\` blocks violations.
+Read \`.agents/forge614-design/DESIGN.md\`, \`.agents/forge614-design/rules.md\`, \`.agents/forge614-design/catalog.json\`, and \`.agents/forge614-design/theme.json\`.
+<!-- forge614-design:end -->"
+`;

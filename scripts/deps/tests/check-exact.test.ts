@@ -81,6 +81,9 @@ describe("las dependencias del repositorio", () => {
 		expect(manifests.map((manifest) => manifest.path)).toContain(
 			"apps/web/package.json",
 		);
+		expect(manifests.map((manifest) => manifest.path)).toContain(
+			"packages/themes/lienzo/package.json",
+		);
 		expect(findLooseVersions(manifests)).toEqual([]);
 	});
 });
