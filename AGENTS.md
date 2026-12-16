@@ -12,6 +12,8 @@ packages/ui/      componentes reutilizables (primitivas shadcn; los animados con
 packages/icons/   iconos Web y React Native con la misma API; un archivo generado por variante
 scripts/icons/    registro, generación y validación del sistema de iconos
 packages/i18n/    idiomas es/en con catálogos, traductor ICU y capa React; el idioma sale de la cookie `locale`
+packages/cli/     herramienta `forge614-design`: instala un tema, verificador, hooks de agentes y servidor MCP (ver su README.md)
+packages/themes/  temas completos (manifiesto, tokens claro/oscuro, componentes, cn propio y pantalla de referencia); hoy `lienzo`
 packages/config/  tsconfig base compartido
 scripts/          utilidades del repositorio (scripts/adr/: ADRs bilingües; scripts/i18n/: `i18n:add` e `i18n:validate`)
 docs/adr/         decisiones de arquitectura, en es/ y en/
@@ -43,6 +45,14 @@ docs/adr/         decisiones de arquitectura, en es/ y en/
 | `bun run deps:check`                                          | Comprueba que todas las dependencias van a versión exacta                                          |
 
 Antes de dar un trabajo por terminado tienen que pasar en verde los mismos pasos que la CI (`.github/workflows/ci.yml`): `deps:check`, `lint`, `format:check`, `adr:index --check`, `i18n:validate`, `icons:validate`, `registry:validate`, `check-types`, `test` y `build`.
+
+La herramienta `forge614-design` (`packages/cli`) todavía es privada y se ejecuta desde el repo:
+
+```
+bun packages/cli/src/bin.ts <comando> [opciones]
+```
+
+Sus comandos son `init`, `add`, `check`, `status`, `update`, `remove`, `doctor`, `mcp` y `hook`. Están descritos en `packages/cli/README.md`. La prueba de punta a punta usa las fixtures `packages/cli/fixtures/next-app` y `vite-app`, y el tema de prueba `packages/cli/fixtures/themes/lienzo-alt`, que nunca se publica.
 
 `icon:register` admite `fill`, `outline`, `duo-tone` y `duo-tone-outline` en categorías ordinarias, y `mono` y `color` solo en `brands`.
 
